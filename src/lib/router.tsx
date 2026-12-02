@@ -5,10 +5,17 @@ import { parseHash, type Route } from "./routes";
 export { href, parseHash, routeArg, routeLevel } from "./routes";
 export type { Route } from "./routes";
 
+const ROUTE_REPLACED = "nd:route-replaced";
+
 export function navigate(to: string, opts: { replace?: boolean; keepScroll?: boolean } = {}) {
   const target = to.startsWith("#") ? to : `#/${to}`;
-  if (opts.replace) window.history.replaceState(null, "", target);
-  else window.location.hash = target.slice(1);
+  if (opts.replace) {
+    window.history.replaceState(null, "", target);
+    // replaceState нь hashchange үүсгэхгүй тул route state-ийг гараар мэдэгдэнэ.
+    window.dispatchEvent(new Event(ROUTE_REPLACED));
+  } else {
+    window.location.hash = target.slice(1);
+  }
   if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
 }
 
@@ -19,8 +26,13 @@ export function useRoute(): Route {
       setRoute(parseHash());
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     };
+    const onReplace = () => setRoute(parseHash());
     window.addEventListener("hashchange", on);
-    return () => window.removeEventListener("hashchange", on);
+    window.addEventListener(ROUTE_REPLACED, onReplace);
+    return () => {
+      window.removeEventListener("hashchange", on);
+      window.removeEventListener(ROUTE_REPLACED, onReplace);
+    };
   }, []);
   return route;
 }
@@ -28,14 +40,14 @@ export function useRoute(): Route {
 /** Дэд хаягийн өөрчлөлтийг хянаж, `?query`-г шинэчилнэ. */
 export function useQuery() {
   const route = useRoute();
-  const set = useCallback((patch: Record<string, string | number | undefined>) => {
+  const set = useCallback((patch: Record<string, string | number | undefined>, opts: { replace?: boolean } = {}) => {
     const sp = new URLSearchParams(route.query);
     for (const [k, v] of Object.entries(patch)) {
       if (v === undefined || v === "") sp.delete(k);
       else sp.set(k, String(v));
     }
     const base = [route.name, ...route.params].filter(Boolean).join("/");
-    navigate(`${base}?${sp.toString()}`.replace(/\?$/, ""), { keepScroll: true });
+    navigate(`${base}?${sp.toString()}`.replace(/\?$/, ""), { keepScroll: true, replace: opts.replace });
   }, [route]);
   return { query: route.query, set };
 }
@@ -50,14 +62,14 @@ export const titleFor = (r: Route, language: "mn" | "en" = "mn"): { title: strin
     mn: {
       home: "Нүүр", vocab: "Үгийн сан", review: "Давталт", kanji: "Ханз", write: "Бичих дасгал",
       grammar: "Дүрэм", reading: "Уншлага", listening: "Сонсгол", quiz: "Дасгал", mock: "Жишиг шалгалт",
-      exam: "Шалгалтын үр дүн", dict: "Толь бичиг", plan: "Төлөвлөгөө", placement: "Түвшин тогтоох",
+      exam: "Шалгалтын үр дүн", dict: "Толь бичиг", plan: "Төлөвлөгөө", course: "Өдрийн хичээл", placement: "Түвшин тогтоох",
       progress: "Ахиц", achievements: "Амжилт", account: "Аккаунт", admin: "Удирдлага", kana: "Кана",
       about: "Тухай",
     },
     en: {
       home: "Dashboard", vocab: "Vocabulary", review: "Review", kanji: "Kanji", write: "Writing practice",
       grammar: "Grammar", reading: "Reading", listening: "Listening", quiz: "Practice tests", mock: "JLPT mock exam",
-      exam: "Exam results", dict: "Dictionary", plan: "My plan", placement: "Placement test",
+      exam: "Exam results", dict: "Dictionary", plan: "My plan", course: "Daily lessons", placement: "Placement test",
       progress: "Progress", achievements: "Achievements", account: "Account", admin: "Content management", kana: "Kana",
       about: "About",
     },

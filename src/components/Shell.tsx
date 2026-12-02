@@ -56,6 +56,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   const nav: NavItem[] = [
     { id: "home", to: "home", k: "家", label: t.home, group: t.start },
     { id: "today", to: "today", k: "今", label: t.todayNav, group: t.start },
+    { id: "course", to: "course", k: "課", label: t.courseNav, group: t.start },
     { id: "plan", to: "plan", k: "計", label: t.plan, group: t.start },
     { id: "progress", to: "progress", k: "統", label: t.progress, group: t.start },
     { id: "vocab", to: `vocab?level=${level}`, k: "語", label: t.vocab, group: t.library, badge: due },
@@ -71,7 +72,8 @@ export default function Shell({ children }: { children: ReactNode }) {
     { id: "placement", to: "placement", k: "測", label: t.placement, group: t.practice },
     { id: "dict", to: "dict", k: "辞", label: t.dictionary, group: t.tools },
     { id: "achievements", to: "achievements", k: "賞", label: t.achievements, group: t.tools },
-    { id: "account", to: "account", k: "人", label: t.account, group: t.tools },
+    { id: "book", to: "book", k: "冊", label: t.book, group: t.tools },
+    { id: "account", to: "account", k: "人", label: t.profileNav, group: t.tools },
     { id: "about", to: "about", k: "元", label: t.sources, group: t.tools },
     { id: "admin", to: "admin", k: "管", label: t.admin, group: t.tools },
   ];
@@ -83,7 +85,7 @@ export default function Shell({ children }: { children: ReactNode }) {
     <nav className="flex flex-col gap-5">
       {groups.map((g) => (
         <div key={g}>
-          <p className="mb-1.5 px-3 font-mono text-[9.5px] font-semibold uppercase tracking-[0.26em] text-washi-500/60">{g}</p>
+          <p className="mb-1.5 px-3 font-mono text-caption font-semibold uppercase tracking-[0.26em] text-washi-500/60">{g}</p>
           <ul className="space-y-0.5">
             {nav.filter((n) => n.group === g).map((n) => {
               const on = route.name === n.id;
@@ -91,20 +93,21 @@ export default function Shell({ children }: { children: ReactNode }) {
                 <li key={n.id}>
                   <a
                     href={href(n.to)}
+                    aria-current={on ? "page" : undefined}
                     className={cn(
                       "group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all duration-200",
                       on ? "bg-washi-50 text-sumi-900" : "text-washi-300 hover:bg-white/[0.06] hover:text-washi-50",
                     )}
                   >
                     <span className={cn(
-                      "grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mincho text-[17px] font-bold transition-colors",
+                      "grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mincho text-reading font-bold transition-colors",
                       on ? "bg-shu-500 text-washi-50" : "bg-white/[0.06] text-washi-200 group-hover:bg-white/10",
                     )}>
                       {n.k}
                     </span>
-                    <span className="flex-1 truncate text-[13.5px] font-bold">{n.label}</span>
+                    <span className="flex-1 truncate text-body-sm font-bold">{n.label}</span>
                     {!!n.badge && (
-                      <span className={cn("rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold tabnum", on ? "bg-shu-500 text-white" : "bg-white/10 text-washi-200")}>
+                      <span className={cn("rounded-full px-1.5 py-0.5 font-mono text-caption font-bold tabnum", on ? "bg-shu-500 text-white" : "bg-white/10 text-washi-200")}>
                         {n.badge}
                       </span>
                     )}
@@ -120,10 +123,10 @@ export default function Shell({ children }: { children: ReactNode }) {
 
   const Brand = (
     <a href={href("home")} className="flex items-center gap-3">
-      <span className="hanko grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-shu-500 text-[1.45rem] font-black text-washi-50">道</span>
+      <span className="hanko grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-shu-500 text-lead font-black text-washi-50">道</span>
       <span className="leading-none">
-        <span className="block text-[16.5px] font-extrabold tracking-tight text-washi-50">Nihongo Dōjō</span>
-        <span className="mt-1.5 block font-jp text-[10.5px] font-medium tracking-[0.16em] text-washi-400">日本語道場 · N5→N1</span>
+        <span className="block text-reading font-extrabold tracking-tight text-washi-50">Nihongo Dōjō</span>
+        <span className="mt-1.5 block font-jp text-caption font-medium tracking-[0.16em] text-washi-400">日本語道場 · N5→N1</span>
       </span>
     </a>
   );
@@ -133,7 +136,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       {(["mn", "en"] as const).map((lang) => (
         <button key={lang} onClick={() => actions.patchProfile({ language: lang })}
           aria-pressed={language === lang}
-          className={cn("h-7 rounded-lg px-2.5 font-mono text-[11px] font-extrabold transition",
+          className={cn("h-7 rounded-lg px-2.5 font-mono text-caption font-extrabold transition",
             language === lang ? "bg-shu-500 text-white" : "text-sumi-500 hover:text-sumi-900")}>
           {lang.toUpperCase()}
         </button>
@@ -153,7 +156,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           }}
           title={`${l} — ${LEVEL_LABEL[language][l]}`}
           className={cn(
-            "h-7 rounded-lg px-2 font-mono text-[11.5px] font-extrabold transition",
+            "h-7 rounded-lg px-2 font-mono text-caption font-extrabold transition",
             route.query.level === l ? "bg-sumi-900 text-washi-50" : "text-sumi-500 hover:text-sumi-900",
           )}
         >
@@ -166,17 +169,17 @@ export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="washi min-h-screen">
       {/* ── Desktop sidebar ── */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[268px] flex-col overflow-y-auto bg-sumi-900 px-4 pb-5 pt-6 lg:flex">
+      <aside className="print-hide fixed inset-y-0 left-0 z-40 hidden w-[268px] flex-col overflow-y-auto bg-sumi-900 px-4 pb-5 pt-6 lg:flex">
         <div className="seigaiha pointer-events-none absolute inset-x-0 bottom-0 h-48 text-white/[0.035]" />
         <div className="relative px-2">{Brand}</div>
 
         <div className="relative mx-1 mt-6 flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.04] p-3">
           <Ring value={goalPct} size={50} stroke={5} tone="shu" track="rgba(255,255,255,0.08)">
-            <span className="font-mono text-[11px] font-bold text-washi-50 tabnum">{Math.min(99, Math.round(goalPct * 100))}%</span>
+            <span className="font-mono text-caption font-bold text-washi-50 tabnum">{Math.min(99, Math.round(goalPct * 100))}%</span>
           </Ring>
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] font-bold text-washi-100">{t.today} {today.min}/{doc.profile.dailyGoal} {t.minutes}</p>
-            <p className="mt-1 flex items-center gap-2 text-[11.5px] text-washi-400">
+            <p className="text-caption font-bold text-washi-100">{t.today} {today.min}/{doc.profile.dailyGoal} {t.minutes}</p>
+            <p className="mt-1 flex items-center gap-2 text-caption text-washi-400">
               <span>{streak} {t.days}</span>
               <span className="h-1 w-1 rounded-full bg-washi-500" />
               <span className="tabnum">{t.level} {levelInfo.level} · {doc.xp} {t.points}</span>
@@ -188,15 +191,15 @@ export default function Shell({ children }: { children: ReactNode }) {
 
         <button
           onClick={() => setAccountOpen(true)}
-          className="relative mt-6 flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-bold text-washi-400 transition-colors hover:bg-white/[0.06] hover:text-washi-50"
+          className="relative mt-6 flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-small font-bold text-washi-400 transition-colors hover:bg-white/[0.06] hover:text-washi-50"
         >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/[0.06] font-mincho text-[16px]">設</span>
-          <span className="truncate">{doc.profile.name || t.guest} · {t.settings}</span>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/[0.06] font-mincho text-reading">設</span>
+          <span className="truncate">{doc.profile.name || t.defaultProfileName} · {t.settings}</span>
         </button>
       </aside>
 
       {/* ── Mobile top bar ── */}
-      <header className="sticky top-0 z-40 border-b border-sumi-900/10 bg-sumi-900 lg:hidden">
+      <header className="print-hide sticky top-0 z-40 border-b border-sumi-900/10 bg-sumi-900 lg:hidden">
         <div className="flex h-16 items-center gap-3 px-4">
           {Brand}
           <div className="ml-auto flex items-center gap-2">
@@ -209,7 +212,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       </header>
 
       {/* ── Mobile drawer ── */}
-      <div className={cn("fixed inset-0 z-50 lg:hidden", menu ? "pointer-events-auto" : "pointer-events-none")} aria-hidden={!menu}>
+      <div className={cn("print-hide fixed inset-0 z-50 lg:hidden", menu ? "pointer-events-auto" : "pointer-events-none")} aria-hidden={!menu}>
         <div
           onClick={() => setMenu(false)}
           className={cn("absolute inset-0 bg-sumi-950/50 backdrop-blur-sm transition-opacity duration-300", menu ? "opacity-100" : "opacity-0")}
@@ -228,14 +231,14 @@ export default function Shell({ children }: { children: ReactNode }) {
       </div>
 
       {/* ── Desktop top bar ── */}
-      <div className="sticky top-0 z-30 hidden border-b border-sumi-900/8 bg-washi-100/85 backdrop-blur-lg lg:block lg:pl-[268px]">
+      <div className="print-hide sticky top-0 z-30 hidden border-b border-sumi-900/8 bg-washi-100/85 backdrop-blur-lg lg:block lg:pl-[268px]">
         <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-3 px-6">
           <button
             onClick={() => setSearch(true)}
-            className="flex h-10 flex-1 max-w-md items-center gap-2.5 rounded-xl border border-sumi-900/10 bg-white/70 px-3.5 text-left text-[13px] font-semibold text-sumi-400 transition hover:border-sumi-900/20 hover:bg-white"
+            className="flex h-10 flex-1 max-w-md items-center gap-2.5 rounded-xl border border-sumi-900/10 bg-white/70 px-3.5 text-left text-small font-semibold text-sumi-400 transition hover:border-sumi-900/20 hover:bg-white"
           >
             🔎 {t.search}
-            <kbd className="ml-auto rounded-md border border-sumi-900/12 bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold text-sumi-500">⌘K</kbd>
+            <kbd className="ml-auto rounded-md border border-sumi-900/12 bg-white px-1.5 py-0.5 font-mono text-caption font-bold text-sumi-500">⌘K</kbd>
           </button>
           <div className="ml-auto flex items-center gap-2">
             {LanguageSwitcher}
@@ -245,10 +248,10 @@ export default function Shell({ children }: { children: ReactNode }) {
               onClick={() => setAccountOpen(true)}
               className="flex items-center gap-2 rounded-xl border border-sumi-900/10 bg-white/70 py-1.5 pl-1.5 pr-3 transition hover:bg-white"
             >
-              <span className="grid h-7 w-7 place-items-center rounded-lg bg-sumi-900 font-mono text-[11px] font-bold text-washi-50 tabnum">
+              <span className="grid h-7 w-7 place-items-center rounded-lg bg-sumi-900 font-mono text-caption font-bold text-washi-50 tabnum">
                 {levelInfo.level}
               </span>
-              <span className="max-w-[120px] truncate text-[12.5px] font-bold">{doc.profile.name || t.guest}</span>
+              <span className="max-w-[120px] truncate text-small font-bold">{doc.profile.name || t.defaultProfileName}</span>
             </button>
           </div>
         </div>
@@ -258,13 +261,20 @@ export default function Shell({ children }: { children: ReactNode }) {
       </div>
 
       {/* ── Content ── */}
-      <main className="lg:pl-[268px]">
-        <div key={route.hash.split("?")[0]} className="mx-auto max-w-[1240px] animate-rise px-4 pb-32 pt-6 sm:px-6 sm:pt-8 lg:pb-16">
+      <a
+        href="#main"
+        onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}
+        className="skip-link"
+      >
+        {t.skipToContent}
+      </a>
+      <main id="main" tabIndex={-1} className="lg:pl-[268px] outline-none">
+        <div key={route.hash.split("?")[0]} className="mx-auto max-w-[1240px] animate-rise px-4 pb-[calc(8rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 sm:pt-8 lg:pb-16">
           <StorageNotice />
           {route.name !== "today" && route.query.from === "today" && (
             <a
               href={href("today")}
-              className="mb-4 inline-flex items-center gap-1.5 rounded-lg bg-shu-50 px-3 py-1.5 text-[12px] font-bold text-shu-700 transition hover:bg-shu-100"
+              className="mb-4 inline-flex items-center gap-1.5 rounded-lg bg-shu-50 px-3 py-1.5 text-caption font-bold text-shu-700 transition hover:bg-shu-100"
             >
               ← {t.todayBackFlow}
             </a>
@@ -274,19 +284,19 @@ export default function Shell({ children }: { children: ReactNode }) {
       </main>
 
       {/* ── Mobile bottom bar ── */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-sumi-900/10 bg-washi-50/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg lg:hidden">
+      <nav className="print-hide fixed inset-x-0 bottom-0 z-40 border-t border-sumi-900/10 bg-washi-50/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg lg:hidden">
         <div className="grid grid-cols-5">
           {MOBILE_TABS.map((tab) => {
             const on = route.name === tab.id || (tab.id === "vocab" && ["kanji", "grammar", "reading", "listening", "write", "kana"].includes(route.name));
             return (
               <a key={tab.id} href={href(tab.to)} className="relative flex flex-col items-center gap-0.5 py-2.5">
-                <span className={cn("relative font-mincho text-[19px] font-bold leading-none transition-colors", on ? "text-shu-500" : "text-sumi-500")}>
+                <span className={cn("relative font-mincho text-subhead font-bold leading-none transition-colors", on ? "text-shu-500" : "text-sumi-500")}>
                   {tab.k}
                   {tab.id === "vocab" && due > 0 && (
-                    <span className="absolute -right-2.5 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-shu-500 px-1 font-mono text-[9px] font-bold text-white tabnum">{due}</span>
+                    <span className="absolute -right-2.5 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-shu-500 px-1 font-mono text-caption font-bold text-white tabnum">{due}</span>
                   )}
                 </span>
-                <span className={cn("text-[10px] font-bold", on ? "text-sumi-900" : "text-sumi-500")}>{t[tab.key]}</span>
+                <span className={cn("text-caption font-bold", on ? "text-sumi-900" : "text-sumi-500")}>{t[tab.key]}</span>
                 {on && <span className="absolute top-0 h-0.5 w-8 rounded-full bg-shu-500" />}
               </a>
             );
@@ -321,13 +331,18 @@ function Onboarding({ onDone }: { onDone: () => void }) {
     actions.patchProfile({ name: name.trim(), dailyGoal: goal, target, ...extra });
 
   return (
-    <div className="fixed inset-0 z-[80] grid place-items-center bg-sumi-950/70 p-4 backdrop-blur-sm">
+    <div
+      className="fixed inset-0 z-[80] grid place-items-center bg-sumi-950/70 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t.onboardWelcome}
+    >
       <div className="washi w-full max-w-lg animate-pop overflow-hidden rounded-3xl border border-sumi-900/10 shadow-2xl">
         <div className="relative overflow-hidden bg-sumi-900 px-7 pb-7 pt-8 text-washi-50">
           <div className="seigaiha pointer-events-none absolute inset-0 text-white/[0.05]" />
-          <p className="relative font-jp text-[12.5px] tracking-[0.3em] text-washi-400">ようこそ</p>
-          <h2 className="relative mt-2 text-[1.7rem] font-extrabold leading-tight">{t.onboardWelcome}</h2>
-          <p className="relative mt-2.5 text-[13.5px] leading-relaxed text-washi-300">
+          <p className="relative font-jp text-small tracking-[0.3em] text-washi-400">ようこそ</p>
+          <h2 className="relative mt-2 text-title font-extrabold leading-tight">{t.onboardWelcome}</h2>
+          <p className="relative mt-2.5 text-body-sm leading-relaxed text-washi-300">
             {t.onboardIntro}
           </p>
           <div className="relative mt-4 flex gap-1.5">
@@ -340,20 +355,20 @@ function Onboarding({ onDone }: { onDone: () => void }) {
         <div className="space-y-5 px-7 py-6">
           {step === 0 && (
             <label className="block">
-              <span className="text-[12.5px] font-bold text-sumi-700">{t.yourName}</span>
+              <span className="text-small font-bold text-sumi-700">{t.yourName}</span>
               <input
                 autoFocus
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t.namePlaceholder}
-                className="mt-1.5 h-12 w-full rounded-xl border border-sumi-900/15 bg-white px-4 text-[15px] font-semibold outline-none transition focus:border-shu-500 focus:ring-4 focus:ring-shu-500/10"
+                className="mt-1.5 h-12 w-full rounded-xl border border-sumi-900/15 bg-white px-4 text-body font-semibold outline-none transition focus:border-shu-500 focus:ring-4 focus:ring-shu-500/10"
               />
             </label>
           )}
 
           {step === 1 && (
             <div>
-              <p className="text-[12.5px] font-bold text-sumi-700">{t.targetLevel}</p>
+              <p className="text-small font-bold text-sumi-700">{t.targetLevel}</p>
               <div className="mt-2 grid grid-cols-5 gap-2">
                 {LEVELS.map((l) => (
                   <button
@@ -364,12 +379,12 @@ function Onboarding({ onDone }: { onDone: () => void }) {
                       target === l ? "border-shu-500 bg-shu-50 text-shu-700" : "border-sumi-900/10 bg-white/70 text-sumi-700 hover:border-sumi-900/25",
                     )}
                   >
-                    <span className="block font-mono text-[15px] font-extrabold">{l}</span>
-                    <span className="mt-0.5 block text-[10px] font-bold leading-tight">{LEVEL_LABEL[language][l]}</span>
+                    <span className="block font-mono text-body font-extrabold">{l}</span>
+                    <span className="mt-0.5 block text-caption font-bold leading-tight">{LEVEL_LABEL[language][l]}</span>
                   </button>
                 ))}
               </div>
-              <p className="mt-4 text-[12.5px] font-bold text-sumi-700">{t.minutesPerDay}</p>
+              <p className="mt-4 text-small font-bold text-sumi-700">{t.minutesPerDay}</p>
               <div className="mt-2 grid grid-cols-4 gap-2">
                 {[15, 30, 45, 60].map((m) => (
                   <button
@@ -380,8 +395,8 @@ function Onboarding({ onDone }: { onDone: () => void }) {
                       goal === m ? "border-shu-500 bg-shu-50 text-shu-700" : "border-sumi-900/10 bg-white/70 text-sumi-700 hover:border-sumi-900/25",
                     )}
                   >
-                    <span className="block text-[18px] font-extrabold tabnum">{m}</span>
-                    <span className="text-[10.5px] font-bold">{t.minutes}</span>
+                    <span className="block text-reading font-extrabold tabnum">{m}</span>
+                    <span className="text-caption font-bold">{t.minutes}</span>
                   </button>
                 ))}
               </div>
@@ -390,7 +405,7 @@ function Onboarding({ onDone }: { onDone: () => void }) {
 
           {step === 2 && (
             <div className="space-y-2.5">
-              <p className="text-[13px] leading-relaxed text-sumi-600">{t.startFrom}</p>
+              <p className="text-small leading-relaxed text-sumi-600">{t.startFrom}</p>
               {[
                 { id: "kana", k: "あ", title: t.optKanaT, d: t.optKanaD, to: "kana" },
                 { id: "placement", k: "測", title: t.optPlaceT, d: t.optPlaceD, to: "placement" },
@@ -405,10 +420,10 @@ function Onboarding({ onDone }: { onDone: () => void }) {
                   }}
                   className="flex w-full items-center gap-3.5 rounded-xl border border-sumi-900/10 bg-white/70 p-4 text-left transition hover:-translate-y-0.5 hover:border-shu-400 hover:bg-white"
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sumi-900 font-mincho text-[20px] font-bold text-washi-50">{o.k}</span>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sumi-900 font-mincho text-subhead font-bold text-washi-50">{o.k}</span>
                   <span className="min-w-0">
-                    <span className="block text-[14.5px] font-extrabold text-sumi-900">{o.title}</span>
-                    <span className="block text-[12.5px] text-sumi-500">{o.d}</span>
+                    <span className="block text-body font-extrabold text-sumi-900">{o.title}</span>
+                    <span className="block text-small text-sumi-500">{o.d}</span>
                   </span>
                   <span className="ml-auto text-sumi-300">→</span>
                 </button>

@@ -27,9 +27,9 @@ export default function ListeningList() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-[11.5px] tracking-[0.3em] text-shu-500">聴解</p>
-          <h1 className="mt-1 text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-[2rem]">{t.listeningLib}</h1>
-          <p className="mt-1.5 text-[13.5px] text-sumi-500">
+          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">聴解</p>
+          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.listeningLib}</h1>
+          <p className="mt-1.5 text-body-sm text-sumi-500">
             {t.listeningSub(list.length, doc.listeningDone.length)}
           </p>
         </div>
@@ -40,7 +40,7 @@ export default function ListeningList() {
 
       <Card className="p-4">
         <Input value={q} onChange={setQ} placeholder={t.listenSearchPh} icon="🔎" className="max-w-md" />
-        <p className="mt-3 rounded-xl bg-ai-50/70 px-3.5 py-2.5 text-[12px] leading-relaxed text-ai-700">
+        <p className="mt-3 rounded-xl bg-ai-50/70 px-3.5 py-2.5 text-caption leading-relaxed text-ai-700">
           {t.ytNote}
         </p>
       </Card>
@@ -64,20 +64,20 @@ export default function ListeningList() {
                   className="h-full w-full object-cover opacity-90 transition group-hover:scale-105 group-hover:opacity-100"
                 />
                 <span className="absolute inset-0 grid place-items-center">
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-shu-500/95 text-[18px] text-white shadow-lg">▶</span>
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-shu-500/95 text-reading text-white shadow-lg">▶</span>
                 </span>
-                <span className="absolute bottom-2 right-2 rounded-md bg-sumi-950/80 px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-white">
+                <span className="absolute bottom-2 right-2 rounded-md bg-sumi-950/80 px-1.5 py-0.5 font-mono text-caption font-bold text-white">
                   {l.minutes} {t.minutes}
                 </span>
-                {isDone && <span className="absolute left-2 top-2 rounded-md bg-matcha-500 px-1.5 py-0.5 text-[10.5px] font-bold text-white">✓</span>}
+                {isDone && <span className="absolute left-2 top-2 rounded-md bg-matcha-500 px-1.5 py-0.5 text-caption font-bold text-white">✓</span>}
               </div>
               <div className="flex flex-1 flex-col p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-jp text-[15px] font-bold leading-snug">{l.titleJp ?? l.title}</h3>
+                  <h3 className="font-jp text-body font-bold leading-snug">{l.titleJp ?? l.title}</h3>
                   <LevelBadge level={l.level} size="sm" />
                 </div>
-                <p className="mt-1 text-[12.5px] font-semibold text-sumi-600">{l.title}</p>
-                <p className="mt-1.5 text-[11.5px] text-sumi-400">{l.channel}</p>
+                <p className="mt-1 text-small font-semibold text-sumi-600">{l.title}</p>
+                <p className="mt-1.5 text-caption text-sumi-400">{l.channel}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5 border-t border-sumi-900/8 pt-3">
                   <Chip tone="sumi">{l.topic}</Chip>
                   <Chip tone="ai">語 {l.vocab.length}</Chip>

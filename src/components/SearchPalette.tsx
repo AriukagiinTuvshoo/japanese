@@ -96,20 +96,25 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
   let flat = -1;
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-start justify-center bg-sumi-950/60 p-4 pt-[8vh] backdrop-blur-sm" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-[90] flex items-start justify-center bg-sumi-950/60 p-4 pt-[8vh] backdrop-blur-sm"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+    >
       <div
         onClick={(e) => e.stopPropagation()}
         className="washi w-full max-w-2xl animate-pop overflow-hidden rounded-2xl border border-sumi-900/12 shadow-2xl"
       >
         <div className="flex items-center gap-3 border-b border-sumi-900/10 bg-white/70 px-4 py-3">
-          <span className="text-[16px] text-sumi-400">🔎</span>
+          <span className="text-reading text-sumi-400">🔎</span>
           <input
             ref={inputRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={onKey}
             placeholder={t.searchPh}
-            className="h-8 flex-1 bg-transparent text-[15px] font-semibold outline-none placeholder:font-medium placeholder:text-sumi-400"
+            className="h-8 flex-1 bg-transparent text-body font-semibold outline-none placeholder:font-medium placeholder:text-sumi-400"
           />
           <div className="flex gap-1">
             {(["all", "v", "k", "g"] as const).map((f) => (
@@ -117,7 +122,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
                 key={f}
                 onClick={() => setFilter(f)}
                 className={cn(
-                  "h-7 rounded-lg px-2 text-[11.5px] font-bold transition",
+                  "h-7 rounded-lg px-2 text-caption font-bold transition",
                   filter === f ? "bg-sumi-900 text-washi-50" : "bg-sumi-900/6 text-sumi-500 hover:text-sumi-800",
                 )}
               >
@@ -125,14 +130,14 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
               </button>
             ))}
           </div>
-          <kbd className="rounded-md border border-sumi-900/12 bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold text-sumi-400">ESC</kbd>
+          <kbd className="rounded-md border border-sumi-900/12 bg-white px-1.5 py-0.5 font-mono text-caption font-bold text-sumi-400">ESC</kbd>
         </div>
 
         <div className="max-h-[58vh] overflow-y-auto">
           {!index && <Spinner label={t.loadingSearch} lang={language} />}
           {index && !q && (
             <div className="px-5 py-6">
-              <p className="text-[12px] font-bold uppercase tracking-wider text-sumi-400">{t.quickJump}</p>
+              <p className="text-caption font-bold uppercase tracking-wider text-sumi-400">{t.quickJump}</p>
               <div className="mt-3 grid gap-1.5 sm:grid-cols-2">
                 {[
                   { to: "vocab", k: "語", t: t.vocab },
@@ -149,8 +154,8 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
                     onClick={() => { navigate(s.to); onClose(); }}
                     className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition hover:bg-sumi-900/5"
                   >
-                    <span className="grid h-7 w-7 place-items-center rounded-md bg-sumi-900/6 font-mincho text-[14px] font-bold text-sumi-700">{s.k}</span>
-                    <span className="text-[13px] font-bold text-sumi-700">{s.t}</span>
+                    <span className="grid h-7 w-7 place-items-center rounded-md bg-sumi-900/6 font-mincho text-body-sm font-bold text-sumi-700">{s.k}</span>
+                    <span className="text-small font-bold text-sumi-700">{s.t}</span>
                   </button>
                 ))}
               </div>
@@ -159,16 +164,16 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
 
           {index && q && hits.length === 0 && (
             <div className="grid place-items-center px-6 py-14 text-center">
-              <span className="font-mincho text-[2.2rem] font-bold text-sumi-900/12">無</span>
-              <p className="mt-2 text-[14px] font-extrabold text-sumi-700">{t.noHits}</p>
-              <p className="mt-1 text-[12.5px] text-sumi-500">{t.noHitsSub} <span className="font-mono">tabemono</span></p>
+              <span className="font-mincho text-display font-bold text-sumi-900/12">無</span>
+              <p className="mt-2 text-body-sm font-extrabold text-sumi-700">{t.noHits}</p>
+              <p className="mt-1 text-small text-sumi-500">{t.noHitsSub} <span className="font-mono">tabemono</span></p>
             </div>
           )}
 
           {(["v", "k", "g"] as Kind[]).map((kind) =>
             grouped[kind]?.length ? (
               <div key={kind} className="border-b border-sumi-900/6 last:border-0">
-                <p className="sticky top-0 z-10 bg-washi-100/90 px-5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-sumi-400 backdrop-blur">
+                <p className="sticky top-0 z-10 bg-washi-100/90 px-5 py-1.5 font-mono text-caption font-bold uppercase tracking-[0.2em] text-sumi-400 backdrop-blur">
                   {t[KIND_KEY[kind]]} · {grouped[kind].length}
                 </p>
                 <ul>
@@ -184,13 +189,13 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
                         >
                           <span className={cn(
                             "shrink-0 font-mincho font-bold text-sumi-900",
-                            kind === "k" ? "text-[26px] leading-none" : "w-[7.5rem] truncate text-[16px]",
+                            kind === "k" ? "text-title leading-none" : "w-[7.5rem] truncate text-reading",
                           )}>
                             {h.main}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-[13px] font-bold text-sumi-800">{h.mn || h.sub}</span>
-                            <span className="block truncate font-jp text-[11.5px] text-sumi-400">{h.sub}</span>
+                            <span className="block truncate text-small font-bold text-sumi-800">{h.mn || h.sub}</span>
+                            <span className="block truncate font-jp text-caption text-sumi-400">{h.sub}</span>
                           </span>
                           <LevelBadge level={h.lvl as never} size="sm" />
                         </button>
@@ -203,7 +208,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
           )}
         </div>
 
-        <div className="flex items-center gap-3 border-t border-sumi-900/10 bg-white/50 px-5 py-2.5 text-[11px] text-sumi-400">
+        <div className="flex items-center gap-3 border-t border-sumi-900/10 bg-white/50 px-5 py-2.5 text-caption text-sumi-400">
           <span><kbd className="font-mono">↑↓</kbd> {t.choose}</span>
           <span><kbd className="font-mono">↵</kbd> {t.open2}</span>
           <Chip tone="sumi" className="ml-auto">

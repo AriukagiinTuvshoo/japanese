@@ -61,9 +61,9 @@ export default function Writing({ char }: { char?: string }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-[11.5px] tracking-[0.3em] text-shu-500">書き取り</p>
-          <h1 className="mt-1 text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-[2rem]">{t.writeHero}</h1>
-          <p className="mt-1.5 text-[13.5px] text-sumi-500">
+          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">書き取り</p>
+          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.writeHero}</h1>
+          <p className="mt-1.5 text-body-sm text-sumi-500">
             {t.writeHeroSub(done, Math.round(avg))}
           </p>
         </div>
@@ -80,7 +80,7 @@ export default function Writing({ char }: { char?: string }) {
       ]} />
 
       {(mode === "guided" || mode === "practice") && (
-        <div className="grid gap-5 lg:grid-cols-[1fr_300px]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_300px]">
           <Card>
             {!items && <Spinner label={t.loadingKanji} lang={language} />}
             {current && (
@@ -89,8 +89,8 @@ export default function Writing({ char }: { char?: string }) {
                   <LevelBadge level={current.lvl} />
                   <span className="font-mincho text-[3rem] font-bold leading-none">{current.k}</span>
                   <div className="min-w-0">
-                    <p className="text-[13.5px] font-bold">{language === "en" ? (current.en.join(", ") || current.mn.join(", ")) : (current.mn.join(", ") || current.en.join(", "))}</p>
-                    <p className="mt-0.5 font-jp text-[12px] text-sumi-500">
+                    <p className="text-body-sm font-bold">{language === "en" ? (current.en.join(", ") || current.mn.join(", ")) : (current.mn.join(", ") || current.en.join(", "))}</p>
+                    <p className="mt-0.5 font-jp text-caption text-sumi-500">
                       音 {current.on.slice(0, 3).join("・") || "—"} / 訓 {current.kun.slice(0, 3).join("・") || "—"}
                     </p>
                   </div>
@@ -115,42 +115,42 @@ export default function Writing({ char }: { char?: string }) {
 
           <div className="space-y-5">
             <Card>
-              <p className="text-[13px] font-extrabold">{t.settingsLabel}</p>
+              <p className="text-small font-extrabold">{t.settingsLabel}</p>
               <button onClick={() => setTrace((v) => !v)}
                 className={cn("mt-3 flex w-full items-center justify-between rounded-xl border px-3.5 py-3 text-left transition",
                   trace ? "border-shu-300 bg-shu-50" : "border-sumi-900/10 bg-white/70")}>
                 <span>
-                  <span className="block text-[12.5px] font-bold">{t.guideLine}</span>
-                  <span className="block text-[11px] text-sumi-500">{t.guideLineSub}</span>
+                  <span className="block text-small font-bold">{t.guideLine}</span>
+                  <span className="block text-caption text-sumi-500">{t.guideLineSub}</span>
                 </span>
                 <span className={cn("relative h-6 w-10 shrink-0 rounded-full transition", trace ? "bg-shu-500" : "bg-sumi-900/20")}>
                   <span className={cn("absolute top-1 h-4 w-4 rounded-full bg-white transition-all", trace ? "left-5" : "left-1")} />
                 </span>
               </button>
-              <p className="mt-4 text-[11.5px] leading-relaxed text-sumi-500">
+              <p className="mt-4 text-caption leading-relaxed text-sumi-500">
                 {t.scoringNote}
               </p>
             </Card>
 
             <Card>
-              <p className="text-[13px] font-extrabold">{t.progressLabel}</p>
+              <p className="text-small font-extrabold">{t.progressLabel}</p>
               <div className="mt-3 space-y-3">
                 <div>
-                  <div className="flex justify-between text-[12.5px] font-bold">
+                  <div className="flex justify-between text-small font-bold">
                     <span className="text-sumi-600">{t.writtenKanji}</span>
                     <span className="font-mono tabnum">{done} / {items?.length ?? 0}</span>
                   </div>
                   <Bar value={done / Math.max(1, items?.length ?? 1)} tone="shu" className="mt-1.5" />
                 </div>
                 <div>
-                  <div className="flex justify-between text-[12.5px] font-bold">
+                  <div className="flex justify-between text-small font-bold">
                     <span className="text-sumi-600">{t.avgScore}</span>
                     <span className="font-mono tabnum">{Math.round(avg)}%</span>
                   </div>
                   <Bar value={avg / 100} tone="matcha" className="mt-1.5" />
                 </div>
               </div>
-              <div className="mt-4 rounded-xl bg-sumi-900/[0.045] px-3.5 py-3 text-[11.5px] leading-relaxed text-sumi-500">
+              <div className="mt-4 rounded-xl bg-sumi-900/[0.045] px-3.5 py-3 text-caption leading-relaxed text-sumi-500">
                 {t.masteredNote}
               </div>
             </Card>
@@ -167,7 +167,7 @@ export default function Writing({ char }: { char?: string }) {
               const rec = doc.writing[k.k];
               return (
                 <a key={k.k} href={href("write", k.k)}
-                  className={cn("grid aspect-square place-items-center rounded-lg font-mincho text-[19px] font-bold transition hover:-translate-y-0.5",
+                  className={cn("grid aspect-square place-items-center rounded-lg font-mincho text-subhead font-bold transition hover:-translate-y-0.5",
                     rec ? (rec.best >= 90 ? "bg-matcha-100 text-matcha-600" : rec.best >= 70 ? "bg-kin-100 text-kin-600" : "bg-shu-50 text-shu-600")
                       : "bg-white/70 text-sumi-700 hover:bg-shu-50")}>
                   {k.k}

@@ -26,7 +26,7 @@ export default function About() {
 
       <Card>
         <SectionTitle jp="方針" title={t.principles} />
-        <ul className="space-y-2.5 text-[14px] leading-relaxed text-sumi-700">
+        <ul className="space-y-2.5 text-body-sm leading-relaxed text-sumi-700">
           <li>{t.principle1}</li>
           <li>{t.principle2.replace("pending_review", "")}<b>pending_review</b>{t.principle2.slice(t.principle2.indexOf("pending_review") + 14)}</li>
           <li>{t.principle3}</li>
@@ -47,11 +47,11 @@ export default function About() {
             <ul className="divide-y divide-sumi-900/8">
               {meta.sources.map((s) => (
                 <li key={s.id} className="py-3">
-                  <a href={s.url} target="_blank" rel="noreferrer" className="text-[14px] font-bold text-ai-700 underline-offset-4 hover:underline">
+                  <a href={s.url} target="_blank" rel="noreferrer" className="text-body-sm font-bold text-ai-700 underline-offset-4 hover:underline">
                     {s.name}
                   </a>
-                  <p className="mt-0.5 text-[12.5px] text-sumi-500">{t.licenseLabel} {s.license}</p>
-                  {s.note && <p className="mt-0.5 text-[12.5px] text-sumi-500">{s.note}</p>}
+                  <p className="mt-0.5 text-small text-sumi-500">{t.licenseLabel} {s.license}</p>
+                  {s.note && <p className="mt-0.5 text-small text-sumi-500">{s.note}</p>}
                 </li>
               ))}
             </ul>

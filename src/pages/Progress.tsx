@@ -82,9 +82,9 @@ export default function Progress() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-jp text-[11.5px] tracking-[0.3em] text-shu-500">成績</p>
-        <h1 className="mt-1 text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-[2rem]">{t.progressHero}</h1>
-        <p className="mt-1.5 text-[13.5px] text-sumi-500">
+        <p className="font-jp text-caption tracking-[0.3em] text-shu-500">成績</p>
+        <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.progressHero}</h1>
+        <p className="mt-1.5 text-body-sm text-sumi-500">
           {t.progressHeroSub}
         </p>
       </div>
@@ -110,8 +110,8 @@ export default function Progress() {
             <div className="flex flex-wrap items-center gap-6">
               <Ring value={mem.retention} size={110} stroke={9} tone={mem.retention > 0.8 ? "matcha" : "kin"}>
                 <div className="text-center">
-                  <p className="font-mono text-[1.5rem] font-extrabold leading-none tabnum">{Math.round(mem.retention * 100)}%</p>
-                  <p className="mt-0.5 text-[9.5px] font-bold text-sumi-400">{t.recallUnit}</p>
+                  <p className="font-mono text-lead font-extrabold leading-none tabnum">{Math.round(mem.retention * 100)}%</p>
+                  <p className="mt-0.5 text-caption font-bold text-sumi-400">{t.recallUnit}</p>
                 </div>
               </Ring>
               <div className="min-w-0 flex-1 space-y-3">
@@ -121,7 +121,7 @@ export default function Progress() {
                   { l: t.confidenceRow, v: mem.confidence, tone: "ai" as const },
                 ].map((x) => (
                   <div key={x.l}>
-                    <div className="flex justify-between text-[12.5px] font-bold">
+                    <div className="flex justify-between text-small font-bold">
                       <span className="text-sumi-600">{x.l}</span>
                       <span className="font-mono tabnum">{Math.round(x.v * 100)}%</span>
                     </div>
@@ -139,8 +139,8 @@ export default function Progress() {
                 { l: t.masteredStat, v: mem.mastered, t: "matcha" },
               ].map((x) => (
                 <div key={x.l} className="card-flat px-3 py-2.5 text-center">
-                  <p className="text-[10.5px] font-bold text-sumi-400">{x.l}</p>
-                  <p className={cn("mt-1 font-mono text-[16px] font-extrabold tabnum",
+                  <p className="text-caption font-bold text-sumi-400">{x.l}</p>
+                  <p className={cn("mt-1 font-mono text-reading font-extrabold tabnum",
                     x.t === "matcha" ? "text-matcha-600" : x.t === "ai" ? "text-ai-600" : x.t === "kin" ? "text-kin-600" : "text-sumi-600")}>
                     {x.v.toLocaleString()}
                   </p>
@@ -163,7 +163,7 @@ export default function Progress() {
                 );
               })}
             </div>
-            <div className="mt-3 flex justify-between text-[11px] text-sumi-400">
+            <div className="mt-3 flex justify-between text-caption text-sumi-400">
               <span>{t.ago30}</span>
               <span>{t.todayLbl}</span>
             </div>
@@ -174,8 +174,8 @@ export default function Progress() {
                 { l: t.perDay, v: Math.round(days.filter((d) => d.min > 0).reduce((a, d) => a + d.min, 0) / Math.max(1, days.filter((d) => d.min > 0).length)), t: t.perDaySub },
               ].map((x) => (
                 <div key={x.l} className="flex items-center justify-between">
-                  <span className="text-[12.5px] text-sumi-600">{x.t}</span>
-                  <span className="font-mono text-[13px] font-bold tabnum">{x.v} {t.minutes}</span>
+                  <span className="text-small text-sumi-600">{x.t}</span>
+                  <span className="font-mono text-small font-bold tabnum">{x.v} {t.minutes}</span>
                 </div>
               ))}
             </div>
@@ -192,24 +192,24 @@ export default function Progress() {
               <div key={p.level}>
                 <div className="flex flex-wrap items-center gap-3">
                   <LevelBadge level={p.level} />
-                  <span className="text-[13.5px] font-extrabold">{LEVEL_LABEL[language][p.level]}</span>
-                  <span className="font-mono text-[12.5px] tabnum text-sumi-500">{t.readyPct(Math.round(p.score * 100))}</span>
+                  <span className="text-body-sm font-extrabold">{LEVEL_LABEL[language][p.level]}</span>
+                  <span className="font-mono text-small tabnum text-sumi-500">{t.readyPct(Math.round(p.score * 100))}</span>
                   {p.score >= 0.6 && <Chip tone="matcha">{t.masteredChip}</Chip>}
                   <div className="ml-auto flex gap-2">
-                    <a href={href("vocab", { level: p.level } as never)} className="text-[12px] font-bold text-ai-600 underline underline-offset-4">{t.vocabLink}</a>
+                    <a href={href("vocab", { level: p.level } as never)} className="text-caption font-bold text-ai-600 underline underline-offset-4">{t.vocabLink}</a>
                   </div>
                 </div>
                 <Bar value={p.score} tone={p.score >= 0.6 ? "matcha" : p.score >= 0.3 ? "kin" : "shu"} className="mt-2.5" height={8} />
-                <div className="mt-3 grid grid-cols-3 gap-3 text-[12px]">
+                <div className="mt-3 grid grid-cols-3 gap-3 text-caption">
                   {[
                     { l: t.vocab, v: `${p.vMastered}/${p.vocab}`, seen: p.vSeen },
                     { l: t.kanji, v: `${p.kMastered}/${p.kanji}`, seen: p.kSeen },
                     { l: t.grammar, v: `${p.gDone}/${p.grammar}`, seen: p.gDone },
                   ].map((x) => (
                     <div key={x.l} className="rounded-xl bg-sumi-900/[0.04] px-3 py-2.5">
-                      <p className="text-[10.5px] font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
-                      <p className="mt-0.5 font-mono text-[13px] font-extrabold tabnum">{x.v}</p>
-                      <p className="mt-0.5 text-[10.5px] text-sumi-400">{t.seenN(x.seen)}</p>
+                      <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
+                      <p className="mt-0.5 font-mono text-small font-extrabold tabnum">{x.v}</p>
+                      <p className="mt-0.5 text-caption text-sumi-400">{t.seenN(x.seen)}</p>
                     </div>
                   ))}
                 </div>
@@ -224,7 +224,7 @@ export default function Progress() {
           <Card>
             <SectionTitle jp="弱点" title={t.hardestTitle} sub={t.hardestSub} />
             {weakWords.length === 0 ? (
-              <p className="text-[13px] text-sumi-500">{t.noWeakCards}</p>
+              <p className="text-small text-sumi-500">{t.noWeakCards}</p>
             ) : (
               <ul className="divide-y divide-sumi-900/8">
                 {weakWords.map((w) => {
@@ -232,12 +232,12 @@ export default function Progress() {
                   return (
                     <li key={w.id} className="flex flex-wrap items-center gap-3 py-3">
                       <a href={href(w.kind === "vocab" ? "vocab" : "kanji", w.id)} className="min-w-0 flex-1">
-                        <span className="font-jp text-[16px] font-bold">{w.word}</span>
-                        <span className="ml-2.5 text-[12.5px] text-sumi-600">{w.mn}</span>
+                        <span className="font-jp text-reading font-bold">{w.word}</span>
+                        <span className="ml-2.5 text-small text-sumi-600">{w.mn}</span>
                       </a>
                       <Chip tone={w.card.l > 2 ? "shu" : "kin"}>{t.lapsesN(w.card.l)}</Chip>
-                      <span className="font-mono text-[11.5px] tabnum text-sumi-400">{language === "en" ? st.en : st.mn}</span>
-                      <span className="font-mono text-[11.5px] tabnum text-sumi-400">{Math.round(retrievability(w.card) * 100)}%</span>
+                      <span className="font-mono text-caption tabnum text-sumi-400">{language === "en" ? st.en : st.mn}</span>
+                      <span className="font-mono text-caption tabnum text-sumi-400">{Math.round(retrievability(w.card) * 100)}%</span>
                     </li>
                   );
                 })}
@@ -251,15 +251,15 @@ export default function Progress() {
           <Card>
             <SectionTitle jp="分野別" title={t.byKindTitle} />
             {weakKinds.length === 0 ? (
-              <p className="text-[13px] text-sumi-500">{t.byKindEmpty}</p>
+              <p className="text-small text-sumi-500">{t.byKindEmpty}</p>
             ) : (
               <div className="space-y-3.5">
                 {weakKinds.map((w) => {
                   return (
                     <div key={w.kind}>
                       <div className="flex items-baseline justify-between">
-                        <span className="text-[13px] font-bold text-sumi-700">{quizModeLabel(w.kind, language)}</span>
-                        <span className="font-mono text-[12px] font-bold tabnum text-sumi-500">
+                        <span className="text-small font-bold text-sumi-700">{quizModeLabel(w.kind, language)}</span>
+                        <span className="font-mono text-caption font-bold tabnum text-sumi-500">
                           {Math.round(w.accuracy * 100)}% · {w.total}
                         </span>
                       </div>
@@ -270,8 +270,8 @@ export default function Progress() {
               </div>
             )}
             <div className="mt-5 space-y-2 border-t border-sumi-900/8 pt-4">
-              <a href={href("quiz")} className="block text-[12.5px] font-bold text-ai-600 underline underline-offset-4">{t.drillWeakLink}</a>
-              <a href={href("mistakes")} className="block text-[12.5px] font-bold text-ai-600 underline underline-offset-4">{t.mistakesLink(mistakeTally.records, mistakeTally.remaining)}</a>
+              <a href={href("quiz")} className="block text-small font-bold text-ai-600 underline underline-offset-4">{t.drillWeakLink}</a>
+              <a href={href("mistakes")} className="block text-small font-bold text-ai-600 underline underline-offset-4">{t.mistakesLink(mistakeTally.records, mistakeTally.remaining)}</a>
             </div>
           </Card>
         </div>
@@ -282,9 +282,9 @@ export default function Progress() {
           <Card>
             <SectionTitle jp="最近の学習" title={t.last28} />
             <div className="overflow-x-auto">
-              <table className="w-full text-[12.5px]">
+              <table className="w-full text-small">
                 <thead>
-                  <tr className="border-b border-sumi-900/10 text-left text-[11px] uppercase tracking-wide text-sumi-400">
+                  <tr className="border-b border-sumi-900/10 text-left text-caption uppercase tracking-wide text-sumi-400">
                     <th className="py-2">{t.thDate}</th>
                     <th className="py-2 text-right">{t.thPts}</th>
                     <th className="py-2 text-right">{t.thMin}</th>
@@ -314,20 +314,20 @@ export default function Progress() {
           <Card>
             <SectionTitle jp="練習履歴" title={t.quizHistory} />
             {doc.quizzes.length === 0 ? (
-              <p className="text-[13px] text-sumi-500">{t.noQuizzes}</p>
+              <p className="text-small text-sumi-500">{t.noQuizzes}</p>
             ) : (
               <div className="space-y-2.5">
                 {doc.quizzes.slice(0, 20).map((q) => (
                   <div key={`${q.at}-${q.kind}-${q.total}`} className="flex flex-wrap items-center gap-3 rounded-xl border border-sumi-900/8 bg-white/60 px-4 py-3">
                     <LevelBadge level={q.level} size="sm" />
-                    <span className="text-[13px] font-bold text-sumi-800">
+                    <span className="text-small font-bold text-sumi-800">
                       {isLegacyExamKind(q.kind)
                         ? t.legacyExamRecord(legacyExamLevel(q.kind) ?? "")
                         : quizModeLabel(q.kind, language)}
                     </span>
-                    <span className="font-mono text-[13px] font-bold tabnum">{t.correctN(q.correct, q.total)}</span>
-                    <span className="text-[11.5px] text-sumi-400">{q.minutes} {t.minutes}</span>
-                    <span className="ml-auto text-[11.5px] text-sumi-400">
+                    <span className="font-mono text-small font-bold tabnum">{t.correctN(q.correct, q.total)}</span>
+                    <span className="text-caption text-sumi-400">{q.minutes} {t.minutes}</span>
+                    <span className="ml-auto text-caption text-sumi-400">
                       {new Date(q.at).toLocaleDateString(language === "en" ? "en-US" : "mn-MN")}
                     </span>
                     <Bar value={q.total > 0 ? q.correct / q.total : 0} tone={q.correct / Math.max(1, q.total) >= 0.7 ? "matcha" : q.correct / Math.max(1, q.total) >= 0.5 ? "kin" : "shu"} className="w-full sm:ml-0 sm:w-32" height={5} />
@@ -340,15 +340,15 @@ export default function Progress() {
           <Card>
             <SectionTitle jp="模擬試験履歴" title={t.examHistory} />
             {doc.exams.length === 0 ? (
-              <p className="text-[13px] text-sumi-500">{t.noExams}</p>
+              <p className="text-small text-sumi-500">{t.noExams}</p>
             ) : (
               <div className="space-y-2.5">
                 {doc.exams.map((e) => (
                   <div key={e.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-sumi-900/8 bg-white/60 px-4 py-3">
                     <LevelBadge level={e.level} size="sm" />
-                    <span className="font-mono text-[13px] font-bold tabnum">{e.total}/{e.max}</span>
+                    <span className="font-mono text-small font-bold tabnum">{e.total}/{e.max}</span>
                     <Chip tone={e.passed ? "matcha" : "shu"}>{e.passed ? t.passedC : t.failedC}</Chip>
-                    <span className="text-[11.5px] text-sumi-400">{new Date(e.at).toLocaleDateString(language === "en" ? "en-US" : "mn-MN")}</span>
+                    <span className="text-caption text-sumi-400">{new Date(e.at).toLocaleDateString(language === "en" ? "en-US" : "mn-MN")}</span>
                     <Bar value={e.total / e.max} tone={e.passed ? "matcha" : "shu"} className="ml-auto w-32" height={5} />
                   </div>
                 ))}

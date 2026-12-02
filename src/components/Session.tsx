@@ -103,7 +103,7 @@ export function SessionSetup({ kind = "vocab", level }: { kind?: SessionKind; le
       <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
         <div className="space-y-5">
           <div>
-            <p className="text-[12.5px] font-bold text-sumi-700">{t.directionLabel}</p>
+            <p className="text-small font-bold text-sumi-700">{t.directionLabel}</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {([
                 { id: "jp-mn", title: t.dirJpMn, d: t.dirJpMnD, k: "日蒙" },
@@ -117,10 +117,10 @@ export function SessionSetup({ kind = "vocab", level }: { kind?: SessionKind; le
                   className={cn("flex items-center gap-3 rounded-xl border p-3.5 text-left transition",
                     direction === o.id ? "border-shu-400 bg-shu-50" : "border-sumi-900/10 bg-white/70 hover:border-sumi-900/25")}
                 >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sumi-900 font-mincho text-[14px] font-bold text-washi-50">{o.k}</span>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sumi-900 font-mincho text-body-sm font-bold text-washi-50">{o.k}</span>
                   <span className="min-w-0">
-                    <span className="block text-[13px] font-bold text-sumi-900">{o.title}</span>
-                    <span className="block text-[11.5px] text-sumi-500">{o.d}</span>
+                    <span className="block text-small font-bold text-sumi-900">{o.title}</span>
+                    <span className="block text-caption text-sumi-500">{o.d}</span>
                   </span>
                 </button>
               ))}
@@ -128,7 +128,7 @@ export function SessionSetup({ kind = "vocab", level }: { kind?: SessionKind; le
           </div>
 
           <div>
-            <p className="text-[12.5px] font-bold text-sumi-700">{t.gradingLabel}</p>
+            <p className="text-small font-bold text-sumi-700">{t.gradingLabel}</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {([
                 { id: "binary", title: t.gradingBinary, k: "2" },
@@ -140,17 +140,17 @@ export function SessionSetup({ kind = "vocab", level }: { kind?: SessionKind; le
                   className={cn("flex items-center gap-3 rounded-xl border p-3 text-left transition",
                     grading === o.id ? "border-ai-400 bg-ai-50" : "border-sumi-900/10 bg-white/70 hover:border-sumi-900/25")}
                 >
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sumi-900 font-mono text-[13px] font-bold text-washi-50">{o.k}</span>
-                  <span className="text-[13px] font-bold text-sumi-900">{o.title}</span>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sumi-900 font-mono text-small font-bold text-washi-50">{o.k}</span>
+                  <span className="text-small font-bold text-sumi-900">{o.title}</span>
                 </button>
               ))}
             </div>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-sumi-400">{t.gradingHint}</p>
+            <p className="mt-1.5 text-caption leading-relaxed text-sumi-400">{t.gradingHint}</p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="text-[12.5px] font-bold text-sumi-700">{t.cardCount} <span className="font-mono tabnum">{count}</span></span>
+              <span className="text-small font-bold text-sumi-700">{t.cardCount} <span className="font-mono tabnum">{count}</span></span>
               <input type="range" min={5} max={80} step={5} value={count} onChange={(e) => setCount(Number(e.target.value))} className="mt-2 w-full" />
             </label>
             <div className="flex items-end">
@@ -160,8 +160,8 @@ export function SessionSetup({ kind = "vocab", level }: { kind?: SessionKind; le
                   onlyDue ? "border-ai-400 bg-ai-50" : "border-sumi-900/10 bg-white/70")}
               >
                 <span>
-                  <span className="block text-[12.5px] font-bold text-sumi-800">{t.onlyDue}</span>
-                  <span className="block text-[11px] text-sumi-500">{t.onlyDueSub}</span>
+                  <span className="block text-small font-bold text-sumi-800">{t.onlyDue}</span>
+                  <span className="block text-caption text-sumi-500">{t.onlyDueSub}</span>
                 </span>
                 <span className={cn("relative h-6 w-10 shrink-0 rounded-full transition", onlyDue ? "bg-ai-500" : "bg-sumi-900/20")}>
                   <span className={cn("absolute top-1 h-4 w-4 rounded-full bg-white transition-all", onlyDue ? "left-5" : "left-1")} />
@@ -172,8 +172,8 @@ export function SessionSetup({ kind = "vocab", level }: { kind?: SessionKind; le
         </div>
 
         <div className="rounded-2xl border border-sumi-900/10 bg-white/60 p-4">
-          <p className="text-[12.5px] font-bold text-sumi-700">{t.currentStatus}</p>
-          <div className="mt-3 space-y-2 text-[12.5px] text-sumi-600">
+          <p className="text-small font-bold text-sumi-700">{t.currentStatus}</p>
+          <div className="mt-3 space-y-2 text-small text-sumi-600">
             <Row l={t.overdueRow} v={dueCards(doc.srs).length} tone="shu" />
             <Row l={t.newCardsRow} v={Object.values(doc.srs).filter((c) => c.ph === "new").length} tone="sumi" />
             <Row l={t.stateLearning} v={Object.values(doc.srs).filter((c) => c.ph === "learning" || c.ph === "relearn").length} tone="kin" />
@@ -182,7 +182,7 @@ export function SessionSetup({ kind = "vocab", level }: { kind?: SessionKind; le
           <Button className="mt-4 w-full" size="lg" onClick={start} disabled={loading}>
             {loading ? t.preparing : t.startBtn}
           </Button>
-          <p className="mt-3 text-[11px] leading-relaxed text-sumi-400">
+          <p className="mt-3 text-caption leading-relaxed text-sumi-400">
             {t.intervalNote}
           </p>
         </div>
@@ -281,30 +281,30 @@ export function Session({
     return (
       <Card className="mx-auto max-w-xl text-center">
         <span className="font-mincho text-[3rem] font-bold text-matcha-500">完</span>
-        <h2 className="mt-2 text-[1.5rem] font-extrabold">{t.sessionDone}</h2>
-        <p className="mt-1.5 text-[13.5px] text-sumi-500">{total} {t.cardsUnit} · {Math.max(1, Math.round((Date.now() - started) / 60000))} {t.minutes}</p>
+        <h2 className="mt-2 text-lead font-extrabold">{t.sessionDone}</h2>
+        <p className="mt-1.5 text-body-sm text-sumi-500">{total} {t.cardsUnit} · {Math.max(1, Math.round((Date.now() - started) / 60000))} {t.minutes}</p>
         <div className="mt-5 flex justify-center">
           <Ring value={acc} size={96} stroke={8} tone={acc > 0.8 ? "matcha" : acc > 0.5 ? "kin" : "shu"}>
-            <span className="font-mono text-[1.2rem] font-extrabold tabnum">{Math.round(acc * 100)}%</span>
+            <span className="font-mono text-subhead font-extrabold tabnum">{Math.round(acc * 100)}%</span>
           </Ring>
         </div>
         {mode === "binary" ? (
           <div className="mt-5 grid grid-cols-2 gap-2">
             <div className="card-flat px-2 py-3">
-              <p className="text-[11px] font-bold text-sumi-500">{t.gradeUnknown}</p>
-              <p className="mt-1 font-mono text-[16px] font-extrabold tabnum">{stats.again}</p>
+              <p className="text-caption font-bold text-sumi-500">{t.gradeUnknown}</p>
+              <p className="mt-1 font-mono text-reading font-extrabold tabnum">{stats.again}</p>
             </div>
             <div className="card-flat px-2 py-3">
-              <p className="text-[11px] font-bold text-sumi-500">{t.gradeKnow}</p>
-              <p className="mt-1 font-mono text-[16px] font-extrabold tabnum">{stats.good}</p>
+              <p className="text-caption font-bold text-sumi-500">{t.gradeKnow}</p>
+              <p className="mt-1 font-mono text-reading font-extrabold tabnum">{stats.good}</p>
             </div>
           </div>
         ) : (
           <div className="mt-5 grid grid-cols-4 gap-2">
             {GRADES.map((g) => (
               <div key={g.g} className="card-flat px-2 py-3">
-                <p className="text-[11px] font-bold text-sumi-500">{language === "en" ? g.en : g.mn}</p>
-                <p className="mt-1 font-mono text-[16px] font-extrabold tabnum">{stats[["again", "hard", "good", "easy"][g.g] as "again"]}</p>
+                <p className="text-caption font-bold text-sumi-500">{language === "en" ? g.en : g.mn}</p>
+                <p className="mt-1 font-mono text-reading font-extrabold tabnum">{stats[["again", "hard", "good", "easy"][g.g] as "again"]}</p>
               </div>
             ))}
           </div>
@@ -331,11 +331,11 @@ export function Session({
         <button
           onClick={toggleMode}
           title={t.gradingLabel}
-          className="shrink-0 rounded-lg border border-sumi-900/10 bg-white/70 px-2 py-1 text-[10.5px] font-bold text-sumi-600 transition hover:border-sumi-900/25"
+          className="shrink-0 rounded-lg border border-sumi-900/10 bg-white/70 px-2 py-1 text-caption font-bold text-sumi-600 transition hover:border-sumi-900/25"
         >
           {mode === "binary" ? t.gradingBinary : t.gradingSrs}
         </button>
-        <span className="font-mono text-[12px] font-bold tabnum text-sumi-500">{idx + 1}/{items.length}</span>
+        <span className="font-mono text-caption font-bold tabnum text-sumi-500">{idx + 1}/{items.length}</span>
       </div>
 
       <Card className="min-h-[300px] p-7">
@@ -363,14 +363,14 @@ export function Session({
           ) : frontIsJapanese(direction) ? (
             <p className="font-jp text-[3.4rem] font-bold leading-none text-sumi-900">{item.front}</p>
           ) : (
-            <p className="text-[1.6rem] font-extrabold leading-tight text-sumi-900">{item.front}</p>
+            <p className="text-title font-extrabold leading-tight text-sumi-900">{item.front}</p>
           )}
 
           {frontIsJapanese(direction) && item.reading && revealed && (
-            <p className="mt-3 font-jp text-[15px] text-sumi-500">{item.reading}</p>
+            <p className="mt-3 font-jp text-body text-sumi-500">{item.reading}</p>
           )}
           {!frontIsJapanese(direction) && item.reading && (
-            <p className="mt-3 font-jp text-[15px] text-sumi-500">{item.reading}</p>
+            <p className="mt-3 font-jp text-body text-sumi-500">{item.reading}</p>
           )}
         </div>
 
@@ -380,12 +380,12 @@ export function Session({
           </div>
         ) : (
           <div className="mt-6 animate-fade border-t border-sumi-900/8 pt-5">
-            <p className="text-center text-[1.35rem] font-extrabold leading-snug text-sumi-900">
+            <p className="text-center text-heading font-extrabold leading-snug text-sumi-900">
               {backText.join(" · ")}
             </p>
-            {item.extra && <p className="mt-2 text-center text-[13px] text-sumi-500">{item.extra}</p>}
+            {item.extra && <p className="mt-2 text-center text-small text-sumi-500">{item.extra}</p>}
             {mq && mq.tone !== "matcha" && (
-              <p className="mt-2 text-center text-[11.5px] font-bold text-kin-600">
+              <p className="mt-2 text-center text-caption font-bold text-kin-600">
                 {mq.text} — <span className="text-sumi-400">{t.srcEnNote}</span>
               </p>
             )}
@@ -393,16 +393,16 @@ export function Session({
             {item.examples?.slice(0, 2).map((ex, i) => (
               <div key={i} className="mt-4 rounded-xl bg-sumi-900/[0.035] px-4 py-3">
                 <div className="flex items-start gap-3">
-                  <Furigana text={ex.fg ?? ex.ja} show={doc.profile.furigana} className="flex-1 text-[14.5px] font-semibold text-sumi-900" />
+                  <Furigana text={ex.fg ?? ex.ja} show={doc.profile.furigana} className="flex-1 text-body font-semibold text-sumi-900" />
                   <SpeakButton text={stripFurigana(ex.ja)} lang={language} />
                 </div>
-                {(ex.mn || ex.en) && <p className="mt-1.5 text-[12.5px] text-sumi-600">{language === "en" ? ex.en ?? ex.mn : ex.mn ?? ex.en}</p>}
+                {(ex.mn || ex.en) && <p className="mt-1.5 text-small text-sumi-600">{language === "en" ? ex.en ?? ex.mn : ex.mn ?? ex.en}</p>}
               </div>
             ))}
 
             {item.kind === "kanji" && (
               <div className="mt-4 text-center">
-                <a href={href("write", item.id)} className="text-[12.5px] font-bold text-ai-600 underline underline-offset-4">
+                <a href={href("write", item.id)} className="text-small font-bold text-ai-600 underline underline-offset-4">
                   {t.practiceKanji}
                 </a>
               </div>
@@ -414,17 +414,17 @@ export function Session({
                   onClick={() => grade(binaryToGrade("unknown"))}
                   className="rounded-xl border-2 border-shu-100 bg-shu-50 px-3 py-4 text-center transition hover:-translate-y-0.5 hover:border-shu-400"
                 >
-                  <span className="block text-[14px] font-extrabold text-shu-700">{t.gradeUnknown}</span>
-                  <span className="mt-0.5 block font-mono text-[10.5px] text-sumi-500">{previews[0]?.label}</span>
-                  <span className="mt-0.5 block font-mono text-[9.5px] text-sumi-300">Z</span>
+                  <span className="block text-body-sm font-extrabold text-shu-700">{t.gradeUnknown}</span>
+                  <span className="mt-0.5 block font-mono text-caption text-sumi-500">{previews[0]?.label}</span>
+                  <span className="mt-0.5 block font-mono text-caption text-sumi-300">Z</span>
                 </button>
                 <button
                   onClick={() => grade(binaryToGrade("know"))}
                   className="rounded-xl border-2 border-matcha-100 bg-matcha-50 px-3 py-4 text-center transition hover:-translate-y-0.5 hover:border-matcha-400"
                 >
-                  <span className="block text-[14px] font-extrabold text-matcha-600">{t.gradeKnow}</span>
-                  <span className="mt-0.5 block font-mono text-[10.5px] text-sumi-500">{previews[2]?.label}</span>
-                  <span className="mt-0.5 block font-mono text-[9.5px] text-sumi-300">X</span>
+                  <span className="block text-body-sm font-extrabold text-matcha-600">{t.gradeKnow}</span>
+                  <span className="mt-0.5 block font-mono text-caption text-sumi-500">{previews[2]?.label}</span>
+                  <span className="mt-0.5 block font-mono text-caption text-sumi-300">X</span>
                 </button>
               </div>
             ) : (
@@ -441,12 +441,12 @@ export function Session({
                             : "border-ai-100 bg-ai-50 hover:border-ai-400",
                     )}
                   >
-                    <span className={cn("block text-[13.5px] font-extrabold",
+                    <span className={cn("block text-body-sm font-extrabold",
                       g.tone === "shu" ? "text-shu-700" : g.tone === "kin" ? "text-kin-600" : g.tone === "matcha" ? "text-matcha-600" : "text-ai-600")}>
                       {language === "en" ? g.en : g.mn}
                     </span>
-                    <span className="mt-0.5 block font-mono text-[10.5px] text-sumi-500">{previews[i]?.label}</span>
-                    <span className="mt-0.5 block font-mono text-[9.5px] text-sumi-300">{i + 1}</span>
+                    <span className="mt-0.5 block font-mono text-caption text-sumi-500">{previews[i]?.label}</span>
+                    <span className="mt-0.5 block font-mono text-caption text-sumi-300">{i + 1}</span>
                   </button>
                 ))}
               </div>
@@ -455,7 +455,7 @@ export function Session({
         )}
       </Card>
 
-      <p className="mt-3 text-center text-[11.5px] text-sumi-400">
+      <p className="mt-3 text-center text-caption text-sumi-400">
         {mode === "binary" ? (
           <>
             <kbd className="font-mono">Space</kbd> {t.kbReveal} · <kbd className="font-mono">Z</kbd>/<kbd className="font-mono">X</kbd> {t.kbBinary} · <kbd className="font-mono">Esc</kbd> {t.kbExit}
@@ -537,13 +537,13 @@ export function MemoryPanel() {
           { l: t.forgettingRow, v: `${Math.round(mem.forgettingRate * 100)}%`, s: t.fSub },
         ].map((x) => (
           <div key={x.l} className="card-flat px-4 py-3.5">
-            <p className="text-[11.5px] font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
-            <p className="mt-1 font-mono text-[1.3rem] font-extrabold tabnum leading-none">{x.v}</p>
-            <p className="mt-1 text-[11.5px] text-sumi-500">{x.s}</p>
+            <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
+            <p className="mt-1 font-mono text-heading font-extrabold tabnum leading-none">{x.v}</p>
+            <p className="mt-1 text-caption text-sumi-500">{x.s}</p>
           </div>
         ))}
       </div>
-      <p className="mt-4 rounded-xl bg-sumi-900/4 px-3.5 py-3 text-[12.5px] leading-relaxed text-sumi-600">
+      <p className="mt-4 rounded-xl bg-sumi-900/4 px-3.5 py-3 text-small leading-relaxed text-sumi-600">
         {t.mistakesNote(mistakeCounts(doc.mistakes).records, mistakeCounts(doc.mistakes).remaining)}
       </p>
     </Card>

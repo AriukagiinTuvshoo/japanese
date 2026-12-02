@@ -72,14 +72,14 @@ function Overview() {
       <Card>
         <SectionTitle title="Хамгийн их алдсан үгс" sub="Бүх хэрэглэгчдийн алдааны нийлбэр" />
         {data.top.length === 0 ? (
-          <p className="text-[13px] text-sumi-500">Одоогоор өгөгдөл алга.</p>
+          <p className="text-small text-sumi-500">Одоогоор өгөгдөл алга.</p>
         ) : (
           <ul className="divide-y divide-sumi-900/8">
             {data.top.map((t) => (
-              <li key={t.word} className="flex items-center justify-between py-2.5 text-[13.5px]">
+              <li key={t.word} className="flex items-center justify-between py-2.5 text-body-sm">
                 <span className="font-jp font-bold">{t.word}</span>
                 <span className="text-sumi-500">{t.mn}</span>
-                <span className="font-mono text-[12px] tabnum text-shu-600">{t.misses}</span>
+                <span className="font-mono text-caption tabnum text-shu-600">{t.misses}</span>
               </li>
             ))}
           </ul>
@@ -88,7 +88,7 @@ function Overview() {
       {data.errors.length > 0 && (
         <Card>
           <SectionTitle title="QC анхааруулга" />
-          <ul className="space-y-1.5 text-[13px] text-shu-700">
+          <ul className="space-y-1.5 text-small text-shu-700">
             {data.errors.map((e, i) => <li key={i}>· {e}</li>)}
           </ul>
         </Card>
@@ -138,10 +138,10 @@ function Queue() {
             { id: "reading", label: "Унших" },
           ]}
         />
-        <span className="text-[12.5px] text-sumi-500">Төлөв: pending_review · Approve эсвэл Edit хийснээр нийтлэгдэнэ</span>
+        <span className="text-small text-sumi-500">Төлөв: pending_review · Approve эсвэл Edit хийснээр нийтлэгдэнэ</span>
       </div>
       {error ? <ErrorBox error={error} retry={load} /> : !items ? <Spinner /> : items.length === 0 ? (
-        <Card><p className="py-8 text-center text-[13.5px] text-sumi-500">Хүлээгдэж буй зүйл алга.</p></Card>
+        <Card><p className="py-8 text-center text-body-sm text-sumi-500">Хүлээгдэж буй зүйл алга.</p></Card>
       ) : (
         <div className="space-y-3">
           {items.map((it) => {
@@ -151,9 +151,9 @@ function Queue() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Chip tone="ai">{it.kind}</Chip>
                   <Chip tone={q.tone}>{q.text}</Chip>
-                  <span className="font-mono text-[11.5px] text-sumi-500">{it.ref} · {it.level}</span>
+                  <span className="font-mono text-caption text-sumi-500">{it.ref} · {it.level}</span>
                 </div>
-                <p className="mt-2.5 text-[14px] text-sumi-700">EN: {it.en}</p>
+                <p className="mt-2.5 text-body-sm text-sumi-700">EN: {it.en}</p>
                 <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
                   <Input
                     value={editing[it.id] ?? it.mn}
@@ -166,7 +166,7 @@ function Queue() {
                     <Button size="sm" disabled={busy === it.id} onClick={() => act(it, "approve")}>Батлах</Button>
                   </div>
                 </div>
-                {it.note && <p className="mt-2 text-[12px] text-sumi-500">{it.note}</p>}
+                {it.note && <p className="mt-2 text-caption text-sumi-500">{it.note}</p>}
               </Card>
             );
           })}
@@ -231,11 +231,11 @@ function Import() {
         rows={12}
         spellCheck={false}
         placeholder='[ { "w": "...", "r": "...", "source": "jmdict", "sourceId": "..." } ]'
-        className="mt-3 w-full rounded-xl border border-sumi-900/12 bg-white/80 p-3.5 font-mono text-[12.5px] text-sumi-800 outline-none focus:border-shu-400 focus:ring-4 focus:ring-shu-500/10"
+        className="mt-3 w-full rounded-xl border border-sumi-900/12 bg-white/80 p-3.5 font-mono text-small text-sumi-800 outline-none focus:border-shu-400 focus:ring-4 focus:ring-shu-500/10"
       />
       <div className="mt-3 flex items-center gap-3">
         <Button onClick={submit} disabled={busy || !json.trim()}>{busy ? "Илгээж байна…" : "Импортлох"}</Button>
-        {result && <p className="text-[13px] font-semibold text-matcha-600">{result}</p>}
+        {result && <p className="text-small font-semibold text-matcha-600">{result}</p>}
       </div>
       {error ? <div className="mt-3"><ErrorBox error={error} /></div> : null}
     </Card>

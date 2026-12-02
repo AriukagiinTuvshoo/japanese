@@ -17,9 +17,9 @@ export default function Achievements() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-jp text-[11.5px] tracking-[0.3em] text-shu-500">実績</p>
-        <h1 className="mt-1 text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-[2rem]">{t.achievementsTitle}</h1>
-        <p className="mt-1.5 text-[13.5px] text-sumi-500">
+        <p className="font-jp text-caption tracking-[0.3em] text-shu-500">実績</p>
+        <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.achievementsTitle}</h1>
+        <p className="mt-1.5 text-body-sm text-sumi-500">
           {unlocked.length} / {ACHIEVEMENTS.length} {t.unlockedUnit} · {t.level} {levelInfo.level} · {rank.jp} ({language === "en" ? rank.en : rank.mn})
         </p>
       </div>
@@ -29,16 +29,16 @@ export default function Achievements() {
           <div className="relative flex flex-wrap items-center gap-6">
             <Ring value={levelInfo.pct} size={104} stroke={9} tone="shu" track="rgba(255,255,255,0.1)">
               <div className="text-center">
-                <p className="font-mono text-[1.6rem] font-extrabold leading-none tabnum">{levelInfo.level}</p>
-                <p className="mt-0.5 text-[9.5px] text-washi-400">{t.levelChip}</p>
+                <p className="font-mono text-title font-extrabold leading-none tabnum">{levelInfo.level}</p>
+                <p className="mt-0.5 text-caption text-washi-400">{t.levelChip}</p>
               </div>
             </Ring>
             <div className="min-w-0 flex-1">
-              <p className="font-mincho text-[2rem] font-bold leading-none">{rank.jp}</p>
-              <p className="mt-1.5 text-[13px] text-washi-300">{language === "en" ? rank.en : rank.mn} · {doc.xp.toLocaleString()} {t.pointsUnit2}</p>
+              <p className="font-mincho text-display font-bold leading-none">{rank.jp}</p>
+              <p className="mt-1.5 text-small text-washi-300">{language === "en" ? rank.en : rank.mn} · {doc.xp.toLocaleString()} {t.pointsUnit2}</p>
               <div className="mt-3 max-w-sm">
                 <Bar value={levelInfo.pct} tone="shu" />
-                <p className="mt-1.5 text-[11.5px] text-washi-400">
+                <p className="mt-1.5 text-caption text-washi-400">
                   {t.nextLevelIn(levelInfo.need - levelInfo.into)}
                 </p>
               </div>
@@ -51,8 +51,8 @@ export default function Achievements() {
                 { l: t.statMinutes, v: `${inputs.minutes}` },
               ].map((x) => (
                 <div key={x.l} className="rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-washi-400">{x.l}</p>
-                  <p className="mt-1 font-mono text-[16px] font-extrabold tabnum">{x.v}</p>
+                  <p className="text-caption font-bold uppercase tracking-wide text-washi-400">{x.l}</p>
+                  <p className="mt-1 font-mono text-reading font-extrabold tabnum">{x.v}</p>
                 </div>
               ))}
             </div>
@@ -69,11 +69,11 @@ export default function Achievements() {
             return (
               <div key={r} className={cn("flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5",
                 reached ? "border-kin-200 bg-kin-50" : "border-sumi-900/8 bg-white/50 opacity-55")}>
-                <span className={cn("grid h-8 w-8 place-items-center rounded-lg font-mincho text-[15px] font-bold",
+                <span className={cn("grid h-8 w-8 place-items-center rounded-lg font-mincho text-body font-bold",
                   reached ? "bg-kin-500 text-white" : "bg-sumi-900/6 text-sumi-400")}>{r}</span>
                 <div>
-                  <p className="text-[12.5px] font-bold">{t.rankN(i + 1)}</p>
-                  <p className="font-mono text-[10.5px] text-sumi-500">{t.levelNPlus(lvl)}</p>
+                  <p className="text-small font-bold">{t.rankN(i + 1)}</p>
+                  <p className="font-mono text-caption text-sumi-500">{t.levelNPlus(lvl)}</p>
                 </div>
               </div>
             );
@@ -91,24 +91,24 @@ export default function Achievements() {
           return (
             <div key={a.id} className={cn("card flex items-start gap-3.5 p-4 transition",
               got ? "border-kin-200 bg-kin-50/40" : "opacity-80")}>
-              <span className={cn("grid h-12 w-12 shrink-0 place-items-center rounded-xl font-mincho text-[20px] font-bold",
+              <span className={cn("grid h-12 w-12 shrink-0 place-items-center rounded-xl font-mincho text-subhead font-bold",
                 got ? "bg-kin-500 text-white" : "bg-sumi-900/6 text-sumi-400")}>
                 {got ? a.icon : "?"}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <p className="truncate text-[13.5px] font-extrabold">{language === "en" ? a.titleEn : a.title}</p>
+                  <p className="truncate text-body-sm font-extrabold">{language === "en" ? a.titleEn : a.title}</p>
                   {got && <Chip tone="matcha">✓</Chip>}
                 </div>
-                <p className="mt-0.5 text-[12px] leading-snug text-sumi-500">{language === "en" ? a.descEn : a.desc}</p>
+                <p className="mt-0.5 text-caption leading-snug text-sumi-500">{language === "en" ? a.descEn : a.desc}</p>
                 {!got && (
                   <div className="mt-2">
                     <Bar value={p} tone="kin" height={5} />
-                    <p className="mt-1 font-mono text-[10.5px] text-sumi-400">{Math.round(p * 100)}%</p>
+                    <p className="mt-1 font-mono text-caption text-sumi-400">{Math.round(p * 100)}%</p>
                   </div>
                 )}
                 {got && at && (
-                  <p className="mt-1.5 text-[10.5px] text-kin-600">
+                  <p className="mt-1.5 text-caption text-kin-600">
                     {t.unlockedAt(new Date(at).toLocaleDateString(language === "en" ? "en-US" : "mn-MN"))}
                   </p>
                 )}
@@ -132,7 +132,7 @@ export default function Achievements() {
             );
           })}
         </div>
-        <p className="mt-3 text-[12px] text-sumi-500">
+        <p className="mt-3 text-caption text-sumi-500">
           {t.recentWeeks(days.length)}
         </p>
       </Card>

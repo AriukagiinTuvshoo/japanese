@@ -1,0 +1,520 @@
+{
+ "ba-ii": [
+  "hou-ga-ii"
+ ],
+ "ba-koso": [
+  "kara-koso"
+ ],
+ "baai-wa": [
+  "tara"
+ ],
+ "bakari": [
+  "te-bakari-iru",
+  "ta-bakari"
+ ],
+ "bakari-da": [
+  "ippou-da"
+ ],
+ "bakari-de-naku": [
+  "dake-de-naku"
+ ],
+ "bakari-ka": [
+  "dake-de-naku"
+ ],
+ "beki-da-beki-de-wa-nai": [
+  "hou-ga-ii",
+  "mono-da"
+ ],
+ "dake": [
+  "nai"
+ ],
+ "dake-de-naku": [
+  "bakari-de-naku"
+ ],
+ "dano-dano": [
+  "yara-yara",
+  "toka-toka"
+ ],
+ "darake": [
+  "mamire"
+ ],
+ "dokoro-ka": [
+  "nai"
+ ],
+ "ga-hayai-ka": [
+  "ya-ina-ya",
+  "nari",
+  "soba-kara"
+ ],
+ "ga-hoshii": [
+  "tai"
+ ],
+ "ga-suru": [
+  "ki-ga-suru"
+ ],
+ "gachi": [
+  "gimi"
+ ],
+ "gatera": [
+  "katagata",
+  "katawara"
+ ],
+ "gimi": [
+  "gachi"
+ ],
+ "goto-ni": [
+  "tabi-ni"
+ ],
+ "hanmen": [
+  "ippou-de"
+ ],
+ "hoka-nai": [
+  "shika-nai-no-choice"
+ ],
+ "ijou-wa": [
+  "kara-ni-wa"
+ ],
+ "ippou-de": [
+  "ni-taishite"
+ ],
+ "jimiru-jimita": [
+  "meku",
+  "ppoi"
+ ],
+ "ka-no-you-da": [
+  "you-da"
+ ],
+ "kagiri": [
+  "ni-kagiri"
+ ],
+ "kanenai": [
+  "kaneru"
+ ],
+ "kara-ni-wa": [
+  "tai"
+ ],
+ "kara-to-itte": [
+  "wake-de-wa-nai",
+  "to-wa-kagiranai"
+ ],
+ "katagata": [
+  "gatera",
+  "katawara"
+ ],
+ "ki-ga-suru": [
+  "ga-suru"
+ ],
+ "kirai-ga-aru": [
+  "gachi"
+ ],
+ "kko-nai": [
+  "wake-ga-nai"
+ ],
+ "koso": [
+  "kara-koso",
+  "te-koso"
+ ],
+ "koto-da": [
+  "mono-da"
+ ],
+ "koto-ga-aru": [
+  "ta-koto-ga-aru"
+ ],
+ "koto-naku": [
+  "naide",
+  "zu-ni"
+ ],
+ "koto-nashi-ni": [
+  "koto-naku"
+ ],
+ "koto-ni-natte-iru": [
+  "koto-ni-shite-iru"
+ ],
+ "koto-ni-shite-iru": [
+  "koto-ni-natte-iru"
+ ],
+ "koto-ni-suru": [
+  "koto-ni-naru",
+  "koto-ni-shite-iru"
+ ],
+ "kurai-gurai-extent": [
+  "hodo"
+ ],
+ "kurai-nara-gurai-nara": [
+  "hou-ga-ii"
+ ],
+ "made-even": [
+  "sae"
+ ],
+ "marude-you-da": [
+  "ka-no-you-da"
+ ],
+ "masen-ka": [
+  "mashou"
+ ],
+ "mashou": [
+  "masen-ka"
+ ],
+ "meku": [
+  "ppoi"
+ ],
+ "mo-ba-mo": [
+  "shi"
+ ],
+ "mono-nara": [
+  "tai"
+ ],
+ "mono-o": [
+  "ba",
+  "tara"
+ ],
+ "n-bakari": [
+  "to-bakari-ni"
+ ],
+ "nai-mono-de-mo-nai": [
+  "nai-koto-wa-nai"
+ ],
+ "nai-to-mo-kagiranai": [
+  "to-wa-kagiranai"
+ ],
+ "naide": [
+  "zu-ni"
+ ],
+ "nara-iza-shirazu-wa-iza-shirazu": [
+  "nara-mada-shimo"
+ ],
+ "nari": [
+  "nari-nari"
+ ],
+ "nari-nari": [
+  "nari"
+ ],
+ "ni-atatte": [
+  "ni-saishite"
+ ],
+ "ni-chigai-nai": [
+  "ni-kimatte-iru"
+ ],
+ "ni-hikikae": [
+  "ni-taishite"
+ ],
+ "ni-kagirazu": [
+  "dake-de-naku"
+ ],
+ "ni-kagiru": [
+  "ni-koshita-koto-wa-nai"
+ ],
+ "ni-kakawarazu": [
+  "o-towazu",
+  "ni-mo-kakawarazu"
+ ],
+ "ni-kanshite-ni-kansuru": [
+  "ni-tsuite"
+ ],
+ "ni-kawatte": [
+  "kawari-ni"
+ ],
+ "ni-kimatte-iru": [
+  "ni-chigai-nai"
+ ],
+ "ni-koshita-koto-wa-nai": [
+  "ni-kagiru"
+ ],
+ "ni-kotaete": [
+  "ni-oujite"
+ ],
+ "ni-kurabete": [
+  "yori"
+ ],
+ "ni-mo-kakawarazu": [
+  "ni-kakawarazu"
+ ],
+ "ni-motozuite": [
+  "o-moto-ni"
+ ],
+ "ni-nottotte": [
+  "ni-sokushite"
+ ],
+ "ni-saishite": [
+  "ni-atatte"
+ ],
+ "ni-shiro-ni-seyo": [
+  "ni-shite-mo"
+ ],
+ "ni-shitagatte": [
+  "ni-tsurete"
+ ],
+ "ni-shite-mo": [
+  "to-shite-mo"
+ ],
+ "ni-sokushite": [
+  "ni-nottotte"
+ ],
+ "ni-soui-nai": [
+  "ni-chigai-nai"
+ ],
+ "ni-sureba-ni-shitara": [
+  "ni-totte"
+ ],
+ "ni-taishite": [
+  "ni-tsuite"
+ ],
+ "ni-todomarazu": [
+  "ni-kagirazu"
+ ],
+ "ni-tomonatte": [
+  "ni-tsurete"
+ ],
+ "ni-totte": [
+  "ni-taishite"
+ ],
+ "ni-tsuite": [
+  "ni-taishite"
+ ],
+ "ni-tsurete": [
+  "ni-shitagatte",
+  "to-tomo-ni"
+ ],
+ "ni-yoru-to-ni-yoreba": [
+  "to-iu-koto-da"
+ ],
+ "no-kiwami": [
+  "no-itari"
+ ],
+ "no-koto-nominalizer": [
+  "koto-ga-dekiru"
+ ],
+ "nomi-narazu": [
+  "dake-de-naku",
+  "bakari-de-naku"
+ ],
+ "o-fumaete": [
+  "ni-motozuite"
+ ],
+ "o-ii-koto-ni": [
+  "o-ki-ni",
+  "o-kikkake-ni"
+ ],
+ "o-ki-ni": [
+  "o-kikkake-ni"
+ ],
+ "o-megutte": [
+  "ni-tsuite"
+ ],
+ "o-mono-tomo-sezu": [
+  "o-yoso-ni"
+ ],
+ "o-moto-ni": [
+  "ni-motozuite"
+ ],
+ "o-towazu": [
+  "ni-kakawarazu"
+ ],
+ "okage-de": [
+  "sei-de"
+ ],
+ "osore-ga-aru": [
+  "kanenai"
+ ],
+ "ou-you": [
+  "mashou"
+ ],
+ "rashii-typical-of": [
+  "ppoi"
+ ],
+ "sae": [
+  "mo",
+  "sura"
+ ],
+ "sai-ni": [
+  "toki",
+  "ni-saishite"
+ ],
+ "sei-de": [
+  "okage-de"
+ ],
+ "shika-nai-no-choice": [
+  "nai",
+  "hoka-nai"
+ ],
+ "soba-kara": [
+  "ya-ina-ya",
+  "nari"
+ ],
+ "sue-ni": [
+  "ageku"
+ ],
+ "sura": [
+  "sae",
+  "sae-ba"
+ ],
+ "ta": [
+  "mashita"
+ ],
+ "ta-bakari": [
+  "ta-tokoro"
+ ],
+ "ta-tokoro": [
+  "tara"
+ ],
+ "ta-tokoro-de": [
+  "ta-tokoro"
+ ],
+ "tada-nomi": [
+  "dake"
+ ],
+ "tatoe-te-mo": [
+  "to-shite-mo"
+ ],
+ "te-aru": [
+  "te-iru"
+ ],
+ "te-iku": [
+  "te-kuru"
+ ],
+ "te-irai": [
+  "te-kara"
+ ],
+ "te-kara-to-iu-mono": [
+  "te-irai"
+ ],
+ "te-koso": [
+  "te-hajimete"
+ ],
+ "te-kuremasen-ka-te-itadakemasen-ka": [
+  "te-kudasai"
+ ],
+ "te-mo-kamawanai": [
+  "te-mo-ii"
+ ],
+ "te-mo-sashitsukae-nai": [
+  "te-mo-ii",
+  "te-mo-kamawanai"
+ ],
+ "te-naranai": [
+  "te-tamaranai"
+ ],
+ "te-shou-ga-nai-te-shikata-ga-nai": [
+  "te-tamaranai"
+ ],
+ "temae": [
+  "wake-ni-wa-ikanai",
+  "shika-nai-no-choice"
+ ],
+ "to-bakari-ni": [
+  "n-bakari"
+ ],
+ "to-iedomo": [
+  "to-itte-mo"
+ ],
+ "to-itte-mo": [
+  "shika-nai"
+ ],
+ "to-iu-mono-de-wa-nai": [
+  "ba-ii",
+  "sae-ba"
+ ],
+ "to-iu-no-wa": [
+  "tte",
+  "to-wa"
+ ],
+ "to-mieru-to-miete": [
+  "you-da"
+ ],
+ "to-shita-tokoro-de-ni-shita-tokoro-de": [
+  "to-shite-mo",
+  "ni-shite-mo"
+ ],
+ "to-shite": [
+  "ni-totte"
+ ],
+ "to-shite-mo": [
+  "ni-shite-mo"
+ ],
+ "to-tomo-ni": [
+  "ni-tsurete"
+ ],
+ "to-wa-ie": [
+  "to-itte-mo"
+ ],
+ "to-wa-kagiranai": [
+  "kara-to-itte"
+ ],
+ "toka-hearsay": [
+  "toka-toka"
+ ],
+ "tokoro-da": [
+  "ta-tokoro"
+ ],
+ "tokoro-datta": [
+  "tara"
+ ],
+ "tsuide-ni": [
+  "gatera"
+ ],
+ "ue-wa": [
+  "kara-ni-wa"
+ ],
+ "wa-oroka": [
+  "dokoro-ka"
+ ],
+ "wa-sateoki": [
+  "wa-tomokaku"
+ ],
+ "wa-tomokaku": [
+  "wa-sateoki"
+ ],
+ "wake-de-wa-nai": [
+  "wake-ga-nai"
+ ],
+ "wake-ga-nai": [
+  "hazu-ga-nai"
+ ],
+ "wari-ni-wari-ni-wa": [
+  "ni-shite-wa"
+ ],
+ "ya-ina-ya": [
+  "ya",
+  "nari",
+  "soba-kara"
+ ],
+ "you-de-wa": [
+  "nai"
+ ],
+ "you-mono-nara": [
+  "mono-nara"
+ ],
+ "you-ni-iu-you-ni-tanomu": [
+  "te-kudasai"
+ ],
+ "you-ni-mo-nai": [
+  "you-ga-nai"
+ ],
+ "you-ni-suru": [
+  "you-ni-naru"
+ ],
+ "you-to-omou": [
+  "to-omou"
+ ],
+ "you-to-suru": [
+  "te-miru"
+ ],
+ "zaru-o-enai": [
+  "shika-nai-no-choice"
+ ],
+ "zenzen-nai": [
+  "nai"
+ ],
+ "zu-ni": [
+  "naide"
+ ],
+ "zu-ni-wa-irarenai": [
+  "zaru-o-enai"
+ ],
+ "zu-ni-wa-okanai-nai-de-wa-okanai": [
+  "zu-ni-wa-irarenai"
+ ],
+ "zurai": [
+  "gatai"
+ ]
+}

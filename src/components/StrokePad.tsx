@@ -199,7 +199,7 @@ export function StrokePad({
               </span>
             )}
           </div>
-          <span className="pointer-events-none absolute bottom-3 left-4 font-mono text-[10px] font-bold text-sumi-300">
+          <span className="pointer-events-none absolute bottom-3 left-4 font-mono text-caption font-bold text-sumi-300">
             {kanji} · {target.length} зурлага
           </span>
         </div>
@@ -215,7 +215,7 @@ export function StrokePad({
       <div className="w-full min-w-0 flex-1 space-y-3">
         <div className="card-flat p-4">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-[13px] font-bold text-sumi-700">Бичих явц</p>
+            <p className="text-small font-bold text-sumi-700">Бичих явц</p>
             <Chip tone={userStrokes.length >= target.length ? "matcha" : "kin"}>
               {userStrokes.length} / {target.length} зурлага
             </Chip>
@@ -234,7 +234,7 @@ export function StrokePad({
         </div>
 
         {!hasTarget && (
-          <p className="rounded-xl border border-kin-200 bg-kin-50 px-3.5 py-2.5 text-[12px] font-bold leading-relaxed text-kin-700">
+          <p className="rounded-xl border border-kin-200 bg-kin-50 px-3.5 py-2.5 text-caption font-bold leading-relaxed text-kin-700">
             Энэ ханзны зурлагын өгөгдөл олдсонгүй — бичих дасгал одоогоор боломжгүй.
             Доорх жагсаалтаас өөр ханз сонгоно уу.
           </p>
@@ -243,8 +243,8 @@ export function StrokePad({
         {result && (
           <div className={cn("animate-pop rounded-2xl border p-4", `border-${tone}-200 bg-${tone}-50`)}>
             <div className="flex items-baseline justify-between">
-              <p className={cn("text-[15px] font-extrabold", `text-${tone}-700`)}>{VERDICT_MN[result.verdict].text}</p>
-              <p className="font-mono text-[1.6rem] font-extrabold tabnum leading-none text-sumi-900">{result.score}%</p>
+              <p className={cn("text-body font-extrabold", `text-${tone}-700`)}>{VERDICT_MN[result.verdict].text}</p>
+              <p className="font-mono text-title font-extrabold tabnum leading-none text-sumi-900">{result.score}%</p>
             </div>
             <div className="mt-3 grid grid-cols-3 gap-2">
               {[
@@ -253,13 +253,13 @@ export function StrokePad({
                 { l: "Хэлбэр", v: `${result.shapeScore}%` },
               ].map((x) => (
                 <div key={x.l} className="rounded-xl bg-white/80 px-3 py-2">
-                  <p className="text-[10.5px] font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
-                  <p className="mt-0.5 font-mono text-[14px] font-extrabold tabnum">{x.v}</p>
+                  <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
+                  <p className="mt-0.5 font-mono text-body-sm font-extrabold tabnum">{x.v}</p>
                 </div>
               ))}
             </div>
             {(result.missing.length > 0 || result.extra.length > 0) && (
-              <p className="mt-3 text-[12px] font-bold text-sumi-600">
+              <p className="mt-3 text-caption font-bold text-sumi-600">
                 {result.missing.length > 0 && <>Дутуу {result.missing.length} зурлага. </>}
                 {result.extra.length > 0 && <>Илүү/буруу {result.extra.length}. </>}
                 {result.matches.length > 0 && <>Зөв таарсан {result.matches.length}.</>}
@@ -272,7 +272,7 @@ export function StrokePad({
           </div>
         )}
 
-        <p className="rounded-xl bg-white/50 px-3.5 py-2.5 text-[11.5px] leading-relaxed text-sumi-500">
+        <p className="rounded-xl bg-white/50 px-3.5 py-2.5 text-caption leading-relaxed text-sumi-500">
           Хөтөч шугам нь <strong>KanjiVG</strong> (CC-BY-SA 3.0) сангаас — Японы сургуулийн
           стандарт бичих дарааллаар. Хэрэглэгчийн бичсэн шугамыг зурлагын байрлал,
           чиглэл, урт, дарааллаар харьцуулж оноолно.

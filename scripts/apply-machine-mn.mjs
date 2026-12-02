@@ -45,9 +45,9 @@ for (const lv of LEVELS) {
   // vocab
   const vp = path.join(DATA, "vocab", `${lv}.json`);
   const vocab = await readJson(vp, []);
-  vocab.forEach((v, i) => {
+  vocab.forEach((v) => {
     if (v.mq === "draft" || v.mq === "curated") { stats.vocabKept++; return; }
-    const val = vocabStore[lv]?.[i];
+    const val = vocabStore[v.id];
     if (val && !v.mn) { v.mn = [val]; v.mq = "auto"; stats.vocabAuto++; }
   });
   await writeJson(vp, vocab);
@@ -55,9 +55,9 @@ for (const lv of LEVELS) {
   // kanji
   const kp = path.join(DATA, "kanji", `${lv}.json`);
   const kanji = await readJson(kp, []);
-  kanji.forEach((k, i) => {
+  kanji.forEach((k) => {
     if (k.mq === "draft" || k.mq === "curated") { stats.kanjiKept++; return; }
-    const val = kanjiStore[lv]?.[i];
+    const val = kanjiStore[k.k];
     if (val && !(k.mn?.length)) { k.mn = [val]; k.mq = "auto"; stats.kanjiAuto++; }
   });
   await writeJson(kp, kanji);

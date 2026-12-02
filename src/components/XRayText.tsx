@@ -126,8 +126,8 @@ export function XRayText({ text, showFurigana = true }: { text: string; showFuri
         >
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="font-jp text-[1.35rem] font-bold leading-none">{active.text}</p>
-              {active.hit.reading && <p className="mt-1 font-jp text-[12px] text-sumi-500">{active.hit.reading}</p>}
+              <p className="font-jp text-heading font-bold leading-none">{active.text}</p>
+              {active.hit.reading && <p className="mt-1 font-jp text-caption text-sumi-500">{active.hit.reading}</p>}
             </div>
             <div className="flex flex-col items-end gap-1.5">
               <LevelBadge level={active.hit.lvl as never} size="sm" />
@@ -135,7 +135,7 @@ export function XRayText({ text, showFurigana = true }: { text: string; showFuri
             </div>
           </div>
 
-          <p className="mt-2.5 text-[13.5px] font-bold leading-snug text-sumi-800">
+          <p className="mt-2.5 text-body-sm font-bold leading-snug text-sumi-800">
             {active.hit.mn || <span className="font-medium text-sumi-400">Орчуулга хүлээж байна</span>}
           </p>
 
@@ -149,7 +149,7 @@ export function XRayText({ text, showFurigana = true }: { text: string; showFuri
           </div>
 
           {active.hit.kind === "k" && (
-            <p className="mt-2.5 border-t border-sumi-900/8 pt-2 text-[11px] text-sumi-400">
+            <p className="mt-2.5 border-t border-sumi-900/8 pt-2 text-caption text-sumi-400">
               Ханз · KanjiVG-ээр бичих дасгал хийх боломжтой
             </p>
           )}

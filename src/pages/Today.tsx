@@ -164,10 +164,10 @@ export default function Today() {
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-sumi-400">{t.todayProgressLabel}</p>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-sumi-500">{t.planMinutes(minutes)} · {t.todayAutoNote}</p>
+            <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.todayProgressLabel}</p>
+            <p className="mt-1 text-small leading-relaxed text-sumi-500">{t.planMinutes(minutes)} · {t.todayAutoNote}</p>
           </div>
-          <p className="font-mono text-[1.4rem] font-extrabold tabnum text-sumi-900">{Math.round(summary.pct * 100)}%</p>
+          <p className="font-mono text-heading font-extrabold tabnum text-sumi-900">{Math.round(summary.pct * 100)}%</p>
         </div>
         <Bar value={summary.pct} tone={summary.remaining === 0 ? "matcha" : "shu"} className="mt-3" height={8} />
 
@@ -176,9 +176,9 @@ export default function Today() {
         {data && next && (
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-shu-200 bg-shu-50/60 px-4 py-3">
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-wide text-shu-600">{t.todayNextTitle}</p>
-              <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[14px] font-extrabold text-sumi-900">
-                <span className="font-mincho text-[15px]">{icons[next.id]}</span>
+              <p className="text-caption font-bold uppercase tracking-wide text-shu-600">{t.todayNextTitle}</p>
+              <p className="mt-0.5 flex flex-wrap items-center gap-2 text-body-sm font-extrabold text-sumi-900">
+                <span className="font-mincho text-body">{icons[next.id]}</span>
                 {labels[next.id]}
                 {next.skipped
                   ? <Chip tone="sumi">{t.todaySkippedChip}</Chip>
@@ -208,7 +208,7 @@ export default function Today() {
         )}
 
         {data && skippedTasks.length > 0 && openMain.length === 0 && (
-          <p className="mt-5 rounded-xl bg-sumi-900/4 px-4 py-3 text-[12.5px] font-bold text-sumi-600">
+          <p className="mt-5 rounded-xl bg-sumi-900/4 px-4 py-3 text-small font-bold text-sumi-600">
             {t.todayAllSkipped}
           </p>
         )}
@@ -230,7 +230,7 @@ export default function Today() {
                 >
                   <div className="flex flex-wrap items-center gap-3">
                     <span className={cn(
-                      "grid h-9 w-9 shrink-0 place-items-center rounded-lg font-mincho text-[15px] font-bold",
+                      "grid h-9 w-9 shrink-0 place-items-center rounded-lg font-mincho text-body font-bold",
                       task.status === "done" ? "bg-matcha-500 text-white"
                         : task.status === "active" ? "bg-kin-400 text-white"
                           : "bg-sumi-900/6 text-sumi-600",
@@ -239,17 +239,17 @@ export default function Today() {
                     </span>
 
                     <div className="min-w-0 flex-1">
-                      <p className="flex flex-wrap items-center gap-2 text-[13.5px] font-bold text-sumi-900">
+                      <p className="flex flex-wrap items-center gap-2 text-body-sm font-bold text-sumi-900">
                         {labels[task.id]}
                         {statusChip(task)}
                         {focused && <Chip tone="shu">{t.todayFocusChip}</Chip>}
                       </p>
-                      <p className="mt-0.5 text-[11.5px] text-sumi-500">
+                      <p className="mt-0.5 text-caption text-sumi-500">
                         {task.id === "review" ? t.todayReviewSub(dueCount) : t.planRemaining(Math.max(0, task.target - task.done))}
                       </p>
                       <div className="mt-2 flex items-center gap-3">
                         <Bar value={pct} tone={task.status === "done" ? "matcha" : "shu"} className="flex-1" height={5} />
-                        <span className="shrink-0 font-mono text-[12px] font-bold tabnum text-sumi-500">{task.done}/{task.target}</span>
+                        <span className="shrink-0 font-mono text-caption font-bold tabnum text-sumi-500">{task.done}/{task.target}</span>
                       </div>
                     </div>
 
@@ -285,8 +285,8 @@ export default function Today() {
           <div className="mt-5 rounded-xl border border-dashed border-sumi-900/15 bg-sumi-900/2 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wide text-sumi-400">{t.todaySkippedTitle}</p>
-                <p className="mt-0.5 text-[11.5px] text-sumi-500">{t.todaySkippedSub}</p>
+                <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.todaySkippedTitle}</p>
+                <p className="mt-0.5 text-caption text-sumi-500">{t.todaySkippedSub}</p>
               </div>
               <Chip tone="sumi">{skippedTasks.length}</Chip>
             </div>
@@ -296,15 +296,15 @@ export default function Today() {
                   key={task.id}
                   className="flex flex-wrap items-center gap-3 rounded-lg border border-sumi-900/8 bg-white/70 px-3 py-2.5"
                 >
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sumi-900/6 font-mincho text-[14px] font-bold text-sumi-600">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sumi-900/6 font-mincho text-body-sm font-bold text-sumi-600">
                     {icons[task.id]}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="flex flex-wrap items-center gap-2 text-[13px] font-bold text-sumi-900">
+                    <p className="flex flex-wrap items-center gap-2 text-small font-bold text-sumi-900">
                       {labels[task.id]}
                       {statusChip(task)}
                     </p>
-                    <p className="mt-0.5 text-[11.5px] text-sumi-500">
+                    <p className="mt-0.5 text-caption text-sumi-500">
                       {task.id === "review" ? t.todayReviewSub(dueCount) : t.planRemaining(Math.max(0, task.target - task.done))}
                     </p>
                   </div>
@@ -319,8 +319,8 @@ export default function Today() {
         )}
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-sumi-900/8 pt-3">
-          <p className="text-[11.5px] text-sumi-400">{t.planDerived}</p>
-          <a href={href("plan")} className="text-[12px] font-bold text-ai-600 underline underline-offset-4">{t.planLink}</a>
+          <p className="text-caption text-sumi-400">{t.planDerived}</p>
+          <a href={href("plan")} className="text-caption font-bold text-ai-600 underline underline-offset-4">{t.planLink}</a>
         </div>
       </Card>
     </div>

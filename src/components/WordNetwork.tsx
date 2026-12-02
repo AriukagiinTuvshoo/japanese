@@ -91,7 +91,7 @@ export function WordNetwork({ level }: { level: Level }) {
               <text x={360} y={190} textAnchor="middle" dominantBaseline="central" fill="#fcfaf5" fontSize={46} fontWeight={700}>
                 {center}
               </text>
-              <text x={360} y={256} textAnchor="middle" fill="#78736a" fontSize={12} fontWeight={700}>
+              <text x={360} y={256} textAnchor="middle" fill="#6f6a61" fontSize={12} fontWeight={700}>
                 {model.kanji?.mn?.[0] ?? model.kanji?.en?.[0] ?? ""}
               </text>
 
@@ -105,7 +105,7 @@ export function WordNetwork({ level }: { level: Level }) {
                   <a key={ch} href={href("kanji", ch)}>
                     <circle cx={x} cy={y} r={30} fill="#fff" stroke="rgba(28,27,24,0.14)" />
                     <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fill="#1c1b18" fontSize={24} fontWeight={700}>{ch}</text>
-                    <text x={x} y={y + 44} textAnchor="middle" fill="#78736a" fontSize={10.5} fontWeight={700}>
+                    <text x={x} y={y + 44} textAnchor="middle" fill="#6f6a61" fontSize={10.5} fontWeight={700}>
                       {(k?.mn?.[0] ?? k?.en?.[0] ?? "").slice(0, 14)}
                     </text>
                   </a>
@@ -130,14 +130,14 @@ export function WordNetwork({ level }: { level: Level }) {
 
         {model && (
           <div className="border-t border-sumi-900/8 p-5">
-            <p className="text-[12.5px] font-bold text-sumi-700">
+            <p className="text-small font-bold text-sumi-700">
               {center && t.wordsWithTitle2(center, model.words.length)}
             </p>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {model.words.map((w) => (
                 <a key={w.id} href={href("vocab", w.id)} className="card-flat flex items-center gap-3 px-3 py-2.5 transition hover:border-shu-300">
-                  <span className="font-jp text-[15px] font-bold">{w.w}</span>
-                  <span className="min-w-0 flex-1 truncate text-[12.5px] text-sumi-600">{w.mn?.join(", ") ?? w.en.join("; ")}</span>
+                  <span className="font-jp text-body font-bold">{w.w}</span>
+                  <span className="min-w-0 flex-1 truncate text-small text-sumi-600">{w.mn?.join(", ") ?? w.en.join("; ")}</span>
                   <LevelBadge level={w.lvl} size="sm" />
                 </a>
               ))}
@@ -147,19 +147,19 @@ export function WordNetwork({ level }: { level: Level }) {
       </Card>
 
       <Card>
-        <p className="text-[13px] font-extrabold">{t.kanjiPickTitle}</p>
+        <p className="text-small font-extrabold">{t.kanjiPickTitle}</p>
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t.kanjiOrMeaningPh}
-          className="mt-2.5 h-10 w-full rounded-xl border border-sumi-900/12 bg-white px-3 text-[13px] font-semibold outline-none focus:border-shu-400"
+          className="mt-2.5 h-10 w-full rounded-xl border border-sumi-900/12 bg-white px-3 text-small font-semibold outline-none focus:border-shu-400"
         />
         <div className="mt-3 grid grid-cols-6 gap-1.5">
           {suggestions.map((c) => (
             <button
               key={c}
               onClick={() => setCenter(c)}
-              className={cn("grid aspect-square place-items-center rounded-lg font-mincho text-[17px] font-bold transition",
+              className={cn("grid aspect-square place-items-center rounded-lg font-mincho text-reading font-bold transition",
                 c === center ? "bg-shu-500 text-white" : "bg-white/70 text-sumi-700 hover:bg-white")}
             >
               {c}
@@ -171,8 +171,8 @@ export function WordNetwork({ level }: { level: Level }) {
             <div className="flex items-center gap-3">
               <span className="font-mincho text-[2.4rem] font-bold leading-none">{center}</span>
               <div className="min-w-0">
-                <p className="text-[13px] font-bold">{model.kanji.mn.join(", ") || model.kanji.en.join(", ")}</p>
-                <p className="mt-0.5 text-[11.5px] text-sumi-500">{t.strokesSub2(model.kanji.s ?? 0, "")} · {model.kanji.lvl}</p>
+                <p className="text-small font-bold">{model.kanji.mn.join(", ") || model.kanji.en.join(", ")}</p>
+                <p className="mt-0.5 text-caption text-sumi-500">{t.strokesSub2(model.kanji.s ?? 0, "")} · {model.kanji.lvl}</p>
               </div>
               <SpeakButton text={center ?? ""} className="ml-auto" />
             </div>
@@ -181,8 +181,8 @@ export function WordNetwork({ level }: { level: Level }) {
               {model.kanji.kun.slice(0, 3).map((r) => <Chip key={`kun${r}`} tone="ai">訓 {r}</Chip>)}
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <a href={href("kanji", center)} className="text-[12.5px] font-bold text-ai-600 underline underline-offset-4">{t.kanjiDetailLink}</a>
-              <a href={href("write", center)} className="text-[12.5px] font-bold text-shu-600 underline underline-offset-4">{t.writePracticeLink}</a>
+              <a href={href("kanji", center)} className="text-small font-bold text-ai-600 underline underline-offset-4">{t.kanjiDetailLink}</a>
+              <a href={href("write", center)} className="text-small font-bold text-shu-600 underline underline-offset-4">{t.writePracticeLink}</a>
             </div>
           </div>
         )}

@@ -35,8 +35,8 @@ export function StorageNotice() {
       )}
     >
       <div className="min-w-0 flex-1">
-        <div className="text-[13.5px] font-bold text-sumi-900">{title}</div>
-        <p className="mt-1 text-[12.5px] leading-relaxed text-sumi-600">{text}</p>
+        <div className="text-body-sm font-bold text-sumi-900">{title}</div>
+        <p className="mt-1 text-small leading-relaxed text-sumi-600">{text}</p>
       </div>
       <div className="flex flex-wrap gap-2">
         {storageIssue.raw && (

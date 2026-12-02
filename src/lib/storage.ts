@@ -439,12 +439,17 @@ function normalizeDoc(raw: Record<string, unknown>): Doc {
       if (card) srs[id] = card;
     }
   }
+  /* Хоосон тэмдэглэлийн санг undefined болгоно — merge-тэй ижил хэлбэр. */
+  const bookNotes = normalizeStringMap(raw.bookNotes);
+  const bookDone = normalizeTimeMap(raw.bookDone);
   return {
     v: SCHEMA_VERSION,
     profile: normalizeProfile(raw.profile),
     srs,
     writing: normalizeWriting(raw.writing),
     mnemonics: normalizeStringMap(raw.mnemonics),
+    ...(Object.keys(bookNotes).length ? { bookNotes } : {}),
+    ...(bookDone ? { bookDone } : {}),
     favorites: strList(raw.favorites),
     grammarDone: strList(raw.grammarDone),
     readingDone: strList(raw.readingDone),
@@ -623,10 +628,15 @@ export function mergeDocs(a: Doc, b: Doc): Doc {
   const winner = pickNewer(a, b);
   const deleted = mergeTimeMaps(a.deleted, b.deleted);
   const marked = mergeTimeMaps(a.marked, b.marked);
+  /* Хоосон бол талбарыг огт тавихгүй — normalizeDoc ч мөн адил undefined болгоно. */
+  const bookNotes = { ...a.bookNotes, ...winner.bookNotes };
+  const bookDone = { ...winner.bookDone };
   return {
     v: SCHEMA_VERSION,
     profile: { ...winner.profile },
     mnemonics: { ...winner.mnemonics },
+    ...(Object.keys(bookNotes).length ? { bookNotes } : {}),
+    ...(Object.keys(bookDone).length ? { bookDone } : {}),
     placement: winner.placement,
     curriculum: winner.curriculum,
     createdAt: Math.min(a.createdAt, b.createdAt),

@@ -85,9 +85,9 @@ export default function Review() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-[11.5px] tracking-[0.3em] text-shu-500">間隔反復</p>
-          <h1 className="mt-1 text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-[2rem]">{t.reviewShort} (SRS)</h1>
-          <p className="mt-1.5 text-[13.5px] text-sumi-500">
+          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">間隔反復</p>
+          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.reviewShort} (SRS)</h1>
+          <p className="mt-1.5 text-body-sm text-sumi-500">
             {t.reviewSub(due.length, Object.keys(doc.srs).length.toLocaleString())}
           </p>
         </div>
@@ -101,8 +101,8 @@ export default function Review() {
           { l: t.totalReviewsStat, v: mem.reviews, tone: "kin" as const },
         ].map((x) => (
           <div key={x.l} className="card-flat px-4 py-3.5">
-            <p className="text-[11.5px] font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
-            <p className="mt-1 font-mono text-[1.35rem] font-extrabold tabnum leading-none"
+            <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
+            <p className="mt-1 font-mono text-heading font-extrabold tabnum leading-none"
               style={{ color: `var(--color-${x.tone}-600)` }}>{x.v.toLocaleString()}</p>
           </div>
         ))}
@@ -111,7 +111,7 @@ export default function Review() {
       <Tabs value={mode} onChange={(m) => set({ mode: m })} items={modes} />
 
       <div className="flex flex-wrap items-center gap-3">
-        <label className="flex items-center gap-3 text-[12.5px] font-bold text-sumi-600">
+        <label className="flex items-center gap-3 text-small font-bold text-sumi-600">
           {t.sessionLimit}
           <input type="range" min={10} max={100} step={5} value={limit} onChange={(e) => setLimit(Number(e.target.value))} className="w-40" />
           <span className="font-mono tabnum">{limit}</span>

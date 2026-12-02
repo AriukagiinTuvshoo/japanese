@@ -46,7 +46,7 @@ export default function ListeningDetail({ id }: { id: string }) {
         <Button size="sm" variant="ghost" onClick={() => navigate(`listening?level=${lesson.level}`)}>{t.backListening}</Button>
         <LevelBadge level={lesson.level} size="sm" />
         <Chip tone="sumi">{lesson.topic}</Chip>
-        <span className="text-[12px] text-sumi-400">{lesson.minutes} {t.minutes}</span>
+        <span className="text-caption text-sumi-400">{lesson.minutes} {t.minutes}</span>
         <div className="ml-auto flex gap-2">
           {isDone ? <Button size="sm" variant="soft">✓ Дуусгасан</Button>
             : <Button size="sm" onClick={() => actions.markListening(id)}>✓ Дуусгах</Button>}
@@ -54,10 +54,10 @@ export default function ListeningDetail({ id }: { id: string }) {
       </div>
 
       <div>
-        <p className="font-jp text-[11.5px] tracking-[0.3em] text-shu-500">聴解 · {lesson.level}</p>
-        <h1 className="mt-1 font-jp text-[1.8rem] font-extrabold leading-tight tracking-tight">{lesson.titleJp ?? lesson.title}</h1>
-        <p className="mt-1.5 text-[14px] font-semibold text-sumi-600">{lesson.title}</p>
-        <p className="mt-1 text-[12.5px] text-sumi-400">{lesson.channel}</p>
+        <p className="font-jp text-caption tracking-[0.3em] text-shu-500">聴解 · {lesson.level}</p>
+        <h1 className="mt-1 font-jp text-title font-extrabold leading-tight tracking-tight">{lesson.titleJp ?? lesson.title}</h1>
+        <p className="mt-1.5 text-body-sm font-semibold text-sumi-600">{lesson.title}</p>
+        <p className="mt-1 text-small text-sumi-400">{lesson.channel}</p>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
@@ -74,24 +74,24 @@ export default function ListeningDetail({ id }: { id: string }) {
                   className="h-full w-full"
                 />
               ) : (
-                <div className="grid h-full place-items-center text-[13px] text-washi-300">{t.videoLoading}</div>
+                <div className="grid h-full place-items-center text-small text-washi-300">{t.videoLoading}</div>
               )}
             </div>
             <div className="flex flex-wrap items-center gap-3 border-t border-sumi-900/8 px-4 py-3">
               <div className="flex items-center gap-1 rounded-xl bg-sumi-900/5 p-1">
                 {[0.75, 1, 1.25, 1.5].map((s) => (
                   <button key={s} onClick={() => setSpeed(s)}
-                    className={cn("rounded-lg px-2.5 py-1.5 font-mono text-[11.5px] font-bold transition",
+                    className={cn("rounded-lg px-2.5 py-1.5 font-mono text-caption font-bold transition",
                       speed === s ? "bg-white text-sumi-900 shadow-sm" : "text-sumi-500 hover:text-sumi-800")}>
                     {s}×
                   </button>
                 ))}
               </div>
-              <span className="text-[11.5px] text-sumi-400">
+              <span className="text-caption text-sumi-400">
                 {t.speedNote}
               </span>
               <a href={`https://www.youtube.com/watch?v=${lesson.youtubeId}`} target="_blank" rel="noreferrer noopener"
-                className="ml-auto text-[12px] font-bold text-ai-600 underline underline-offset-4">
+                className="ml-auto text-caption font-bold text-ai-600 underline underline-offset-4">
                 YouTube дээр нээх ↗
               </a>
             </div>
@@ -119,15 +119,15 @@ export default function ListeningDetail({ id }: { id: string }) {
                         window.speechSynthesis.cancel();
                         window.speechSynthesis.speak(u);
                       }}
-                      className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-sumi-900/10 bg-white/70 text-[12px] text-sumi-500 hover:border-ai-400 hover:text-ai-600"
+                      className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-sumi-900/10 bg-white/70 text-caption text-sumi-500 hover:border-ai-400 hover:text-ai-600"
                       title={t.readAloud}>
                       🔊
                     </button>
                     <div className="min-w-0 flex-1">
-                      <div className="text-[15.5px] leading-relaxed">
+                      <div className="text-body leading-relaxed">
                         <XRayText text={line.ja} showFurigana={doc.profile.furigana} />
                       </div>
-                      {line.mn && <p className="mt-1 text-[13px] font-semibold text-sumi-700">{line.mn}</p>}
+                      {line.mn && <p className="mt-1 text-small font-semibold text-sumi-700">{line.mn}</p>}
                     </div>
                   </div>
                 ))}
@@ -143,10 +143,10 @@ export default function ListeningDetail({ id }: { id: string }) {
                   <div className="space-y-5">
                     {lesson.questions.map((q, qi) => (
                       <div key={qi} className="rounded-2xl border border-sumi-900/10 bg-white/60 p-4">
-                        <p className="text-[14.5px] font-bold">
+                        <p className="text-body font-bold">
                           <span className="mr-2 font-mono text-sumi-400">{qi + 1}.</span>{q.q}
                         </p>
-                        {q.mn && <p className="mt-1 text-[12.5px] text-sumi-500">{q.mn}</p>}
+                        {q.mn && <p className="mt-1 text-small text-sumi-500">{q.mn}</p>}
                         <div className="mt-3 space-y-2">
                           {q.opts.map((o, oi) => {
                             const picked = answers[qi] === oi;
@@ -154,11 +154,11 @@ export default function ListeningDetail({ id }: { id: string }) {
                             return (
                               <button key={oi}
                                 onClick={() => !revealed && setAnswers((a) => { const n = a.slice(); n[qi] = oi; return n; })}
-                                className={cn("flex w-full items-center gap-3 rounded-xl border-2 px-3.5 py-2.5 text-left text-[13.5px] font-semibold transition",
+                                className={cn("flex w-full items-center gap-3 rounded-xl border-2 px-3.5 py-2.5 text-left text-body-sm font-semibold transition",
                                   revealed && right ? "border-matcha-400 bg-matcha-50"
                                     : revealed && picked ? "border-shu-400 bg-shu-50"
                                       : picked ? "border-ai-400 bg-ai-50" : "border-sumi-900/10 bg-white/70 hover:border-ai-300")}>
-                                <span className={cn("grid h-6 w-6 shrink-0 place-items-center rounded-md font-mono text-[11px] font-bold",
+                                <span className={cn("grid h-6 w-6 shrink-0 place-items-center rounded-md font-mono text-caption font-bold",
                                   revealed && right ? "bg-matcha-500 text-white" : picked ? "bg-ai-500 text-white" : "bg-sumi-900/6 text-sumi-500")}>
                                   {String.fromCharCode(65 + oi)}
                                 </span>
@@ -167,7 +167,7 @@ export default function ListeningDetail({ id }: { id: string }) {
                             );
                           })}
                         </div>
-                        {revealed && q.why && <p className="mt-3 rounded-xl bg-sumi-900/[0.045] px-3.5 py-2.5 text-[12.5px] text-sumi-600">{q.why}</p>}
+                        {revealed && q.why && <p className="mt-3 rounded-xl bg-sumi-900/[0.045] px-3.5 py-2.5 text-small text-sumi-600">{q.why}</p>}
                       </div>
                     ))}
                   </div>
@@ -196,7 +196,7 @@ export default function ListeningDetail({ id }: { id: string }) {
                   <ShadowRow key={i} text={line} index={i} />
                 ))}
               </div>
-              <div className="mt-5 rounded-2xl border border-ai-100 bg-ai-50/60 p-4 text-[12.5px] leading-relaxed text-ai-700">
+              <div className="mt-5 rounded-2xl border border-ai-100 bg-ai-50/60 p-4 text-small leading-relaxed text-ai-700">
                 <p className="font-bold">{t.howToShadow}</p>
                 <ol className="mt-2 list-inside list-decimal space-y-1">
                   <li>Дээрх 🔊 товчоор мөр бүрийг сонсоод, дуугаа оруулах 💬 товчоор давтан хэл</li>
@@ -211,7 +211,7 @@ export default function ListeningDetail({ id }: { id: string }) {
           {tab === "lesson" && (
             <Card>
               <SectionTitle jp="この動画について" title={t.aboutLesson} />
-              <p className="text-[13.5px] leading-relaxed text-sumi-600">
+              <p className="text-body-sm leading-relaxed text-sumi-600">
                 {lesson.channel} сувгийн видеог ашиглан {lesson.level} түвшний сонсголын дасгал.
                 Транскрипт, үгийн сан, асуултууд нь бидний боловсруулсан нэмэлт сургалтын материал —
                 видеоны эрх нь эзэндээ хадгалагдана.
@@ -223,14 +223,14 @@ export default function ListeningDetail({ id }: { id: string }) {
                   { l: "Үргэлжлэх", v: `${lesson.minutes} мин` },
                 ].map((x) => (
                   <div key={x.l} className="card-flat px-4 py-3">
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
-                    <p className="mt-1 text-[14px] font-extrabold">{x.v}</p>
+                    <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
+                    <p className="mt-1 text-body-sm font-extrabold">{x.v}</p>
                   </div>
                 ))}
               </div>
               {lesson.channelUrl && (
                 <a href={lesson.channelUrl} target="_blank" rel="noreferrer noopener"
-                  className="mt-4 inline-block text-[12.5px] font-bold text-ai-600 underline underline-offset-4">
+                  className="mt-4 inline-block text-small font-bold text-ai-600 underline underline-offset-4">
                   {t.viewChannel}
                 </a>
               )}
@@ -241,8 +241,8 @@ export default function ListeningDetail({ id }: { id: string }) {
         {/* ── хажуугийн самбар ── */}
         <div className="space-y-5">
           <Card>
-            <p className="text-[13px] font-extrabold">{t.lessonWords}</p>
-            <p className="mt-1 text-[11.5px] text-sumi-500">{t.tapToSrs}</p>
+            <p className="text-small font-extrabold">{t.lessonWords}</p>
+            <p className="mt-1 text-caption text-sumi-500">{t.tapToSrs}</p>
             <div className="mt-3 space-y-2">
               {lesson.vocab.map((v, i) => {
                 const inSrs = Object.values(doc.srs).length > 0;
@@ -250,10 +250,10 @@ export default function ListeningDetail({ id }: { id: string }) {
                 return (
                   <div key={i} className="flex items-center gap-2.5 rounded-xl bg-sumi-900/[0.04] px-3 py-2.5">
                     <div className="min-w-0 flex-1">
-                      <p className="font-jp text-[14.5px] font-bold">{v.w}</p>
-                      <p className="font-jp text-[11px] text-sumi-400">{v.r}</p>
+                      <p className="font-jp text-body font-bold">{v.w}</p>
+                      <p className="font-jp text-caption text-sumi-400">{v.r}</p>
                     </div>
-                    <span className="max-w-[130px] truncate text-[12px] text-sumi-600">{v.mn}</span>
+                    <span className="max-w-[130px] truncate text-caption text-sumi-600">{v.mn}</span>
                     <SpeakButton text={v.w} className="!h-7 !w-7" />
                   </div>
                 );
@@ -262,15 +262,15 @@ export default function ListeningDetail({ id }: { id: string }) {
           </Card>
 
           <Card>
-            <p className="text-[13px] font-extrabold">{t.nextSteps}</p>
+            <p className="text-small font-extrabold">{t.nextSteps}</p>
             <div className="mt-3 space-y-2">
-              <a href={href("quiz", { mode: "vocab-listen", level: lesson.level } as never)} className="block text-[12.5px] font-bold text-ai-600 underline underline-offset-4">
+              <a href={href("quiz", { mode: "vocab-listen", level: lesson.level } as never)} className="block text-small font-bold text-ai-600 underline underline-offset-4">
                 {t.listeningDrillLink}
               </a>
-              <a href={href("reading", undefined)} className="block text-[12.5px] font-bold text-ai-600 underline underline-offset-4">
+              <a href={href("reading", undefined)} className="block text-small font-bold text-ai-600 underline underline-offset-4">
                 {t.readingLessonLink}
               </a>
-              <a href={href("listening")} className="block text-[12.5px] font-bold text-ai-600 underline underline-offset-4">
+              <a href={href("listening")} className="block text-small font-bold text-ai-600 underline underline-offset-4">
                 {t.moreListeningLink}
               </a>
             </div>
@@ -315,8 +315,8 @@ function ShadowRow({ text, index }: { text: string; index: number }) {
   return (
     <div className="rounded-xl border border-sumi-900/10 bg-white/60 p-3.5">
       <div className="flex items-center gap-2">
-        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-sumi-900/6 font-mono text-[11px] font-bold text-sumi-500">{index + 1}</span>
-        <p className="min-w-0 flex-1 font-jp text-[14.5px] font-semibold">{text}</p>
+        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-sumi-900/6 font-mono text-caption font-bold text-sumi-500">{index + 1}</span>
+        <p className="min-w-0 flex-1 font-jp text-body font-semibold">{text}</p>
       </div>
       <div className="mt-2.5 flex flex-wrap items-center gap-2">
         <SpeakButton text={text} className="!h-7 !w-auto !px-2.5" label={t.listen} />
@@ -326,7 +326,7 @@ function ShadowRow({ text, index }: { text: string; index: number }) {
           <Button size="sm" variant="danger" onClick={stop} className="animate-pulse">{t.stopBtn}</Button>
         )}
         {audioUrl && <audio src={audioUrl} controls className="h-8 max-w-[190px]" />}
-        {error && <span className="text-[11.5px] font-bold text-shu-600">{error}</span>}
+        {error && <span className="text-caption font-bold text-shu-600">{error}</span>}
       </div>
     </div>
   );

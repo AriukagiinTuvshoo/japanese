@@ -80,7 +80,7 @@ export default function WordDetail({ id }: { id: string }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="ghost" onClick={() => navigate(`vocab?level=${v.lvl}`)}>{t.backToVocab}</Button>
-        <span className="text-[12px] text-sumi-400">{LEVEL_LABEL[language][v.lvl]} ({v.lvl})</span>
+        <span className="text-caption text-sumi-400">{LEVEL_LABEL[language][v.lvl]} ({v.lvl})</span>
         <div className="ml-auto flex flex-wrap gap-2">
           <Button size="sm" variant={fav ? "soft" : "outline"} onClick={() => actions.toggleFavorite(v.id)}>
             {fav ? t.favIn : t.favAdd2}
@@ -105,11 +105,11 @@ export default function WordDetail({ id }: { id: string }) {
             <div className="mt-5 flex flex-wrap items-end gap-5">
               <div>
                 <h1 className="font-jp text-[3.4rem] font-bold leading-none tracking-tight text-sumi-900">{v.w}</h1>
-                <p className="mt-2.5 font-jp text-[17px] text-sumi-500">{v.r}</p>
-                <p className="mt-1 font-mono text-[12.5px] text-sumi-400">{v.rm || toRomaji(v.r)}</p>
+                <p className="mt-2.5 font-jp text-reading text-sumi-500">{v.r}</p>
+                <p className="mt-1 font-mono text-small text-sumi-400">{v.rm || toRomaji(v.r)}</p>
               </div>
               <div className="flex gap-2">
-                <SpeakButton text={v.w} rate={doc.profile.rate} className="!h-11 !w-11 !text-[18px]" />
+                <SpeakButton text={v.w} rate={doc.profile.rate} className="!h-11 !w-11 !text-reading" />
                 <Button
                   variant="outline" size="md"
                   onClick={() => speak(v.w, Math.max(0.5, doc.profile.rate - 0.3))}
@@ -120,25 +120,25 @@ export default function WordDetail({ id }: { id: string }) {
             </div>
 
             <div className="mt-6 border-t border-sumi-900/8 pt-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-sumi-400">{t.meaningLabel}</p>
+              <p className="text-caption font-bold uppercase tracking-[0.2em] text-sumi-400">{t.meaningLabel}</p>
               {language === "en" ? (
-                <p className="mt-2 text-[1.1rem] font-bold text-sumi-900">{v.en.join("; ")}</p>
+                <p className="mt-2 text-reading font-bold text-sumi-900">{v.en.join("; ")}</p>
               ) : v.mn?.length ? (
                 <ul className="mt-2 space-y-1.5">
                   {v.mn.map((m, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-[1.15rem] font-bold leading-snug text-sumi-900">
+                    <li key={i} className="flex items-start gap-2.5 text-subhead font-bold leading-snug text-sumi-900">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-shu-500" />{m}
                     </li>
                   ))}
                 </ul>
-              ) : <p className="mt-2 text-[1.1rem] font-bold text-kin-600">{MN_PENDING}</p>}
+              ) : <p className="mt-2 text-reading font-bold text-kin-600">{MN_PENDING}</p>}
 
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <Chip tone={mq?.tone ?? "sumi"}>{mq?.text}</Chip>
                 {v.mn?.length ? (
-                  <span className="text-[12px] text-sumi-500">{t.enSrcRow} {v.en.join("; ")}</span>
+                  <span className="text-caption text-sumi-500">{t.enSrcRow} {v.en.join("; ")}</span>
                 ) : (
-                  <span className="text-[12px] text-sumi-500">
+                  <span className="text-caption text-sumi-500">
                     {t.mnPendingAdmin}
                     <a href={href("admin")} className="font-bold text-ai-600 underline underline-offset-4">{t.translateLink}</a>
                   </span>
@@ -148,18 +148,18 @@ export default function WordDetail({ id }: { id: string }) {
 
             {v.kd.length > 0 && (
               <div className="mt-6 border-t border-sumi-900/8 pt-5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-sumi-400">{t.composingKanji}</p>
+                <p className="text-caption font-bold uppercase tracking-[0.2em] text-sumi-400">{t.composingKanji}</p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {v.kd.map((ch) => {
                     const k = data.kanjiByChar.get(ch);
                     return (
                       <a key={ch} href={href("kanji", ch)} className="card-flat flex items-center gap-3 px-3.5 py-2.5 transition hover:border-shu-300">
-                        <span className="font-mincho text-[26px] font-bold leading-none text-sumi-900">{ch}</span>
+                        <span className="font-mincho text-title font-bold leading-none text-sumi-900">{ch}</span>
                         <span className="min-w-0">
-                          <span className="block text-[12.5px] font-bold text-sumi-800">
+                          <span className="block text-small font-bold text-sumi-800">
                             {language === "en" ? (k?.en.join(", ") || k?.mn?.join(", ") || "—") : (k?.mn?.join(", ") || k?.en.join(", ") || "—")}
                           </span>
-                          <span className="block text-[10.5px] text-sumi-400">
+                          <span className="block text-caption text-sumi-400">
                             音 {k?.on.slice(0, 2).join("・") || "—"} · 訓 {k?.kun.slice(0, 2).join("・") || "—"}
                           </span>
                         </span>
@@ -173,22 +173,22 @@ export default function WordDetail({ id }: { id: string }) {
 
           {/* ── SRS самбар ── */}
           <div className="border-t border-sumi-900/8 bg-sumi-900/[0.03] p-6 lg:border-l lg:border-t-0">
-            <p className="font-jp text-[10.5px] tracking-[0.28em] text-sumi-400">記憶</p>
-            <h3 className="mt-1 text-[1.05rem] font-extrabold">{t.memoryState}</h3>
+            <p className="font-jp text-caption tracking-[0.28em] text-sumi-400">記憶</p>
+            <h3 className="mt-1 text-reading font-extrabold">{t.memoryState}</h3>
 
             <div className="mt-4 rounded-xl border border-sumi-900/10 bg-white/70 p-4">
               <div className="flex items-center justify-between">
-                <span className={cn("text-[13px] font-extrabold",
+                <span className={cn("text-small font-extrabold",
                   stage.tone === "matcha" ? "text-matcha-600" : stage.tone === "ai" ? "text-ai-600" : stage.tone === "kin" ? "text-kin-600" : "text-sumi-500")}>
                   {language === "en" ? stage.en : stage.mn}
                 </span>
-                <span className="font-mono text-[12px] font-bold tabnum text-sumi-500">
+                <span className="font-mono text-caption font-bold tabnum text-sumi-500">
                   {card ? `${Math.round(retrievability(card) * 100)}%` : "—"}
                 </span>
               </div>
               <Bar value={stage.pct / 100} tone={stage.tone as "matcha"} className="mt-2.5" height={6} />
 
-              <div className="mt-3.5 grid grid-cols-2 gap-2 text-[11.5px]">
+              <div className="mt-3.5 grid grid-cols-2 gap-2 text-caption">
                 {[
                   { l: t.reviewsStat, v: card?.n ?? 0 },
                   { l: t.lapsesStat, v: card?.l ?? 0 },
@@ -196,14 +196,14 @@ export default function WordDetail({ id }: { id: string }) {
                   { l: t.difficultyStat, v: card ? card.df.toFixed(1) : "—" },
                 ].map((x) => (
                   <div key={x.l} className="rounded-lg bg-sumi-900/4 px-2.5 py-2">
-                    <p className="text-[10px] font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
-                    <p className="mt-0.5 font-mono text-[13px] font-extrabold tabnum">{x.v}</p>
+                    <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
+                    <p className="mt-0.5 font-mono text-small font-extrabold tabnum">{x.v}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <p className="mt-4 text-[11.5px] font-bold uppercase tracking-wide text-sumi-400">
+            <p className="mt-4 text-caption font-bold uppercase tracking-wide text-sumi-400">
               {card ? t.rateAgain : t.addSrs2}
             </p>
             <div className="mt-2 grid grid-cols-2 gap-2">
@@ -217,23 +217,23 @@ export default function WordDetail({ id }: { id: string }) {
                         : g.tone === "matcha" ? "border-matcha-100 bg-matcha-50 hover:border-matcha-400"
                           : "border-ai-100 bg-ai-50 hover:border-ai-400")}
                 >
-                  <span className="block text-[12.5px] font-extrabold">{language === "en" ? g.en : g.mn}</span>
-                  <span className="mt-0.5 block font-mono text-[10px] text-sumi-500">{previews[i]?.label}</span>
+                  <span className="block text-small font-extrabold">{language === "en" ? g.en : g.mn}</span>
+                  <span className="mt-0.5 block font-mono text-caption text-sumi-500">{previews[i]?.label}</span>
                 </button>
               ))}
             </div>
 
             <div className="mt-5 border-t border-sumi-900/8 pt-4">
-              <p className="text-[11.5px] font-bold text-sumi-600">{t.myMnemonic}</p>
+              <p className="text-caption font-bold text-sumi-600">{t.myMnemonic}</p>
               <textarea
                 value={mnemonic}
                 onChange={(e) => setMnemonic(e.target.value)}
                 onBlur={() => actions.setMnemonic(v.id, mnemonic)}
                 rows={3}
                 placeholder={t.mnemonicPlaceholder}
-                className="mt-2 w-full resize-none rounded-xl border border-sumi-900/12 bg-white px-3 py-2.5 text-[12.5px] leading-relaxed outline-none focus:border-shu-400"
+                className="mt-2 w-full resize-none rounded-xl border border-sumi-900/12 bg-white px-3 py-2.5 text-small leading-relaxed outline-none focus:border-shu-400"
               />
-              <p className="mt-1.5 text-[11px] text-sumi-400">{t.mnemonicNote}</p>
+              <p className="mt-1.5 text-caption text-sumi-400">{t.mnemonicNote}</p>
             </div>
           </div>
         </div>
@@ -275,7 +275,7 @@ export default function WordDetail({ id }: { id: string }) {
               <Button size="sm" variant="outline" onClick={() => speak(v.w, 0.6)}>{t.slow}</Button>
               <Button size="sm" variant="outline" onClick={() => speak(v.w, 1.2)}>{t.fast}</Button>
             </div>
-            <p className="mt-4 text-[11.5px] leading-relaxed text-sumi-400">{t.ttsNote}</p>
+            <p className="mt-4 text-caption leading-relaxed text-sumi-400">{t.ttsNote}</p>
           </Card>
         </div>
       )}
@@ -290,12 +290,12 @@ export default function WordDetail({ id }: { id: string }) {
               {v.ex.map((e, i) => (
                 <li key={i} className="rounded-xl border border-sumi-900/8 bg-white/60 p-4">
                   <div className="flex items-start gap-3">
-                    <Furigana text={e.fg ?? e.ja} show={doc.profile.furigana} className="flex-1 text-[16px] font-semibold leading-relaxed text-sumi-900" />
+                    <Furigana text={e.fg ?? e.ja} show={doc.profile.furigana} className="flex-1 text-reading font-semibold leading-relaxed text-sumi-900" />
                     <SpeakButton text={stripFurigana(e.ja)} />
                   </div>
-                  {language === "mn" && e.mn && <p className="mt-2 text-[13px] text-sumi-600">{e.mn}</p>}
-                  {e.en && <p className="mt-2 text-[13px] text-sumi-600">{e.en}</p>}
-                  <p className="mt-2 text-[11px] text-sumi-400">
+                  {language === "mn" && e.mn && <p className="mt-2 text-small text-sumi-600">{e.mn}</p>}
+                  {e.en && <p className="mt-2 text-small text-sumi-600">{e.en}</p>}
+                  <p className="mt-2 text-caption text-sumi-400">
                     {language === "mn"
                       ? (e.mn
                         ? <>{t.mnLabel}: {e.mn}</>
@@ -318,22 +318,22 @@ export default function WordDetail({ id }: { id: string }) {
           ) : (
             <div className="space-y-5">
               <div className="mx-auto max-w-xl rounded-2xl border border-shu-200 bg-shu-50/70 px-4 py-5 text-center">
-                <p className="font-jp text-[1.8rem] font-extrabold leading-tight text-sumi-900">{v.w}</p>
-                <p className="mt-1 font-jp text-[12px] text-sumi-500">{v.r}</p>
-                <p className="mt-2 text-[13px] font-semibold text-sumi-800">
+                <p className="font-jp text-title font-extrabold leading-tight text-sumi-900">{v.w}</p>
+                <p className="mt-1 font-jp text-caption text-sumi-500">{v.r}</p>
+                <p className="mt-2 text-small font-semibold text-sumi-800">
                   {language === "en" ? v.en.join("; ") : (v.mn?.join("、") || t.mnMissing)}
                 </p>
-                <p className="mt-2 text-[10.5px] font-bold uppercase tracking-[0.15em] text-sumi-400">{t.meaningLabel} · {v.lvl}</p>
+                <p className="mt-2 text-caption font-bold uppercase tracking-[0.15em] text-sumi-400">{t.meaningLabel} · {v.lvl}</p>
               </div>
 
               <div className="grid gap-4 md:grid-cols-2">
                 {relatedGroups.map((group) => (
                   <section key={group.char} className="rounded-2xl border border-sumi-900/10 bg-white/60 p-3.5 sm:p-4">
                     <a href={href("kanji", group.char)} className="flex items-center gap-3 rounded-xl bg-sumi-900/[0.035] px-3 py-2.5 transition hover:bg-shu-50">
-                      <span className="font-mincho text-[2rem] font-bold leading-none text-shu-700">{group.char}</span>
+                      <span className="font-mincho text-display font-bold leading-none text-shu-700">{group.char}</span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[10px] font-bold uppercase tracking-wide text-sumi-400">{t.sharedKanji}</span>
-                        <span className="block truncate text-[12.5px] font-semibold text-sumi-800">{group.meaning || "—"}</span>
+                        <span className="block text-caption font-bold uppercase tracking-wide text-sumi-400">{t.sharedKanji}</span>
+                        <span className="block truncate text-small font-semibold text-sumi-800">{group.meaning || "—"}</span>
                       </span>
                       <LevelBadge level={group.level} size="sm" />
                     </a>
@@ -341,9 +341,9 @@ export default function WordDetail({ id }: { id: string }) {
                       {group.words.map((w) => (
                         <a key={w.id} href={href("vocab", w.id)} className="flex items-center gap-3 rounded-xl border border-sumi-900/8 bg-white px-3 py-2.5 transition hover:border-shu-300 hover:bg-shu-50/60">
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate font-jp text-[15px] font-bold text-sumi-900">{w.w}</span>
-                            <span className="mt-0.5 block truncate text-[12px] text-sumi-700">{language === "en" ? (w.en.join("; ") || w.mn?.join(", ")) : (w.mn?.join("、") || w.en.join("; "))}</span>
-                            <span className="mt-0.5 block font-jp text-[10.5px] text-sumi-400">{w.r}</span>
+                            <span className="block truncate font-jp text-body font-bold text-sumi-900">{w.w}</span>
+                            <span className="mt-0.5 block truncate text-caption text-sumi-700">{language === "en" ? (w.en.join("; ") || w.mn?.join(", ")) : (w.mn?.join("、") || w.en.join("; "))}</span>
+                            <span className="mt-0.5 block font-jp text-caption text-sumi-400">{w.r}</span>
                           </span>
                           <LevelBadge level={w.lvl} size="sm" />
                         </a>
@@ -369,8 +369,8 @@ export default function WordDetail({ id }: { id: string }) {
             <Info l={t.examplesRow} v={v.ex.length ? "Tatoeba (CC BY 2.0 FR)" : "—"} />
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
-            <a href={href("about")} className="text-[12.5px] font-bold text-ai-600 underline underline-offset-4">{t.viewAllSources}</a>
-            <a href={href("admin")} className="text-[12.5px] font-bold text-shu-600 underline underline-offset-4">{t.fixTranslation}</a>
+            <a href={href("about")} className="text-small font-bold text-ai-600 underline underline-offset-4">{t.viewAllSources}</a>
+            <a href={href("admin")} className="text-small font-bold text-shu-600 underline underline-offset-4">{t.fixTranslation}</a>
           </div>
         </Card>
       )}
@@ -381,8 +381,8 @@ export default function WordDetail({ id }: { id: string }) {
 function Info({ l, v }: { l: string; v: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-sumi-900/6 pb-3 last:border-0 last:pb-0">
-      <span className="shrink-0 text-[12.5px] font-bold text-sumi-500">{l}</span>
-      <span className="text-right text-[13.5px] font-semibold text-sumi-900">{v}</span>
+      <span className="shrink-0 text-small font-bold text-sumi-500">{l}</span>
+      <span className="text-right text-body-sm font-semibold text-sumi-900">{v}</span>
     </div>
   );
 }

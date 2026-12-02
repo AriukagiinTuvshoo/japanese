@@ -76,27 +76,27 @@ export default function Placement() {
     return (
       <div className="mx-auto max-w-3xl space-y-5">
         <div className="text-center">
-          <p className="font-jp text-[11.5px] tracking-[0.3em] text-shu-500">判定</p>
-          <h1 className="mt-1 text-[1.8rem] font-extrabold">{t.yourLevel}</h1>
+          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">判定</p>
+          <h1 className="mt-1 text-title font-extrabold">{t.yourLevel}</h1>
         </div>
 
         <Card>
           <div className="flex flex-wrap items-center gap-6">
             <Ring value={correct / Math.max(1, qs.length)} size={112} stroke={9} tone="shu">
               <div className="text-center">
-                <p className="font-mono text-[1.6rem] font-extrabold leading-none tabnum">{correct}</p>
-                <p className="mt-0.5 text-[10px] font-bold text-sumi-400">/ {qs.length}</p>
+                <p className="font-mono text-title font-extrabold leading-none tabnum">{correct}</p>
+                <p className="mt-0.5 text-caption font-bold text-sumi-400">/ {qs.length}</p>
               </div>
             </Ring>
             <div className="min-w-0 flex-1">
-              <p className="text-[12px] font-bold uppercase tracking-wider text-sumi-400">{t.computedLevel}</p>
+              <p className="text-caption font-bold uppercase tracking-wider text-sumi-400">{t.computedLevel}</p>
               <p className="mt-1 flex items-center gap-3">
                 <span className="font-mono text-[2.4rem] font-extrabold leading-none">
                   {overall === "zero" ? t.beginnerWord : overall}
                 </span>
                 {overall !== "zero" && <LevelBadge level={overall as Level} />}
               </p>
-              <p className="mt-2 text-[13px] leading-relaxed text-sumi-600">
+              <p className="mt-2 text-small leading-relaxed text-sumi-600">
                 {overall === "zero"
                   ? t.zeroAdvice
                   : t.levelAdvice(LEVEL_LABEL[language][overall as Level])}
@@ -112,14 +112,14 @@ export default function Placement() {
               const corr = v ? Object.values(v.perLevel).reduce((a, r) => a + r.c, 0) : 0;
               return (
                 <div key={k} className="card-flat p-4">
-                  <p className="text-[12px] font-bold uppercase tracking-wide text-sumi-400">
+                  <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">
                     {k === "vocab" ? t.vocab : k === "kanji" ? t.kanji : t.grammar}
                   </p>
                   <p className="mt-1.5 flex items-center gap-2">
-                    <span className="font-mono text-[1.5rem] font-extrabold leading-none">{l ?? "—"}</span>
+                    <span className="font-mono text-lead font-extrabold leading-none">{l ?? "—"}</span>
                     {l && <LevelBadge level={l} size="sm" />}
                   </p>
-                  <p className="mt-2 font-mono text-[11.5px] tabnum text-sumi-500">{t.correct2N(corr, total)}</p>
+                  <p className="mt-2 font-mono text-caption tabnum text-sumi-500">{t.correct2N(corr, total)}</p>
                   <Bar value={corr / Math.max(1, total)} tone="ai" className="mt-2" height={5} />
                 </div>
               );
@@ -127,8 +127,8 @@ export default function Placement() {
           </div>
 
           <div className="mt-6 rounded-2xl border border-ai-100 bg-ai-50/60 p-4">
-            <p className="text-[13.5px] font-extrabold text-ai-700">{t.startPoint}</p>
-            <ul className="mt-2 space-y-1.5 text-[13px] text-ai-700">
+            <p className="text-body-sm font-extrabold text-ai-700">{t.startPoint}</p>
+            <ul className="mt-2 space-y-1.5 text-small text-ai-700">
               {(["vocab", "kanji", "grammar"] as const).map((k) => {
                 const l = detail[k];
                 if (!l) return null;
@@ -157,7 +157,7 @@ export default function Placement() {
           <div className="space-y-4">
             {(["vocab", "kanji", "grammar"] as const).map((k) => (
               <div key={k}>
-                <p className="text-[12.5px] font-bold text-sumi-700">{k === "vocab" ? t.vocab : k === "kanji" ? t.kanji : t.grammar}</p>
+                <p className="text-small font-bold text-sumi-700">{k === "vocab" ? t.vocab : k === "kanji" ? t.kanji : t.grammar}</p>
                 <div className="mt-2 grid grid-cols-5 gap-1.5">
                   {LEVELS.map((l) => {
                     const r = byKind[k]?.perLevel[l];
@@ -165,8 +165,8 @@ export default function Placement() {
                     return (
                       <div key={l} className={cn("rounded-lg px-2 py-2 text-center",
                         !r ? "bg-sumi-900/4" : p >= 0.6 ? "bg-matcha-100" : p >= 0.3 ? "bg-kin-100" : "bg-shu-50")}>
-                        <p className="font-mono text-[11px] font-bold">{l}</p>
-                        <p className="mt-0.5 font-mono text-[12px] font-extrabold tabnum">{r ? `${r.c}/${r.t}` : "—"}</p>
+                        <p className="font-mono text-caption font-bold">{l}</p>
+                        <p className="mt-0.5 font-mono text-caption font-extrabold tabnum">{r ? `${r.c}/${r.t}` : "—"}</p>
                       </div>
                     );
                   })}
@@ -185,7 +185,7 @@ export default function Placement() {
     return (
       <div className="mx-auto max-w-2xl">
         <div className="mb-4 flex items-center gap-3">
-          <span className="font-mono text-[12px] font-bold tabnum text-sumi-500">{idx + 1} / {qs.length}</span>
+          <span className="font-mono text-caption font-bold tabnum text-sumi-500">{idx + 1} / {qs.length}</span>
           <Bar value={idx / qs.length} tone="shu" height={5} />
           <Chip tone="sumi">{TYPE_LABEL[language][q.kind === "vocab" ? "n" : q.kind === "kanji" ? "other" : "exp"]}</Chip>
         </div>
@@ -195,18 +195,18 @@ export default function Placement() {
             <LevelBadge level={q.level} size="sm" />
             <Chip tone="ai">{q.kind === "vocab" ? t.vocab : q.kind === "kanji" ? t.kanji : t.grammar}</Chip>
           </div>
-          <p className={cn("mt-5 font-jp font-bold", q.prompt.length <= 3 ? "text-[3rem]" : q.prompt.length <= 12 ? "text-[1.8rem]" : "text-[1.2rem]")}>
+          <p className={cn("mt-5 font-jp font-bold", q.prompt.length <= 3 ? "text-[3rem]" : q.prompt.length <= 12 ? "text-title" : "text-subhead")}>
             {q.prompt}
           </p>
           <div className="mt-6 space-y-2.5">
             {q.options.map((o, i) => (
               <button key={i} onClick={() => picked === null && setPicked(i)}
                 disabled={picked !== null}
-                className={cn("flex w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-[14px] font-semibold transition",
+                className={cn("flex w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-body-sm font-semibold transition",
                   picked !== null && i === q.answer ? "border-matcha-400 bg-matcha-50"
                     : picked === i ? "border-shu-400 bg-shu-50"
                       : "border-sumi-900/10 bg-white/70 hover:border-ai-400")}>
-                <span className={cn("grid h-7 w-7 shrink-0 place-items-center rounded-lg font-mono text-[12px] font-bold",
+                <span className={cn("grid h-7 w-7 shrink-0 place-items-center rounded-lg font-mono text-caption font-bold",
                   picked !== null && i === q.answer ? "bg-matcha-500 text-white" : picked === i ? "bg-shu-500 text-white" : "bg-sumi-900/6 text-sumi-500")}>
                   {String.fromCharCode(65 + i)}
                 </span>
@@ -216,7 +216,7 @@ export default function Placement() {
           </div>
 
           {picked !== null && (
-            <p className={cn("mt-4 rounded-xl px-3.5 py-2.5 text-[12.5px] font-bold",
+            <p className={cn("mt-4 rounded-xl px-3.5 py-2.5 text-small font-bold",
               isCorrect ? "bg-matcha-50 text-matcha-600" : "bg-shu-50 text-shu-700")}>
               {isCorrect ? `✓ ${t.correct2}` : `✕ ${t.wrong2}`} — {q.explain}
             </p>
@@ -235,7 +235,7 @@ export default function Placement() {
                 {idx + 1 >= qs.length ? t.showResult : t.nextBtn}
               </Button>
             )}
-            {picked === null && <p className="text-[12.5px] text-sumi-400">{t.chooseAnswer2}</p>}
+            {picked === null && <p className="text-small text-sumi-400">{t.chooseAnswer2}</p>}
             {picked !== null && idx + 1 < qs.length && (
               <Button variant="ghost" size="sm" className="ml-auto" onClick={() => { const n = answers.slice(); n[idx] = picked; setAnswers(n); setPicked(null); finish(); }}>
                 {t.finishShort}
@@ -250,14 +250,14 @@ export default function Placement() {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div>
-        <p className="font-jp text-[11.5px] tracking-[0.3em] text-shu-500">レベル判定</p>
-        <h1 className="mt-1 text-[1.8rem] font-extrabold">{t.placementHero}</h1>
+        <p className="font-jp text-caption tracking-[0.3em] text-shu-500">レベル判定</p>
+        <h1 className="mt-1 text-title font-extrabold">{t.placementHero}</h1>
       </div>
       <Card>
-        <p className="text-[14px] leading-relaxed text-sumi-700">
+        <p className="text-body-sm leading-relaxed text-sumi-700">
           {t.placementIntro}
         </p>
-        <ul className="mt-4 space-y-2 text-[13px] text-sumi-600">
+        <ul className="mt-4 space-y-2 text-small text-sumi-600">
           <li>{t.placementB1}</li>
           <li>{t.placementB2}</li>
           <li>{t.placementB3}</li>

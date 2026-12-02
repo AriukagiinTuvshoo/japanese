@@ -86,9 +86,9 @@ export default function Vocabulary() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-[11.5px] tracking-[0.3em] text-shu-500">単語帳</p>
-          <h1 className="mt-1 text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-[2rem]">{t.vocab}</h1>
-          <p className="mt-1.5 text-[13.5px] text-sumi-500">
+          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">単語帳</p>
+          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.vocab}</h1>
+          <p className="mt-1.5 text-body-sm text-sumi-500">
             {LEVEL_LABEL[language][level]} ({level}) · {words ? `${words.length.toLocaleString()} ${t.wordsUnit}` : "…"}
             {levelDue > 0 && <> · <span className="font-bold text-shu-600">{levelDue} {t.toReview}</span></>}
           </p>
@@ -147,7 +147,7 @@ export default function Vocabulary() {
             <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto">
               <button
                 onClick={() => { setType("all"); setPage(1); }}
-                className={cn("shrink-0 rounded-lg px-2.5 py-1.5 text-[12px] font-bold transition",
+                className={cn("shrink-0 rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
                   type === "all" ? "bg-sumi-900 text-washi-50" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}
               >
                 {t.all} {words?.length ?? 0}
@@ -156,7 +156,7 @@ export default function Vocabulary() {
                 <button
                   key={k}
                   onClick={() => { setType(k); setPage(1); }}
-                  className={cn("shrink-0 rounded-lg px-2.5 py-1.5 text-[12px] font-bold transition",
+                  className={cn("shrink-0 rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
                     type === k ? "bg-sumi-900 text-washi-50" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}
                 >
                   {TYPE_LABEL[language][k]} <span className="tabnum opacity-60">{typeCounts[k]}</span>
@@ -165,12 +165,12 @@ export default function Vocabulary() {
             </div>
             <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto border-t border-sumi-900/8 pt-3" aria-label={t.filterByTopic}>
               <button onClick={() => { setTopic("all"); setPage(1); }}
-                className={cn("shrink-0 rounded-lg px-2.5 py-1.5 text-[12px] font-bold transition", topic === "all" ? "bg-shu-500 text-white" : "bg-shu-50 text-shu-700")}>
+                className={cn("shrink-0 rounded-lg px-2.5 py-1.5 text-caption font-bold transition", topic === "all" ? "bg-shu-500 text-white" : "bg-shu-50 text-shu-700")}>
                 {t.allTopics}
               </button>
               {(Object.keys(topicLabel[language]) as VocabTopic[]).filter((key) => topicCounts[key]).map((key) => (
                 <button key={key} onClick={() => { setTopic(key); setPage(1); }}
-                  className={cn("shrink-0 rounded-lg px-2.5 py-1.5 text-[12px] font-bold transition", topic === key ? "bg-shu-500 text-white" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}>
+                  className={cn("shrink-0 rounded-lg px-2.5 py-1.5 text-caption font-bold transition", topic === key ? "bg-shu-500 text-white" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}>
                   {topicLabel[language][key]} <span className="tabnum opacity-60">{topicCounts[key]}</span>
                 </button>
               ))}
@@ -190,7 +190,7 @@ export default function Vocabulary() {
           )}
 
           <Pager page={page} pages={pages} onPage={setPage} />
-          {pages > 1 && <p className="text-center text-[12px] text-sumi-400">{t.totalWords(filtered.length.toLocaleString())}</p>}
+          {pages > 1 && <p className="text-center text-caption text-sumi-400">{t.totalWords(filtered.length.toLocaleString())}</p>}
         </>
       )}
     </div>
@@ -210,21 +210,21 @@ export function WordRow({ v }: { v: Vocab }) {
     <div className="card-flat group relative flex items-start gap-3 p-3.5 transition hover:-translate-y-0.5 hover:border-shu-300">
       <a href={href("vocab", v.id)} className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
-          <span className="font-jp text-[20px] font-bold leading-tight text-sumi-900">{v.w}</span>
-          <span className="truncate font-jp text-[11.5px] text-sumi-500">{v.r !== v.w ? v.r : ""}</span>
+          <span className="font-jp text-subhead font-bold leading-tight text-sumi-900">{v.w}</span>
+          <span className="truncate font-jp text-caption text-sumi-500">{v.r !== v.w ? v.r : ""}</span>
         </div>
-        <p className="mt-1 line-clamp-2 text-[13px] leading-snug text-sumi-700">
+        <p className="mt-1 line-clamp-2 text-small leading-snug text-sumi-700">
           <span className={!v.mn?.length && language === "mn" ? "text-kin-600" : undefined}>{vocabMeaning(v, language)}</span>
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          <Chip tone="sumi" className="!px-1.5 !py-0.5 !text-[10px]">{TYPE_LABEL[language][v.t]}</Chip>
-          <span className={cn("inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-bold",
+          <Chip tone="sumi" className="!px-1.5 !py-0.5 !text-caption">{TYPE_LABEL[language][v.t]}</Chip>
+          <span className={cn("inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-caption font-bold",
             stage.tone === "matcha" ? "bg-matcha-50 text-matcha-600"
               : stage.tone === "ai" ? "bg-ai-50 text-ai-600"
                 : stage.tone === "kin" ? "bg-kin-50 text-kin-600" : "bg-sumi-900/5 text-sumi-500")}>
             {language === "en" ? stage.en : stage.mn}
           </span>
-          {v.tier !== "jlpt" && <Chip tone="kin" className="!px-1.5 !py-0.5 !text-[10px]" title={t.extendedTip}>{t.extended}</Chip>}
+          {v.tier !== "jlpt" && <Chip tone="kin" className="!px-1.5 !py-0.5 !text-caption" title={t.extendedTip}>{t.extended}</Chip>}
         </div>
       </a>
 
@@ -232,7 +232,7 @@ export function WordRow({ v }: { v: Vocab }) {
         <SpeakButton text={v.w} className="!h-7 !w-7" lang={language} />
         <button
           onClick={() => actions.toggleFavorite(v.id)}
-          className={cn("grid h-7 w-7 place-items-center rounded-lg border text-[13px] transition",
+          className={cn("grid h-7 w-7 place-items-center rounded-lg border text-small transition",
             fav ? "border-kin-200 bg-kin-50 text-kin-500" : "border-sumi-900/10 bg-white/70 text-sumi-300 hover:text-kin-500")}
           title={t.favAdd}
         >
@@ -241,7 +241,7 @@ export function WordRow({ v }: { v: Vocab }) {
         {!card && (
           <button
             onClick={() => actions.grade(v.id, 2, { isNew: true, level: v.lvl })}
-            className="grid h-7 w-7 place-items-center rounded-lg border border-sumi-900/10 bg-white/70 text-[13px] text-sumi-400 transition hover:border-matcha-400 hover:text-matcha-600"
+            className="grid h-7 w-7 place-items-center rounded-lg border border-sumi-900/10 bg-white/70 text-small text-sumi-400 transition hover:border-matcha-400 hover:text-matcha-600"
             title={t.srsAdd}
           >
             +
@@ -287,7 +287,7 @@ function LevelStats({ words }: { words: Vocab[] }) {
   return (
     <div className="grid gap-5 lg:grid-cols-2">
       <Card>
-        <p className="text-[13.5px] font-extrabold">{t.studyStatus}</p>
+        <p className="text-body-sm font-extrabold">{t.studyStatus}</p>
         <div className="mt-4 space-y-3.5">
           {[
             { l: t.freshRow, v: stats.fresh, tone: "sumi" as const },
@@ -297,21 +297,21 @@ function LevelStats({ words }: { words: Vocab[] }) {
           ].map((r) => (
             <div key={r.l}>
               <div className="flex items-baseline justify-between">
-                <span className="text-[13px] font-bold text-sumi-700">{r.l}</span>
-                <span className="font-mono text-[12.5px] font-bold tabnum text-sumi-500">{r.v.toLocaleString()} · {Math.round((r.v / total) * 100)}%</span>
+                <span className="text-small font-bold text-sumi-700">{r.l}</span>
+                <span className="font-mono text-small font-bold tabnum text-sumi-500">{r.v.toLocaleString()} · {Math.round((r.v / total) * 100)}%</span>
               </div>
               <Bar value={r.v / total} tone={r.tone} className="mt-1.5" height={7} />
             </div>
           ))}
         </div>
-        <div className="mt-5 rounded-xl bg-sumi-900/4 px-3.5 py-3 text-[12.5px] text-sumi-600">
+        <div className="mt-5 rounded-xl bg-sumi-900/4 px-3.5 py-3 text-small text-sumi-600">
           {t.avgRet} <strong className="font-mono tabnum">{Math.round(stats.retention * 100)}%</strong>
         </div>
       </Card>
 
       <Card>
-        <p className="text-[13.5px] font-extrabold">{t.mnStatusTitle}</p>
-        <p className="mt-1 text-[12.5px] leading-relaxed text-sumi-500">
+        <p className="text-body-sm font-extrabold">{t.mnStatusTitle}</p>
+        <p className="mt-1 text-small leading-relaxed text-sumi-500">
           {t.mnPolicy}
         </p>
         <div className="mt-4 space-y-3">
@@ -322,14 +322,14 @@ function LevelStats({ words }: { words: Vocab[] }) {
           ].map((r) => (
             <div key={r.l}>
               <div className="flex items-baseline justify-between">
-                <span className="text-[13px] font-bold text-sumi-700">{r.l}</span>
-                <span className="font-mono text-[12.5px] font-bold tabnum text-sumi-500">{r.v.toLocaleString()}</span>
+                <span className="text-small font-bold text-sumi-700">{r.l}</span>
+                <span className="font-mono text-small font-bold tabnum text-sumi-500">{r.v.toLocaleString()}</span>
               </div>
               <Bar value={r.v / total} tone={r.tone} className="mt-1.5" height={7} />
             </div>
           ))}
         </div>
-        <div className="mt-5 rounded-xl border border-ai-100 bg-ai-50/60 px-3.5 py-3 text-[12.5px] leading-relaxed text-ai-700">
+        <div className="mt-5 rounded-xl border border-ai-100 bg-ai-50/60 px-3.5 py-3 text-small leading-relaxed text-ai-700">
           {t.improvePre}<a href={href("admin")} className="font-bold underline underline-offset-4">{t.improveLink}</a>{t.improvePost}
         </div>
       </Card>

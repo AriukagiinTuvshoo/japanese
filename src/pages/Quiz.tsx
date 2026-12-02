@@ -69,7 +69,7 @@ export default function Quiz() {
           <Button variant="ghost" size="sm" onClick={() => { setSet(null); set({ mode: "" }); }}>{t.backToKinds}</Button>
           <Chip tone="ai">{quizModeLabel(set_.mode, language)}</Chip>
           <LevelBadge level={set_.level} size="sm" />
-          <span className="text-[12px] text-sumi-400">{t.questionsN(set_.questions.length)}</span>
+          <span className="text-caption text-sumi-400">{t.questionsN(set_.questions.length)}</span>
         </div>
         <QuizRunner
           questions={set_.questions}
@@ -89,9 +89,9 @@ export default function Quiz() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-[11.5px] tracking-[0.3em] text-shu-500">練習問題</p>
-          <h1 className="mt-1 text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-[2rem]">{t.quizHero}</h1>
-          <p className="mt-1.5 text-[13.5px] text-sumi-500">
+          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">練習問題</p>
+          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.quizHero}</h1>
+          <p className="mt-1.5 text-body-sm text-sumi-500">
             {t.quizHeroSub}
           </p>
         </div>
@@ -105,10 +105,10 @@ export default function Quiz() {
       {weakKinds.length > 0 && (
         <Card className="border-kin-200 bg-kin-50/60">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-kin-500 font-mincho text-[18px] font-bold text-white">弱</span>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-kin-500 font-mincho text-reading font-bold text-white">弱</span>
             <div className="min-w-0 flex-1">
-              <p className="text-[13.5px] font-extrabold text-kin-700">{t.weakDetected}</p>
-              <p className="mt-0.5 text-[12.5px] text-sumi-600">
+              <p className="text-body-sm font-extrabold text-kin-700">{t.weakDetected}</p>
+              <p className="mt-0.5 text-small text-sumi-600">
                 {t.weakDetectedSub(weakKinds.map((k) => quizModeLabel(k, language)).join(", "))}
               </p>
             </div>
@@ -139,20 +139,20 @@ export default function Quiz() {
         {QUIZ_MODES.map((q) => (
           <button key={q.id} onClick={() => start(q.id)} disabled={loading}
             className="card flex items-start gap-3.5 p-4 text-left transition hover:-translate-y-1 hover:border-shu-300 disabled:opacity-50">
-            <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-xl font-mincho text-[19px] font-bold", TONES[q.tone])}>
+            <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-xl font-mincho text-subhead font-bold", TONES[q.tone])}>
               {q.icon}
             </span>
             <span className="min-w-0">
-              <span className="block text-[14px] font-extrabold text-sumi-900">{language === "en" ? q.labelEn : q.label}</span>
-              <span className="mt-0.5 block text-[12px] leading-snug text-sumi-500">{language === "en" ? q.descEn : q.desc}</span>
+              <span className="block text-body-sm font-extrabold text-sumi-900">{language === "en" ? q.labelEn : q.label}</span>
+              <span className="mt-0.5 block text-caption leading-snug text-sumi-500">{language === "en" ? q.descEn : q.desc}</span>
             </span>
           </button>
         ))}
       </div>
 
       {emptyMsg && (
-        <div className="card rounded-2xl border border-kin-200 bg-kin-50/60 p-5 text-[13.5px] leading-relaxed text-kin-700">
-          <span className="mr-2 text-[16px]">⚠️</span>{emptyMsg}
+        <div className="card rounded-2xl border border-kin-200 bg-kin-50/60 p-5 text-body-sm leading-relaxed text-kin-700">
+          <span className="mr-2 text-reading">⚠️</span>{emptyMsg}
         </div>
       )}
       {loading && <Spinner label={t.genQ2} lang={language} />}
@@ -160,9 +160,9 @@ export default function Quiz() {
       <Card className="bg-sumi-900 text-washi-50">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="font-jp text-[10.5px] tracking-[0.28em] text-washi-400">模擬試験</p>
-            <h3 className="mt-1 text-[1.25rem] font-extrabold">{t.fullMockCta}</h3>
-            <p className="mt-1.5 max-w-xl text-[13px] text-washi-300">
+            <p className="font-jp text-caption tracking-[0.28em] text-washi-400">模擬試験</p>
+            <h3 className="mt-1 text-subhead font-extrabold">{t.fullMockCta}</h3>
+            <p className="mt-1.5 max-w-xl text-small text-washi-300">
               {t.fullMockBody}
             </p>
           </div>

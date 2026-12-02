@@ -54,7 +54,7 @@ export default function Mistakes() {
               onChange={setKind}
               options={[{ id: "all", label: t.allKinds }, ...kinds.map((k) => ({ id: k, label: k }))]}
             />
-            <span className="ml-auto text-[12.5px] text-sumi-500 tabnum">{t.mistakeCountsLabel(counts.records, counts.remaining)}</span>
+            <span className="ml-auto text-small text-sumi-500 tabnum">{t.mistakeCountsLabel(counts.records, counts.remaining)}</span>
           </div>
 
           <div className="space-y-3">
@@ -66,22 +66,22 @@ export default function Mistakes() {
                     <LevelBadge level={m.level} size="sm" />
                     <Chip tone="sumi">{m.kind}</Chip>
                     {mistakeRemaining(m) > 1 && <Chip tone="shu">{t.timesN(mistakeRemaining(m))}</Chip>}
-                    <span className="ml-auto font-mono text-[11.5px] text-sumi-400 tabnum">{new Date(m.at).toLocaleDateString(language === "en" ? "en-US" : "mn-MN")}</span>
+                    <span className="ml-auto font-mono text-caption text-sumi-400 tabnum">{new Date(m.at).toLocaleDateString(language === "en" ? "en-US" : "mn-MN")}</span>
                   </div>
-                  <div className="mt-3 text-[15px] font-bold text-sumi-900">
+                  <div className="mt-3 text-body font-bold text-sumi-900">
                     <XRayText text={m.prompt} showFurigana={false} />
                   </div>
                   <div className="mt-3">
                     {open ? (
-                      <div className="space-y-1.5 rounded-xl bg-matcha-50/60 px-4 py-3 text-[14px]">
+                      <div className="space-y-1.5 rounded-xl bg-matcha-50/60 px-4 py-3 text-body-sm">
                         <p className="text-sumi-600">{t.yourAnswerLabel} <span className="font-semibold text-shu-700">{stripFurigana(m.given)}</span></p>
                         <p className="text-sumi-900">{t.correctLabel} <span className="font-bold text-matcha-600">{stripFurigana(m.answer)}</span></p>
-                        {m.note && <p className="pt-1 text-[13px] text-sumi-600">{m.note}</p>}
+                        {m.note && <p className="pt-1 text-small text-sumi-600">{m.note}</p>}
                       </div>
                     ) : (
                       <button
                         onClick={() => setReveal((r) => ({ ...r, [m.id]: true }))}
-                        className="rounded-xl border border-dashed border-sumi-900/20 px-4 py-2.5 text-[13px] font-bold text-sumi-500 hover:border-shu-300 hover:text-shu-700"
+                        className="rounded-xl border border-dashed border-sumi-900/20 px-4 py-2.5 text-small font-bold text-sumi-500 hover:border-shu-300 hover:text-shu-700"
                       >
                         {t.showAnswer}
                       </button>

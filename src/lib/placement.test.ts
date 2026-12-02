@@ -6,6 +6,9 @@ import type { Grammar, Kanji, Level, Vocab } from "./types";
 
 const LEVELS: Level[] = ["N5", "N4", "N3", "N2", "N1"];
 const load = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
+const enOverrides = load<{ vocab: Record<string, string[]>; grammar: Record<string, string> }>(
+  "content/en/overrides.json",
+);
 
 const realData: PlacementData = {
   vocabByLevel: Object.fromEntries(LEVELS.map((level) => [level, load<Vocab[]>(`public/data/vocab/${level.toLowerCase()}.json`)])),
@@ -91,5 +94,24 @@ describe("placement questions stay in the selected language", () => {
     const qs = buildPlacementQuestions(data, "en", seeded(14));
     expect(qs.length).toBeGreaterThan(0);
     for (const q of qs) expect(q.options.every((o) => o.startsWith("meaning "))).toBe(true);
+  });
+
+  it("uses district/county for 郡 instead of country", () => {
+    const gun = realData.vocabByLevel.N2.find((item) => item.w === "郡");
+    expect(gun?.en).toEqual(["district", "county"]);
+    expect(gun?.en).not.toContain("country");
+  });
+
+  it("uses a complete English gloss for 〜というものだ", () => {
+    const mono = realData.grammarByLevel.N2.find((item) => item.id === "to-iu-mono-da");
+    expect(mono?.en).toContain("that's really the way it is");
+    expect(mono?.en).not.toMatch(/that's really$/);
+  });
+
+  it("keeps the corrected English values in the generation override source", () => {
+    expect(enOverrides.vocab["988eff8e12"]).toEqual(["district", "county"]);
+    expect(enOverrides.grammar["to-iu-mono-da"]).toBe(
+      "that's what (A) is; that's just how it is; that's really the way it is",
+    );
   });
 });

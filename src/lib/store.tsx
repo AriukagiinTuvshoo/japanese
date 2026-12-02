@@ -9,7 +9,8 @@
 import {
   createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode,
 } from "react";
-import { api, setToken, type Account } from "./api";
+import { ACCOUNT_BACKEND_AVAILABLE, api, setToken, type Account } from "./api";
+import { startHealthPolling } from "./health";
 import { clampPlanDays } from "./plan";
 import {
   SCHEMA_VERSION, emptyDay, freshDoc,
@@ -94,6 +95,10 @@ export interface Actions {
   markListening: (id: string) => void;
   recordWriting: (kanji: string, score: number) => void;
   setMnemonic: (kanji: string, text: string) => void;
+  /** Номын мөр «суралцсан» — дахин дарахад унтарна. */
+  toggleBookDone: (key: string) => void;
+  /** Номын мөрөний тэмдэглэл — хоосон бол устна. */
+  setBookNote: (key: string, text: string) => void;
   toggleFavorite: (id: string) => void;
   setKanaBest: (n: number) => void;
 
@@ -105,6 +110,8 @@ export interface Actions {
   startCurriculum: (level: Level, days: number) => void;
   cancelCurriculum: () => void;
   completeCurriculumDay: (day: number, counts: Partial<{ vocab: number; kanji: number; grammar: number; reading: number; listening: number }>) => void;
+  /** «Дууссан» тэмдэглэлийг буцаана (toast-ийн Буцаах). XP хэвээр үлдэнэ. */
+  uncompleteCurriculumDay: (day: number) => void;
 
   /* аккаунт */
   signUp: (email: string, password: string, name: string) => Promise<void>;
@@ -175,9 +182,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         if (alive && me) setAccount(me.account);
       }
     };
-    check();
-    const t = window.setInterval(check, 60_000);
-    return () => { alive = false; window.clearInterval(t); };
+    const stop = startHealthPolling(ACCOUNT_BACKEND_AVAILABLE, check);
+    return () => { alive = false; stop(); };
   }, []);
 
   /*
@@ -445,6 +451,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
     setMnemonic: (kanji, text) => patch((d) => ({ ...d, mnemonics: { ...d.mnemonics, [kanji]: text } })),
 
+    toggleBookDone: (key) => patch((d) => {
+      const done = { ...(d.bookDone ?? {}) };
+      if (done[key]) delete done[key];
+      else done[key] = Date.now();
+      return { ...d, bookDone: done };
+    }),
+
+    setBookNote: (key, text) => patch((d) => {
+      const notes = { ...(d.bookNotes ?? {}) };
+      const clean = text.trim();
+      if (clean) notes[key] = clean;
+      else delete notes[key];
+      return { ...d, bookNotes: notes };
+    }),
+
     toggleFavorite: (id) => patch((d) => setFavorite(d, id, !d.favorites.includes(id))),
 
     setKanaBest: (n) => patch((d) => ({ ...d, kanaBest: Math.max(d.kanaBest, n) })),
@@ -488,6 +509,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         },
         ...bumpDayInto(d, { xp: 20 }),
       };
+    }),
+
+    uncompleteCurriculumDay: (day) => patch((d) => {
+      if (!d.curriculum) return d;
+      const { [day]: _drop, ...rest } = d.curriculum.done;
+      return { ...d, curriculum: { ...d.curriculum, done: rest } };
     }),
 
     /* ── аккаунт ── */

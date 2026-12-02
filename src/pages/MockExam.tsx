@@ -158,36 +158,36 @@ export default function MockExam() {
     return (
       <div className="mx-auto max-w-3xl space-y-5">
         <div className="text-center">
-          <p className="font-jp text-[11.5px] tracking-[0.3em] text-shu-500">結果発表</p>
-          <h1 className="mt-1 text-[1.8rem] font-extrabold">{t.resultOf2(language === "en" ? bp.titleEn : bp.title)}</h1>
+          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">結果発表</p>
+          <h1 className="mt-1 text-title font-extrabold">{t.resultOf2(language === "en" ? bp.titleEn : bp.title)}</h1>
         </div>
 
         <Card>
           <div className="flex flex-wrap items-center gap-6">
             <Ring value={scored.total / scored.max} size={118} stroke={10} tone={scored.passed ? "matcha" : "shu"}>
               <div className="text-center">
-                <p className="font-mono text-[1.7rem] font-extrabold leading-none tabnum">{scored.total}</p>
-                <p className="mt-0.5 text-[10px] font-bold text-sumi-400">/ {scored.max}</p>
-                <p className="mt-1 text-[9.5px] font-bold leading-tight text-sumi-400">{t.examEstLabel}</p>
+                <p className="font-mono text-title font-extrabold leading-none tabnum">{scored.total}</p>
+                <p className="mt-0.5 text-caption font-bold text-sumi-400">/ {scored.max}</p>
+                <p className="mt-1 text-caption font-bold leading-tight text-sumi-400">{t.examEstLabel}</p>
               </div>
             </Ring>
             <div className="min-w-0 flex-1">
               <Chip tone={scored.passed ? "matcha" : "shu"}>{verdict}</Chip>
-              <p className="mt-2 font-mono text-[12.5px] font-bold tabnum text-sumi-700">
+              <p className="mt-2 font-mono text-small font-bold tabnum text-sumi-700">
                 {t.examRaw(scored.raw.correct, scored.raw.total, Math.round(scored.raw.accuracy * 100))}
               </p>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-sumi-600">
+              <p className="mt-3 text-body-sm leading-relaxed text-sumi-600">
                 {t.examNote}
               </p>
-              <p className="mt-2 text-[12.5px] text-sumi-500">
+              <p className="mt-2 text-small text-sumi-500">
                 {t.spentPre(minutesTaken, bp.passTotal, scored.max)}
               </p>
               {scored.failed.length > 0 && (
                 <div className="mt-3 rounded-xl border border-shu-200 bg-shu-50 p-3">
-                  <p className="text-[12.5px] font-extrabold text-shu-700">{t.sectionFloorTitle}</p>
+                  <p className="text-small font-extrabold text-shu-700">{t.sectionFloorTitle}</p>
                   <ul className="mt-1 space-y-0.5">
                     {scored.failed.map((f) => (
-                      <li key={f.name} className="text-[12.5px] text-shu-700">{t.sectionFloor(f.name, f.score, f.mark)}</li>
+                      <li key={f.name} className="text-small text-shu-700">{t.sectionFloor(f.name, f.score, f.mark)}</li>
                     ))}
                   </ul>
                 </div>
@@ -199,8 +199,8 @@ export default function MockExam() {
             {scored.sections.map((s) => (
               <div key={s.name}>
                 <div className="flex items-baseline justify-between">
-                  <span className="text-[13.5px] font-bold text-sumi-800">{s.name}</span>
-                  <span className="font-mono text-[12.5px] font-bold tabnum text-sumi-500">
+                  <span className="text-body-sm font-bold text-sumi-800">{s.name}</span>
+                  <span className="font-mono text-small font-bold tabnum text-sumi-500">
                     {s.correct}/{s.total} · {s.score}/{s.max} ({t.examEstShort})
                   </span>
                 </div>
@@ -211,11 +211,11 @@ export default function MockExam() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[11.5px] leading-relaxed text-sumi-400">{t.examEstNote}</p>
+          <p className="mt-3 text-caption leading-relaxed text-sumi-400">{t.examEstNote}</p>
 
           <div className="mt-6 rounded-2xl border border-kin-200 bg-kin-50 p-4">
-            <p className="text-[13.5px] font-extrabold text-kin-700">{t.weakestPre}{weakest.name}</p>
-            <p className="mt-1 text-[12.5px] text-sumi-600">{t.nextStep}</p>
+            <p className="text-body-sm font-extrabold text-kin-700">{t.weakestPre}{weakest.name}</p>
+            <p className="mt-1 text-small text-sumi-600">{t.nextStep}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Button size="sm" variant="outline" onClick={() => navigate(`quiz?mode=mixed&level=${level}`)}>{t.mixedDrill}</Button>
               <Button size="sm" variant="outline" onClick={() => navigate("review")}>{t.srsReviewBtn}</Button>
@@ -232,16 +232,16 @@ export default function MockExam() {
 
         <Card>
           <SectionTitle jp="統計" title={t.timingTitle} />
-          <div className="space-y-2.5 text-[13px]">
+          <div className="space-y-2.5 text-small">
             {meta.minutes.map((m, i) => (
               <div key={i} className="flex items-center gap-3">
                 <span className="w-32 shrink-0 font-bold text-sumi-600">{language === "en" ? (meta.minuteLabelsEn?.[i] ?? meta.minuteLabels[i]) : meta.minuteLabels[i]}</span>
                 <span className="font-mono font-bold tabnum">{m} {t.minutes}</span>
-                <span className="text-[11.5px] text-sumi-400">{t.officialNote}</span>
+                <span className="text-caption text-sumi-400">{t.officialNote}</span>
               </div>
             ))}
           </div>
-          <p className="mt-4 text-[11.5px] leading-relaxed text-sumi-400">
+          <p className="mt-4 text-caption leading-relaxed text-sumi-400">
             {t.timingFoot}
           </p>
         </Card>
@@ -256,15 +256,15 @@ export default function MockExam() {
       <div className="mx-auto max-w-xl">
         <Card className="text-center">
           <span className="font-mincho text-[2.6rem] font-bold text-ai-500">区</span>
-          <h2 className="mt-2 text-[1.4rem] font-extrabold">{t.sectionDone(language === "en" ? last.section.nameEn ?? last.section.name : last.section.name)}</h2>
-          <p className="mt-2 text-[13.5px] text-sumi-600">
+          <h2 className="mt-2 text-heading font-extrabold">{t.sectionDone(language === "en" ? last.section.nameEn ?? last.section.name : last.section.name)}</h2>
+          <p className="mt-2 text-body-sm text-sumi-600">
             {last.correct} / {last.total} зөв · {Math.round((last.correct / last.total) * 100)}%
           </p>
-          <p className="mt-4 rounded-xl bg-sumi-900/[0.045] px-4 py-3 text-[12.5px] leading-relaxed text-sumi-500">
+          <p className="mt-4 rounded-xl bg-sumi-900/[0.045] px-4 py-3 text-small leading-relaxed text-sumi-500">
             {t.afterExamNote}
           </p>
           {last.timedOut && (
-            <p className="mt-2 rounded-xl border border-kin-200 bg-kin-50 px-4 py-2 text-[12px] font-bold text-kin-700">
+            <p className="mt-2 rounded-xl border border-kin-200 bg-kin-50 px-4 py-2 text-caption font-bold text-kin-700">
               {t.examAutoSubmitted}
             </p>
           )}
@@ -286,7 +286,7 @@ export default function MockExam() {
         <div className="flex flex-wrap items-center gap-3">
           <LevelBadge level={level} size="sm" />
           <Chip tone="ai">AI</Chip>
-          <span className="text-[12.5px] text-sumi-500">
+          <span className="text-small text-sumi-500">
             {language === "en"
               ? "AI-generated practice — not an official JLPT exam"
               : "AI үүсгэсэн дасгал — албан ёсны JLPT шалгалт биш"}
@@ -307,10 +307,10 @@ export default function MockExam() {
         <div className="flex flex-wrap items-center gap-3">
           <LevelBadge level={level} size="sm" />
           <Chip tone="shu">{bp.title}</Chip>
-          <span className="text-[12.5px] text-sumi-500">
+          <span className="text-small text-sumi-500">
             {t.sectionN(secIdx + 1, sections.length, language === "en" ? current.section.nameEn ?? current.section.name : current.section.name, current.section.jp)}
           </span>
-          <span className="ml-auto text-[12px] text-sumi-400">
+          <span className="ml-auto text-caption text-sumi-400">
             {t.spentN(Math.round((Date.now() - startedAt) / 60000))}
           </span>
         </div>
@@ -346,17 +346,17 @@ export default function MockExam() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-jp text-[11.5px] tracking-[0.3em] text-shu-500">模擬試験</p>
-        <h1 className="mt-1 text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-[2rem]">{t.mockHero}</h1>
-        <p className="mt-1.5 max-w-3xl text-[13.5px] leading-relaxed text-sumi-500">
+        <p className="font-jp text-caption tracking-[0.3em] text-shu-500">模擬試験</p>
+        <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.mockHero}</h1>
+        <p className="mt-1.5 max-w-3xl text-body-sm leading-relaxed text-sumi-500">
           {t.mockHeroSub}
         </p>
-        <p className="mt-3 rounded-xl bg-kin-50 px-4 py-3 text-[12.5px] leading-relaxed text-kin-700">
+        <p className="mt-3 rounded-xl bg-kin-50 px-4 py-3 text-small leading-relaxed text-kin-700">
           {t.mockWarn}
         </p>
-        <p className="mt-2 text-[12px] leading-relaxed text-sumi-500">{t.examListeningTts}</p>
+        <p className="mt-2 text-caption leading-relaxed text-sumi-500">{t.examListeningTts}</p>
         {resumed && (
-          <p className="mt-3 rounded-xl border border-ai-200 bg-ai-50 px-4 py-3 text-[12.5px] font-bold text-ai-700">
+          <p className="mt-3 rounded-xl border border-ai-200 bg-ai-50 px-4 py-3 text-small font-bold text-ai-700">
             {t.examResumed}
           </p>
         )}
@@ -371,11 +371,11 @@ export default function MockExam() {
               className={cn("card p-4 text-left transition hover:-translate-y-0.5",
                 on ? "border-shu-400 bg-shu-50/60 ring-2 ring-shu-500/15" : "")}>
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[1.5rem] font-extrabold">{l}</span>
+                <span className="font-mono text-lead font-extrabold">{l}</span>
                 {on && <Chip tone="shu">{t.selected}</Chip>}
               </div>
-              <p className="mt-1 text-[12px] font-bold text-sumi-600">{LEVEL_LABEL[language][l]}</p>
-              <p className="mt-2 text-[11px] text-sumi-400">{t.kanjiNWords(m.kanji, m.vocab)}</p>
+              <p className="mt-1 text-caption font-bold text-sumi-600">{LEVEL_LABEL[language][l]}</p>
+              <p className="mt-2 text-caption text-sumi-400">{t.kanjiNWords(m.kanji, m.vocab)}</p>
             </button>
           );
         })}
@@ -386,17 +386,17 @@ export default function MockExam() {
         <div className="space-y-3">
           {bp.sections.map((s, i) => (
             <div key={s.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-sumi-900/8 bg-white/60 p-4">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sumi-900 font-mono text-[13px] font-bold text-washi-50">{i + 1}</span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sumi-900 font-mono text-small font-bold text-washi-50">{i + 1}</span>
               <div className="min-w-0 flex-1">
-                <p className="text-[13.5px] font-extrabold">{language === "en" ? s.nameEn ?? s.name : s.name} <span className="font-jp text-sumi-400">{s.jp}</span></p>
-                <p className="mt-0.5 text-[12px] text-sumi-500">
+                <p className="text-body-sm font-extrabold">{language === "en" ? s.nameEn ?? s.name : s.name} <span className="font-jp text-sumi-400">{s.jp}</span></p>
+                <p className="mt-0.5 text-caption text-sumi-500">
                   {s.count} {t.qUnit} · {s.minutes} {t.minutes} · {t.maxScore} {s.max} · {t.sectionMin} {sectionPassMark(s.max)}
                 </p>
               </div>
             </div>
           ))}
         </div>
-        <p className="mt-4 text-[12.5px] text-sumi-500">{language === "en" ? bp.noteEn : bp.note}</p>
+        <p className="mt-4 text-small text-sumi-500">{language === "en" ? bp.noteEn : bp.note}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Button size="lg" onClick={start} disabled={loading}>{loading ? t.preparing : t.startExam}</Button>
           <Button variant="outline" size="lg" onClick={() => navigate(`quiz?level=${level}`)}>{t.practiceFirst}</Button>
@@ -422,12 +422,12 @@ export default function MockExam() {
             {doc.exams.slice(0, 8).map((e) => (
               <li key={e.id} className="flex flex-wrap items-center gap-3 py-3">
                 <LevelBadge level={e.level} size="sm" />
-                <span className="text-[13px] font-bold">{e.total}/{e.max}</span>
+                <span className="text-small font-bold">{e.total}/{e.max}</span>
                 <Chip tone={e.passed ? "matcha" : "shu"}>{e.passed ? t.passedC : t.failedC}</Chip>
-                <span className="text-[11.5px] text-sumi-400">
+                <span className="text-caption text-sumi-400">
                   {new Date(e.at).toLocaleDateString(language === "en" ? "en-US" : "mn-MN")} · {e.minutes} {t.minutes}
                 </span>
-                <span className="ml-auto text-[11.5px] text-sumi-400">
+                <span className="ml-auto text-caption text-sumi-400">
                   {e.sections.map((s) => `${s.name.slice(0, 6)} ${Math.round((s.score / s.max) * 100)}%`).join(" · ")}
                 </span>
               </li>

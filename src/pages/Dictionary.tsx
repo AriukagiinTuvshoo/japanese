@@ -84,9 +84,9 @@ export default function Dictionary({ q: initial }: { q?: string }) {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-jp text-[11.5px] tracking-[0.3em] text-shu-500">辞書</p>
-        <h1 className="mt-1 text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-[2rem]">{t.dictTitle}</h1>
-        <p className="mt-1.5 text-[13.5px] text-sumi-500">
+        <p className="font-jp text-caption tracking-[0.3em] text-shu-500">辞書</p>
+        <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.dictTitle}</h1>
+        <p className="mt-1.5 text-body-sm text-sumi-500">
           {t.dictSubPre}{index ? t.indexCounts(index.v.length.toLocaleString(), index.k.length.toLocaleString(), grammar.length.toLocaleString()) : "…"}
         </p>
       </div>
@@ -114,7 +114,7 @@ export default function Dictionary({ q: initial }: { q?: string }) {
         <div className="mt-3 flex flex-wrap gap-1.5">
           {([["all", t.allF], ["v", t.wordSg], ["k", t.kanji], ["g", t.grammar]] as const).map(([id, label]) => (
             <button key={id} onClick={() => { setKind(id); set({ kind: id }); }}
-              className={cn("rounded-lg px-2.5 py-1.5 text-[12px] font-bold transition",
+              className={cn("rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
                 kind === id ? "bg-sumi-900 text-washi-50" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}>
               {label}
             </button>
@@ -122,7 +122,7 @@ export default function Dictionary({ q: initial }: { q?: string }) {
           {total > 0 && <Chip tone="ai" className="ml-auto">{t.hitsN(total)}</Chip>}
         </div>
 
-        <p className="mt-3 text-[11.5px] text-sumi-400">
+        <p className="mt-3 text-caption text-sumi-400">
           {t.romajiHint}
         </p>
       </Card>
@@ -135,24 +135,24 @@ export default function Dictionary({ q: initial }: { q?: string }) {
         <>
           {kind !== "k" && kind !== "g" && results.vocab.length > 0 && (
             <Card>
-              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-sumi-400">{t.hitsWord(results.vocab.length)}</p>
+              <p className="text-caption font-bold uppercase tracking-[0.2em] text-sumi-400">{t.hitsWord(results.vocab.length)}</p>
               <ul className="mt-3 divide-y divide-sumi-900/8">
                 {results.vocab.map((v) => {
                   const has = !!doc.srs[v.id];
                   return (
                     <li key={v.id} className="flex flex-wrap items-center gap-3 py-3">
                       <a href={href("vocab", v.id)} className="flex min-w-0 flex-1 items-center gap-3">
-                        <span className="font-jp text-[17px] font-bold text-sumi-900">{v.w}</span>
-                        <span className="shrink-0 font-jp text-[12.5px] text-sumi-500">{v.r}</span>
-                        <span className="min-w-0 flex-1 truncate text-[13px] text-sumi-700"
-                          style={{ color: v.mn ? undefined : "#9b968c" }}>
+                        <span className="font-jp text-reading font-bold text-sumi-900">{v.w}</span>
+                        <span className="shrink-0 font-jp text-small text-sumi-500">{v.r}</span>
+                        <span className="min-w-0 flex-1 truncate text-small text-sumi-700"
+                          style={{ color: v.mn ? undefined : "#6f6a61" }}>
                           {language === "en" ? (v.mn || MN_PENDING) : (v.mn || MN_PENDING)}
                         </span>
                       </a>
                       <LevelBadge level={v.lvl as never} size="sm" />
                       <SpeakButton text={v.w} className="!h-7 !w-7" />
                       <button onClick={() => actions.grade(v.id, 2, { isNew: !has, level: v.lvl as Level })}
-                        className={cn("grid h-7 w-7 place-items-center rounded-lg border text-[13px] transition",
+                        className={cn("grid h-7 w-7 place-items-center rounded-lg border text-small transition",
                           has ? "border-matcha-200 bg-matcha-50 text-matcha-600" : "border-sumi-900/10 bg-white/70 text-sumi-400 hover:border-matcha-400")}
                         title={has ? t.srsHas : t.srsAdd}>
                         {has ? "✓" : "+"}
@@ -166,14 +166,14 @@ export default function Dictionary({ q: initial }: { q?: string }) {
 
           {kind !== "v" && kind !== "g" && results.kanji.length > 0 && (
             <Card>
-              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-sumi-400">{t.hitsKanji(results.kanji.length)}</p>
+              <p className="text-caption font-bold uppercase tracking-[0.2em] text-sumi-400">{t.hitsKanji(results.kanji.length)}</p>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                 {results.kanji.map((kk) => (
                   <a key={kk.id} href={href("kanji", kk.id)} className="card-flat flex items-center gap-3 p-3.5 transition hover:-translate-y-0.5 hover:border-shu-300">
-                    <span className="font-mincho text-[2.2rem] font-bold leading-none">{kk.w}</span>
+                    <span className="font-mincho text-display font-bold leading-none">{kk.w}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13px] font-bold text-sumi-800">{kk.mn || "—"}</span>
-                      <span className="block truncate font-jp text-[11px] text-sumi-400">{kk.r}</span>
+                      <span className="block truncate text-small font-bold text-sumi-800">{kk.mn || "—"}</span>
+                      <span className="block truncate font-jp text-caption text-sumi-400">{kk.r}</span>
                     </span>
                     <LevelBadge level={kk.lvl as never} size="sm" />
                   </a>
@@ -184,13 +184,13 @@ export default function Dictionary({ q: initial }: { q?: string }) {
 
           {kind !== "v" && kind !== "k" && results.grammar.length > 0 && (
             <Card>
-              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-sumi-400">{t.hitsGrammar(results.grammar.length)}</p>
+              <p className="text-caption font-bold uppercase tracking-[0.2em] text-sumi-400">{t.hitsGrammar(results.grammar.length)}</p>
               <ul className="mt-3 divide-y divide-sumi-900/8">
                 {results.grammar.map((gr) => (
                   <li key={gr.id}>
                     <a href={href(`grammar?level=${gr.lvl}`, gr.id)} className="flex flex-wrap items-center gap-3 py-3">
-                      <span className="font-jp text-[16px] font-bold">{gr.w}</span>
-                      <span className="min-w-0 flex-1 truncate text-[13px] text-sumi-700">
+                      <span className="font-jp text-reading font-bold">{gr.w}</span>
+                      <span className="min-w-0 flex-1 truncate text-small text-sumi-700">
                         {language === "en"
                           ? (gr.en || <span className="text-sumi-400">{MN_PENDING}</span>)
                           : (gr.hasMn
@@ -198,7 +198,7 @@ export default function Dictionary({ q: initial }: { q?: string }) {
                             : <span className="italic text-sumi-400">{MN_PENDING}</span>)}
                       </span>
                       {language === "mn" && !gr.hasMn && gr.en && (
-                        <span className="shrink-0 text-[11px] text-sumi-400">{t.enLabel} {gr.en}</span>
+                        <span className="shrink-0 text-caption text-sumi-400">{t.enLabel} {gr.en}</span>
                       )}
                       <LevelBadge level={gr.lvl as never} size="sm" />
                     </a>
@@ -209,15 +209,15 @@ export default function Dictionary({ q: initial }: { q?: string }) {
           )}
 
           <Card>
-            <p className="text-[13px] font-extrabold">{t.readingDrill}</p>
-            <p className="mt-1 text-[12.5px] text-sumi-500">
+            <p className="text-small font-extrabold">{t.readingDrill}</p>
+            <p className="mt-1 text-small text-sumi-500">
               {t.readingDrillSub(q)}
             </p>
             <ul className="mt-3 space-y-2">
               {results.vocab.slice(0, 3).map((v) => (
                 <li key={v.id} className="rounded-xl bg-sumi-900/[0.04] px-3.5 py-3">
-                  <Furigana text={v.w} className="text-[15px] font-bold" />
-                  <span className="ml-2 text-[13px] text-sumi-600">{v.mn}</span>
+                  <Furigana text={v.w} className="text-body font-bold" />
+                  <span className="ml-2 text-small text-sumi-600">{v.mn}</span>
                 </li>
               ))}
             </ul>
@@ -227,10 +227,10 @@ export default function Dictionary({ q: initial }: { q?: string }) {
 
       <Card className="bg-sumi-900 text-washi-50">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 font-mincho text-[19px] font-bold">語</span>
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 font-mincho text-subhead font-bold">語</span>
           <div className="min-w-0 flex-1">
-            <p className="text-[13.5px] font-extrabold">{t.networkPitch}</p>
-            <p className="mt-0.5 text-[12.5px] text-washi-300">
+            <p className="text-body-sm font-extrabold">{t.networkPitch}</p>
+            <p className="mt-0.5 text-small text-washi-300">
               {t.networkPitchSub}
             </p>
           </div>
@@ -238,7 +238,7 @@ export default function Dictionary({ q: initial }: { q?: string }) {
         </div>
       </Card>
 
-      <p className="text-center text-[11.5px] text-sumi-400">
+      <p className="text-center text-caption text-sumi-400">
         {t.dictFooter}{" "}
         <a href={href("about")} className="font-bold text-ai-600 underline underline-offset-4">{t.sourcesLink}</a>
       </p>

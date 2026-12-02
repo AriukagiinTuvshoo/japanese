@@ -57,14 +57,14 @@ export default function KanjiDetail({ char }: { char: string }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="ghost" onClick={() => navigate(`kanji?level=${k.lvl}`)}>← {t.kanji}</Button>
-        <span className="text-[12px] text-sumi-400">{LEVEL_LABEL[language][k.lvl]} ({k.lvl})</span>
+        <span className="text-caption text-sumi-400">{LEVEL_LABEL[language][k.lvl]} ({k.lvl})</span>
         <div className="ml-auto flex gap-2">
           <button
             onClick={() => actions.toggleFavorite(char)}
             aria-pressed={doc.favorites.includes(char)}
             aria-label={t.favAdd}
             title={t.favAdd}
-            className={cn("rounded-xl border px-3 py-1.5 text-[15px] leading-none transition",
+            className={cn("rounded-xl border px-3 py-1.5 text-body leading-none transition",
               doc.favorites.includes(char)
                 ? "border-kin-200 bg-kin-50 text-kin-500"
                 : "border-sumi-900/12 bg-white/70 text-sumi-300 hover:text-kin-500")}
@@ -83,7 +83,7 @@ export default function KanjiDetail({ char }: { char: string }) {
           <div className="grid-paper flex items-center justify-center border-b border-sumi-900/8 p-8 lg:border-b-0 lg:border-r">
             <div className="text-center">
               <span className="font-mincho text-[9rem] font-bold leading-none text-sumi-900">{char}</span>
-              <p className="mt-4 font-mono text-[12.5px] text-sumi-500">
+              <p className="mt-4 font-mono text-small text-sumi-500">
                 U+{(char.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, "0")} · {t.strokesN(k.s ?? "?")}
               </p>
             </div>
@@ -98,22 +98,22 @@ export default function KanjiDetail({ char }: { char: string }) {
               <Chip tone={mq.tone}>{mq.text}</Chip>
             </div>
 
-            <h1 className="mt-4 text-[1.5rem] font-extrabold leading-snug">
+            <h1 className="mt-4 text-lead font-extrabold leading-snug">
               {language === "en" ? (k.en.join(", ") || k.mn.join(", ")) : (k.mn.join(", ") || k.en.join(", "))}
             </h1>
-            {language === "mn" && k.mn.length > 0 && <p className="mt-1 text-[13px] text-sumi-500">{t.enLabel} {k.en.join(", ")}</p>}
+            {language === "mn" && k.mn.length > 0 && <p className="mt-1 text-small text-sumi-500">{t.enLabel} {k.en.join(", ")}</p>}
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-sumi-400">音読み · On</p>
+                <p className="text-caption font-bold uppercase tracking-[0.2em] text-sumi-400">音読み · On</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
-                  {k.on.length ? k.on.map((r) => <Chip key={r} tone="shu" className="!text-[12px]">{r}</Chip>) : <span className="text-[13px] text-sumi-400">—</span>}
+                  {k.on.length ? k.on.map((r) => <Chip key={r} tone="shu" className="!text-caption">{r}</Chip>) : <span className="text-small text-sumi-400">—</span>}
                 </div>
               </div>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-sumi-400">{t.kunLabel}</p>
+                <p className="text-caption font-bold uppercase tracking-[0.2em] text-sumi-400">{t.kunLabel}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
-                  {k.kun.length ? k.kun.map((r) => <Chip key={r} tone="ai" className="!text-[12px]">{r}</Chip>) : <span className="text-[13px] text-sumi-400">—</span>}
+                  {k.kun.length ? k.kun.map((r) => <Chip key={r} tone="ai" className="!text-caption">{r}</Chip>) : <span className="text-small text-sumi-400">—</span>}
                 </div>
               </div>
             </div>
@@ -122,7 +122,7 @@ export default function KanjiDetail({ char }: { char: string }) {
               <SpeakButton text={char} rate={doc.profile.rate} className="!h-10 !w-10" />
               {k.on[0] && <SpeakButton text={k.on[0]} rate={doc.profile.rate} className="!h-10 !w-auto !px-3" label={`🔊 ${k.on[0]}`} />}
               {k.kun[0] && <SpeakButton text={k.kun[0].replace(/[.()]/g, "")} rate={doc.profile.rate} className="!h-10 !w-auto !px-3" label={`🔊 ${k.kun[0].replace(/[.()]/g, "")}`} />}
-              {k.rad && <Chip tone="murasaki">{t.radicalLabel} <span className="font-mincho text-[14px]">{k.rad}</span></Chip>}
+              {k.rad && <Chip tone="murasaki">{t.radicalLabel} <span className="font-mincho text-body-sm">{k.rad}</span></Chip>}
             </div>
           </div>
         </div>
@@ -143,13 +143,13 @@ export default function KanjiDetail({ char }: { char: string }) {
 
           <div className="space-y-5">
             <Card>
-              <p className="text-[13px] font-extrabold">{t.srsStatus}</p>
+              <p className="text-small font-extrabold">{t.srsStatus}</p>
               <div className="mt-3 flex items-center justify-between">
-                <span className={cn("text-[13px] font-extrabold",
+                <span className={cn("text-small font-extrabold",
                   stage.tone === "matcha" ? "text-matcha-600" : stage.tone === "ai" ? "text-ai-600" : stage.tone === "kin" ? "text-kin-600" : "text-sumi-500")}>
                   {language === "en" ? stage.en : stage.mn}
                 </span>
-                <span className="font-mono text-[12px] text-sumi-500">{card ? t.stableDaysN(card.st.toFixed(1)) : "—"}</span>
+                <span className="font-mono text-caption text-sumi-500">{card ? t.stableDaysN(card.st.toFixed(1)) : "—"}</span>
               </div>
               <Bar value={stage.pct / 100} tone={stage.tone as "matcha"} className="mt-2.5" height={6} />
               <div className="mt-3 grid grid-cols-2 gap-2">
@@ -158,22 +158,22 @@ export default function KanjiDetail({ char }: { char: string }) {
                     className={cn("rounded-xl border px-2 py-2 text-center transition hover:-translate-y-0.5",
                       g.tone === "shu" ? "border-shu-100 bg-shu-50" : g.tone === "kin" ? "border-kin-100 bg-kin-50"
                         : g.tone === "matcha" ? "border-matcha-100 bg-matcha-50" : "border-ai-100 bg-ai-50")}>
-                    <span className="block text-[12px] font-extrabold">{language === "en" ? g.en : g.mn}</span>
-                    <span className="block font-mono text-[10px] text-sumi-500">{previews[i]?.label}</span>
+                    <span className="block text-caption font-extrabold">{language === "en" ? g.en : g.mn}</span>
+                    <span className="block font-mono text-caption text-sumi-500">{previews[i]?.label}</span>
                   </button>
                 ))}
               </div>
             </Card>
 
             <Card>
-              <p className="text-[13px] font-extrabold">{t.mnemonicTitle}</p>
+              <p className="text-small font-extrabold">{t.mnemonicTitle}</p>
               {k.mn_mem && (
-                <p className="mt-2 rounded-xl bg-kin-50 px-3.5 py-3 text-[13px] leading-relaxed text-kin-700">{k.mn_mem}</p>
+                <p className="mt-2 rounded-xl bg-kin-50 px-3.5 py-3 text-small leading-relaxed text-kin-700">{k.mn_mem}</p>
               )}
               <textarea value={mnemonic} onChange={(e) => setMnemonic(e.target.value)} onBlur={() => actions.setMnemonic(char, mnemonic)}
                 rows={3} placeholder={t.mnemonicPh2}
-                className="mt-2.5 w-full resize-none rounded-xl border border-sumi-900/12 bg-white px-3 py-2.5 text-[12.5px] leading-relaxed outline-none focus:border-shu-400" />
-              <p className="mt-1.5 text-[11px] text-sumi-400">{t.autoSaved}</p>
+                className="mt-2.5 w-full resize-none rounded-xl border border-sumi-900/12 bg-white px-3 py-2.5 text-small leading-relaxed outline-none focus:border-shu-400" />
+              <p className="mt-1.5 text-caption text-sumi-400">{t.autoSaved}</p>
             </Card>
           </div>
         </div>
@@ -193,10 +193,10 @@ export default function KanjiDetail({ char }: { char: string }) {
             <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
               {words.map((w) => (
                 <a key={w.id} href={href("vocab", w.id)} className="card-flat flex items-center gap-3 px-3.5 py-3 transition hover:-translate-y-0.5 hover:border-shu-300">
-                  <span className="font-jp text-[15.5px] font-bold">{w.w}</span>
+                  <span className="font-jp text-body font-bold">{w.w}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[12.5px] text-sumi-700">{language === "en" ? (w.en.join("; ") || w.mn?.join(", ")) : (w.mn?.join(", ") || w.en.join("; "))}</span>
-                    <span className="block font-jp text-[10.5px] text-sumi-400">{w.r}</span>
+                    <span className="block truncate text-small text-sumi-700">{language === "en" ? (w.en.join("; ") || w.mn?.join(", ")) : (w.mn?.join(", ") || w.en.join("; "))}</span>
+                    <span className="block font-jp text-caption text-sumi-400">{w.r}</span>
                   </span>
                   <LevelBadge level={w.lvl} size="sm" />
                 </a>
@@ -209,7 +209,7 @@ export default function KanjiDetail({ char }: { char: string }) {
       {tab === "source" && (
         <Card>
           <SectionTitle jp="出典" title={t.sourceTab} />
-          <div className="space-y-3 text-[13.5px]">
+          <div className="space-y-3 text-body-sm">
             <Row l={t.srcLib} v={k.src} />
             <Row l={t.levelDetBy} v={k.lvlSrc === "jlpt" ? t.levelByOpenjlpt : t.levelByKanjiData} />
             <Row l={t.licenseRow} v="MIT (kanji-data) · CC-BY-SA-4.0 (OpenJLPT) · CC-BY-SA-3.0 (KanjiVG)" />
@@ -217,7 +217,7 @@ export default function KanjiDetail({ char }: { char: string }) {
             <Row l={t.mqStatus} v={mq.text} />
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
-            <a href={href("about")} className="text-[12.5px] font-bold text-ai-600 underline underline-offset-4">{t.allSourcesLink}</a>
+            <a href={href("about")} className="text-small font-bold text-ai-600 underline underline-offset-4">{t.allSourcesLink}</a>
           </div>
         </Card>
       )}
@@ -228,7 +228,7 @@ export default function KanjiDetail({ char }: { char: string }) {
 function Row({ l, v }: { l: string; v: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-sumi-900/6 pb-3 last:border-0">
-      <span className="shrink-0 text-[12.5px] font-bold text-sumi-500">{l}</span>
+      <span className="shrink-0 text-small font-bold text-sumi-500">{l}</span>
       <span className="text-right font-semibold text-sumi-900">{v}</span>
     </div>
   );
@@ -246,7 +246,7 @@ export function StrokeOrderDiagram({ paths }: { paths: string[] }) {
             </g>
             <path d={d} fill="none" stroke="#cc4630" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <p className="pb-0.5 text-center font-mono text-[10px] font-bold text-sumi-400">{i + 1}</p>
+          <p className="pb-0.5 text-center font-mono text-caption font-bold text-sumi-400">{i + 1}</p>
         </div>
       ))}
     </div>

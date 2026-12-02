@@ -128,7 +128,7 @@ export function AiExamPanel({
             onClick={() => setSection(s)}
             disabled={busy}
             aria-pressed={section === s}
-            className={cn("rounded-xl border px-3 py-1.5 text-[12.5px] font-bold transition disabled:opacity-60",
+            className={cn("rounded-xl border px-3 py-1.5 text-small font-bold transition disabled:opacity-60",
               section === s ? "border-shu-400 bg-shu-50 text-shu-700" : "border-sumi-900/10 bg-white/70 text-sumi-600 hover:border-shu-300")}
           >
             {SECTION_LABEL[s][language]}
@@ -137,15 +137,15 @@ export function AiExamPanel({
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-[12px] font-bold text-sumi-500">{t.count}</span>
+        <span className="text-caption font-bold text-sumi-500">{t.count}</span>
         {[5, 10, 20].map((n) => (
           <button key={n} onClick={() => setCount(n)} disabled={busy} aria-pressed={count === n}
-            className={cn("min-h-9 min-w-9 rounded-lg border px-2.5 py-1 font-mono text-[12px] font-bold tabnum transition disabled:opacity-60",
+            className={cn("min-h-9 min-w-9 rounded-lg border px-2.5 py-1 font-mono text-caption font-bold tabnum transition disabled:opacity-60",
               count === n ? "border-sumi-900 bg-sumi-900 text-washi-50" : "border-sumi-900/10 bg-white/70 text-sumi-600")}>
             {n}
           </button>
         ))}
-        <label className={cn("ml-1 flex items-center gap-2 text-[12px] font-bold",
+        <label className={cn("ml-1 flex items-center gap-2 text-caption font-bold",
           mistakes.length ? "text-sumi-600" : "text-sumi-300")}>
           <input type="checkbox" checked={focus} disabled={busy || !mistakes.length} onChange={(e) => setFocus(e.target.checked)} className="h-4 w-4 accent-shu-500" />
           {mistakes.length ? t.focus : t.focusOff}
@@ -157,19 +157,19 @@ export function AiExamPanel({
         <Chip tone="ai">{level}</Chip>
         {/* Товчны шошго өөрчлөгдөх нь дэлгэц уншигчид хэзээ ч мэдэгдэхгүй — live region нэмнэ. */}
         {busy && <span role="status" className="sr-only">{t.loading}</span>}
-        {info && <span role="status" className="text-[12px] font-bold text-matcha-600">{info}</span>}
+        {info && <span role="status" className="text-caption font-bold text-matcha-600">{info}</span>}
       </div>
 
       {error && (
         <div role="alert" className="mt-3 rounded-xl border border-shu-200 bg-shu-50 px-4 py-3">
-          <p className="text-[12.5px] font-bold text-shu-700">{aiErrorMessage(language, error)}</p>
+          <p className="text-small font-bold text-shu-700">{aiErrorMessage(language, error)}</p>
           {!isRetryable(error) && (
-            <p className="mt-1 text-[11.5px] text-shu-600">{t.nonRetryable}</p>
+            <p className="mt-1 text-caption text-shu-600">{t.nonRetryable}</p>
           )}
         </div>
       )}
 
-      <p className="mt-3 text-[11.5px] leading-relaxed text-sumi-400">{t.disclaimer}</p>
+      <p className="mt-3 text-caption leading-relaxed text-sumi-400">{t.disclaimer}</p>
     </Card>
   );
 }

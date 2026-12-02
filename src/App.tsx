@@ -33,12 +33,48 @@ const Kana = lazy(() => import("./pages/Kana"));
 const Mistakes = lazy(() => import("./pages/Mistakes"));
 const About = lazy(() => import("./pages/About"));
 const Admin = lazy(() => import("./pages/Admin"));
+const Book = lazy(() => import("./pages/Book"));
+const Course = lazy(() => import("./pages/Course"));
 
 function Router() {
   const route = useRoute();
+  const { doc } = useStore();
+  const language = doc.profile.language ?? "mn";
+  const t = ui[language];
   // `#/<name>/<arg>` — аргумент нь params[0] (href() ийн гаргадаг хэлбэр).
   const arg = routeArg(route);
   const level = routeLevel(route);
+
+  // Таб, түүх, дэлгэц уншигчид хуудасны нэрийг зөв өгнө; `lang`-ийг UI хэлээр тааруулна.
+  useEffect(() => {
+    const titles: Record<string, string | undefined> = {
+      home: t.home,
+      today: t.todayNav,
+      course: t.courseNav,
+      plan: t.plan,
+      progress: t.progress,
+      vocab: t.vocab,
+      kanji: t.kanji,
+      write: t.writing,
+      grammar: t.grammar,
+      kana: t.kana,
+      reading: t.reading,
+      listening: t.listening,
+      review: t.review,
+      quiz: t.quiz,
+      mock: t.mock,
+      placement: t.placement,
+      dict: t.dictionary,
+      achievements: t.achievements,
+      book: t.book,
+      account: t.profileNav,
+      mistakes: t.mistakesTitle,
+      about: t.aboutTitle,
+    };
+    const label = titles[route.name];
+    document.title = label ? `${label} · Nihongo Dōjō` : "Nihongo Dōjō";
+    document.documentElement.lang = language;
+  }, [route.name, language]);
 
   const page = (() => {
     switch (route.name) {
@@ -57,6 +93,7 @@ function Router() {
       case "dict": return <Dictionary q={route.query.q} />;
       case "plan": return <Plan />;
       case "today": return <Today />;
+      case "course": return <Course />;
       case "progress": return <Progress />;
       case "achievements": return <Achievements />;
       case "account": return <Account />;
@@ -64,6 +101,7 @@ function Router() {
       case "mistakes": return <Mistakes />;
       case "about": return <About />;
       case "admin": return <Admin tab={arg ?? "overview"} />;
+      case "book": return <Book />;
       default: return <NotFound name={route.name} />;
     }
   })();
@@ -77,9 +115,9 @@ function NotFound({ name }: { name: string }) {
   return (
     <div className="grid place-items-center py-24 text-center">
       <span className="font-mincho text-[4rem] font-bold text-sumi-900/10">無</span>
-      <h1 className="mt-3 text-[1.5rem] font-extrabold">{t.notFound}</h1>
-      <p className="mt-1.5 font-mono text-[12.5px] text-sumi-500">#/{name}</p>
-      <a href="#/home" className="mt-5 rounded-xl bg-shu-500 px-5 py-2.5 text-[13.5px] font-bold text-white">{t.homeLink}</a>
+      <h1 className="mt-3 text-lead font-extrabold">{t.notFound}</h1>
+      <p className="mt-1.5 font-mono text-small text-sumi-500">#/{name}</p>
+      <a href="#/home" className="mt-5 rounded-xl bg-shu-500 px-5 py-2.5 text-body-sm font-bold text-white">{t.homeLink}</a>
     </div>
   );
 }

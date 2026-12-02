@@ -20,9 +20,9 @@ const VARIANTS: Record<Variant, string> = {
   danger: "bg-shu-50 text-shu-700 hover:bg-shu-100",
 };
 const SIZES: Record<Size, string> = {
-  sm: "h-8 px-3 text-[12.5px] rounded-lg gap-1.5",
-  md: "h-10 px-4 text-[13.5px] rounded-xl gap-2",
-  lg: "h-12 px-6 text-[15px] rounded-xl gap-2",
+  sm: "h-8 px-3 text-small rounded-lg gap-1.5",
+  md: "h-10 px-4 text-body-sm rounded-xl gap-2",
+  lg: "h-12 px-6 text-body rounded-xl gap-2",
   icon: "h-9 w-9 rounded-lg justify-center",
 };
 
@@ -62,11 +62,11 @@ export function SectionTitle({
   jp, title, sub, right,
 }: { jp?: string; title: string; sub?: string; right?: ReactNode }) {
   return (
-    <div className="mb-4 flex items-end justify-between gap-4">
-      <div className="min-w-0">
-        {jp && <p className="font-jp text-[11px] font-medium tracking-[0.28em] text-sumi-400">{jp}</p>}
-        <h2 className="mt-0.5 truncate text-[1.3rem] font-extrabold tracking-tight text-sumi-900">{title}</h2>
-        {sub && <p className="mt-1 text-[13px] leading-relaxed text-sumi-500">{sub}</p>}
+    <div className="mb-4 flex min-w-0 flex-wrap items-end justify-between gap-x-4 gap-y-1">
+      <div className="min-w-0 flex-1">
+        {jp && <p className="font-jp text-caption font-medium tracking-[0.28em] text-sumi-500">{jp}</p>}
+        <h2 className="mt-0.5 truncate text-heading font-extrabold tracking-tight text-sumi-900">{title}</h2>
+        {sub && <p className="mt-1 text-small leading-relaxed text-sumi-500">{sub}</p>}
       </div>
       {right}
     </div>
@@ -80,9 +80,9 @@ export function PageHeader({
     <header className="mb-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          {jp && <p className="font-jp text-[11.5px] font-medium tracking-[0.3em] text-shu-500">{jp}</p>}
-          <h1 className="mt-1 text-[1.7rem] font-extrabold leading-tight tracking-tight text-sumi-900 sm:text-[2rem]">{title}</h1>
-          {sub && <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-sumi-500">{sub}</p>}
+          {jp && <p className="font-jp text-caption font-medium tracking-[0.3em] text-shu-500">{jp}</p>}
+          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight text-sumi-900 sm:text-display">{title}</h1>
+          {sub && <p className="mt-2 max-w-2xl text-body-sm leading-relaxed text-sumi-500">{sub}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>
@@ -107,7 +107,7 @@ export function Chip({
   tone = "sumi", children, className, title,
 }: { tone?: Tone; children: ReactNode; className?: string; title?: string }) {
   return (
-    <span title={title} className={cn("inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold leading-none", TONES[tone], className)}>
+    <span title={title} className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-caption font-bold leading-none", TONES[tone], className)}>
       {children}
     </span>
   );
@@ -120,7 +120,7 @@ export function LevelBadge({ level, className, size = "md" }: { level: Level; cl
   return (
     <span className={cn(
       "inline-grid place-items-center rounded-md border font-mono font-extrabold leading-none",
-      size === "sm" ? "h-5 min-w-[26px] px-1 text-[10px]" : "h-7 min-w-[34px] px-1.5 text-[12.5px]",
+      size === "sm" ? "h-5 min-w-[26px] px-1 text-caption" : "h-7 min-w-[34px] px-1.5 text-small",
       TONES[t], className,
     )}>
       {level}
@@ -129,7 +129,7 @@ export function LevelBadge({ level, className, size = "md" }: { level: Level; cl
 }
 
 export function Badge({ children, tone = "sumi" }: { children: ReactNode; tone?: Tone }) {
-  return <span className={cn("rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide", TONES[tone])}>{children}</span>;
+  return <span className={cn("rounded-md px-1.5 py-0.5 text-caption font-bold uppercase tracking-wide", TONES[tone])}>{children}</span>;
 }
 
 /* ─────────────── Явц ─────────────── */
@@ -152,7 +152,7 @@ export function Ring({
   value, size = 64, stroke = 6, tone = "shu", children, track,
 }: { value: number; size?: number; stroke?: number; tone?: Tone; children?: ReactNode; track?: string }) {
   const colors: Record<Tone, string> = {
-    shu: "#cc4630", ai: "#2f5385", matcha: "#688c45", kin: "#b88a2d", murasaki: "#6f4b89", sumi: "#78736a",
+    shu: "#c23f29", ai: "#2f5385", matcha: "#688c45", kin: "#b88a2d", murasaki: "#6f4b89", sumi: "#6f6a61",
   };
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
@@ -222,7 +222,7 @@ export function Modal({
       >
         {title && (
           <div className="flex shrink-0 items-center justify-between border-b border-sumi-900/10 px-6 py-4">
-            <h2 className="text-[1.15rem] font-extrabold">{title}</h2>
+            <h2 className="text-subhead font-extrabold">{title}</h2>
             {onClose && (
               <button onClick={onClose} aria-label={lang === "en" ? "Close" : "Хаах"} className="grid h-8 w-8 place-items-center rounded-lg bg-sumi-900/6 text-sumi-600 hover:bg-sumi-900/10">✕</button>
             )}
@@ -247,14 +247,14 @@ export function Tabs<T extends string>({
           onClick={() => onChange(it.id)}
           className={cn(
             "relative flex shrink-0 items-center gap-1.5 rounded-lg font-bold transition-all",
-            size === "sm" ? "px-2.5 py-1.5 text-[12px]" : "px-3.5 py-2 text-[13px]",
+            size === "sm" ? "px-2.5 py-1.5 text-caption" : "px-3.5 py-2 text-small",
             value === it.id ? "bg-white text-sumi-900 shadow-sm" : "text-sumi-500 hover:text-sumi-800",
           )}
         >
-          {it.icon && <span className="font-jp text-[13px]">{it.icon}</span>}
+          {it.icon && <span className="font-jp text-small">{it.icon}</span>}
           {it.label}
           {it.badge !== undefined && it.badge !== 0 && (
-            <span className="rounded-full bg-shu-500 px-1.5 py-px font-mono text-[10px] font-bold text-white tabnum">{it.badge}</span>
+            <span className="rounded-full bg-shu-500 px-1.5 py-px font-mono text-caption font-bold text-white tabnum">{it.badge}</span>
           )}
         </button>
       ))}
@@ -267,8 +267,8 @@ export function Empty({ icon = "空", title, sub, action }: { icon?: string; tit
   return (
     <div className="grid place-items-center rounded-2xl border border-dashed border-sumi-900/15 bg-white/40 px-6 py-14 text-center">
       <span className="font-mincho text-[2.6rem] font-bold text-sumi-900/15">{icon}</span>
-      <p className="mt-3 text-[15px] font-extrabold text-sumi-800">{title}</p>
-      {sub && <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-sumi-500">{sub}</p>}
+      <p className="mt-3 text-body font-extrabold text-sumi-800">{title}</p>
+      {sub && <p className="mt-1.5 max-w-sm text-small leading-relaxed text-sumi-500">{sub}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -278,7 +278,7 @@ export function Spinner({ label, lang = "mn" }: { label?: string; lang?: "mn" | 
   return (
     <div className="flex items-center justify-center gap-3 py-14 text-sumi-500">
       <span className="h-5 w-5 animate-spin rounded-full border-2 border-sumi-900/15 border-t-shu-500" />
-      <span className="text-[13px] font-bold">{label ?? (lang === "en" ? "Loading…" : "Ачаалж байна…")}</span>
+      <span className="text-small font-bold">{label ?? (lang === "en" ? "Loading…" : "Ачаалж байна…")}</span>
     </div>
   );
 }
@@ -286,8 +286,8 @@ export function Spinner({ label, lang = "mn" }: { label?: string; lang?: "mn" | 
 export function ErrorBox({ error, retry, lang = "mn" }: { error: unknown; retry?: () => void; lang?: "mn" | "en" }) {
   return (
     <div className="rounded-2xl border border-shu-100 bg-shu-50/60 p-5">
-      <p className="text-[14px] font-extrabold text-shu-700">{lang === "en" ? "Failed to load" : "Ачаалахад алдаа гарлаа"}</p>
-      <p className="mt-1 font-mono text-[12px] text-shu-600">{String((error as Error)?.message ?? error)}</p>
+      <p className="text-body-sm font-extrabold text-shu-700">{lang === "en" ? "Failed to load" : "Ачаалахад алдаа гарлаа"}</p>
+      <p className="mt-1 font-mono text-caption text-shu-600">{String((error as Error)?.message ?? error)}</p>
       {retry && <Button variant="outline" size="sm" className="mt-3" onClick={retry}>{lang === "en" ? "Try again" : "Дахин оролдох"}</Button>}
     </div>
   );
@@ -300,11 +300,11 @@ export function Stat({
   return (
     <div className="card-flat px-4 py-3.5">
       <div className="flex items-center gap-2">
-        {icon && <span className={cn("font-jp text-[13px] font-bold", `text-${tone}-600`)}>{icon}</span>}
-        <p className="text-[11.5px] font-bold uppercase tracking-wider text-sumi-400">{label}</p>
+        {icon && <span className={cn("font-jp text-small font-bold", `text-${tone}-600`)}>{icon}</span>}
+        <p className="text-caption font-bold uppercase tracking-wider text-sumi-500">{label}</p>
       </div>
-      <p className="mt-1.5 text-[1.35rem] font-extrabold tabnum leading-none text-sumi-900">{value}</p>
-      {sub && <p className="mt-1 text-[11.5px] text-sumi-500">{sub}</p>}
+      <p className="mt-1.5 text-heading font-extrabold tabnum leading-none text-sumi-900">{value}</p>
+      {sub && <p className="mt-1 text-caption text-sumi-500">{sub}</p>}
     </div>
   );
 }
@@ -318,10 +318,12 @@ export function Input({
 }) {
   return (
     <div className={cn("relative", className)}>
-      {icon && <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[15px] text-sumi-400">{icon}</span>}
+      {icon && <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-body text-sumi-400">{icon}</span>}
       <input
         type={type}
         value={value}
+        /* Placeholder нь шошго биш — screen reader-т нэр өгнө. */
+        aria-label={placeholder}
         autoFocus={autoFocus}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={onKeyDown}
@@ -343,7 +345,7 @@ export function Select<T extends string>({
     <select
       value={value}
       onChange={(e) => onChange(e.target.value as T)}
-      className={cn("h-10 rounded-xl border border-sumi-900/12 bg-white/80 px-3 text-[13px] font-bold text-sumi-800 outline-none focus:border-shu-400", className)}
+      className={cn("h-10 rounded-xl border border-sumi-900/12 bg-white/80 px-3 text-small font-bold text-sumi-800 outline-none focus:border-shu-400", className)}
     >
       {options.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
     </select>
@@ -372,7 +374,7 @@ export function Pager({
             key={it}
             onClick={() => onPage(it)}
             className={cn(
-              "h-8 min-w-8 rounded-lg px-2 text-[12.5px] font-bold tabnum transition",
+              "h-8 min-w-8 rounded-lg px-2 text-small font-bold tabnum transition",
               it === page ? "bg-sumi-900 text-washi-50" : "bg-white/70 text-sumi-600 hover:bg-white",
             )}
           >
@@ -402,7 +404,8 @@ export function SpeakButton({
       title={lang === "en" ? "Listen" : "Сонсох"}
       aria-label={lang === "en" ? `Listen to ${text}` : `${text} дуудлагыг сонсох`}
       className={cn(
-        "grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-sumi-900/10 bg-white/80 text-[14px] transition",
+        "relative grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-sumi-900/10 bg-white/80 text-body-sm transition",
+        "after:absolute after:-inset-1.5 after:content-['']",
         "hover:border-ai-400 hover:text-ai-600",
         on && "scale-95 bg-ai-50",
         className,
@@ -442,8 +445,8 @@ export function ProgressRow({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[13px] font-bold text-sumi-700">{label}</span>
-        <span className="font-mono text-[12px] font-bold tabnum text-sumi-500">
+        <span className="text-small font-bold text-sumi-700">{label}</span>
+        <span className="font-mono text-caption font-bold tabnum text-sumi-500">
           {value}/{max}{hint ? ` · ${hint}` : ""}
         </span>
       </div>

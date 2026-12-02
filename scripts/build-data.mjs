@@ -14,16 +14,35 @@
  *
  * Ажиллуулах:  npm run data:build
  */
-import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  LEVELS,
+  assertExampleTranslations,
+  assertOverridesUsed,
+  assertPipelineInputs,
+  buildTimestamp,
+  exampleCounts,
+  loadOverrides,
+  pathExists,
+  parseSourceLock,
+  readJsonStrict,
+} from "./lib/data-pipeline.mjs";
+import { applyReviewedGloss, assertReviewStore, loadReviewStore } from "./lib/mn-review.mjs";
 
+const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SRC = path.join(ROOT, ".cache", "sources");
-const CONTENT = path.join(ROOT, "content");
-const OUT = path.join(ROOT, "public", "data");
+const SRC = path.resolve(process.env.DATA_SOURCES_DIR ?? path.join(ROOT, ".cache", "sources"));
+const CONTENT = path.resolve(process.env.DATA_CONTENT_DIR ?? path.join(ROOT, "content"));
+const OUT = path.resolve(process.env.DATA_OUT_DIR ?? path.join(ROOT, "public", "data"));
+const STAGE = path.resolve(
+  process.env.DATA_STAGING_DIR ??
+    path.join(path.dirname(OUT), `.${path.basename(OUT)}.staging-${process.pid}`),
+);
 
-const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 const slug = (l) => l.toLowerCase();
 
 /* ------------------------------------------------------------------ */
@@ -32,10 +51,8 @@ const slug = (l) => l.toLowerCase();
 const json = async (p, fallback = null) =>
   readFile(p, "utf8").then(JSON.parse).catch(() => fallback);
 
-const exists = (p) => readFile(p).then(() => true).catch(() => false);
-
 async function write(location, value, { pretty = false } = {}) {
-  const file = path.join(OUT, location);
+  const file = path.join(STAGE, location);
   await mkdir(path.dirname(file), { recursive: true });
   const body = pretty ? JSON.stringify(value, null, 2) : JSON.stringify(value);
   await writeFile(file, body);
@@ -108,26 +125,62 @@ async function loadSources() {
   };
   for (const lv of LEVELS) {
     const s = slug(lv);
-    openjlpt.vocab[lv] = (await json(path.join(SRC, "openjlpt/data/json/vocab", `${s}.json`), [])) ?? [];
-    openjlpt.kanji[lv] = (await json(path.join(SRC, "openjlpt/data/json/kanji", `${s}.json`), [])) ?? [];
-    openjlpt.grammar[lv] = (await json(path.join(SRC, "openjlpt/data/json/grammar", `${s}.json`), [])) ?? [];
+    openjlpt.vocab[lv] = await readJsonStrict(
+      path.join(SRC, "openjlpt/data/json/vocab", `${s}.json`),
+      `OpenJLPT vocab/${s}.json`,
+    );
+    openjlpt.kanji[lv] = await readJsonStrict(
+      path.join(SRC, "openjlpt/data/json/kanji", `${s}.json`),
+      `OpenJLPT kanji/${s}.json`,
+    );
+    openjlpt.grammar[lv] = await readJsonStrict(
+      path.join(SRC, "openjlpt/data/json/grammar", `${s}.json`),
+      `OpenJLPT grammar/${s}.json`,
+    );
   }
-  const kanjiData = (await json(path.join(SRC, "kanji-data/kanji.json"), {})) ?? {};
-  const jmCandidates = (await json(path.join(SRC, "jamdict-data/candidates.json"), [])) ?? [];
-  const openjlptMeta = (await json(path.join(SRC, "openjlpt/data/json/meta.json"), {})) ?? {};
-  const lock = (await json(path.join(SRC, "sources.lock.json"), {})) ?? {};
+  const kanjiData = await readJsonStrict(path.join(SRC, "kanji-data/kanji.json"), "kanji-data/kanji.json");
+  const jmCandidates = await readJsonStrict(
+    path.join(SRC, "jamdict-data/candidates.json"),
+    "JMdict candidates",
+  );
+  const openjlptMeta = await readJsonStrict(
+    path.join(SRC, "openjlpt/data/json/meta.json"),
+    "OpenJLPT meta",
+  );
+  const lock = parseSourceLock(
+    await readJsonStrict(path.join(SRC, "sources.lock.json"), "sources.lock.json"),
+    "sources.lock.json",
+  );
   return { openjlpt, kanjiData, jmCandidates, openjlptMeta, lock };
 }
 
 async function loadContent() {
   return {
-    vocab: (await json(path.join(CONTENT, "mn/vocab.json"), {})) ?? {},
-    kanji: (await json(path.join(CONTENT, "mn/kanji.json"), {})) ?? {},
-    grammar: (await json(path.join(CONTENT, "mn/grammar.json"), {})) ?? {},
-    terms: (await json(path.join(CONTENT, "mn/terms.json"), {})) ?? {},
+    vocab: await readJsonStrict(path.join(CONTENT, "mn/vocab.json"), "content/mn/vocab.json"),
+    kanji: await readJsonStrict(path.join(CONTENT, "mn/kanji.json"), "content/mn/kanji.json"),
+    grammar: await readJsonStrict(path.join(CONTENT, "mn/grammar.json"), "content/mn/grammar.json"),
+    // `note`-д шууд дурдагдсан дүрмийн холбоос (scripts/link-grammar.mjs).
+    grammarLinks: (await json(path.join(CONTENT, "grammar-links.json"), {})) ?? {},
+    terms: await readJsonStrict(path.join(CONTENT, "mn/terms.json"), "content/mn/terms.json"),
     // AI/машин драфт — хянагдаагүй. Хүний баталгаажуулсны дараа mn/vocab.json руу шилжинэ.
-    vocabDraft: (await json(path.join(CONTENT, "mn/vocab-draft.json"), {})) ?? {},
-    kanjiDraft: (await json(path.join(CONTENT, "mn/kanji-draft.json"), {})) ?? {},
+    vocabDraft: await readJsonStrict(
+      path.join(CONTENT, "mn/vocab-draft.json"),
+      "content/mn/vocab-draft.json",
+    ),
+    kanjiDraft: await readJsonStrict(
+      path.join(CONTENT, "mn/kanji-draft.json"),
+      "content/mn/kanji-draft.json",
+    ),
+    machine: {
+      vocab: await readJsonStrict(path.join(CONTENT, "mn/machine/vocab.json"), "content/mn/machine/vocab.json"),
+      kanji: await readJsonStrict(path.join(CONTENT, "mn/machine/kanji.json"), "content/mn/machine/kanji.json"),
+      grammar: await readJsonStrict(path.join(CONTENT, "mn/machine/grammar.json"), "content/mn/machine/grammar.json"),
+      vex: await readJsonStrict(path.join(CONTENT, "mn/machine/vex.json"), "content/mn/machine/vex.json"),
+      gex: await readJsonStrict(path.join(CONTENT, "mn/machine/gex.json"), "content/mn/machine/gex.json"),
+    },
+    // Баталгаажсан англи засварууд — эх сангаас дахин үүсгэхэд хадгалагдана.
+    enOverrides: await loadOverrides(path.join(CONTENT, "en/overrides.json")),
+    reviews: await loadReviewStore(path.join(CONTENT, "mn/reviews.json")),
     listening: (await json(path.join(CONTENT, "listening.json"), [])) ?? [],
     reading: (await json(path.join(CONTENT, "reading.json"), [])) ?? [],
     curriculum: (await json(path.join(CONTENT, "curriculum.json"), {})) ?? {},
@@ -151,7 +204,12 @@ function buildVocab({ openjlpt, jmCandidates, kanjiData }, content, audit) {
 
       const curated = content.vocab[key] ?? content.vocab[v.word];
       const draft = content.vocabDraft[key] ?? content.vocabDraft[v.word];
-      const mn = curated ? [curated] : draft ? [draft] : auto(v.meanings);
+      const machineMn = content.machine.vocab[v.id];
+      const mn = curated ? [curated] : draft ? [draft] : machineMn ? [machineMn] : auto(v.meanings);
+      const reviewedMn = applyReviewedGloss(
+        content.reviews.records[v.id],
+        mn?.[0] ?? v.meanings?.[0] ?? "",
+      );
       const kd = [...new Set((v.word.match(CJK_RE) ?? []))];
 
       byLevel[lv].push({
@@ -159,9 +217,9 @@ function buildVocab({ openjlpt, jmCandidates, kanjiData }, content, audit) {
         w: v.word,
         r: v.reading,
         rm: v.romaji,
-        en: v.meanings.slice(0, 3),
-        mn,
-        mq: curated ? "curated" : draft ? "draft" : mn ? "auto" : "none",
+        en: content.enOverrides?.vocab?.[v.id] ?? v.meanings.slice(0, 3),
+        mn: reviewedMn == null ? mn : [reviewedMn],
+        mq: reviewedMn != null ? "curated" : curated ? "curated" : draft ? "draft" : mn ? "auto" : "none",
         lvl: lv,
         tier: "jlpt",
         pos: (v.pos ?? []).slice(0, 3),
@@ -174,6 +232,7 @@ function buildVocab({ openjlpt, jmCandidates, kanjiData }, content, audit) {
           fg: e.furigana,
           en: e.en,
           ts: e.tatoeba_id,
+          mn: content.machine.vex[e.ja] ?? null,
         })),
       });
       if (!curated) audit.mnMissingVocab.push(v.word);
@@ -197,15 +256,17 @@ function buildVocab({ openjlpt, jmCandidates, kanjiData }, content, audit) {
 
     const curated = content.vocab[key] ?? content.vocab[c.w];
     const draft = content.vocabDraft[key] ?? content.vocabDraft[c.w];
-    const mn = curated ? [curated] : draft ? [draft] : auto(c.en);
+    const machineMn = content.machine.vocab[`j${c.idseq}`];
+    const mn = curated ? [curated] : draft ? [draft] : machineMn ? [machineMn] : auto(c.en);
+    const reviewedMn = applyReviewedGloss(content.reviews.records[`j${c.idseq}`], mn?.[0] ?? c.en?.[0] ?? "");
     byLevel[lv].push({
       id: `j${c.idseq}`,
       w: c.w,
       r: c.r,
       rm: "",
       en: c.en,
-      mn,
-      mq: curated ? "curated" : draft ? "draft" : mn ? "auto" : "none",
+      mn: reviewedMn == null ? mn : [reviewedMn],
+      mq: reviewedMn != null ? "curated" : curated ? "curated" : draft ? "draft" : mn ? "auto" : "none",
       lvl: lv,
       tier: c.isEx ? "ext-example" : "ext-frequency",
       pos: c.pos ?? [],
@@ -296,7 +357,8 @@ function buildKanji({ openjlpt, kanjiData }, content, audit, vocabByLevel) {
     const readings_kun = info.readings_kun ?? jl?.entry?.kun_yomi ?? [];
     const enMeanings = (info.meanings ?? jl?.entry?.meanings ?? []).slice(0, 3);
     const draftM = content.kanjiDraft[ch];
-    const mn = curated.m ? [curated.m] : draftM ? [draftM] : (auto(enMeanings) ?? []);
+    const machineM = content.machine.kanji[ch];
+    const mn = curated.m ? [curated.m] : draftM ? [draftM] : machineM ? [machineM] : (auto(enMeanings) ?? []);
 
     byLevel[info.lvl].push({
       k: ch,
@@ -336,18 +398,26 @@ function buildGrammar({ openjlpt }, content, audit) {
         id: g.id,
         p: pat,
         lvl: lv,
-        en: g.meaning ?? g.meanings ?? [],
-        mn: curated.m ?? null,
+        en: content.enOverrides?.grammar?.[g.id] ?? g.meaning ?? g.meanings ?? [],
+        mn: curated.m ?? content.machine.grammar[g.id] ?? null,
         note: curated.n ?? null,
         form: g.formation ?? g.structure ?? null,
         jlpt: g.jlpt ?? lv,
-        ex: (g.examples ?? []).slice(0, 3).map((e) => ({
-          ja: e.ja ?? e.japanese,
-          fg: e.furigana,
-          en: e.en ?? e.english,
-          mn: curated.ex?.[e.ja] ?? null,
-        })),
-        related: g.related ?? g.see_also ?? [],
+        ex: (g.examples ?? []).slice(0, 3).map((e) => {
+          const ja = e.ja ?? e.japanese;
+          return {
+            ja,
+            fg: e.furigana,
+            en: e.en ?? e.english,
+            mn: curated.ex?.[ja] ?? content.machine.gex[ja] ?? null,
+          };
+        }),
+        related: [
+          ...new Set([
+            ...(g.related ?? g.see_also ?? []),
+            ...(content.grammarLinks?.[g.id] ?? []),
+          ]),
+        ],
         src: "openjlpt",
       });
       if (!curated.m) audit.mnMissingGrammar.push(pat);
@@ -378,118 +448,201 @@ async function buildStrokes(allKanji) {
   return { byLevel, found };
 }
 
+async function validateStaged() {
+  const validator = path.join(ROOT, "scripts", "validate-data.mjs");
+  try {
+    const { stdout, stderr } = await run(process.execPath, [validator], {
+      env: {
+        ...process.env,
+        DATA_DIR: STAGE,
+        DATA_MN_DIR: path.join(CONTENT, "mn"),
+        DATA_CONTENT_DIR: CONTENT,
+        DATA_I18N_FILE: process.env.DATA_I18N_FILE ?? path.join(ROOT, "src/lib/i18n.ts"),
+      },
+      maxBuffer: 16 * 1024 * 1024,
+    });
+    if (stdout) process.stdout.write(stdout);
+    if (stderr) process.stderr.write(stderr);
+  } catch (error) {
+    const stdout = error.stdout ? String(error.stdout) : "";
+    const stderr = error.stderr ? String(error.stderr) : "";
+    if (stdout) process.stderr.write(stdout);
+    if (stderr) process.stderr.write(stderr);
+    throw new Error("Staging data шалгалт унасан — public/data өөрчлөгдөөгүй.");
+  }
+}
+
+async function swapOutput() {
+  const parent = path.dirname(OUT);
+  const backup = path.join(parent, `.${path.basename(OUT)}.backup-${process.pid}`);
+  await rm(backup, { recursive: true, force: true });
+  const hadOutput = await pathExists(OUT);
+  if (hadOutput) await rename(OUT, backup);
+  try {
+    await rename(STAGE, OUT);
+  } catch (error) {
+    if (hadOutput) await rename(backup, OUT);
+    throw error;
+  }
+  if (hadOutput) await rm(backup, { recursive: true, force: true });
+}
+
 /* ------------------------------------------------------------------ */
 /* main                                                                */
 /* ------------------------------------------------------------------ */
 async function main() {
   const t0 = Date.now();
-  console.log("→ Эх өгөгдөл уншиж байна…");
-  // Эх сурвалж байхгүй үед гаралтыг ХЭЗЭЭ Ч дарж бичихгүй (өмнөх public/data-г устгахгүй).
   try {
-    await stat(path.join(SRC, "openjlpt/data/json/vocab/n5.json"));
-  } catch {
-    throw new Error(`Эх сурвалж олдсонгүй: ${SRC}. scripts/fetch-sources.mjs-ээр татна уу. public/data өөрчлөгдсөнгүй.`);
-  }
-  const sources = await loadSources();
-  if (!sources.openjlpt.vocab.N5?.length) {
-    throw new Error("OpenJLPT үгийн жагсаалт хоосон байна — гаралтыг бичихгүй.");
-  }
-  const content = await loadContent();
-  const audit = { mnMissingVocab: [], mnMissingKanji: [], mnMissingGrammar: [] };
-
-  console.log("→ Үгийн сан…");
-  const vocab = buildVocab(sources, content, audit);
-  console.log("→ Ханз…");
-  const kanji = buildKanji(sources, content, audit, vocab);
-  console.log("→ Дүрэм…");
-  const grammar = buildGrammar(sources, content, audit);
-  console.log("→ Бичих дараалал (KanjiVG)…");
-  const strokes = await buildStrokes(kanji);
-
-  await rm(OUT, { recursive: true, force: true });
-
-  // ---------- бичих ----------
-  let bytes = 0;
-  const counts = { vocab: {}, kanji: {}, grammar: {}, vocabMn: {} };
-
-  for (const lv of LEVELS) {
-    const s = slug(lv);
-    counts.vocab[lv] = vocab[lv].length;
-    counts.kanji[lv] = kanji[lv].length;
-    counts.grammar[lv] = grammar[lv].length;
-    counts.vocabMn[lv] = vocab[lv].filter((v) => v.mq === "curated").length;
-    counts.vocabDraft = (counts.vocabDraft ?? 0) + vocab[lv].filter((v) => v.mq === "draft").length;
-    bytes += await write(`vocab/${s}.json`, vocab[lv]);
-    bytes += await write(`kanji/${s}.json`, kanji[lv]);
-    bytes += await write(`grammar/${s}.json`, grammar[lv]);
-    bytes += await write(`strokes/${s}.json`, strokes.byLevel[lv]);
-  }
-
-  // ---------- хайлтын индекс (хөнгөн) ----------
-  const idx = {
-    v: [],
-    k: [],
-    g: [],
-  };
-  for (const lv of LEVELS) {
-    for (const v of vocab[lv]) {
-      idx.v.push([v.w, v.r, v.mn?.[0] ?? v.en[0] ?? "", lv, v.tier === "jlpt" ? 0 : 1, v.id]);
+    console.log("→ Эх өгөгдөл шалгаж байна…");
+    await assertPipelineInputs({ src: SRC, content: CONTENT });
+    const sources = await loadSources();
+    if (!sources.openjlpt.vocab.N5?.length) {
+      throw new Error("OpenJLPT үгийн жагсаалт хоосон байна — гаралтыг бичихгүй.");
     }
-    for (const k of kanji[lv]) {
-      idx.k.push([k.k, k.on?.[0] ?? "", k.mn?.[0] ?? k.en[0] ?? "", lv, k.s ?? 0]);
+    const content = await loadContent();
+    const audit = { mnMissingVocab: [], mnMissingKanji: [], mnMissingGrammar: [] };
+
+    console.log("→ Үгийн сан…");
+    const vocab = buildVocab(sources, content, audit);
+    console.log("→ Ханз…");
+    const kanji = buildKanji(sources, content, audit, vocab);
+    console.log("→ Дүрэм…");
+    const grammar = buildGrammar(sources, content, audit);
+    console.log("→ Бичих дараалал (KanjiVG)…");
+    const strokes = await buildStrokes(kanji);
+
+    const allVocab = LEVELS.flatMap((lv) => vocab[lv]);
+    assertReviewStore(content.reviews.records, new Map(allVocab.map((item) => [item.id, item])));
+    const allGrammar = LEVELS.flatMap((lv) => grammar[lv]);
+    const shippedKanji = new Set(LEVELS.flatMap((lv) => kanji[lv].map((item) => item.k)));
+    for (const item of allVocab) item.kd = item.kd.filter((ch) => shippedKanji.has(ch));
+
+    assertOverridesUsed(content.enOverrides, vocab, grammar);
+    assertExampleTranslations(vocab, grammar);
+
+    const vocabExamples = exampleCounts(allVocab);
+    const grammarExamples = exampleCounts(allGrammar);
+    const vocabMq = allVocab.reduce((counts, item) => {
+      counts[item.mq] = (counts[item.mq] ?? 0) + 1;
+      return counts;
+    }, {});
+    const kanjiMq = LEVELS.flatMap((lv) => kanji[lv]).reduce((counts, item) => {
+      counts[item.mq] = (counts[item.mq] ?? 0) + 1;
+      return counts;
+    }, {});
+    const grammarWithMn = allGrammar.filter((item) => item.mn).length;
+    const grammarCurated = allGrammar.filter((item) => content.grammar[item.p]?.m).length;
+    const grammarAuto = grammarWithMn - grammarCurated;
+    const byLevel = { vocab: {}, kanji: {}, grammar: {}, vocabMn: {} };
+    for (const lv of LEVELS) {
+      byLevel.vocab[lv] = vocab[lv].length;
+      byLevel.kanji[lv] = kanji[lv].length;
+      byLevel.grammar[lv] = grammar[lv].length;
+      byLevel.vocabMn[lv] = vocab[lv].filter((item) => item.mq === "curated").length;
     }
-    for (const g of grammar[lv]) {
-      idx.g.push([g.p, g.mn ?? (Array.isArray(g.en) ? g.en[0] : g.en) ?? "", lv, g.id]);
+
+    await rm(STAGE, { recursive: true, force: true });
+    await mkdir(STAGE, { recursive: true });
+
+    // ---------- бичих ----------
+    let bytes = 0;
+    for (const lv of LEVELS) {
+      const s = slug(lv);
+      bytes += await write(`vocab/${s}.json`, vocab[lv]);
+      bytes += await write(`kanji/${s}.json`, kanji[lv]);
+      bytes += await write(`grammar/${s}.json`, grammar[lv]);
+      bytes += await write(`strokes/${s}.json`, strokes.byLevel[lv]);
     }
+
+    // ---------- хайлтын индекс (хөнгөн) ----------
+    const idx = { v: [], k: [], g: [] };
+    for (const lv of LEVELS) {
+      for (const v of vocab[lv]) {
+        idx.v.push([v.w, v.r, v.mn?.[0] ?? v.en[0] ?? "", lv, v.tier === "jlpt" ? 0 : 1, v.id]);
+      }
+      for (const k of kanji[lv]) {
+        idx.k.push([k.k, k.on?.[0] ?? "", k.mn?.[0] ?? k.en[0] ?? "", lv, k.s ?? 0]);
+      }
+      for (const g of grammar[lv]) {
+        idx.g.push([g.p, g.mn ?? (Array.isArray(g.en) ? g.en[0] : g.en) ?? "", lv, g.id]);
+      }
+    }
+    bytes += await write("index/search.json", idx);
+
+    // ---------- нэгдсэн мета ----------
+    const meta = {
+      version: "3.0.0",
+      builtAt: buildTimestamp(sources.lock),
+      levels: LEVELS,
+      counts: {
+        vocab: allVocab.length,
+        kanji: byLevel.kanji ? LEVELS.reduce((a, l) => a + byLevel.kanji[l], 0) : 0,
+        grammar: allGrammar.length,
+        strokes: strokes.found,
+        vocabMnCurated: vocabMq.curated ?? 0,
+        vocabDraft: vocabMq.draft ?? 0,
+        kanjiDraft: kanjiMq.draft ?? 0,
+        vocabAuto: vocabMq.auto ?? 0,
+        kanjiAuto: kanjiMq.auto ?? 0,
+        grammarAuto,
+        grammarCurated,
+        vocabExampleMn: vocabExamples.translated,
+        vocabExampleTotal: vocabExamples.total,
+        grammarExampleMn: grammarExamples.translated,
+        grammarExampleTotal: grammarExamples.total,
+        byLevel,
+      },
+      content: {
+        listeningLessons: content.listening.length,
+        readingPassages: content.reading.length,
+        kanjiMnemonics: Object.values(content.kanji).filter((k) => k.n).length,
+        grammarExplained: grammarWithMn,
+        glossaryTerms: Object.keys(content.terms).length,
+      },
+      sources: Object.values(sources.lock).map((s) => ({
+        id: s.id,
+        name: s.name,
+        url: s.homepage ?? s.url,
+        license: s.license,
+        note: s.note,
+        retrievedAt: s.retrievedAt,
+        sha256: s.sha256,
+      })),
+      openjlpt: sources.openjlptMeta,
+    };
+    bytes += await write("index/meta.json", meta, { pretty: true });
+
+    await writeFile(
+      process.env.DATA_BUILD_REPORT ?? path.join(ROOT, ".cache", "build-report.json"),
+      JSON.stringify({
+        meta,
+        audit: {
+          ...audit,
+          mnMissingVocab: audit.mnMissingVocab.length,
+          mnMissingKanji: audit.mnMissingKanji.length,
+          mnMissingGrammar: audit.mnMissingGrammar.length,
+        },
+        mnMissing: audit,
+        ms: Date.now() - t0,
+      }, null, 2),
+    );
+
+    await validateStaged();
+    await swapOutput();
+
+    console.log("\n─── БОЛОВСРУУЛАЛТ ДУУСЛАА ───────────────────────");
+    console.log(`  Үгийн сан   ${meta.counts.vocab.toLocaleString()}  (монгол хянасан: ${meta.counts.vocabMnCurated.toLocaleString()})`);
+    console.log(`  Ханз        ${meta.counts.kanji.toLocaleString()}  (бичих дараалалтай: ${meta.counts.strokes.toLocaleString()})`);
+    console.log(`  Дүрэм       ${meta.counts.grammar.toLocaleString()}`);
+    for (const lv of LEVELS) {
+      console.log(`   ${lv}: үг ${byLevel.vocab[lv]} · ханз ${byLevel.kanji[lv]} · дүрэм ${byLevel.grammar[lv]} · mn ${byLevel.vocabMn[lv]}`);
+    }
+    console.log(`  Нийт хэмжээ ${(bytes / 1e6).toFixed(1)} MB · ${((Date.now() - t0) / 1000).toFixed(1)}сек`);
+    console.log("─────────────────────────────────────────────────");
+  } catch (error) {
+    await rm(STAGE, { recursive: true, force: true }).catch(() => {});
+    throw error;
   }
-  bytes += await write("index/search.json", idx);
-
-  // ---------- нэгдсэн мета ----------
-  const meta = {
-    version: "3.0.0",
-    builtAt: new Date().toISOString(),
-    levels: LEVELS,
-    counts: {
-      vocab: LEVELS.reduce((a, l) => a + counts.vocab[l], 0),
-      kanji: LEVELS.reduce((a, l) => a + counts.kanji[l], 0),
-      grammar: LEVELS.reduce((a, l) => a + counts.grammar[l], 0),
-      strokes: strokes.found,
-      vocabMnCurated: LEVELS.reduce((a, l) => a + counts.vocabMn[l], 0),
-      byLevel: counts,
-    },
-    content: {
-      listeningLessons: content.listening.length,
-      readingPassages: content.reading.length,
-      kanjiMnemonics: Object.values(content.kanji).filter((k) => k.n).length,
-      grammarExplained: Object.keys(content.grammar).length,
-      glossaryTerms: Object.keys(content.terms).length,
-    },
-    sources: Object.values(sources.lock).map((s) => ({
-      id: s.id,
-      name: s.name,
-      url: s.homepage,
-      license: s.license,
-      note: s.note,
-      retrievedAt: s.retrievedAt,
-    })),
-    openjlpt: sources.openjlptMeta,
-  };
-  bytes += await write("index/meta.json", meta, { pretty: true });
-
-  await writeFile(
-    path.join(ROOT, ".cache", "build-report.json"),
-    JSON.stringify({ meta, audit: { ...audit, mnMissingVocab: audit.mnMissingVocab.length, mnMissingKanji: audit.mnMissingKanji.length, mnMissingGrammar: audit.mnMissingGrammar.length }, mnMissing: audit, ms: Date.now() - t0 }, null, 2),
-  );
-
-  console.log("\n─── БОЛОВСРУУЛАЛТ ДУУСЛАА ───────────────────────");
-  console.log(`  Үгийн сан   ${meta.counts.vocab.toLocaleString()}  (монгол хянасан: ${meta.counts.vocabMnCurated.toLocaleString()})`);
-  console.log(`  Ханз        ${meta.counts.kanji.toLocaleString()}  (бичих дараалалтай: ${meta.counts.strokes.toLocaleString()})`);
-  console.log(`  Дүрэм       ${meta.counts.grammar.toLocaleString()}`);
-  for (const lv of LEVELS) {
-    console.log(`   ${lv}: үг ${counts.vocab[lv]} · ханз ${counts.kanji[lv]} · дүрэм ${counts.grammar[lv]} · mn ${counts.vocabMn[lv]}`);
-  }
-  console.log(`  Нийт хэмжээ ${(bytes / 1e6).toFixed(1)} MB · ${((Date.now() - t0) / 1000).toFixed(1)}сек`);
-  console.log("─────────────────────────────────────────────────");
 }
 
 main().catch((e) => {

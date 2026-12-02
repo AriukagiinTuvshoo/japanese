@@ -125,6 +125,10 @@ export interface Doc {
   writing: Record<string, { best: number; tries: number; at: number }>;
   /** хэрэглэгчийн өөрийн мнемоник */
   mnemonics: Record<string, string>;
+  /** Номын мөр бүрийн тэмдэглэл: `k:漢` / `v:<id>` / `g:<id>` → текст. */
+  bookNotes?: Record<string, string>;
+  /** Номын мөр «суралцсан» тэмдэглэгээ: ижил түлхүүр → цаг. */
+  bookDone?: Record<string, number>;
   /** таалагдсан үг/ханз/дүрэм */
   favorites: string[];
   grammarDone: string[];

@@ -174,11 +174,11 @@ export default function Home() {
       {/* ── толгой ── */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-[12px] tracking-[0.32em] text-shu-500">おかえりなさい</p>
-          <h1 className="mt-1 text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-[2rem]">
+          <p className="font-jp text-caption tracking-[0.32em] text-shu-500">おかえりなさい</p>
+          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">
             {greeting}{doc.profile.name ? `, ${doc.profile.name}` : ""}
           </h1>
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-sumi-500">
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-sumi-500">
             <span>{LEVEL_LABEL[language][level]} ({level}) · {LEVEL_JP_LABEL(level)}</span>
             <span className="h-1 w-1 rounded-full bg-sumi-300" />
             <span>{t.streakN(streak)}</span>
@@ -197,9 +197,9 @@ export default function Home() {
       {/* ── анхны зочин: нэвтрэлт, тохиргоогүйгээр шууд эхлэх ── */}
       {doc.xp === 0 && doc.activity && Object.keys(doc.activity).length === 0 && (
         <Card className="p-6">
-          <p className="font-jp text-[10.5px] tracking-[0.28em] text-sumi-400">はじめよう</p>
-          <h2 className="mt-0.5 text-[1.2rem] font-extrabold">{t.firstMinutes}</h2>
-          <p className="mt-1.5 text-[13.5px] text-sumi-500">{t.noLoginNeeded}</p>
+          <p className="font-jp text-caption tracking-[0.28em] text-sumi-400">はじめよう</p>
+          <h2 className="mt-0.5 text-subhead font-extrabold">{t.firstMinutes}</h2>
+          <p className="mt-1.5 text-body-sm text-sumi-500">{t.noLoginNeeded}</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {[
               { k: "語", t: t.q1, d: t.q1d, to: "quiz?mode=vocab-jp-mn&level=N5" },
@@ -211,10 +211,10 @@ export default function Home() {
                 onClick={() => navigate(o.to)}
                 className="flex items-center gap-3 rounded-xl border border-sumi-900/10 bg-white/70 p-4 text-left transition hover:border-shu-400 hover:bg-white"
               >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-sumi-900 font-mincho text-[18px] font-bold text-washi-50">{o.k}</span>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-sumi-900 font-mincho text-reading font-bold text-washi-50">{o.k}</span>
                 <span className="min-w-0">
-                  <span className="block text-[14px] font-extrabold text-sumi-900">{o.t}</span>
-                  <span className="block text-[12px] text-sumi-500">{o.d}</span>
+                  <span className="block text-body-sm font-extrabold text-sumi-900">{o.t}</span>
+                  <span className="block text-caption text-sumi-500">{o.d}</span>
                 </span>
               </button>
             ))}
@@ -226,10 +226,10 @@ export default function Home() {
       <Card className="overflow-hidden p-0">
         <div className="grid gap-0 lg:grid-cols-[1fr_300px]">
           <div className="p-6">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
               <div>
-                <p className="font-jp text-[10.5px] tracking-[0.28em] text-sumi-400">今日のミッション</p>
-                <h2 className="mt-0.5 text-[1.25rem] font-extrabold">{t.missionTitle}</h2>
+                <p className="font-jp text-caption tracking-[0.28em] text-sumi-500">今日のミッション</p>
+                <h2 className="mt-0.5 text-subhead font-extrabold">{t.missionTitle}</h2>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {plan && (
@@ -252,18 +252,18 @@ export default function Home() {
                 return (
                   <a key={m.id} href={href(m.to)} className="block rounded-xl px-2 py-1 transition hover:bg-sumi-900/4">
                     <div className="flex items-center gap-3">
-                      <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mincho text-[15px] font-bold",
+                      <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mincho text-body font-bold",
                         pct >= 1 ? "bg-matcha-500 text-white" : "bg-sumi-900/6 text-sumi-600")}>
                         {pct >= 1 ? "✓" : m.icon}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-baseline gap-2">
-                          <span className="text-[13.5px] font-bold text-sumi-800">{m.label}</span>
-                          <span className="font-jp text-[10.5px] text-sumi-400">{m.jp}</span>
+                          <span className="text-body-sm font-bold text-sumi-800">{m.label}</span>
+                          <span className="font-jp text-caption text-sumi-400">{m.jp}</span>
                           {m.urgent ? <Chip tone="shu" className="ml-1">{t.overdueChip(m.urgent)}</Chip> : null}
                         </span>
                       </span>
-                      <span className="shrink-0 font-mono text-[12.5px] font-bold tabnum text-sumi-500">
+                      <span className="shrink-0 font-mono text-small font-bold tabnum text-sumi-500">
                         {Math.min(m.done, m.target)}/{m.target}
                       </span>
                     </div>
@@ -275,18 +275,18 @@ export default function Home() {
           </div>
 
           <div className="border-t border-sumi-900/8 bg-sumi-900 p-6 text-washi-50 lg:border-l lg:border-t-0">
-            <p className="font-jp text-[10.5px] tracking-[0.28em] text-washi-400">進捗</p>
+            <p className="font-jp text-caption tracking-[0.28em] text-washi-400">進捗</p>
             <div className="mt-4 flex items-center gap-4">
               <Ring value={missionTotal ? missionDone / missionTotal : 0} size={88} stroke={7} tone="shu" track="rgba(255,255,255,0.1)">
                 <div className="text-center">
-                  <p className="font-mono text-[1.15rem] font-extrabold leading-none tabnum">
+                  <p className="font-mono text-subhead font-extrabold leading-none tabnum">
                     {Math.round((missionTotal ? missionDone / missionTotal : 0) * 100)}%
                   </p>
                 </div>
               </Ring>
               <div className="min-w-0">
-                <p className="text-[13px] font-bold">{missionDone}/{missionTotal} {t.taskCardN(0).replace("0 ", "")}</p>
-                <p className="mt-1 text-[11.5px] text-washi-400">{t.todayStat(today.min, today.xp)}</p>
+                <p className="text-small font-bold">{missionDone}/{missionTotal} {t.taskCardN(0).replace("0 ", "")}</p>
+                <p className="mt-1 text-caption text-washi-400">{t.todayStat(today.min, today.xp)}</p>
               </div>
             </div>
 
@@ -296,7 +296,7 @@ export default function Home() {
                 { l: t.dueStat, v: due.length, tone: "shu" },
                 { l: t.learningStat, v: mem.learning, tone: "kin" },
               ].map((x) => (
-                <div key={x.l} className="flex items-center justify-between text-[12.5px]">
+                <div key={x.l} className="flex items-center justify-between text-small">
                   <span className="text-washi-300">{x.l}</span>
                   <span className="font-mono font-bold tabnum text-washi-50">{x.v.toLocaleString()}</span>
                 </div>
@@ -306,10 +306,10 @@ export default function Home() {
             {nextAchievement && (
               <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.05] p-3.5">
                 <div className="flex items-center gap-2">
-                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-kin-500 font-mincho text-[15px] font-bold text-white">{nextAchievement.icon}</span>
+                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-kin-500 font-mincho text-body font-bold text-white">{nextAchievement.icon}</span>
                   <div className="min-w-0">
-                    <p className="truncate text-[12.5px] font-bold">{nextAchievement.title}</p>
-                    <p className="truncate text-[10.5px] text-washi-400">{nextAchievement.desc}</p>
+                    <p className="truncate text-small font-bold">{nextAchievement.title}</p>
+                    <p className="truncate text-caption text-washi-400">{nextAchievement.desc}</p>
                   </div>
                 </div>
                 <Bar value={nextAchievement.pct} tone="kin" className="mt-2.5" height={4} />
@@ -325,7 +325,7 @@ export default function Home() {
           <SectionTitle
             jp="続きから"
             title={t.continueTitle}
-            right={<a href={href("review")} className="text-[12.5px] font-bold text-ai-600 underline underline-offset-4">{t.srsLink}</a>}
+            right={<a href={href("review")} className="text-small font-bold text-ai-600 underline underline-offset-4">{t.srsLink}</a>}
           />
           <div className="grid gap-3 sm:grid-cols-2">
             {resume && <ResumeCard id={resume.id} />}
@@ -364,27 +364,27 @@ export default function Home() {
           <div className="space-y-4">
             <div>
               <div className="flex items-baseline justify-between">
-                <span className="text-[13px] font-bold text-sumi-700">{t.memoryStability}</span>
-                <span className="font-mono text-[12.5px] font-bold tabnum text-sumi-500">{Math.round(mem.retention * 100)}%</span>
+                <span className="text-small font-bold text-sumi-700">{t.memoryStability}</span>
+                <span className="font-mono text-small font-bold tabnum text-sumi-500">{Math.round(mem.retention * 100)}%</span>
               </div>
               <Bar value={mem.retention} tone="ai" className="mt-2" />
             </div>
             <div>
               <div className="flex items-baseline justify-between">
-                <span className="text-[13px] font-bold text-sumi-700">{t.reviewAccuracy}</span>
-                <span className="font-mono text-[12.5px] font-bold tabnum text-sumi-500">{Math.round(mem.accuracy * 100)}%</span>
+                <span className="text-small font-bold text-sumi-700">{t.reviewAccuracy}</span>
+                <span className="font-mono text-small font-bold tabnum text-sumi-500">{Math.round(mem.accuracy * 100)}%</span>
               </div>
               <Bar value={mem.accuracy} tone="matcha" className="mt-2" />
             </div>
             <div>
               <div className="flex items-baseline justify-between">
-                <span className="text-[13px] font-bold text-sumi-700">{t.confidenceRow}</span>
-                <span className="font-mono text-[12.5px] font-bold tabnum text-sumi-500">{Math.round(mem.confidence * 100)}%</span>
+                <span className="text-small font-bold text-sumi-700">{t.confidenceRow}</span>
+                <span className="font-mono text-small font-bold tabnum text-sumi-500">{Math.round(mem.confidence * 100)}%</span>
               </div>
               <Bar value={mem.confidence} tone="murasaki" className="mt-2" />
             </div>
           </div>
-          <p className="mt-4 border-t border-sumi-900/8 pt-3 text-[11.5px] leading-relaxed text-sumi-500">
+          <p className="mt-4 border-t border-sumi-900/8 pt-3 text-caption leading-relaxed text-sumi-500">
             {due.length > 0
               ? t.dueWarn(due.length)
               : mem.reviews > 0
@@ -401,13 +401,13 @@ export default function Home() {
             jp="弱点"
             title={t.weakTitle}
             sub={t.weakSub}
-            right={<a href={href("progress")} className="text-[12.5px] font-bold text-ai-600 underline underline-offset-4">{t.detailsLink}</a>}
+            right={<a href={href("progress")} className="text-small font-bold text-ai-600 underline underline-offset-4">{t.detailsLink}</a>}
           />
           <div className="grid gap-3 sm:grid-cols-3">
             {weak.map((w) => (
               <div key={w.kind} className="card-flat p-4">
-                <p className="truncate text-[13px] font-bold text-sumi-800">{quizModeLabel(w.kind, language)}</p>
-                <p className="mt-1.5 font-mono text-[1.5rem] font-extrabold tabnum leading-none" style={{ color: w.accuracy < 0.5 ? "#cc4630" : w.accuracy < 0.7 ? "#b88a2d" : "#688c45" }}>
+                <p className="truncate text-small font-bold text-sumi-800">{quizModeLabel(w.kind, language)}</p>
+                <p className="mt-1.5 font-mono text-lead font-extrabold tabnum leading-none" style={{ color: w.accuracy < 0.5 ? "#c23f29" : w.accuracy < 0.7 ? "#b88a2d" : "#688c45" }}>
                   {Math.round(w.accuracy * 100)}%
                 </p>
                 <Bar value={w.accuracy} tone={w.accuracy < 0.5 ? "shu" : w.accuracy < 0.7 ? "kin" : "matcha"} className="mt-2.5" height={5} />
@@ -425,7 +425,7 @@ export default function Home() {
             jp="学習計画"
             title={t.planTitle(cur.level, cur.days)}
             sub={curPlan?.summary ?? t.planDerived}
-            right={<a href={href("plan")} className="text-[12.5px] font-bold text-ai-600 underline underline-offset-4">{t.planLink}</a>}
+            right={<a href={href("plan")} className="text-small font-bold text-ai-600 underline underline-offset-4">{t.planLink}</a>}
           />
           <div className="grid gap-4 sm:grid-cols-3">
             <Stat label={t.today} value={t.dayN(curDay)} sub={`/ ${cur.days}`} icon="日" />
@@ -434,7 +434,7 @@ export default function Home() {
           </div>
           <Bar value={curDone / Math.max(1, cur.days)} tone="shu" className="mt-4" height={8} />
           {behind > 0 && (
-            <p className="mt-3 rounded-xl bg-shu-50 px-3.5 py-2.5 text-[12.5px] font-bold text-shu-700">
+            <p className="mt-3 rounded-xl bg-shu-50 px-3.5 py-2.5 text-small font-bold text-shu-700">
               {t.behindWarnPre(behind, curMinutes || Math.min(180, 30 + behind * 12))}
               <a href={href("plan")} className="underline underline-offset-4">{t.behindWarnLink}</a>.
             </p>
@@ -444,9 +444,9 @@ export default function Home() {
         <Card className="bg-sumi-900 text-washi-50">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="font-jp text-[10.5px] tracking-[0.28em] text-washi-400">学習計画</p>
-              <h3 className="mt-1 text-[1.25rem] font-extrabold">{t.planCta}</h3>
-              <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-washi-300">
+              <p className="font-jp text-caption tracking-[0.28em] text-washi-400">学習計画</p>
+              <h3 className="mt-1 text-subhead font-extrabold">{t.planCta}</h3>
+              <p className="mt-1.5 max-w-xl text-small leading-relaxed text-washi-300">
                 {t.planCtaBody}
               </p>
             </div>
@@ -480,7 +480,7 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <div className="mt-3 flex items-center gap-2 text-[11px] text-sumi-400">
+        <div className="mt-3 flex items-center gap-2 text-caption text-sumi-400">
           <span>{t.less}</span>
           {["bg-sumi-900/8", "bg-matcha-200", "bg-matcha-400", "bg-matcha-500", "bg-matcha-600"].map((c) => (
             <span key={c} className={cn("h-3 w-3 rounded-[3px]", c)} />
@@ -538,15 +538,15 @@ function ResumeCard({ id }: { id: string }) {
   if (!word) return <Spinner />;
 
   return (
-    <div className="card-flat flex flex-col justify-between p-4">
+    <div className="card-flat flex min-w-0 flex-col justify-between p-4">
       <div>
         <div className="flex items-center gap-2">
           <Chip tone="kin">{t.recentlyViewed}</Chip>
           {card && <Chip tone="sumi">{t.stableDaysChip(Math.round(card.st))}</Chip>}
         </div>
-        <p className="mt-3 font-jp text-[2rem] font-bold leading-none text-sumi-900">{word.w}</p>
-        <p className="mt-1.5 font-jp text-[13px] text-sumi-500">{word.r}</p>
-        <p className="mt-2 line-clamp-2 text-[13px] text-sumi-700">{language === "en" ? (word.en.join("; ") || word.mn?.join(", ")) : (word.mn?.join(", ") || word.en.join("; "))}</p>
+        <p className="mt-3 font-jp text-display font-bold leading-none text-sumi-900">{word.w}</p>
+        <p className="mt-1.5 font-jp text-small text-sumi-500">{word.r}</p>
+        <p className="mt-2 line-clamp-2 text-small text-sumi-700">{language === "en" ? (word.en.join("; ") || word.mn?.join(", ")) : (word.mn?.join(", ") || word.en.join("; "))}</p>
       </div>
       <div className="mt-4 flex gap-2">
         <Button size="sm" className="flex-1" onClick={() => actions.grade(id, 2)}>{t.knowBtn}</Button>
@@ -564,11 +564,11 @@ function TaskCard({
     matcha: "bg-matcha-50 text-matcha-600", murasaki: "bg-murasaki-50 text-murasaki-600", kin: "bg-kin-50 text-kin-600",
   };
   return (
-    <a href={href(to)} className="card-flat flex items-start gap-3 p-4 transition hover:-translate-y-0.5 hover:border-shu-300">
-      <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl font-mincho text-[18px] font-bold", tones[tone])}>{k}</span>
+    <a href={href(to)} className="card-flat flex min-w-0 items-start gap-3 p-4 transition hover:-translate-y-0.5 hover:border-shu-300">
+      <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl font-mincho text-reading font-bold", tones[tone])}>{k}</span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13.5px] font-bold text-sumi-900">{title}</span>
-        <span className="mt-0.5 block truncate text-[12px] text-sumi-500">{sub}</span>
+        <span className="block truncate text-body-sm font-bold text-sumi-900">{title}</span>
+        <span className="mt-0.5 block truncate text-caption text-sumi-500">{sub}</span>
       </span>
       {badge && <LevelBadge level={badge as Level} size="sm" />}
     </a>

@@ -19,4 +19,13 @@ describe("UI translations", () => {
     expect(ui.mn.localOnlyPageSub.length).toBeGreaterThan(0);
     expect(ui.en.localOnlyPageSub.length).toBeGreaterThan(0);
   });
+
+  it("keeps local-only backup controls available in both languages", () => {
+    expect(ui.mn.localOnlyChip).toBe("Энэ төхөөрөмж");
+    expect(ui.en.localOnlyChip).toBe("This device");
+    expect(ui.mn.fileBackup).toContain("Файлаар");
+    expect(ui.mn.downloadBtn).toContain(".json");
+    expect(ui.mn.restoreBtn).toContain("Сэргээх");
+    expect(ui.en.restoreBtn).toContain("Restore");
+  });
 });
