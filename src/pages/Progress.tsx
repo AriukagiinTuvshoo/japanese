@@ -89,7 +89,7 @@ export default function Progress() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Stat label={t.streakStat} value={`${streak} ${t.days}`} sub={t.bestStat(best)} icon="続" tone="shu" />
         <Stat label={t.studiedWords} value={studiedVocab.toLocaleString()} sub={`/ ${totalVocab.toLocaleString()} (${Math.round((studiedVocab / totalVocab) * 100)}%)`} icon="語" tone="ai" />
         <Stat label={t.totalReviewsStat} value={mem.reviews.toLocaleString()} sub={t.forgottenStat(mem.lapses)} icon="復" tone="matcha" />

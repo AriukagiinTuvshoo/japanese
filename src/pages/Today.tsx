@@ -253,10 +253,11 @@ export default function Today() {
                       </div>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-1.5">
+                    <div className="flex w-full shrink-0 items-center gap-2 sm:w-auto sm:gap-1.5">
                       <Button
                         size="sm"
                         variant={task.status === "done" ? "outline" : "primary"}
+                        className="min-h-11 flex-1 sm:min-h-0 sm:flex-none"
                         onClick={() => open(task)}
                         aria-label={`${labels[task.id]} — ${actionLabel(task)}`}
                       >
@@ -266,6 +267,7 @@ export default function Today() {
                         <Button
                           size="sm"
                           variant="ghost"
+                          className="min-h-11 flex-1 sm:min-h-0 sm:flex-none"
                           onClick={() => skip(task)}
                           title={t.todaySkipNote}
                           aria-label={`${labels[task.id]} — ${t.todaySkip}`}

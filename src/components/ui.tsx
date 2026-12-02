@@ -240,13 +240,14 @@ export function Tabs<T extends string>({
   value, onChange, items, className, size = "md",
 }: { value: T; onChange: (v: T) => void; items: { id: T; label: string; badge?: number | string; icon?: string }[]; className?: string; size?: "sm" | "md" }) {
   return (
-    <div className={cn("no-scrollbar flex gap-1 overflow-x-auto rounded-xl bg-sumi-900/5 p-1", className)}>
+    /* Утсан дээр бүх tab харагдана (2 багана), desktop дээр гүйлгэх эгнээ. */
+    <div className={cn("no-scrollbar grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-1 rounded-xl bg-sumi-900/5 p-1 sm:flex sm:overflow-x-auto", className)}>
       {items.map((it) => (
         <button
           key={it.id}
           onClick={() => onChange(it.id)}
           className={cn(
-            "relative flex shrink-0 items-center gap-1.5 rounded-lg font-bold transition-all",
+            "relative flex items-center justify-center gap-1.5 rounded-lg font-bold transition-all sm:shrink-0 sm:justify-start",
             size === "sm" ? "px-2.5 py-1.5 text-caption" : "px-3.5 py-2 text-small",
             value === it.id ? "bg-white text-sumi-900 shadow-sm" : "text-sumi-500 hover:text-sumi-800",
           )}

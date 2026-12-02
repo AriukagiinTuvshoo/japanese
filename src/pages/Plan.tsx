@@ -167,7 +167,7 @@ export default function Plan() {
             </div>
           </div>
 
-          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
             <div className="card-flat px-4 py-3">
               <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.currentDayRow}</p>
               <p className="mt-1 font-mono text-lead font-extrabold tabnum leading-none">{day}</p>
@@ -178,7 +178,7 @@ export default function Plan() {
                 {behind > 0 ? `${behind} ${t.days}` : "—"}
               </p>
             </div>
-            <div className="card-flat px-4 py-3">
+            <div className="card-flat col-span-2 px-4 py-3 sm:col-span-1">
               <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.adjustedTime}</p>
               <p className="mt-1 font-mono text-lead font-extrabold tabnum leading-none">{minutes} {t.minutes}</p>
             </div>

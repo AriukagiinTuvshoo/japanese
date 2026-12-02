@@ -93,7 +93,7 @@ export default function Review() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
         {[
           { l: t.dueTab, v: due.length, tone: "shu" as const },
           { l: t.todayReviewed, v: Object.values(doc.srs).filter((c) => c.last >= new Date().setHours(0, 0, 0, 0)).length, tone: "matcha" as const },
