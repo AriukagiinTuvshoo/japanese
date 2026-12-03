@@ -1,0 +1,3482 @@
+{
+  "version": 1,
+  "size": 200,
+  "createdAt": "2026-12-03T12:54:46.360Z",
+  "items": [
+    {
+      "id": "0020b9ee4e",
+      "w": "今年",
+      "r": "ことし",
+      "lvl": "N5",
+      "en": [
+        "this year"
+      ],
+      "currentMn": "энэ жил",
+      "examples": [
+        {
+          "ja": "今年もよい年でありますように。",
+          "mn": "Шинэ он танд аз жаргал авчрах болтугай!"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "0a38c65004",
+      "w": "東",
+      "r": "ひがし",
+      "lvl": "N5",
+      "en": [
+        "east"
+      ],
+      "currentMn": "зүүн, зүг",
+      "examples": [
+        {
+          "ja": "その市はロンドンの東にある。",
+          "mn": "Энэ хот нь Лондонгийн зүүн талд байрладаг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "12d9487797",
+      "w": "おばあさん",
+      "r": "おばあさん",
+      "lvl": "N5",
+      "en": [
+        "grandmother",
+        "female senior-citizen"
+      ],
+      "currentMn": "эмээ",
+      "examples": [
+        {
+          "ja": "トムのおばあさんは元気そうですよ。",
+          "mn": "Томын эмээ эрүүл харагдаж байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "1ed0362cc3",
+      "w": "話",
+      "r": "はなし",
+      "lvl": "N5",
+      "en": [
+        "talk",
+        "story"
+      ],
+      "currentMn": "яриа, түүх",
+      "examples": [
+        {
+          "ja": "話を聞かせてくれ。",
+          "mn": "Би бүрэн тайланг хүсч байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "28111455cd",
+      "w": "パーティー",
+      "r": "パーティー",
+      "lvl": "N5",
+      "en": [
+        "party"
+      ],
+      "currentMn": "үдэшлэг",
+      "examples": [
+        {
+          "ja": "パーティーはたのしかったですか。",
+          "mn": "Та үдэшлэгт сэтгэл хангалуун байсан уу?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "34108268e1",
+      "w": "二",
+      "r": "に",
+      "lvl": "N5",
+      "en": [
+        "two"
+      ],
+      "currentMn": "хоёр",
+      "examples": [
+        {
+          "ja": "このホールには人が二千人入れる。",
+          "mn": "Энэ танхимд хоёр мянган хүн багтдаг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "3af80b5b2a",
+      "w": "脱ぐ",
+      "r": "ぬぐ",
+      "lvl": "N5",
+      "en": [
+        "to take off clothes"
+      ],
+      "currentMn": "тайлах (хувцас)",
+      "examples": [
+        {
+          "ja": "ここで靴を脱がなければなりませんか。",
+          "mn": "Би энд гутлаа тайлах ёстой юу?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "45c705d5b2",
+      "w": "再来年",
+      "r": "さらいねん",
+      "lvl": "N5",
+      "en": [
+        "year after next"
+      ],
+      "currentMn": "дараа жилийн дараах жил",
+      "examples": [
+        {
+          "ja": "祖父は、再来年引退する予定です。",
+          "mn": "Өвөө маань дараа жил нь тэтгэвэрт гарах бодолтой байгаа."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "4fee5be397",
+      "w": "切符",
+      "r": "きっぷ",
+      "lvl": "N5",
+      "en": [
+        "ticket"
+      ],
+      "currentMn": "билет",
+      "examples": [
+        {
+          "ja": "この切符で二人入れるよ。",
+          "mn": "Тасалбарт хоёр хүн орох боломжтой."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "5bae559507",
+      "w": "授業",
+      "r": "じゅぎょう",
+      "lvl": "N5",
+      "en": [
+        "lesson",
+        "class work"
+      ],
+      "currentMn": "хичээл",
+      "examples": [
+        {
+          "ja": "それは授業の終わりだった。",
+          "mn": "Ингээд хичээл дууслаа."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "6313cc9cb5",
+      "w": "これ",
+      "r": "これ",
+      "lvl": "N5",
+      "en": [
+        "this"
+      ],
+      "currentMn": "энэ",
+      "examples": [
+        {
+          "ja": "これは兄です。かっこいいですね。",
+          "mn": "Энэ бол миний ах. Царайлаг, тийм үү?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "6a39701228",
+      "w": "待つ",
+      "r": "まつ",
+      "lvl": "N5",
+      "en": [
+        "to wait"
+      ],
+      "currentMn": "хүлээх",
+      "examples": [
+        {
+          "ja": "ちょっと待っていてもらえますか。",
+          "mn": "Та хэдэн минут хүлээхгүй юу?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "750786cc55",
+      "w": "二日",
+      "r": "ふつか",
+      "lvl": "N5",
+      "en": [
+        "two days",
+        "second day of the month"
+      ],
+      "currentMn": "хоёр өдөр, сарын хоёр",
+      "examples": [
+        {
+          "ja": "それは１週間前、すなわち４月２日に行われた。",
+          "mn": "Энэ нь долоо хоногийн өмнө, тухайлбал дөрөвдүгээр сарын хоёрны өдөр байсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "7ce7f7d305",
+      "w": "はし",
+      "r": "はし",
+      "lvl": "N5",
+      "en": [
+        "chopsticks"
+      ],
+      "currentMn": "сумс",
+      "examples": [
+        {
+          "ja": "パーカーさんは箸で食べてみました。",
+          "mn": "Ноён Паркер савхаар хоол идэхийг оролдсон."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "8997f64f52",
+      "w": "白い",
+      "r": "しろい",
+      "lvl": "N5",
+      "en": [
+        "white"
+      ],
+      "currentMn": "цагаан",
+      "examples": [
+        {
+          "ja": "白いベルトがついてるのがいいな。",
+          "mn": "Цагаан бүстэй нь надад таалагддаг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "93461820fe",
+      "w": "ありがとう",
+      "r": "ありがとう",
+      "lvl": "N5",
+      "en": [
+        "Thank you"
+      ],
+      "currentMn": "баярлалаа",
+      "examples": [
+        {
+          "ja": "はるばる来てくれてありがとう。",
+          "mn": "Та бүх замдаа ирсэн чинь сайхан байсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "9cd7c780c3",
+      "w": "半",
+      "r": "はん",
+      "lvl": "N5",
+      "en": [
+        "half"
+      ],
+      "currentMn": "хагас",
+      "examples": [
+        {
+          "ja": "半時間したら彼はここに来るでしょう。",
+          "mn": "Тэр хагас цагийн дараа энд ирнэ."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "a3f296ad9a",
+      "w": "いかが",
+      "r": "いかが",
+      "lvl": "N5",
+      "en": [
+        "how"
+      ],
+      "currentMn": "ямар, яаж (хүндэтгэлтэй)",
+      "examples": [
+        {
+          "ja": "コンタクトを入れるというのはいかがでしょう？",
+          "mn": "Контакт линз зүүвэл ямар вэ?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "ad884a3b70",
+      "w": "どこ",
+      "r": "どこ",
+      "lvl": "N5",
+      "en": [
+        "where"
+      ],
+      "currentMn": "хаана",
+      "examples": [
+        {
+          "ja": "あなたはどこでテレビを見ますか。",
+          "mn": "Та хаана зурагт үздэг вэ?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "b8c4cd80db",
+      "w": "先週",
+      "r": "せんしゅう",
+      "lvl": "N5",
+      "en": [
+        "last week"
+      ],
+      "currentMn": "өнгөрсөн долоо хоног",
+      "examples": [
+        {
+          "ja": "あの人は先週ここにいた人です。",
+          "mn": "Тэр бол өнгөрсөн долоо хоногт энд ирсэн хүн."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "c7e14d8454",
+      "w": "テレビ",
+      "r": "テレビ",
+      "lvl": "N5",
+      "en": [
+        "television"
+      ],
+      "currentMn": "телевиз",
+      "examples": [
+        {
+          "ja": "あなたはどこでテレビを見ますか。",
+          "mn": "Та хаана зурагт үздэг вэ?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "d10bb92f3e",
+      "w": "木曜日",
+      "r": "もくようび",
+      "lvl": "N5",
+      "en": [
+        "Thursday"
+      ],
+      "currentMn": "пүрэв гараг",
+      "examples": [
+        {
+          "ja": "やあ、フレッド。木曜日にバドミントンはどう。",
+          "mn": "Сайн уу, Фред, Пүрэв гарагт бадминтон тогловол ямар вэ?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "d9c88143a2",
+      "w": "シャワー",
+      "r": "シャワー",
+      "lvl": "N5",
+      "en": [
+        "shower"
+      ],
+      "currentMn": "шүршүүр",
+      "examples": [
+        {
+          "ja": "シャワーの水が出ません。",
+          "mn": "Шүршүүрээс ус гарахгүй байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "e1978f90df",
+      "w": "こんな",
+      "r": "こんな",
+      "lvl": "N5",
+      "en": [
+        "such"
+      ],
+      "currentMn": "ийм",
+      "examples": [
+        {
+          "ja": "こんな本を読んで何になるのか。",
+          "mn": "Ийм ном уншихын сайн тал нь юу вэ?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "eb7e675902",
+      "w": "読む",
+      "r": "よむ",
+      "lvl": "N5",
+      "en": [
+        "to read"
+      ],
+      "currentMn": "унших",
+      "examples": [
+        {
+          "ja": "本を読む時間がほとんどないんだ。",
+          "mn": "Надад унших цаг бага байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "f586d7d023",
+      "w": "コピーする",
+      "r": "コピーする",
+      "lvl": "N5",
+      "en": [
+        "to copy"
+      ],
+      "currentMn": "хуулах",
+      "examples": [
+        {
+          "ja": "コピーするページに付箋をつけておいてください。",
+          "mn": "Хуулбарлахыг хүссэн хуудсууд дээрээ шошго тавь."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1004690",
+      "w": "この間",
+      "r": "このあいだ",
+      "lvl": "N5",
+      "en": [
+        "the other day",
+        "lately",
+        "recently"
+      ],
+      "currentMn": "саяхан, тэр үед",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1165580",
+      "w": "一年生",
+      "r": "いちねんせい",
+      "lvl": "N5",
+      "en": [
+        "annual (plant)",
+        "first-year student"
+      ],
+      "currentMn": "нэгдүгээр курсийн сурагч; нэг жилийн ургац",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1259550",
+      "w": "見合",
+      "r": "みあい",
+      "lvl": "N5",
+      "en": [
+        "formal marriage interview",
+        "marriage meeting"
+      ],
+      "currentMn": "зохион байгуулсан танилцалт (гэрлэлтийн уулзалт)",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1301000",
+      "w": "三人",
+      "r": "さんにん",
+      "lvl": "N5",
+      "en": [
+        "three people"
+      ],
+      "currentMn": "гурван хүн",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1352410",
+      "w": "上す",
+      "r": "のぼす",
+      "lvl": "N5",
+      "en": [
+        "to raise",
+        "to record",
+        "to bring up (a matter)"
+      ],
+      "currentMn": "өндөрт өргөх; бичиж тэмдэглэх",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1377540",
+      "w": "正大",
+      "r": "せいだい",
+      "lvl": "N5",
+      "en": [
+        "fairness",
+        "justice"
+      ],
+      "currentMn": "шударга ёс, зөв шударга байдал",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1414300",
+      "w": "大声",
+      "r": "おおごえ",
+      "lvl": "N5",
+      "en": [
+        "loud voice"
+      ],
+      "currentMn": "дуу ихтэй, чанга дуу",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1452680",
+      "w": "同書",
+      "r": "どうしょ",
+      "lvl": "N5",
+      "en": [
+        "the same book",
+        "the said book",
+        "ibid."
+      ],
+      "currentMn": "тэр ном, дээрх ном",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1469220",
+      "w": "年明け",
+      "r": "としあけ",
+      "lvl": "N5",
+      "en": [
+        "beginning of the year",
+        "early in the New Year"
+      ],
+      "currentMn": "жилийн эхэн, шинэ жил эхэлсэн үе",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1544190",
+      "w": "よそ見",
+      "r": "よそみ",
+      "lvl": "N5",
+      "en": [
+        "looking away",
+        "looking aside"
+      ],
+      "currentMn": "талаас харах, анхаарал төөрөх",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1604610",
+      "w": "見通",
+      "r": "みとおし",
+      "lvl": "N5",
+      "en": [
+        "unobstructed view",
+        "perspective",
+        "visibility"
+      ],
+      "currentMn": "саадгүй хараа, харааны хүрээ",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1730200",
+      "w": "日用",
+      "r": "にちよう",
+      "lvl": "N5",
+      "en": [
+        "daily use"
+      ],
+      "currentMn": "өдөр тутмын хэрэглээ",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1922010",
+      "w": "と金",
+      "r": "ときん",
+      "lvl": "N5",
+      "en": [
+        "promoted pawn"
+      ],
+      "currentMn": "шашидийн дээшлэсэн явдал",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j2105800",
+      "w": "案内人",
+      "r": "あんないにん",
+      "lvl": "N5",
+      "en": [
+        "guide (on a tour, etc.)"
+      ],
+      "currentMn": "зааварлагч, хөтөч",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "0039e17a55",
+      "w": "そろそろ",
+      "r": "そろそろ",
+      "lvl": "N4",
+      "en": [
+        "gradually",
+        "soon"
+      ],
+      "currentMn": "удахгүй",
+      "examples": [
+        {
+          "ja": "そろそろ寝る時間だぞ。",
+          "mn": "Чиний унтах цаг боллоо."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "0dd54894db",
+      "w": "美しい",
+      "r": "うつくしい",
+      "lvl": "N4",
+      "en": [
+        "beautiful"
+      ],
+      "currentMn": "гоё, үзэсгэлэнтэй",
+      "examples": [
+        {
+          "ja": "私たちは美しい入り日に見とれた。",
+          "mn": "Бид нар жаргах сайхан байдлыг биширсэн."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "1587d6fbcf",
+      "w": "僕",
+      "r": "ぼく",
+      "lvl": "N4",
+      "en": [
+        "I (used by males)"
+      ],
+      "currentMn": "би (эрэгтэй)",
+      "examples": [
+        {
+          "ja": "僕をかもだと思っているんだろう。",
+          "mn": "Чи намайг сорогч гэж ойлгодог биз дээ?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "2078b08350",
+      "w": "はっきり",
+      "r": "はっきり",
+      "lvl": "N4",
+      "en": [
+        "clearly"
+      ],
+      "currentMn": "тодорхой",
+      "examples": [
+        {
+          "ja": "私はまだはっきりとは知らない。",
+          "mn": "Би одоогоор тодорхой мэдэхгүй байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "2c7db27d62",
+      "w": "鏡",
+      "r": "かがみ",
+      "lvl": "N4",
+      "en": [
+        "mirror"
+      ],
+      "currentMn": "толь",
+      "examples": [
+        {
+          "ja": "少女は立って鏡をのぞきこんだ。",
+          "mn": "Охин толинд хараад зогсож байв."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "376ccb94c4",
+      "w": "ガス",
+      "r": "ガス",
+      "lvl": "N4",
+      "en": [
+        "petrol"
+      ],
+      "currentMn": "хий",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "45d920815a",
+      "w": "舟",
+      "r": "ふね",
+      "lvl": "N4",
+      "en": [
+        "ship"
+      ],
+      "currentMn": "хөлөг онгоц",
+      "examples": [
+        {
+          "ja": "船は３時に出ることになっている。",
+          "mn": "Усан онгоц гурван цагт явж байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "520cc83d87",
+      "w": "両方",
+      "r": "りょうほう",
+      "lvl": "N4",
+      "en": [
+        "both sides"
+      ],
+      "currentMn": "хоёр тал",
+      "examples": [
+        {
+          "ja": "この手袋は両方がそろっていない。",
+          "mn": "Тэдний бээлий нь хосоороо байдаггүй."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "5cda324083",
+      "w": "人形",
+      "r": "にんぎょう",
+      "lvl": "N4",
+      "en": [
+        "doll",
+        "figure"
+      ],
+      "currentMn": "хүүхэлдэй",
+      "examples": [
+        {
+          "ja": "メアリーは私にアメリカの人形をくれた。",
+          "mn": "Мэри надад америк хүүхэлдэй өгсөн."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "67fb8c065d",
+      "w": "点",
+      "r": "てん",
+      "lvl": "N4",
+      "en": [
+        "point",
+        "dot"
+      ],
+      "currentMn": "цэг",
+      "examples": [
+        {
+          "ja": "どんな小さな点でも見ることができる。",
+          "mn": "Би хамгийн жижиг газрыг харж байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "7225b79db5",
+      "w": "聞こえる",
+      "r": "きこえる",
+      "lvl": "N4",
+      "en": [
+        "to be heard"
+      ],
+      "currentMn": "сонсогдох",
+      "examples": [
+        {
+          "ja": "車が家の前に止まる音が聞こえた。",
+          "mn": "Би байшингийн урд машин зогсохыг сонсов."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "7c74c440e5",
+      "w": "参る",
+      "r": "まいる",
+      "lvl": "N4",
+      "en": [
+        "(humble) to go",
+        "to come"
+      ],
+      "currentMn": "очих, ирэх (даруухан)",
+      "examples": [
+        {
+          "ja": "ジョーはその女の子にすっかり参っている。",
+          "mn": "Жо тэр охины талаар галзуурч байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "856f1c8216",
+      "w": "坂",
+      "r": "さか",
+      "lvl": "N4",
+      "en": [
+        "slope",
+        "hill"
+      ],
+      "currentMn": "налуу, толгод",
+      "examples": [
+        {
+          "ja": "私は何度も転びながら、坂を下っていった。",
+          "mn": "Би налуу уруудаад дахин дахин уналаа."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "8ff4f12975",
+      "w": "冷房",
+      "r": "れいぼう",
+      "lvl": "N4",
+      "en": [
+        "air conditioning"
+      ],
+      "currentMn": "агаар сэрүүлэгч",
+      "examples": [
+        {
+          "ja": "冷房が効きすぎているのですが。",
+          "mn": "Агааржуулагчийг яаж засах вэ?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "9b3ce398bd",
+      "w": "先輩",
+      "r": "せんぱい",
+      "lvl": "N4",
+      "en": [
+        "senior"
+      ],
+      "currentMn": "ахмад",
+      "examples": [
+        {
+          "ja": "彼は仕事の上では私の先輩だ。",
+          "mn": "Тэр надаас илүү ажлын туршлагатай."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "a6d55823a0",
+      "w": "近所",
+      "r": "きんじょ",
+      "lvl": "N4",
+      "en": [
+        "neighbourhood"
+      ],
+      "currentMn": "хөрш орчим",
+      "examples": [
+        {
+          "ja": "彼が近所に越してきた。",
+          "mn": "Тэр миний хөрш рүү нүүсэн."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "af80712b7b",
+      "w": "気持ち",
+      "r": "きもち",
+      "lvl": "N4",
+      "en": [
+        "feeling",
+        "mood"
+      ],
+      "currentMn": "сэтгэл",
+      "examples": [
+        {
+          "ja": "気持ちのいい朝ではありませんか。",
+          "mn": "Сайхан өглөө биш гэж үү?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "ba74488833",
+      "w": "つき",
+      "r": "つき",
+      "lvl": "N4",
+      "en": [
+        "moon"
+      ],
+      "currentMn": "сар",
+      "examples": [
+        {
+          "ja": "まもなく月旅行が出来るだろう。",
+          "mn": "Удалгүй бид сар руу аялах болно."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "c206b05b9d",
+      "w": "漬ける",
+      "r": "つける",
+      "lvl": "N4",
+      "en": [
+        "to soak",
+        "to pickle"
+      ],
+      "currentMn": "дарах, дарс хийх",
+      "examples": [
+        {
+          "ja": "彼はスプーンをスープの中につけた。",
+          "mn": "Тэр халбагаа шөл рүү дүрэв."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "cd95253850",
+      "w": "旅館",
+      "r": "りょかん",
+      "lvl": "N4",
+      "en": [
+        "Japanese hotel"
+      ],
+      "currentMn": "япон зочид буудал",
+      "examples": [
+        {
+          "ja": "あの旅館は家庭的だ。",
+          "mn": "Зочид буудал нь гэрийн уур амьсгалтай."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "d48ed47f5e",
+      "w": "反対",
+      "r": "はんたい",
+      "lvl": "N4",
+      "en": [
+        "opposition"
+      ],
+      "currentMn": "эсрэг",
+      "examples": [
+        {
+          "ja": "この考えには反対せざるをえない。",
+          "mn": "Би энэ санааг эсэргүүцэх ёстой."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "df83eb2b9c",
+      "w": "理由",
+      "r": "りゆう",
+      "lvl": "N4",
+      "en": [
+        "reason"
+      ],
+      "currentMn": "шалтгаан",
+      "examples": [
+        {
+          "ja": "本学に入学したい理由は何ですか。",
+          "mn": "Та энэ коллежид орохыг хүссэн шалтгаан юу вэ?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "ee0c991348",
+      "w": "昼間",
+      "r": "ひるま",
+      "lvl": "N4",
+      "en": [
+        "daytime",
+        "during the day"
+      ],
+      "currentMn": "өдрийн цагаар",
+      "examples": [
+        {
+          "ja": "フクロウは昼間は目が見えない。",
+          "mn": "Шар шувуу өдрийн цагаар харж чадахгүй."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "fb53d716c6",
+      "w": "楽しみ",
+      "r": "たのしみ",
+      "lvl": "N4",
+      "en": [
+        "joy"
+      ],
+      "currentMn": "баяр баясгалан",
+      "examples": [
+        {
+          "ja": "お便り楽しみにお待ちしております。",
+          "mn": "Би чамаас сонсохыг тэсэн ядан хүлээж байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1198330",
+      "w": "会期",
+      "r": "かいき",
+      "lvl": "N4",
+      "en": [
+        "session (of a legislature)"
+      ],
+      "currentMn": "хуралдааны хугацаа, чуулганы үе",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1270290",
+      "w": "ご協力",
+      "r": "ごきょうりょく",
+      "lvl": "N4",
+      "en": [
+        "cooperation",
+        "collaboration"
+      ],
+      "currentMn": "хамтын ажиллагаа, тусламж",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1310280",
+      "w": "支配者",
+      "r": "しはいしゃ",
+      "lvl": "N4",
+      "en": [
+        "governor",
+        "leader",
+        "ruler"
+      ],
+      "currentMn": "зарагч, тэргүүн",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1328080",
+      "w": "手足",
+      "r": "てあし",
+      "lvl": "N4",
+      "en": [
+        "hands and feet",
+        "limbs",
+        "person at one's beck and call"
+      ],
+      "currentMn": "гар хөл, туслах (багийн)",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1376630",
+      "w": "正す",
+      "r": "ただす",
+      "lvl": "N4",
+      "en": [
+        "to correct",
+        "to rectify",
+        "to reform"
+      ],
+      "currentMn": "засах, зөв болгох",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1409640",
+      "w": "体内",
+      "r": "たいない",
+      "lvl": "N4",
+      "en": [
+        "interior of the body"
+      ],
+      "currentMn": "биеийн дотор, бие дотор",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1454300",
+      "w": "道路工事",
+      "r": "どうろこうじ",
+      "lvl": "N4",
+      "en": [
+        "road construction",
+        "roadworks",
+        "road repairs"
+      ],
+      "currentMn": "замын ажил",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1505550",
+      "w": "文通",
+      "r": "ぶんつう",
+      "lvl": "N4",
+      "en": [
+        "correspondence",
+        "exchange of letters"
+      ],
+      "currentMn": "заидллага, шууданлан",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1549120",
+      "w": "乱用",
+      "r": "らんよう",
+      "lvl": "N4",
+      "en": [
+        "abuse",
+        "misuse",
+        "misappropriation"
+      ],
+      "currentMn": "хэтрүүлэн ашиглах, завшилт",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1611400",
+      "w": "不意に",
+      "r": "ふいに",
+      "lvl": "N4",
+      "en": [
+        "suddenly",
+        "abruptly",
+        "unexpectedly"
+      ],
+      "currentMn": "гэнэт, битүүхэндээ",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1680230",
+      "w": "反対運動",
+      "r": "はんたいうんどう",
+      "lvl": "N4",
+      "en": [
+        "opposition movement"
+      ],
+      "currentMn": "эсрэг хөдөлгөөн",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1800020",
+      "w": "競技会",
+      "r": "きょうぎかい",
+      "lvl": "N4",
+      "en": [
+        "athletic meet"
+      ],
+      "currentMn": "уралдаан, тэмцээн",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1989500",
+      "w": "開き",
+      "r": "ひらき",
+      "lvl": "N4",
+      "en": [
+        "opening",
+        "gap",
+        "dried and opened fish"
+      ],
+      "currentMn": "нээлт, завсар; хатаасан загас",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j2131430",
+      "w": "自己管理",
+      "r": "じこかんり",
+      "lvl": "N4",
+      "en": [
+        "taking care of something by oneself",
+        "self-management"
+      ],
+      "currentMn": "өөрийгөө удирдах",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j2410220",
+      "w": "心す",
+      "r": "こころす",
+      "lvl": "N4",
+      "en": [
+        "to take care",
+        "to mind",
+        "to be attentive"
+      ],
+      "currentMn": "санаа тавих, анхаарах",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j2753890",
+      "w": "初級者",
+      "r": "しょきゅうしゃ",
+      "lvl": "N4",
+      "en": [
+        "beginner",
+        "novice",
+        "neophyte"
+      ],
+      "currentMn": "анхан шатны суралцагч",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "00077af4b5",
+      "w": "気候",
+      "r": "きこう",
+      "lvl": "N3",
+      "en": [
+        "climate"
+      ],
+      "currentMn": "уур амьсгал",
+      "examples": [
+        {
+          "ja": "その国は気候が温和だ。",
+          "mn": "Энэ улс зөөлөн уур амьсгалтай."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "070c3ea238",
+      "w": "丸",
+      "r": "まる",
+      "lvl": "N3",
+      "en": [
+        "circle",
+        "full (month)",
+        "perfection"
+      ],
+      "currentMn": "тойрог, бөөрөнхий",
+      "examples": [
+        {
+          "ja": "地図の赤丸は学校を示す。",
+          "mn": "Газрын зураг дээрх улаан тойрог нь сургуулиудыг тэмдэглэдэг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "0e79e4a9e2",
+      "w": "弁当",
+      "r": "べんとう",
+      "lvl": "N3",
+      "en": [
+        "box lunch"
+      ],
+      "currentMn": "хайрцагтай өдрийн хоол",
+      "examples": [
+        {
+          "ja": "私たちは学校で早めに弁当を食べた。",
+          "mn": "Бид сургууль дээрээ эрт үдийн хоол идсэн."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "17dc7366d9",
+      "w": "投票",
+      "r": "とうひょう",
+      "lvl": "N3",
+      "en": [
+        "voting",
+        "poll"
+      ],
+      "currentMn": "санал хураалт",
+      "examples": [
+        {
+          "ja": "２０歳になっていれば、投票できるのに。",
+          "mn": "Хэрвээ би хорин настай байсан бол санал өгөх боломжтой."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "1f3f0c4bb0",
+      "w": "怪我",
+      "r": "けが",
+      "lvl": "N3",
+      "en": [
+        "injury (to animate object)",
+        "hurt"
+      ],
+      "currentMn": "гэмтэл",
+      "examples": [
+        {
+          "ja": "ラグビーをしているとき、彼はけがをした。",
+          "mn": "Регби тоглож байгаад бэртэл авсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "264ec34f18",
+      "w": "与える",
+      "r": "あたえる",
+      "lvl": "N3",
+      "en": [
+        "to give",
+        "to present",
+        "to award"
+      ],
+      "currentMn": "өгөх, бэлэглэх",
+      "examples": [
+        {
+          "ja": "彼は娘にたくさんのお金を与えた。",
+          "mn": "Тэр охиндоо маш их мөнгө өгсөн."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "2ebc49d99b",
+      "w": "墓",
+      "r": "はか",
+      "lvl": "N3",
+      "en": [
+        "grave",
+        "tomb"
+      ],
+      "currentMn": "булш",
+      "examples": [
+        {
+          "ja": "私は彼の墓を立ち去り難かった。",
+          "mn": "Би түүний булшнаас гарахдаа эргэлзэв."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "3793fa82cf",
+      "w": "人生",
+      "r": "じんせい",
+      "lvl": "N3",
+      "en": [
+        "(human) life (i.e. conception to death)"
+      ],
+      "currentMn": "амьдрал",
+      "examples": [
+        {
+          "ja": "できるあいだに人生を楽しみなさい。",
+          "mn": "Боломжтой үедээ амьдралаа сайхан өнгөрүүлээрэй."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "3fa8d2f8ed",
+      "w": "組",
+      "r": "くみ",
+      "lvl": "N3",
+      "en": [
+        "class",
+        "group",
+        "team"
+      ],
+      "currentMn": "анги, бүлэг",
+      "examples": [
+        {
+          "ja": "もうひと組の観光客が到着した。",
+          "mn": "Бас нэг олон жуулчин ирлээ."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "47dd731c9f",
+      "w": "職",
+      "r": "しょく",
+      "lvl": "N3",
+      "en": [
+        "employment"
+      ],
+      "currentMn": "ажил, ажлын байр",
+      "examples": [
+        {
+          "ja": "職探しはどうなったの？",
+          "mn": "Таны ажил хайлт хэр явагдаж байна вэ?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "526233614e",
+      "w": "便",
+      "r": "びん",
+      "lvl": "N3",
+      "en": [
+        "flight (e.g. airline flight)",
+        "trip (e.g. train trip)",
+        "sailing (e.g. ferry voyage)"
+      ],
+      "currentMn": "нислэг, аялал",
+      "examples": [
+        {
+          "ja": "バスの便はもっと良くて当然だ。",
+          "mn": "Автобусны үйлчилгээ сайн байх ёстой."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "5ab4faa7de",
+      "w": "岸",
+      "r": "きし",
+      "lvl": "N3",
+      "en": [
+        "bank",
+        "coast",
+        "shore"
+      ],
+      "currentMn": "эрэг",
+      "examples": [
+        {
+          "ja": "彼らはその船を岸にあげた。",
+          "mn": "Тэд далайн эрэг дээр завь зурсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "61ddee48f6",
+      "w": "世間",
+      "r": "せけん",
+      "lvl": "N3",
+      "en": [
+        "world",
+        "society"
+      ],
+      "currentMn": "нийгэм, ертөнц",
+      "examples": [
+        {
+          "ja": "彼は世間でいう音楽の真の愛好者だ。",
+          "mn": "Түүнийг нийгэмд жинхэнэ хөгжимд дуртай хүн гэж нэрлэдэг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "6a886bb014",
+      "w": "現場",
+      "r": "げんば",
+      "lvl": "N3",
+      "en": [
+        "actual spot",
+        "scene",
+        "scene of the crime"
+      ],
+      "currentMn": "газар, талбай",
+      "examples": [
+        {
+          "ja": "警察はまもなく現場に着くだろう。",
+          "mn": "Хэргийн газар удахгүй цагдаа ирэх болно."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "74d028f694",
+      "w": "始まり",
+      "r": "はじまり",
+      "lvl": "N3",
+      "en": [
+        "origin",
+        "beginning"
+      ],
+      "currentMn": "эхлэл",
+      "examples": [
+        {
+          "ja": "始まりがうまければ半ばうまくいったもおなじ。",
+          "mn": "Сайн эхэлсэн нь хагас дууссан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "7e7306e3ec",
+      "w": "幸せ",
+      "r": "しあわせ",
+      "lvl": "N3",
+      "en": [
+        "happiness",
+        "good fortune",
+        "luck"
+      ],
+      "currentMn": "аз жаргал",
+      "examples": [
+        {
+          "ja": "金持ちが幸せとは限らない。",
+          "mn": "Баян хүмүүс үргэлж аз жаргалтай байдаггүй."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "888b58c5e4",
+      "w": "観察",
+      "r": "かんさつ",
+      "lvl": "N3",
+      "en": [
+        "observation",
+        "survey"
+      ],
+      "currentMn": "ажиглалт",
+      "examples": [
+        {
+          "ja": "科学は観察に基づいている。",
+          "mn": "Шинжлэх ухаан нь ажиглалт дээр тулгуурладаг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "905e143f7a",
+      "w": "嫁",
+      "r": "よめ",
+      "lvl": "N3",
+      "en": [
+        "bride",
+        "daughter-in-law"
+      ],
+      "currentMn": "бэр",
+      "examples": [
+        {
+          "ja": "どんな男にもそれ相当の嫁のきてがあるもの。",
+          "mn": "Жак бүр өөрийн Жилтэй байх ёстой."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "999ca0b1df",
+      "w": "大臣",
+      "r": "だいじん",
+      "lvl": "N3",
+      "en": [
+        "cabinet minister"
+      ],
+      "currentMn": "сайд",
+      "examples": [
+        {
+          "ja": "私は大臣自身と話した。",
+          "mn": "Би сайдтай өөрөө ярьсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "a0ea038f9b",
+      "w": "辺り",
+      "r": "あたり",
+      "lvl": "N3",
+      "en": [
+        "vicinity",
+        "nearby"
+      ],
+      "currentMn": "орчим, ойр",
+      "examples": [
+        {
+          "ja": "昔この辺りにホテルがあったんだ。",
+          "mn": "Энэ хавьд өмнө нь зочид буудал байсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "a9c92c47c3",
+      "w": "濃い",
+      "r": "こい",
+      "lvl": "N3",
+      "en": [
+        "thick (as of color, liquid)",
+        "dense",
+        "strong"
+      ],
+      "currentMn": "зузаан, бүдүүлэг",
+      "examples": [
+        {
+          "ja": "コーヒーはどんなふうにしましょうか。濃いブラックがいいですか。",
+          "mn": "Та кофенд хэр дуртай вэ? Хүчтэй, хар уу?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "b30544a54e",
+      "w": "務め",
+      "r": "つとめ",
+      "lvl": "N3",
+      "en": [
+        "service",
+        "duty",
+        "Buddhist religious services"
+      ],
+      "currentMn": "үүрэг, ажил",
+      "examples": [
+        {
+          "ja": "お勤めはどちらですか。",
+          "mn": "Та хэний төлөө ажилладаг вэ?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "b937b60491",
+      "w": "パイロット",
+      "r": "パイロット",
+      "lvl": "N3",
+      "en": [
+        "pilot"
+      ],
+      "currentMn": "нисгэгч",
+      "examples": [
+        {
+          "ja": "私の夢はパイロットになることです。",
+          "mn": "Миний мөрөөдөл бол нисгэгч болох."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "c1f6a386a7",
+      "w": "コーチ",
+      "r": "コーチ",
+      "lvl": "N3",
+      "en": [
+        "coach"
+      ],
+      "currentMn": "дасгалжуулагч",
+      "examples": [
+        {
+          "ja": "コーチが助言をしてくれた。",
+          "mn": "Дасгалжуулагч надад хэдэн зөвлөгөө өгсөн."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "cab1bc201f",
+      "w": "相手",
+      "r": "あいて",
+      "lvl": "N3",
+      "en": [
+        "companion",
+        "partner",
+        "company"
+      ],
+      "currentMn": "хамтрагч, харилцагч",
+      "examples": [
+        {
+          "ja": "あなたのダンスの相手はだれですか。",
+          "mn": "Таны бүжгийн хамтрагч хэн бэ?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "d2fd46f58a",
+      "w": "同僚",
+      "r": "どうりょう",
+      "lvl": "N3",
+      "en": [
+        "coworker",
+        "colleague",
+        "associate"
+      ],
+      "currentMn": "хамтран ажилладаг хүн",
+      "examples": [
+        {
+          "ja": "私の同僚は報告書を改ざんした。",
+          "mn": "Манай хамтрагч илтгэл тавьсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "de6ed799d8",
+      "w": "灯",
+      "r": "ひ",
+      "lvl": "N3",
+      "en": [
+        "light"
+      ],
+      "currentMn": "гэрэл, гэрэл дохио",
+      "examples": [
+        {
+          "ja": "窓に灯がともっていた。",
+          "mn": "Цонхонд гэрэл асч байв."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "e7344aa7e1",
+      "w": "法",
+      "r": "ほう",
+      "lvl": "N3",
+      "en": [
+        "Act (law: the X Act)"
+      ],
+      "currentMn": "хууль",
+      "examples": [
+        {
+          "ja": "すべての人は法の前に平等です。",
+          "mn": "Хуулийн өмнө хүн бүр тэгш эрхтэй."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "ef9bb7868b",
+      "w": "湾",
+      "r": "わん",
+      "lvl": "N3",
+      "en": [
+        "bay",
+        "gulf",
+        "inlet"
+      ],
+      "currentMn": "булан",
+      "examples": [
+        {
+          "ja": "川は山から下って湾に注いでいる。",
+          "mn": "Гол нь уулнаас доошоо булан руу урсдаг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "f91ef8a089",
+      "w": "下り",
+      "r": "くだり",
+      "lvl": "N3",
+      "en": [
+        "down-train (going away from Tokyo)"
+      ],
+      "currentMn": "доош чиглэсэн галт тэрэг",
+      "examples": [
+        {
+          "ja": "ここの下りも手掛かりがないので危険だ。",
+          "mn": "Энд авиралт ч бас аюултай тул бариул байхгүй."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1158960",
+      "w": "違法",
+      "r": "いほう",
+      "lvl": "N3",
+      "en": [
+        "illegal",
+        "illicit",
+        "unlawful"
+      ],
+      "currentMn": "хууль бус",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1275400",
+      "w": "厚化粧",
+      "r": "あつげしょう",
+      "lvl": "N3",
+      "en": [
+        "thick makeup",
+        "heavy makeup"
+      ],
+      "currentMn": "зузаан будалт; хүнд будалт",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1343370",
+      "w": "所得税",
+      "r": "しょとくぜい",
+      "lvl": "N3",
+      "en": [
+        "income tax"
+      ],
+      "currentMn": "орлогын албан татвар",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1408190",
+      "w": "太った",
+      "r": "ふとった",
+      "lvl": "N3",
+      "en": [
+        "plump",
+        "fat",
+        "chubby"
+      ],
+      "currentMn": "махлаг; өөх тос; булцгар",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1484300",
+      "w": "肥満",
+      "r": "ひまん",
+      "lvl": "N3",
+      "en": [
+        "corpulence",
+        "fatness",
+        "obesity"
+      ],
+      "currentMn": "бие бялдар; таргалалт",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1552340",
+      "w": "流産",
+      "r": "りゅうざん",
+      "lvl": "N3",
+      "en": [
+        "miscarriage",
+        "abortive birth"
+      ],
+      "currentMn": "зулбах; үр хөндөлтгүй төрөлт",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1608110",
+      "w": "平成",
+      "r": "へいせい",
+      "lvl": "N3",
+      "en": [
+        "Heisei era (1989.1.8-2019.4.30)"
+      ],
+      "currentMn": "Хэйсэй эрин (1989.1.8-2019.4.30)",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1742500",
+      "w": "超過勤務",
+      "r": "ちょうかきんむ",
+      "lvl": "N3",
+      "en": [
+        "overtime (work)"
+      ],
+      "currentMn": "илүү цагаар (ажил)",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j2021210",
+      "w": "相伴",
+      "r": "しょうばん",
+      "lvl": "N3",
+      "en": [
+        "partaking",
+        "participating",
+        "taking part in"
+      ],
+      "currentMn": "идэх; оролцох",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j2402260",
+      "w": "命を縮める",
+      "r": "いのちをちぢめる",
+      "lvl": "N3",
+      "en": [
+        "to shorten one's life"
+      ],
+      "currentMn": "хүний амьдралыг богиносгох",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "0011c40f28",
+      "w": "せっせと",
+      "r": "せっせと",
+      "lvl": "N2",
+      "en": [
+        "diligently",
+        "assiduously",
+        "industriously"
+      ],
+      "currentMn": "цэвэрхэн",
+      "examples": [
+        {
+          "ja": "彼女はせっせと編み物に精を出していた。",
+          "mn": "Тэр сүлжмэлийн ажилдаа завгүй байв."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "0823382f19",
+      "w": "雨戸",
+      "r": "あまど",
+      "lvl": "N2",
+      "en": [
+        "sliding storm door"
+      ],
+      "currentMn": "бороо хамгаалах хаалт",
+      "examples": [
+        {
+          "ja": "嵐が雨戸をがたがたとならした。",
+          "mn": "Шуурга хаалтуудыг цохив."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "1202a0faaf",
+      "w": "彫刻",
+      "r": "ちょうこく",
+      "lvl": "N2",
+      "en": [
+        "carving",
+        "engraving",
+        "sculpture"
+      ],
+      "currentMn": "сийлбэр",
+      "examples": [
+        {
+          "ja": "その彫刻は非常に貴重である。",
+          "mn": "Уран барималууд нь маш их үнэ цэнэтэй юм."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "1b67b6cb7e",
+      "w": "もしかすると",
+      "r": "もしかすると",
+      "lvl": "N2",
+      "en": [
+        "perhaps",
+        "maybe",
+        "by some chance"
+      ],
+      "currentMn": "магадгүй",
+      "examples": [
+        {
+          "ja": "もしかすると彼は明日来るかもしれない。",
+          "mn": "Тэр маргааш ирж магадгүй."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "23425c2306",
+      "w": "モノレール",
+      "r": "モノレール",
+      "lvl": "N2",
+      "en": [
+        "monorail"
+      ],
+      "currentMn": "моноральс",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "2a68d3e319",
+      "w": "ウーマン",
+      "r": "ウーマン",
+      "lvl": "N2",
+      "en": [
+        "woman"
+      ],
+      "currentMn": "эмэгтэй",
+      "examples": [
+        {
+          "ja": "彼女はウーマンリブ運動の指導者だと言われている。",
+          "mn": "Түүнийг эмэгтэйчүүдийн эрх чөлөөний хөдөлгөөний удирдагч гэдэг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "318006f78a",
+      "w": "めまい",
+      "r": "めまい",
+      "lvl": "N2",
+      "en": [
+        "dizziness",
+        "giddiness"
+      ],
+      "currentMn": "толгой эргэх",
+      "examples": [
+        {
+          "ja": "私は空腹でめまいがした。",
+          "mn": "Би өлсөж ухаан алдаж унасан юм шиг санагдсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "3957b9283e",
+      "w": "深まる",
+      "r": "ふかまる",
+      "lvl": "N2",
+      "en": [
+        "to deepen",
+        "to heighten",
+        "to intensify"
+      ],
+      "currentMn": "гүнзгийрэх",
+      "examples": [
+        {
+          "ja": "夕闇が次第に深まっていった。",
+          "mn": "Бүрэнхий харанхуйд нийлэв."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "42c4654587",
+      "w": "あいかわらず",
+      "r": "あいかわらず",
+      "lvl": "N2",
+      "en": [
+        "as ever",
+        "as usual",
+        "the same"
+      ],
+      "currentMn": "хэвээрээ, ердийнхөөрөө",
+      "examples": [
+        {
+          "ja": "君は相変わらず健康そうに見える。",
+          "mn": "Та урьдын адил эрүүл харагдаж байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "4baa1bbded",
+      "w": "ピンク",
+      "r": "ピンク",
+      "lvl": "N2",
+      "en": [
+        "pink"
+      ],
+      "currentMn": "ягаан",
+      "examples": [
+        {
+          "ja": "あのピンクの服を着た女性はだれですか。",
+          "mn": "Ягаан хувцас өмссөн эмэгтэй хэн бэ?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "547660574d",
+      "w": "おじゃまします",
+      "r": "おじゃまします",
+      "lvl": "N2",
+      "en": [
+        "Excuse me for disturbing you"
+      ],
+      "currentMn": "сайн уу, зочлох",
+      "examples": [
+        {
+          "ja": "お邪魔します。",
+          "mn": "Сайн байна уу, асуудал гарсанд уучлаарай."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "5a52759eec",
+      "w": "宣伝",
+      "r": "せんでん",
+      "lvl": "N2",
+      "en": [
+        "propaganda",
+        "publicity"
+      ],
+      "currentMn": "сурталчилгаа",
+      "examples": [
+        {
+          "ja": "その商品はテレビで宣伝されている。",
+          "mn": "Зурагтаар бараагаа сурталчилж байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "60a9dc46c6",
+      "w": "消毒",
+      "r": "しょうどく",
+      "lvl": "N2",
+      "en": [
+        "disinfection",
+        "sterilization"
+      ],
+      "currentMn": "ариутгал",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "68378c2685",
+      "w": "銘々",
+      "r": "めいめい",
+      "lvl": "N2",
+      "en": [
+        "each",
+        "individual"
+      ],
+      "currentMn": "бүр тус тусаа",
+      "examples": [
+        {
+          "ja": "生徒はめいめい自分の机を持っている。",
+          "mn": "Оюутан бүр өөрийн гэсэн ширээтэй."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "706b032557",
+      "w": "外部",
+      "r": "がいぶ",
+      "lvl": "N2",
+      "en": [
+        "the outside",
+        "external"
+      ],
+      "currentMn": "гадаад",
+      "examples": [
+        {
+          "ja": "外部からの助言が必要かもしれません。",
+          "mn": "Гадны зөвлөгөө шаардлагатай байж магадгүй."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "7c2c754f5f",
+      "w": "残らず",
+      "r": "のこらず",
+      "lvl": "N2",
+      "en": [
+        "all",
+        "entirely",
+        "completely"
+      ],
+      "currentMn": "бүгд",
+      "examples": [
+        {
+          "ja": "彼は有り金を残らず奪われた。",
+          "mn": "Тэр бүх мөнгийг нь дээрэмдсэн."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "84fe109bdf",
+      "w": "そのほか",
+      "r": "そのほか",
+      "lvl": "N2",
+      "en": [
+        "otherwise"
+      ],
+      "currentMn": "бусад",
+      "examples": [
+        {
+          "ja": "私はその他の計画を思い付かない。",
+          "mn": "Би өөр төлөвлөгөө бодож чадахгүй байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "8de1df895d",
+      "w": "作成",
+      "r": "さくせい",
+      "lvl": "N2",
+      "en": [
+        "frame",
+        "draw up",
+        "make"
+      ],
+      "currentMn": "бүтээх, зохиох",
+      "examples": [
+        {
+          "ja": "その老人は遺言を作成した。",
+          "mn": "Өвгөн гэрээслэлээ гаргажээ."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "95304f709a",
+      "w": "休業",
+      "r": "きゅうぎょう",
+      "lvl": "N2",
+      "en": [
+        "closed (e.g. store)",
+        "business suspended",
+        "shutdown"
+      ],
+      "currentMn": "амралт, түр хаах",
+      "examples": [
+        {
+          "ja": "移転にともない５月３０日、３１日は休業いたします。",
+          "mn": "Манай оффис нүүж байгаа тул 5-р сарын 30-аас 31-ныг дуустал амарна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "9be6756fdb",
+      "w": "満点",
+      "r": "まんてん",
+      "lvl": "N2",
+      "en": [
+        "perfect score"
+      ],
+      "currentMn": "дээд оноо",
+      "examples": [
+        {
+          "ja": "ベッドは寝心地満点だった。",
+          "mn": "Би ор нь нэлээд тухтай санагдсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "a653025024",
+      "w": "見本",
+      "r": "みほん",
+      "lvl": "N2",
+      "en": [
+        "sample"
+      ],
+      "currentMn": "дээж",
+      "examples": [
+        {
+          "ja": "彼は登山家の良い見本だ。",
+          "mn": "Тэр бол ууланд авирагчийн сайн төрөл юм."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "ae06c53ace",
+      "w": "臨時",
+      "r": "りんじ",
+      "lvl": "N2",
+      "en": [
+        "temporary",
+        "special",
+        "extraordinary"
+      ],
+      "currentMn": "түр зуурын",
+      "examples": [
+        {
+          "ja": "私はその会社で臨時の仕事を得た。",
+          "mn": "Би пүүст түр ажилд орсон."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "b683e19feb",
+      "w": "膨らむ",
+      "r": "ふくらむ",
+      "lvl": "N2",
+      "en": [
+        "to expand",
+        "to swell (out)",
+        "to get big"
+      ],
+      "currentMn": "томрох",
+      "examples": [
+        {
+          "ja": "タイヤに空気を入れれば膨らむ。",
+          "mn": "Хэрэв та дугуй руу агаар шахвал энэ нь өргөжиж байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "be99846d43",
+      "w": "和服",
+      "r": "わふく",
+      "lvl": "N2",
+      "en": [
+        "Japanese clothes"
+      ],
+      "currentMn": "япон хувцас",
+      "examples": [
+        {
+          "ja": "確かに彼女は和服を着ると美しく見える。",
+          "mn": "Тэр япон кимонотой үнэхээр үзэсгэлэнтэй харагдаж байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "c552523349",
+      "w": "捕る",
+      "r": "とる",
+      "lvl": "N2",
+      "en": [
+        "to take",
+        "to catch (fish)",
+        "to capture"
+      ],
+      "currentMn": "барих, агнах",
+      "examples": [
+        {
+          "ja": "きのう魚を３匹捕った。",
+          "mn": "Би өчигдөр гурван загас барьсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "cea0736426",
+      "w": "モデル",
+      "r": "モデル",
+      "lvl": "N2",
+      "en": [
+        "model"
+      ],
+      "currentMn": "загвар",
+      "examples": [
+        {
+          "ja": "彼女はモデルになる努力をしている。",
+          "mn": "Тэрээр загвар өмсөгч болохын төлөө хичээж байгаа."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "d6a3f85dab",
+      "w": "次ぐ",
+      "r": "つぐ",
+      "lvl": "N2",
+      "en": [
+        "to rank next to",
+        "to come after"
+      ],
+      "currentMn": "дараа, дагах",
+      "examples": [
+        {
+          "ja": "きれい好きは敬神に次ぐ美徳。",
+          "mn": "Цэвэр ариун байдал бол бурханлаг байдлын хажууд байдаг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "e0669895cc",
+      "w": "持参",
+      "r": "じさん",
+      "lvl": "N2",
+      "en": [
+        "bringing",
+        "taking",
+        "carrying"
+      ],
+      "currentMn": "авч явах, бэлдэх",
+      "examples": [
+        {
+          "ja": "ほとんどの観光客がカメラを持参している。",
+          "mn": "Бараг бүх жуулчин камер авч явдаг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "ea25add742",
+      "w": "童話",
+      "r": "どうわ",
+      "lvl": "N2",
+      "en": [
+        "fairy tale"
+      ],
+      "currentMn": "үлгэр",
+      "examples": [
+        {
+          "ja": "あなたはこの童話を一人で書いたのですか。",
+          "mn": "Та энэ үлгэрийг өөрөө бичсэн үү?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "f28c668862",
+      "w": "通帳",
+      "r": "つうちょう",
+      "lvl": "N2",
+      "en": [
+        "passbook"
+      ],
+      "currentMn": "банкны дэвтэр",
+      "examples": [
+        {
+          "ja": "私は自分の通帳を見たが、幸運にも５０ドル余分に入っていた。",
+          "mn": "Би дансныхаа дэвтрийг хараад надад нэмэлт 50 доллар байгааг олж мэдсэн!"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "f9af9e0e0e",
+      "w": "可決",
+      "r": "かけつ",
+      "lvl": "N2",
+      "en": [
+        "approval",
+        "adoption (e.g. motion, bill)",
+        "passage"
+      ],
+      "currentMn": "батлах",
+      "examples": [
+        {
+          "ja": "委員会はその議案を可決した。",
+          "mn": "Тус хороо уг хуулийн төслийг баталлаа."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1200770",
+      "w": "改印",
+      "r": "かいいん",
+      "lvl": "N2",
+      "en": [
+        "changing one's registered seal"
+      ],
+      "currentMn": "бүртгэлтэй тамгаа солих",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1248680",
+      "w": "軍装",
+      "r": "ぐんそう",
+      "lvl": "N2",
+      "en": [
+        "soldier's equipment"
+      ],
+      "currentMn": "цэргийн хэрэгсэл",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1389450",
+      "w": "占めた",
+      "r": "しめた",
+      "lvl": "N2",
+      "en": [
+        "I've got it",
+        "all right",
+        "fine"
+      ],
+      "currentMn": "Би үүнийг авсан; зүгээр",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1503430",
+      "w": "分区",
+      "r": "ぶんく",
+      "lvl": "N2",
+      "en": [
+        "subdistrict"
+      ],
+      "currentMn": "хороолол",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1595020",
+      "w": "醤油",
+      "r": "しょうゆ",
+      "lvl": "N2",
+      "en": [
+        "soy sauce",
+        "shoyu"
+      ],
+      "currentMn": "шар буурцаг сумс; шою",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1708590",
+      "w": "総ざらい",
+      "r": "そうざらい",
+      "lvl": "N2",
+      "en": [
+        "general review (e.g. of one's lessons)",
+        "dress rehearsal"
+      ],
+      "currentMn": "ерөнхий тойм (жишээ нь, хичээлээ); хувцаслалтын бэлтгэл",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1876480",
+      "w": "快く",
+      "r": "こころよく",
+      "lvl": "N2",
+      "en": [
+        "comfortably",
+        "pleasantly",
+        "cheerfully"
+      ],
+      "currentMn": "тав тухтай; тааламжтай; баяртайгаар",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j2265630",
+      "w": "焼き",
+      "r": "やき",
+      "lvl": "N2",
+      "en": [
+        "cooking, esp. frying or stir-frying",
+        "heating",
+        "tempering"
+      ],
+      "currentMn": "хоол хийх, тухайлбал. хайруулын тавган дээр шарах эсвэл хутгах; халаалт; аашлах",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j2652430",
+      "w": "診査",
+      "r": "しんさ",
+      "lvl": "N2",
+      "en": [
+        "diagnostic examination",
+        "exploration"
+      ],
+      "currentMn": "оношлогооны үзлэг; хайгуул",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "000e220ab0",
+      "w": "遅くとも",
+      "r": "おそくとも",
+      "lvl": "N1",
+      "en": [
+        "at the latest"
+      ],
+      "currentMn": "хамгийн хожуудаа",
+      "examples": [
+        {
+          "ja": "遅くとも午前０時までには家に帰る。",
+          "mn": "Хамгийн сүүлд шөнө дунд гэхэд би гэртээ ирнэ."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "082f3292f2",
+      "w": "きっぱり",
+      "r": "きっぱり",
+      "lvl": "N1",
+      "en": [
+        "clearly",
+        "plainly",
+        "distinctly"
+      ],
+      "currentMn": "тодорхой, шийдэмгий",
+      "examples": [
+        {
+          "ja": "彼は私を中に入れるのをきっぱりと断った。",
+          "mn": "Тэр намайг оруулахаас эрс татгалзсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "101cdef592",
+      "w": "恋愛",
+      "r": "れんあい",
+      "lvl": "N1",
+      "en": [
+        "love",
+        "love-making",
+        "passion"
+      ],
+      "currentMn": "хайр; хайр дурлал; хүсэл тэмүүлэл",
+      "examples": [
+        {
+          "ja": "時は友情を深めるが、恋愛を弱める。",
+          "mn": "Нөхөрлөлийг бэхжүүлдэг цаг хугацаа хайрыг сулруулдаг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "159906d23f",
+      "w": "皺",
+      "r": "しわ",
+      "lvl": "N1",
+      "en": [
+        "wrinkles",
+        "creases"
+      ],
+      "currentMn": "үрчлээ, цуваа",
+      "examples": [
+        {
+          "ja": "この服はすぐしわになる。",
+          "mn": "Энэ даашинз амархан үрчийдэг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "1e8904b5b7",
+      "w": "保守",
+      "r": "ほしゅ",
+      "lvl": "N1",
+      "en": [
+        "conservative",
+        "maintaining"
+      ],
+      "currentMn": "консерватив; хадгалах",
+      "examples": [
+        {
+          "ja": "彼は保守寄りだ。",
+          "mn": "Тэрээр тодорхой хэмжээгээр консерватив үзэлтэй."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "260de2f79a",
+      "w": "出題",
+      "r": "しゅつだい",
+      "lvl": "N1",
+      "en": [
+        "proposing a question"
+      ],
+      "currentMn": "асуулт тавих",
+      "examples": [
+        {
+          "ja": "どういった時事が公務員試験で出題されるのか。",
+          "mn": "Төрийн албаны шалгалтад цаг үеийн ямар асуудал гардаг вэ?"
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "2da612d928",
+      "w": "所在",
+      "r": "しょざい",
+      "lvl": "N1",
+      "en": [
+        "whereabouts"
+      ],
+      "currentMn": "байршил",
+      "examples": [
+        {
+          "ja": "その書類は何年も所在が分からなくなっていたが、不思議にも先日出てきた。",
+          "mn": "Олон жилийн турш сураггүй алга болсон баримт бичиг нөгөө өдөр нь гайхамшигтайгаар гарч ирэв."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "353975152e",
+      "w": "尽きる",
+      "r": "つきる",
+      "lvl": "N1",
+      "en": [
+        "to be used up",
+        "to be run out",
+        "to be exhausted"
+      ],
+      "currentMn": "ашиглах; дуусах; ядрах",
+      "examples": [
+        {
+          "ja": "探検隊の糧食はすぐ尽きてしまった。",
+          "mn": "Экспедицийн хангамж удалгүй дуусав."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "3cad90a857",
+      "w": "記載",
+      "r": "きさい",
+      "lvl": "N1",
+      "en": [
+        "mention",
+        "entry"
+      ],
+      "currentMn": "бичилт, оруулалт",
+      "examples": [
+        {
+          "ja": "著者と出版社の名前を記載します。",
+          "mn": "Би зохиогч болон нийтлэгчийн нэрийг оруулна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "451a92254d",
+      "w": "緊急",
+      "r": "きんきゅう",
+      "lvl": "N1",
+      "en": [
+        "urgent",
+        "pressing",
+        "emergency"
+      ],
+      "currentMn": "яаралтай",
+      "examples": [
+        {
+          "ja": "緊急の場合は、１１９番に電話しなさい。",
+          "mn": "Яаралтай тохиолдолд 119 руу залгаарай."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "4bc51f4a57",
+      "w": "開催",
+      "r": "かいさい",
+      "lvl": "N1",
+      "en": [
+        "holding a meeting",
+        "open an exhibition"
+      ],
+      "currentMn": "нээлт, зохион байгуулалт",
+      "examples": [
+        {
+          "ja": "彼らは一連の音楽会を開催した。",
+          "mn": "Тэд цуврал концерт хийсэн."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "545b44f6b8",
+      "w": "人体",
+      "r": "じんたい",
+      "lvl": "N1",
+      "en": [
+        "human body"
+      ],
+      "currentMn": "хүний бие",
+      "examples": [
+        {
+          "ja": "この科学物質が人体に有害であるという事実は、すべての人に知られている。",
+          "mn": "Энэ химийн бодис нь хүнд хортой гэдгийг хүн бүр мэддэг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "5cbdba75ac",
+      "w": "下取り",
+      "r": "したどり",
+      "lvl": "N1",
+      "en": [
+        "trade in",
+        "part exchange"
+      ],
+      "currentMn": "хуучныг авч шинийг худалдах",
+      "examples": [
+        {
+          "ja": "車を下取りに出して新車を買った。",
+          "mn": "Би машинаа шинэ машинаар сольсон."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "632cd5989c",
+      "w": "争い",
+      "r": "あらそい",
+      "lvl": "N1",
+      "en": [
+        "dispute",
+        "strife",
+        "quarrel"
+      ],
+      "currentMn": "маргаан",
+      "examples": [
+        {
+          "ja": "金銭のことで彼と争いになった。",
+          "mn": "Би түүнтэй мөнгөнөөс болж муудалцсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "69d9557e28",
+      "w": "企画",
+      "r": "きかく",
+      "lvl": "N1",
+      "en": [
+        "planning",
+        "project"
+      ],
+      "currentMn": "төлөвлөгөө",
+      "examples": [
+        {
+          "ja": "私はあなたの企画に参加する。",
+          "mn": "Би танай компанид оролцдог."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "7169d757fd",
+      "w": "免除",
+      "r": "めんじょ",
+      "lvl": "N1",
+      "en": [
+        "exemption",
+        "exoneration",
+        "discharge"
+      ],
+      "currentMn": "чөлөөлөх; цагаатгах; гадагшлуулах",
+      "examples": [
+        {
+          "ja": "わたしは、彼女の残業を免除してやった。",
+          "mn": "Би түүнийг илүү цагаар ажиллахаас чөлөөлсөн."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "789e5505bb",
+      "w": "炭素",
+      "r": "たんそ",
+      "lvl": "N1",
+      "en": [
+        "carbon (C)"
+      ],
+      "currentMn": "нүүрстөрөгч",
+      "examples": [
+        {
+          "ja": "石炭は大部分が炭素から成っている。",
+          "mn": "Нүүрс нь ихэвчлэн нүүрстөрөгчөөс бүрддэг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "818ef1c8d8",
+      "w": "主人公",
+      "r": "しゅじんこう",
+      "lvl": "N1",
+      "en": [
+        "protagonist",
+        "main character",
+        "hero(ine) (of a story)"
+      ],
+      "currentMn": "гол дүр",
+      "examples": [
+        {
+          "ja": "主人公は、本の最後で死んだ。",
+          "mn": "Номын төгсгөлд баатар нас баржээ."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "8a4aed3134",
+      "w": "返還",
+      "r": "へんかん",
+      "lvl": "N1",
+      "en": [
+        "return",
+        "restoration"
+      ],
+      "currentMn": "буцаах; нөхөн сэргээлт",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "9200a3f01e",
+      "w": "出血",
+      "r": "しゅっけつ",
+      "lvl": "N1",
+      "en": [
+        "bleeding",
+        "haemorrhage"
+      ],
+      "currentMn": "цус алдах",
+      "examples": [
+        {
+          "ja": "２、３時間出血が続きます。",
+          "mn": "Та хэдэн цагийн турш цус алдах болно."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "9ac5d77795",
+      "w": "合唱",
+      "r": "がっしょう",
+      "lvl": "N1",
+      "en": [
+        "chorus",
+        "singing in a chorus"
+      ],
+      "currentMn": "хамтын дуулах",
+      "examples": [
+        {
+          "ja": "パーティーは合唱で終わった。",
+          "mn": "Үдэшлэг найрал дуугаар өндөрлөв."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "a25819a086",
+      "w": "恐れ",
+      "r": "おそれ",
+      "lvl": "N1",
+      "en": [
+        "fear",
+        "horror"
+      ],
+      "currentMn": "айдас, аймшиг",
+      "examples": [
+        {
+          "ja": "おまけに、事故の恐れがより大きい。",
+          "mn": "Мөн осол аваар гарах эрсдэл өндөр байна."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "aa1c7f06ce",
+      "w": "凌ぐ",
+      "r": "しのぐ",
+      "lvl": "N1",
+      "en": [
+        "to outdo",
+        "to surpass",
+        "to endure"
+      ],
+      "currentMn": "давах, тэсвэрлэх",
+      "examples": [
+        {
+          "ja": "この新車は他車をしのぐだろう。",
+          "mn": "Энэ шинэ машин бусад машинуудыг ичгүүрт оруулах болно."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "b1f1dc3610",
+      "w": "持てる",
+      "r": "もてる",
+      "lvl": "N1",
+      "en": [
+        "to be well liked",
+        "to be popular"
+      ],
+      "currentMn": "маш их таалагдах; алдартай болох",
+      "examples": [
+        {
+          "ja": "彼はもてる物すべてを失った。",
+          "mn": "Тэр бүхнээ алдсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "ba175a37df",
+      "w": "構え",
+      "r": "かまえ",
+      "lvl": "N1",
+      "en": [
+        "posture",
+        "pose",
+        "style"
+      ],
+      "currentMn": "бүтэц",
+      "examples": [
+        {
+          "ja": "私は最後のチャンスを待ち構えた。",
+          "mn": "Би сүүлчийн боломжоо харлаа."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "c11852e9f0",
+      "w": "好調",
+      "r": "こうちょう",
+      "lvl": "N1",
+      "en": [
+        "favourable",
+        "promising",
+        "satisfactory"
+      ],
+      "currentMn": "сайн явцтай",
+      "examples": [
+        {
+          "ja": "滑り出しが好調なら事は半ば成就したのに等しい。",
+          "mn": "Сайн эхэлсэн нь хагас дууссан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "c88a44b1e4",
+      "w": "不意",
+      "r": "ふい",
+      "lvl": "N1",
+      "en": [
+        "sudden",
+        "abrupt",
+        "unexpected"
+      ],
+      "currentMn": "гэнэт; огцом; гэнэтийн",
+      "examples": [
+        {
+          "ja": "伝染病が不意にその町を襲った。",
+          "mn": "Хотод халдварт өвчин гарч ирэв."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "d05c2603fa",
+      "w": "穂",
+      "r": "ほ",
+      "lvl": "N1",
+      "en": [
+        "ear (of plant)",
+        "head (of plant)"
+      ],
+      "currentMn": "чих (ургамлын); толгой (ургамлын)",
+      "examples": [
+        {
+          "ja": "話の接ぎ穂がなくて困った。",
+          "mn": "Яриагаа үргэлжлүүлэхэд түүнд маш хэцүү санагдсан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "d6fa203e33",
+      "w": "決行",
+      "r": "けっこう",
+      "lvl": "N1",
+      "en": [
+        "doing (with resolve)",
+        "carrying out (i.e. a plan)"
+      ],
+      "currentMn": "хэрэгжүүлэх",
+      "examples": [
+        {
+          "ja": "その会社の労働者はストを決行した。",
+          "mn": "Тус компанийн ажилчид ажил хаялт зарласан."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "df00842b13",
+      "w": "運営",
+      "r": "うんえい",
+      "lvl": "N1",
+      "en": [
+        "management",
+        "administration",
+        "operation"
+      ],
+      "currentMn": "удирдлага",
+      "examples": [
+        {
+          "ja": "彼は病院の管理運営に責任がある。",
+          "mn": "Тэр эмнэлгийн захиргааг хариуцдаг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "e6a2f28faa",
+      "w": "橋渡し",
+      "r": "はしわたし",
+      "lvl": "N1",
+      "en": [
+        "bridge building",
+        "mediation"
+      ],
+      "currentMn": "гүүр барих; зуучлал",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "ee63103aa9",
+      "w": "サンタクロース",
+      "r": "サンタクロース",
+      "lvl": "N1",
+      "en": [
+        "Santa Claus"
+      ],
+      "currentMn": "Гэгээн Николас",
+      "examples": [
+        {
+          "ja": "彼はサンタクロースの扮装をした。",
+          "mn": "Тэр өөрийгөө Санта Клаусын дүрээр боссон."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "f5be5f6d73",
+      "w": "議案",
+      "r": "ぎあん",
+      "lvl": "N1",
+      "en": [
+        "legislative bill"
+      ],
+      "currentMn": "хуулийн төсөл",
+      "examples": [
+        {
+          "ja": "この議案は我々の政策に合っている。",
+          "mn": "Энэ арга хэмжээ нь манай бодлоготой нийцэж байгаа."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "fd3790e0c9",
+      "w": "弱める",
+      "r": "よわめる",
+      "lvl": "N1",
+      "en": [
+        "to weaken"
+      ],
+      "currentMn": "сулруулах",
+      "examples": [
+        {
+          "ja": "大きなかしわの木が風の力を弱めている。",
+          "mn": "Том царс мод салхины хүчийг эвддэг."
+        }
+      ],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1237480",
+      "w": "狂い",
+      "r": "くるい",
+      "lvl": "N1",
+      "en": [
+        "madness",
+        "insanity",
+        "irregularity"
+      ],
+      "currentMn": "галзуурал; жигд бус байдал",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1418070",
+      "w": "嘆き",
+      "r": "なげき",
+      "lvl": "N1",
+      "en": [
+        "grief",
+        "lamentation"
+      ],
+      "currentMn": "уй гашуу; гашуудал",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1585680",
+      "w": "保塁",
+      "r": "ほうるい",
+      "lvl": "N1",
+      "en": [
+        "fort",
+        "fortification",
+        "fortress"
+      ],
+      "currentMn": "цайз; бэхлэлт",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j1742040",
+      "w": "窮策",
+      "r": "きゅうさく",
+      "lvl": "N1",
+      "en": [
+        "desperate measure",
+        "expedient of last resort"
+      ],
+      "currentMn": "цөхрөнгөө барсан арга хэмжээ; эцсийн арга хэмжээ авах нь зүйтэй",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j2059320",
+      "w": "該氏",
+      "r": "がいし",
+      "lvl": "N1",
+      "en": [
+        "the said person",
+        "the target (person)"
+      ],
+      "currentMn": "дурдсан хүн; зорилтот (хүн)",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    },
+    {
+      "id": "j2570210",
+      "w": "佐保姫",
+      "r": "さほひめ",
+      "lvl": "N1",
+      "en": [
+        "Saohime",
+        "goddess of Spring"
+      ],
+      "currentMn": "Саохим; хаврын бурхан",
+      "examples": [],
+      "verdict": null,
+      "note": null
+    }
+  ]
+}

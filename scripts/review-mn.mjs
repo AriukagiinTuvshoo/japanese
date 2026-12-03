@@ -49,6 +49,8 @@ const reviewsFile = path.resolve(
   flags.reviews ?? path.join(ROOT, "content/mn/reviews.json"),
 );
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
+/** `{漢字|かんじ}` markup-гүй цэвэр текст. */
+const stripFurigana = (t) => String(t ?? "").replace(/\{([^|{}]+)\|([^}]+)\}/g, "$1");
 
 function loadVocabAndKanji() {
   const vocab = [];
@@ -213,13 +215,135 @@ async function main() {
     return;
   }
 
+  if (command === "packet") {
+    /* Хянагчид зориулсан нэг багц: үг + англи + одоогийн монгол + жишээ.
+       Зорилго: хяналтыг «файл ухах» биш «унших» ажил болгох. */
+    const level = flags.level ?? "N5";
+    const limit = Math.max(1, Number(flags.limit ?? 40));
+    const rows = vocab
+      .filter((v) => v.lvl === level)
+      .map((v) => ({ v, status: reviewStatus(records[v.id], primaryGloss(v)) }))
+      .filter((r) => r.status !== "reviewed" && r.status !== "rejected")
+      .sort((a, b) => a.v.w.localeCompare(b.v.w, "ja"))
+      .slice(0, limit);
+    const lines = [
+      `# MN хяналтын багц — ${level} (${rows.length} зүйл)`,
+      "",
+      `Огноо: ${new Date().toISOString().slice(0, 10)} · эх сурвалж: \`public/data/vocab/${level.toLowerCase()}.json\``,
+      "",
+      "Шийдвэр бүрийг CLI-ээр бичнэ (гараар засахгүй):",
+      "",
+      "```bash",
+      "node scripts/review-mn.mjs set <id> --status reviewed --value \"зөв монгол утга\"",
+      "node scripts/review-mn.mjs set <id> --status rejected",
+      "```",
+      "",
+      "| # | үг | уншлага | англи | одоогийн MN | id |",
+      "|---|---|---|---|---|---|",
+      ...rows.map(({ v }, i) => `| ${i + 1} | ${v.w} | ${v.r} | ${(v.en ?? []).join("; ") || "—"} | ${primaryGloss(v)} | \`${v.id}\` |`),
+      "",
+      "## Жишээ өгүүлбэр",
+      "",
+    ];
+    for (const { v } of rows) {
+      const ex = (v.ex ?? []).slice(0, 2);
+      if (!ex.length) continue;
+      lines.push(`**${v.w}** (\`${v.id}\`)`);
+      for (const e of ex) {
+        lines.push(`- ${stripFurigana(e.ja)}`, `  - MN: ${e.mn ?? "—"}`, `  - EN: ${e.en ?? "—"}`);
+      }
+      lines.push("");
+    }
+    const text = lines.join("\n");
+    if (flags.out) {
+      fs.writeFileSync(path.resolve(flags.out), text, "utf8");
+      console.log(`✓ ${rows.length} зүйл → ${flags.out}`);
+    } else {
+      console.log(text);
+    }
+    return;
+  }
+
+  if (command === "golden") {
+    /* Алдааны түвшинг тоогоор хэмжих жишиг багц. Хүн бөглөнө:
+       verdict: "ok" | "wrong" (+ note). Детерминистик, давтагдахуйц. */
+    const file = path.resolve(flags.file ?? path.join(ROOT, "content/mn/golden-set.json"));
+    const size = Math.max(10, Number(flags.size ?? 200));
+    if (fs.existsSync(file) && !flags.force) {
+      console.log(`⚠ ${file} байна — дахин үүсгэхийн тулд --force`);
+      return;
+    }
+    const byLevel = new Map(LEVELS.map((l) => [l, []]));
+    for (const v of vocab) if (byLevel.has(v.lvl)) byLevel.get(v.lvl).push(v);
+    const perLevel = Math.max(1, Math.floor(size / LEVELS.length));
+    const pick = (list) => {
+      /* id-ээр тогтвортой эрэмбэлж, тэнцүү алхмаар сорьно. */
+      const sorted = [...list].sort((a, b) => a.id.localeCompare(b.id));
+      const step = Math.max(1, Math.floor(sorted.length / perLevel));
+      const out = [];
+      for (let i = 0; i < sorted.length && out.length < perLevel; i += step) out.push(sorted[i]);
+      return out;
+    };
+    const items = [];
+    for (const lv of LEVELS) {
+      for (const v of pick(byLevel.get(lv))) {
+        items.push({
+          id: v.id,
+          w: v.w,
+          r: v.r,
+          lvl: v.lvl,
+          en: v.en ?? [],
+          currentMn: primaryGloss(v),
+          examples: (v.ex ?? []).slice(0, 1).map((e) => ({ ja: stripFurigana(e.ja), mn: e.mn ?? null })),
+          verdict: null,
+          note: null,
+        });
+      }
+    }
+    fs.writeFileSync(
+      file,
+      `${JSON.stringify({ version: 1, size: items.length, createdAt: new Date().toISOString(), items }, null, 2)}\n`,
+      "utf8",
+    );
+    console.log(`✓ ${items.length} зүйл (${LEVELS.length} түвшин) → ${path.relative(ROOT, file)}`);
+    console.log("  Дараагийн алхам: verdict-ийг \"ok\" эсвэл \"wrong\" болгож бөглөөд `golden-check`.");
+    return;
+  }
+
+  if (command === "golden-check") {
+    const file = path.resolve(flags.file ?? path.join(ROOT, "content/mn/golden-set.json"));
+    if (!fs.existsSync(file)) throw new Error(`golden set олдсонгүй: ${file}`);
+    const set = JSON.parse(fs.readFileSync(file, "utf8"));
+    const filled = set.items.filter((i) => i.verdict === "ok" || i.verdict === "wrong");
+    const wrong = filled.filter((i) => i.verdict === "wrong");
+    console.log(`golden set: ${set.items.length} зүйл · бөглөсөн ${filled.length} · буруу ${wrong.length}`);
+    if (filled.length) {
+      const acc = ((filled.length - wrong.length) / filled.length) * 100;
+      console.log(`нарийвчлал: ${acc.toFixed(1)}% (${filled.length - wrong.length}/${filled.length})`);
+      const byLevel = {};
+      for (const i of filled) {
+        byLevel[i.lvl] ??= { ok: 0, wrong: 0 };
+        byLevel[i.lvl][i.verdict] += 1;
+      }
+      console.log(`түвшнээр: ${Object.entries(byLevel).map(([l, c]) => `${l} ${c.ok}/${c.ok + c.wrong}`).join(" · ")}`);
+    }
+    if (flags.strict && filled.length < set.items.length) {
+      console.log("FAIL: бүх зүйл бөглөгдөөгүй");
+      process.exitCode = 1;
+    }
+    return;
+  }
+
   console.log(`Ашиглах:
   node scripts/review-mn.mjs list [--status reviewed] [--level N2] [--limit 50] [--json]
   node scripts/review-mn.mjs queue [--limit 50]
   node scripts/review-mn.mjs show <vocabId>
   node scripts/review-mn.mjs set <vocabId> --status reviewed [--value "..."] --source "manual"
   node scripts/review-mn.mjs validate
-  node scripts/review-mn.mjs check`);
+  node scripts/review-mn.mjs check
+  node scripts/review-mn.mjs packet --level N5 --limit 40 [--out content/mn/REVIEW_PACKET-N5.md]
+  node scripts/review-mn.mjs golden [--size 200] [--force]
+  node scripts/review-mn.mjs golden-check [--strict]`);
 }
 
 main().catch((error) => {
