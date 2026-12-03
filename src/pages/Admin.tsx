@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { api, type AdminOverview, type QueueItem } from "../lib/api";
+import { ACCOUNT_BACKEND_AVAILABLE, api, type AdminOverview, type QueueItem } from "../lib/api";
 import { navigate } from "../lib/router";
 import { Button, Card, Chip, ErrorBox, Input, PageHeader, Select, SectionTitle, Spinner, Stat, Tabs } from "../components/ui";
 
@@ -15,6 +15,33 @@ const ORIGIN_LABEL: Record<QueueItem["origin"], { text: string; tone: "matcha" |
 export default function Admin({ tab = "overview" }: { tab?: string }) {
   const current: Tab = tab === "queue" || tab === "import" ? tab : "overview";
   const setTab = (t: Tab) => navigate(`admin/${t}`, { keepScroll: true });
+
+  /* Энэ build-д admin API байхгүй (src/lib/api.ts). Хуурамч «алдаа» биш,
+     бодит ажлын урсгалыг (CLI) тодорхой зааж өгнө. */
+  if (!ACCOUNT_BACKEND_AVAILABLE) {
+    return (
+      <div className="mx-auto max-w-3xl">
+        <PageHeader jp="管理" title="Админ · Агуулгын удирдлага" />
+        <Card>
+          <SectionTitle title="Энэ build-д админ API байхгүй" />
+          <p className="mt-2 text-body-sm leading-relaxed text-sumi-600">
+            Агуулгын хяналт нь одоогоор CLI-аар ажиллана. Бүх өөрчлөлт хяналтын
+            бүртгэлээр (hash-bound review) дамжиж, зөвхөн батлагдсан утга
+            нийтлэгдэнэ.
+          </p>
+          <pre className="mt-3 overflow-x-auto rounded-xl bg-sumi-900/5 p-3 font-mono text-caption text-sumi-700">
+{`npm run data:review -- list
+npm run data:review -- show <id>
+npm run data:review -- set <id> --mn="..."
+npm run data:review:check`}
+          </pre>
+          <p className="mt-2 text-caption text-sumi-500">
+            Илгээх, батлах UI нь backend (auth + admin) нэмэгдсэний дараа идэвхжинэ.
+          </p>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-5xl">
