@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { href, navigate, useRoute } from "../lib/router";
 import { useStore } from "../lib/store";
@@ -34,6 +34,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const due = useMemo(() => dueCards(doc.srs).length, [doc.srs]);
   const language = doc.profile.language ?? "mn";
@@ -42,8 +43,19 @@ export default function Shell({ children }: { children: ReactNode }) {
 
   useEffect(() => setMenu(false), [route.hash]);
 
+  // Drawer нээгдэхэд фокус дотогш орно. Хаалттай үед `inert` нь ард талын
+  // линкүүдийг tab дарааллаас гаргана (өмнө нь далд цэс tab-аар нээгддэг байв).
+  useEffect(() => {
+    if (!menu) return;
+    menuRef.current?.querySelector<HTMLElement>("button")?.focus();
+  }, [menu]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenu(false);
+        return;
+      }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearch((v) => !v);
@@ -238,7 +250,15 @@ export default function Shell({ children }: { children: ReactNode }) {
       </header>
 
       {/* ── Mobile drawer ── */}
-      <div className={cn("print-hide fixed inset-0 z-50 lg:hidden", menu ? "pointer-events-auto" : "pointer-events-none")} aria-hidden={!menu}>
+      <div
+        ref={menuRef}
+        inert={!menu}
+        role="dialog"
+        aria-modal={menu}
+        aria-label={t.menu}
+        aria-hidden={!menu}
+        className={cn("print-hide fixed inset-0 z-50 lg:hidden", menu ? "pointer-events-auto" : "pointer-events-none")}
+      >
         <div
           onClick={() => setMenu(false)}
           className={cn("absolute inset-0 bg-sumi-950/50 backdrop-blur-sm transition-opacity duration-300", menu ? "opacity-100" : "opacity-0")}
