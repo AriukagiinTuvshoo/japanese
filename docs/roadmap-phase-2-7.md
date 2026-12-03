@@ -1,5 +1,11 @@
 # Nihongo Dōjō — Phase 2–7 roadmap
 
+> **⚠️ Хуучирсан (2026-12-03).** Энэ баримт нь PWA/curriculum/өдрийн план/2,686 ханз
+> гэсэн хуучин төлөв дээр бичигдсэн. Одоогийн бодит төлөв, эрэмбэ нь
+> `docs/master-audit/MASTER-ROADMAP.md` болон `docs/master-audit/REPOSITORY-BASELINE.md`
+> дотор байна. Доорх §0-ийн тоог кодоос хэмжсэн утгаар зассан; бусад хэсгийг түүхэн
+> баримт болгон үлдээв.
+
 Энэ баримт нь master vision-ийг **одоогийн код, өгөгдөл, UI-тай тулгаж** гаргасан
 төлөвлөгөө юм. Зорилго нь шинэ боломж зохиох бус, **дутууг нөхөх** — давхардсан
 функц нэмэхгүй.
@@ -16,18 +22,18 @@
 | Хэсэг | Бодит байдал | Эх сурвалж |
 |---|---|---|
 | Хуудас | 25 page (`src/pages`) | `ls src/pages` |
-| Үг | 10,461 (MN curated **0**, draft 5,382) | `public/data/index/meta.json` |
-| Ханз | 2,686 (MN draft 1,040), stroke 2,686 | мөн |
-| Дүрэм | 526 | мөн |
-| Унших эх | **8** (N5 1, N4 1, N3 2, N2 2, N1 2) — Phase 1B-д нэмэгдсэн | `content/reading.json` |
+| Үг | 10,461 (MN curated **0**, draft 7,380, auto 3,081) | `public/data/index/meta.json` |
+| Ханз | 2,794 (MN draft 1,040, auto 1,754), stroke 2,794 | мөн |
+| Дүрэм | 526 (curated 81, auto 445) | мөн |
+| Унших эх | **20** (түвшин бүрт 4) | `content/reading.json` |
 | Сонсгол | **0** хичээл (`listening.json` = `[]`) | `content/listening.json` |
 | Ханзны мнемоник | **0** | `meta.content.kanjiMnemonics` |
-| Curriculum | **0** план (`curriculum.json` = `{}`) | `content/curriculum.json` |
+| Curriculum | **5** план (`content/curriculum.json`) | `content/curriculum.json` |
 | SRS | Тогтвортой: lapse→10 мин, cap 365 хоног, deterministic preview | `src/lib/srs.ts` + 12 тест |
 | Storage | Схем хувилбар, corrupt/future/quota хамгаалалт, хоёр табын merge | `src/lib/storage.ts` + 20 тест |
 | Шалгалт | 3 хэсэг, хэсгийн доод оноо (19/60), түүхэд бүртгэгдэнэ | `src/lib/study.ts` + тест |
 | Тоо бодолт | Нэгдсэн `stats.ts`: accuracy clamp, сул тал нэгтгэл | `src/lib/stats.ts` + тест |
-| PWA / offline | **Байхгүй** (manifest, service worker үгүй) | `index.html`, `src` grep |
+| PWA / offline | **Байна** (`manifest.webmanifest`, `sw.js`, production-only бүртгэл) | `public/`, `src/main.tsx` |
 | Харанхуй горим | **Байхгүй** — `theme: "light" \| "sepia"` | `src/lib/doc.ts` |
 | Дуудлага | Зөвхөн TTS (`speechSynthesis`) — ярих дасгал үгүй | `src/components/ui.tsx` |
 | Е2Е | `scripts/test-app.mjs` (served build smoke) — browser E2E үгүй | `package.json` |
@@ -136,5 +142,5 @@ Phase 5 нь 3.2 (унших сан) ба 4.1 (сонсгол) дууссаны 
 - **Сонсгол:** аудио файл хадгалахгүй (зөвхөн embed) — лицензийн эрсдэл багатай ч
   офлайн cache хязгаарлагдмал.
 - **Дуудлагын үнэлгээ:** browser-ийн дэмжлэг жигд бус — зөвхөн туршилтын тэмдэглэгээтэй.
-- **Хэмжээ:** `index` bundle 415 kB (gzip 134 kB) — Phase 7.4 хүртэл route split хийхгүй
-  бол өсөх эрсдэлтэй.
+- **Хэмжээ:** `index` bundle 475.93 kB (gzip 152.44 kB) — route split хийгдсэн ч entry
+  өссөн; Phase 8.2–8.3 (master-audit) хүртэл өсөх эрсдэлтэй.
