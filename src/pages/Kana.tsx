@@ -211,7 +211,7 @@ function KanaQuiz() {
           <span className="font-mono text-body font-bold tabnum">{score.ok}/{score.total}</span>
         </Ring>
         <div className="space-y-1.5">
-          <p className="text-small text-sumi-500">{t.currentStreak}: <b className="tabnum text-sumi-900">{streak}</b></p>
+          <p className="text-small text-sumi-500">{t.currentStreak} <b className="tabnum text-sumi-900">{streak}</b></p>
           <p className="text-small text-sumi-500">{t.bestScore}: <b className="tabnum text-sumi-900">{best}</b></p>
         </div>
         <Chip tone="sumi">{t.charsN(pool.length)}</Chip>
