@@ -82,10 +82,10 @@ export default function Shell({ children }: { children: ReactNode }) {
   const goalPct = Math.min(1, today.min / Math.max(1, doc.profile.dailyGoal));
 
   const SideNav = (
-    <nav className="flex flex-col gap-5">
+    <nav aria-label={t.menu} className="flex flex-col gap-4">
       {groups.map((g) => (
         <div key={g}>
-          <p className="mb-1.5 px-3 font-mono text-caption font-semibold uppercase tracking-[0.26em] text-washi-500/60">{g}</p>
+          <p className="mb-1 px-3 font-mono text-caption font-semibold uppercase tracking-[0.22em] text-washi-500">{g}</p>
           <ul className="space-y-0.5">
             {nav.filter((n) => n.group === g).map((n) => {
               const on = route.name === n.id;
@@ -94,8 +94,9 @@ export default function Shell({ children }: { children: ReactNode }) {
                   <a
                     href={href(n.to)}
                     aria-current={on ? "page" : undefined}
+                    title={n.label}
                     className={cn(
-                      "group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all duration-200",
+                      "group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-all duration-200",
                       on ? "bg-washi-50 text-sumi-900" : "text-washi-300 hover:bg-white/[0.06] hover:text-washi-50",
                     )}
                   >
@@ -131,21 +132,31 @@ export default function Shell({ children }: { children: ReactNode }) {
     </a>
   );
 
-  const LanguageSwitcher = (
-    <div className="flex items-center rounded-xl border border-sumi-900/10 bg-white/70 p-1" aria-label={t.language}>
+  /* `onDark` — голчлон цайвар дэвсгэрт зориулсан эдгээр удирдлагыг харанхуй
+     drawer дээр ч уншигдахуйц болгоно (өмнө нь идэвхгүй товч 2.5:1 байв). */
+  const languageSwitcher = (onDark = false) => (
+    <div
+      className={cn(
+        "flex items-center rounded-xl border p-1",
+        onDark ? "border-white/10 bg-white/[0.06]" : "border-sumi-900/10 bg-white/70",
+      )}
+      aria-label={t.language}
+    >
       {(["mn", "en"] as const).map((lang) => (
         <button key={lang} onClick={() => actions.patchProfile({ language: lang })}
           aria-pressed={language === lang}
           className={cn("h-7 rounded-lg px-2.5 font-mono text-caption font-extrabold transition",
-            language === lang ? "bg-shu-500 text-white" : "text-sumi-500 hover:text-sumi-900")}>
+            language === lang
+              ? "bg-shu-500 text-white"
+              : onDark ? "text-washi-300 hover:text-washi-50" : "text-sumi-500 hover:text-sumi-900")}>
           {lang.toUpperCase()}
         </button>
       ))}
     </div>
   );
 
-  const LevelSwitcher = (
-    <div className="flex items-center gap-1 rounded-xl bg-sumi-900/5 p-1">
+  const levelSwitcher = (onDark = false) => (
+    <div className={cn("flex items-center gap-1 rounded-xl p-1", onDark ? "bg-white/[0.06]" : "bg-sumi-900/5")}>
       {LEVELS.map((l) => (
         <button
           key={l}
@@ -157,7 +168,9 @@ export default function Shell({ children }: { children: ReactNode }) {
           title={`${l} — ${LEVEL_LABEL[language][l]}`}
           className={cn(
             "h-7 rounded-lg px-2 font-mono text-caption font-extrabold transition",
-            route.query.level === l ? "bg-sumi-900 text-washi-50" : "text-sumi-500 hover:text-sumi-900",
+            route.query.level === l
+              ? onDark ? "bg-washi-50 text-sumi-900" : "bg-sumi-900 text-washi-50"
+              : onDark ? "text-washi-300 hover:text-washi-50" : "text-sumi-500 hover:text-sumi-900",
           )}
         >
           {l}
@@ -169,33 +182,46 @@ export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="washi min-h-screen">
       {/* ── Desktop sidebar ── */}
-      <aside className="print-hide fixed inset-y-0 left-0 z-40 hidden w-[268px] flex-col overflow-y-auto bg-sumi-900 px-4 pb-5 pt-6 lg:flex">
+      <aside className="print-hide fixed inset-y-0 left-0 z-40 hidden w-[284px] flex-col overflow-hidden bg-sumi-900 px-4 pb-4 pt-6 lg:flex">
         <div className="seigaiha pointer-events-none absolute inset-x-0 bottom-0 h-48 text-white/[0.035]" />
-        <div className="relative px-2">{Brand}</div>
+        <div className="relative shrink-0 px-2">{Brand}</div>
 
-        <div className="relative mx-1 mt-6 flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.04] p-3">
-          <Ring value={goalPct} size={50} stroke={5} tone="shu" track="rgba(255,255,255,0.08)">
+        <div className="relative mx-1 mt-6 flex shrink-0 items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.04] p-3">
+          <Ring value={goalPct} size={46} stroke={5} tone="shu" track="rgba(255,255,255,0.08)">
             <span className="font-mono text-caption font-bold text-washi-50 tabnum">{Math.min(99, Math.round(goalPct * 100))}%</span>
           </Ring>
           <div className="min-w-0 flex-1">
-            <p className="text-caption font-bold text-washi-100">{t.today} {today.min}/{doc.profile.dailyGoal} {t.minutes}</p>
-            <p className="mt-1 flex items-center gap-2 text-caption text-washi-400">
-              <span>{streak} {t.days}</span>
-              <span className="h-1 w-1 rounded-full bg-washi-500" />
-              <span className="tabnum">{t.level} {levelInfo.level} · {doc.xp} {t.points}</span>
+            <p className="truncate text-caption font-bold text-washi-100">{t.today} {today.min}/{doc.profile.dailyGoal} {t.minutes}</p>
+            {/* Нэг мөрөнд багтана: 244px картад 3 мета өгөгдөл хуваагдаж
+                «2 / өдөр» гэж хуваагддаг байсныг зассан. Түвшин нь доод
+                профайл болон дээд бар дээр харагдана. */}
+            <p className="mt-1 truncate text-caption text-washi-400 tabnum">
+              {streak} {t.days} · {doc.xp.toLocaleString()} {t.pointsUnit2}
             </p>
           </div>
         </div>
 
-        <div className="relative mt-6 flex-1">{SideNav}</div>
+        <div className="no-scrollbar relative mt-5 min-h-0 flex-1 overflow-y-auto pb-1">
+          {SideNav}
+          {/* Доош үргэлжлэх цэсийн ирмэг — скролл байгааг мэдэгдэнэ. */}
+          <div className="pointer-events-none sticky bottom-0 -mt-8 h-8 bg-gradient-to-t from-sumi-900 to-transparent" />
+        </div>
 
-        <button
-          onClick={() => setAccountOpen(true)}
-          className="relative mt-6 flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-small font-bold text-washi-400 transition-colors hover:bg-white/[0.06] hover:text-washi-50"
-        >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/[0.06] font-mincho text-reading">設</span>
-          <span className="truncate">{doc.profile.name || t.defaultProfileName} · {t.settings}</span>
-        </button>
+        <div className="relative mt-3 shrink-0 border-t border-white/[0.07] pt-2">
+          <button
+            onClick={() => setAccountOpen(true)}
+            title={`${doc.profile.name || t.defaultProfileName} · ${t.settings}`}
+            className="group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-white/[0.06]"
+          >
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/[0.06] font-mincho text-reading text-washi-300 transition-colors group-hover:bg-white/10 group-hover:text-washi-50">設</span>
+            <span className="min-w-0 flex-1 leading-tight">
+              <span className="block truncate text-small font-bold text-washi-200 transition-colors group-hover:text-washi-50">
+                {doc.profile.name || t.defaultProfileName}
+              </span>
+              <span className="mt-0.5 block truncate text-caption text-washi-500 transition-colors group-hover:text-washi-400">{t.settings}</span>
+            </span>
+          </button>
+        </div>
       </aside>
 
       {/* ── Mobile top bar ── */}
@@ -225,13 +251,13 @@ export default function Shell({ children }: { children: ReactNode }) {
             {Brand}
             <button onClick={() => setMenu(false)} className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-washi-50" aria-label={t.close}>✕</button>
           </div>
-          <div className="mb-5 flex gap-2 px-2">{LevelSwitcher}{LanguageSwitcher}</div>
+          <div className="mb-5 flex flex-wrap items-center gap-3 px-2">{levelSwitcher(true)}{languageSwitcher(true)}</div>
           {SideNav}
         </div>
       </div>
 
       {/* ── Desktop top bar ── */}
-      <div className="print-hide sticky top-0 z-30 hidden border-b border-sumi-900/8 bg-washi-100/85 backdrop-blur-lg lg:block lg:pl-[268px]">
+      <div className="print-hide sticky top-0 z-30 hidden border-b border-sumi-900/8 bg-washi-100/85 backdrop-blur-lg lg:block lg:pl-[284px]">
         <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-3 px-6">
           <button
             onClick={() => setSearch(true)}
@@ -241,9 +267,11 @@ export default function Shell({ children }: { children: ReactNode }) {
             <kbd className="ml-auto rounded-md border border-sumi-900/12 bg-white px-1.5 py-0.5 font-mono text-caption font-bold text-sumi-500">⌘K</kbd>
           </button>
           <div className="ml-auto flex items-center gap-2">
-            {LanguageSwitcher}
-            {LevelSwitcher}
-            <Chip tone="shu" className="gap-1.5">{streak} {t.days}</Chip>
+            {languageSwitcher()}
+            {/* 1024–1279px дээр хайлт 131px болж шахагддаг байсан тул
+                түвшний сонголтыг `xl`-ээс доош нууна (sidebar/drawer-т бий). */}
+            <div className="hidden xl:block">{levelSwitcher()}</div>
+            <Chip tone="shu" className="hidden gap-1.5 xl:flex">{streak} {t.days}</Chip>
             <button
               onClick={() => setAccountOpen(true)}
               className="flex items-center gap-2 rounded-xl border border-sumi-900/10 bg-white/70 py-1.5 pl-1.5 pr-3 transition hover:bg-white"
@@ -268,7 +296,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       >
         {t.skipToContent}
       </a>
-      <main id="main" tabIndex={-1} className="lg:pl-[268px] outline-none">
+      <main id="main" tabIndex={-1} className="lg:pl-[284px] outline-none">
         <div key={route.hash.split("?")[0]} className="mx-auto max-w-[1240px] animate-rise px-4 pb-[calc(8rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 sm:pt-8 lg:pb-16">
           <StorageNotice />
           {route.name !== "today" && route.query.from === "today" && (

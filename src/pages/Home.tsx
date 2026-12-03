@@ -180,10 +180,13 @@ export default function Home() {
           </h1>
           <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-sumi-500">
             <span>{LEVEL_LABEL[language][level]} ({level}) · {LEVEL_JP_LABEL(level)}</span>
-            <span className="h-1 w-1 rounded-full bg-sumi-300" />
+            {/* Мобайл дээр мөр тасрахад тусгаарлагч ганцаараа үлддэг байсан тул
+                `sm`-ээс доош тусгаарлагчийг нууж, сүүлийн хэсгийг шинэ мөрөнд
+                гаргана. Ингэснээр «·»/зураас хэзээ ч дан үлдэхгүй. */}
+            <span aria-hidden className="hidden h-3 w-px shrink-0 bg-sumi-300 sm:block" />
             <span>{t.streakN(streak)}</span>
-            <span className="h-1 w-1 rounded-full bg-sumi-300" />
-            <span className="tabnum">{t.level} {levelInfo.level} · {doc.xp.toLocaleString()} {t.pointsUnit2}</span>
+            <span aria-hidden className="hidden h-3 w-px shrink-0 bg-sumi-300 sm:block" />
+            <span className="tabnum basis-full sm:basis-auto">{t.level} {levelInfo.level} · {doc.xp.toLocaleString()} {t.pointsUnit2}</span>
           </p>
         </div>
         <div className="flex items-center gap-2">
