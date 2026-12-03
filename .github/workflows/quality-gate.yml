@@ -44,6 +44,14 @@ jobs:
       - name: Validate learning content and relationships
         run: npm run data:validate
 
+      # Бүтцийн lint нь «бүтэц нь зөв боловч утга нь эвдэрсэн» алдааг барьна
+      # (жишээ нь `{前|#1392580}` — уншлагын оронд өгүүлбэрийн ID).
+      - name: Content lint self-test
+        run: npm run data:lint:test
+
+      - name: Content structure lint
+        run: npm run data:lint
+
       # Release gate: одоо 0/11,720 хянагдсан тул зориуд улаан. Phase 2-д
       # босго хангагдсаны дараа blocking болгоно (continue-on-error хасна).
       - name: Mongolian review coverage (informational)
