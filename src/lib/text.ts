@@ -172,6 +172,9 @@ export interface RubyPart {
   ruby?: string;
 }
 
+/** `{前|#1392580}` — уншлагын оронд өгүүлбэрийн ID орсон эвдрэл. */
+const BROKEN_RUBY = /^#\d+$/;
+
 export function parseFurigana(text: string): RubyPart[] {
   const parts: RubyPart[] = [];
   const re = /\{([^|{}]+)\|([^}]+)\}/g;
@@ -179,7 +182,8 @@ export function parseFurigana(text: string): RubyPart[] {
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
     if (m.index > last) parts.push({ base: text.slice(last, m.index) });
-    parts.push({ base: m[1], ruby: m[2] });
+    // ID хэлбэрийн «уншлага»-ыг ruby болгож харуулахгүй (өгөгдлийн эвдрэл).
+    parts.push(BROKEN_RUBY.test(m[2]) ? { base: m[1] } : { base: m[1], ruby: m[2] });
     last = m.index + m[0].length;
   }
   if (last < text.length) parts.push({ base: text.slice(last) });
