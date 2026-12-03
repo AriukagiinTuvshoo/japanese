@@ -25,6 +25,7 @@ import {
   reviewStatus,
   validateReviewStore,
 } from "./lib/mn-review.mjs";
+import { runReviewSession, selfTest } from "./lib/review-tui.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
@@ -111,6 +112,76 @@ async function main() {
       const key = `${w.w}|${w.r}|${w.lvl}`;
       wByVocab.set(key, (wByVocab.get(key) ?? 0) + 1);
     }
+  }
+
+  if (command === "review") {
+    /* Интерактив гадаргуу: нэг дэлгэцэд нэг үг, шийдвэр шууд reviews.json руу.
+       `packet` нь уншихад, `review` нь шийдэхэд зориулагдсан. */
+    if (flags["self-test"]) {
+      selfTest();
+      console.log("OK: review TUI self-test (renderCard, өргөн, агуулга)");
+      return;
+    }
+    const level = flags.level == null ? undefined : String(flags.level).toUpperCase();
+    if (level && !LEVELS.includes(level)) throw new Error(`--level N1..N5 байх ёстой (өгсөн: ${flags.level})`);
+    const limit = Math.max(1, Number(flags.limit ?? 20));
+
+    /* Нэг үгэнд хэд хэдэн өөр монгол утга байвал хянагчид урьдчилан анхааруулна. */
+    const glossesByWord = new Map();
+    for (const v of vocab) {
+      const key = `${v.w}|${v.r}`;
+      const set = glossesByWord.get(key) ?? new Set();
+      set.add(primaryGloss(v));
+      glossesByWord.set(key, set);
+    }
+
+    const queue = vocab
+      .filter((v) => !level || v.lvl === level)
+      .map((v) => ({ v, status: reviewStatus(records[v.id], primaryGloss(v)) }))
+      .filter((r) => ["unreviewed", "draft", "auto", "pending", "stale"].includes(r.status))
+      .sort((a, b) => a.v.id.localeCompare(b.v.id))
+      .slice(0, limit)
+      .map(({ v }) => ({
+        id: v.id,
+        word: v.w,
+        reading: v.r,
+        level: v.lvl,
+        pos: v.type ?? v.pos ?? "",
+        english: v.en ?? [],
+        candidate: primaryGloss(v),
+        examples: (v.ex ?? []).slice(0, 2).map((e) => ({
+          ja: stripFurigana(e.ja),
+          mn: e.mn ? stripFurigana(e.mn) : "",
+        })),
+        conflicts: Math.max(0, (glossesByWord.get(`${v.w}|${v.r}`)?.size ?? 1) - 1),
+      }));
+
+    const decide = async (id, { status, value }) => {
+      const v = vocabById.get(id);
+      if (!v) throw new Error(`vocab ID олдсонгүй: ${id}`);
+      const current = primaryGloss(v);
+      const reviewedGloss = status === "reviewed" ? (value?.trim() || current) : null;
+      if (status === "reviewed" && !reviewedGloss) throw new Error("reviewed утга хоосон байна");
+      const record = {
+        status,
+        word: v.w,
+        reading: v.r,
+        english: v.en,
+        candidateGloss: current,
+        candidateHash: glossHash(current),
+        reviewedGloss,
+        reviewedHash: reviewedGloss == null ? null : glossHash(reviewedGloss),
+        source: "manual-review",
+        reviewedAt: new Date().toISOString(),
+      };
+      writeStore({ version: 1, records: { ...records, [id]: record } });
+      records[id] = record;
+    };
+
+    const stats = await runReviewSession({ queue, decide });
+    console.log(`\n✓ дууслаа — зөв ${stats.accepted} (зассан ${stats.edited}) · татгалзсан ${stats.rejected} · алгассан ${stats.skipped}`);
+    console.log("  Дараагийн алхам: npm run data:review:validate");
+    return;
   }
 
   if (command === "list" || command === "queue") {
@@ -340,6 +411,7 @@ async function main() {
   node scripts/review-mn.mjs show <vocabId>
   node scripts/review-mn.mjs set <vocabId> --status reviewed [--value "..."] --source "manual"
   node scripts/review-mn.mjs validate
+  node scripts/review-mn.mjs review [--level N5] [--limit 20]
   node scripts/review-mn.mjs check
   node scripts/review-mn.mjs packet --level N5 --limit 40 [--out content/mn/REVIEW_PACKET-N5.md]
   node scripts/review-mn.mjs golden [--size 200] [--force]
