@@ -31,21 +31,23 @@ export interface SessionItem {
 }
 
 /* ─────────────── Тохиргоо ─────────────── */
-export function SessionSetup({ kind = "vocab", level }: { kind?: SessionKind; level: Level }) {
+export function SessionSetup({ kind = "vocab", level, quick }: { kind?: SessionKind; level: Level; quick?: number }) {
   const { doc, actions } = useStore();
   const language = doc.profile.language ?? "mn";
   const t = ui[language];
   const prefs = doc.profile.session;
   const [direction, setDirection] = useState<Direction>(prefs.direction);
-  const [count, setCount] = useState(prefs.count);
+  const [count, setCount] = useState(quick ?? prefs.count);
   const [onlyDue, setOnlyDue] = useState(prefs.onlyDue);
   const [grading, setGrading] = useState<GradingMode>(prefs.grading);
   const [run, setRun] = useState<SessionItem[] | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (override?: Partial<{ direction: Direction; count: number; onlyDue: boolean; grading: GradingMode }>) => {
+    const o = { direction, count, onlyDue, grading, ...override };
     // Тохиргоог профайлд хадгална — дараагийн удаа ижил тохиргоотой эхэлнэ.
-    actions.patchProfile({ session: { direction, count, onlyDue, grading } });
+    if (override) { setDirection(o.direction); setGrading(o.grading); }
+    actions.patchProfile({ session: { direction: o.direction, count: o.count, onlyDue: o.onlyDue, grading: o.grading } });
     setLoading(true);
     const data = await loadFullData();
     let items: SessionItem[] = [];
@@ -58,28 +60,36 @@ export function SessionSetup({ kind = "vocab", level }: { kind?: SessionKind; le
 
     if (useVocab) {
       const pool = data.vocabByLevel[level];
-      const fresh = shuffle(pool.filter((v) => !doc.srs[v.id])).slice(0, onlyDue ? 0 : studied);
-      const due = pool.filter((v) => srsDue.has(v.id)).slice(0, count);
+      const fresh = shuffle(pool.filter((v) => !doc.srs[v.id])).slice(0, o.onlyDue ? 0 : studied);
+      const due = pool.filter((v) => srsDue.has(v.id)).slice(0, o.count);
       items.push(...due.map((v) => vocabToItem(v, "jp-mn", language)), ...fresh.map((v) => vocabToItem(v, "jp-mn", language)));
     }
     if (useKanji) {
       const pool = data.kanjiByLevel[level];
-      const fresh = shuffle(pool.filter((k) => !doc.srs[k.k])).slice(0, onlyDue ? 0 : Math.max(3, Math.round(studied / 2)));
-      const due = pool.filter((k) => srsDue.has(k.k)).slice(0, count);
+      const fresh = shuffle(pool.filter((k) => !doc.srs[k.k])).slice(0, o.onlyDue ? 0 : Math.max(3, Math.round(studied / 2)));
+      const due = pool.filter((k) => srsDue.has(k.k)).slice(0, o.count);
       items.push(...due.map((k) => kanjiToItem(k, "jp-mn", language)), ...fresh.map((k) => kanjiToItem(k, "jp-mn", language)));
     }
 
     if (!items.length) {
       const pool = useVocab ? data.vocabByLevel[level] : data.kanjiByLevel[level];
       items = useVocab
-        ? shuffle(pool as Vocab[]).slice(0, count).map((v) => vocabToItem(v, "jp-mn", language))
-        : shuffle(pool as Kanji[]).slice(0, count).map((k) => kanjiToItem(k, "jp-mn", language));
+        ? shuffle(pool as Vocab[]).slice(0, o.count).map((v) => vocabToItem(v, "jp-mn", language))
+        : shuffle(pool as Kanji[]).slice(0, o.count).map((k) => kanjiToItem(k, "jp-mn", language));
     }
 
-    items = shuffle(items).slice(0, count).map((it) => ({ ...it, ...flip(it, direction) }));
+    items = shuffle(items).slice(0, o.count).map((it) => ({ ...it, ...flip(it, o.direction) }));
     setRun(items);
     setLoading(false);
   }, [kind, level, doc.srs, doc.profile.newPerDay, count, onlyDue, direction, language, grading, actions]);
+
+  /* `quick` — нүүрээс «3 карт туршиж үзэх»: тохиргоог алгасаж шууд эхэлнэ. */
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!quick || autoStarted.current) return;
+    autoStarted.current = true;
+    void start({ count: quick, onlyDue: false, grading: "binary", direction: "jp-mn" });
+  }, [quick, start]);
 
   if (run) {
     return (
@@ -179,7 +189,7 @@ export function SessionSetup({ kind = "vocab", level }: { kind?: SessionKind; le
             <Row l={t.stateLearning} v={Object.values(doc.srs).filter((c) => c.ph === "learning" || c.ph === "relearn").length} tone="kin" />
             <Row l={t.level} v={level} tone="ai" />
           </div>
-          <Button className="mt-4 w-full" size="lg" onClick={start} disabled={loading}>
+          <Button className="mt-4 w-full" size="lg" onClick={() => void start()} disabled={loading}>
             {loading ? t.preparing : t.startBtn}
           </Button>
           <p className="mt-3 text-caption leading-relaxed text-sumi-400">
@@ -220,6 +230,11 @@ export function Session({
   const [idx, setIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [mode, setMode] = useState<GradingMode>(grading ?? doc.profile.session.grading);
+  /* `quick` сесс нь «2 товч»-оор эхэлдэг — эхний карт руу орохдоо аль хэдийн
+     шинэчлэгдсэн prop-ыг авах ёстой (useState зөвхөн mount дээр уншдаг). */
+  useEffect(() => {
+    if (grading && grading !== mode) setMode(grading);
+  }, [grading]);
   const [stats, setStats] = useState({ again: 0, hard: 0, good: 0, easy: 0 });
   const [finished, setFinished] = useState(false);
   const started = useMemo(() => Date.now(), []);

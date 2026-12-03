@@ -203,6 +203,11 @@ export default function Home() {
           <p className="font-jp text-caption tracking-[0.28em] text-sumi-400">はじめよう</p>
           <h2 className="mt-0.5 text-subhead font-extrabold">{t.firstMinutes}</h2>
           <p className="mt-1.5 text-body-sm text-sumi-500">{t.noLoginNeeded}</p>
+          {/* Хамгийн богино зам: тохиргоогүйгээр 3 жинхэнэ карт. */}
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <Button onClick={() => navigate(`vocab?level=${level}&tab=learn&quick=3`)}>{t.quickStart}</Button>
+            <span className="text-caption text-sumi-500">{t.quickStartSub}</span>
+          </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {[
               { k: "語", t: t.q1, d: t.q1d, to: "quiz?mode=vocab-jp-mn&level=N5" },
@@ -227,7 +232,8 @@ export default function Home() {
 
       {/* ── өнөөдрийн эрхэм зорилго ── */}
       <Card className="overflow-hidden p-0">
-        <div className="grid gap-0 lg:grid-cols-[1fr_300px]">
+        {/* `[&>*]:min-w-0` — 320px дээр grid item-ийн min-content хэвтээ халихаас сэргийлнэ. */}
+        <div className="grid gap-0 [&>*]:min-w-0 lg:grid-cols-[1fr_300px]">
           <div className="p-6">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
               <div>
@@ -465,14 +471,15 @@ export default function Home() {
           title={t.heatmapTitle}
           sub={t.heatmapSub(Object.values(doc.activity).filter((d) => d.xp > 0).length)}
         />
-        <div className="flex gap-[3px] overflow-x-auto pb-1">
+        {/* 320px дээр 20 долоо хоног бүтэн багтахын тулд нүд бага зэрэг жижигрэнэ. */}
+        <div className="no-scrollbar flex gap-[2px] overflow-x-auto pb-1 sm:gap-[3px]">
           {Array.from({ length: 20 }, (_, w) => (
-            <div key={w} className="flex flex-col gap-[3px]">
+            <div key={w} className="flex flex-col gap-[2px] sm:gap-[3px]">
               {heat.slice(w * 7, w * 7 + 7).map((c) => (
                 <span
                   key={c.key}
                   title={`${c.key} · ${c.xp} ${t.pointsUnit2}`}
-                  className={cn("h-[13px] w-[13px] shrink-0 rounded-[3px]",
+                  className={cn("h-3 w-3 shrink-0 rounded-[3px] sm:h-[13px] sm:w-[13px]",
                     c.xp === 0 ? "bg-sumi-900/8"
                       : c.xp < 40 ? "bg-matcha-200"
                         : c.xp < 120 ? "bg-matcha-400"
@@ -543,7 +550,7 @@ function ResumeCard({ id }: { id: string }) {
   return (
     <div className="card-flat flex min-w-0 flex-col justify-between p-4">
       <div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Chip tone="kin">{t.recentlyViewed}</Chip>
           {card && <Chip tone="sumi">{t.stableDaysChip(Math.round(card.st))}</Chip>}
         </div>

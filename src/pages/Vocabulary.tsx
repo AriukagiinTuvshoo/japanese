@@ -24,6 +24,8 @@ export default function Vocabulary() {
   const t = ui[language];
   const level = (query.level as Level) || (doc.profile.current === "zero" ? doc.profile.target : doc.profile.current);
   const tab = (query.tab as string) || "browse";
+  /* `quick=3` — нүүрээс шууд 3 карт турших (тохиргоогүй). */
+  const quick = Number(query.quick) || 0;
 
   const [words, setWords] = useState<Vocab[] | null>(null);
   const [q, setQ] = useState("");
@@ -110,7 +112,7 @@ export default function Vocabulary() {
         ]}
       />
 
-      {tab === "learn" && <SessionSetup kind="vocab" level={level} />}
+      {tab === "learn" && <SessionSetup kind="vocab" level={level} quick={quick || undefined} />}
 
       {tab === "network" && <WordNetwork level={level} />}
 
