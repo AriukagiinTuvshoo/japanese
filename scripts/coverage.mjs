@@ -7,11 +7,19 @@
  * Жишиг тоонууд нь ойролцоо (шалгалтын албан ёсны жагсаалт биш) тул
  * зөвхөн чиглэл харуулах зорилготой — 100% бол «хангалттай» гэсэн үг биш.
  *
- *   node scripts/coverage.mjs [--json]
+ *   node scripts/coverage.mjs            # хүснэгт
+ *   node scripts/coverage.mjs --json     # stdout руу JSON
+ *   node scripts/coverage.mjs --write    # public/data/coverage.json (апп-ийн coverage хуудас)
+ *   node scripts/coverage.mjs --check    # файл хуучирсан бол exit 1 (CI)
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = path.join(ROOT, "public/data/coverage.json");
 const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
+const KINDS = ["vocab", "kanji", "grammar", "reading", "listening"];
 /** Ойролцоо жишиг: [үг, ханз, дүрэм, уншлага, сонсгол] */
 const TARGET = {
   N5: [800, 100, 80, 8, 8],
@@ -20,7 +28,6 @@ const TARGET = {
   N2: [6000, 1000, 250, 12, 12],
   N1: [10000, 2000, 300, 12, 12],
 };
-const KINDS = ["vocab", "kanji", "grammar", "reading", "listening"];
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
 
 const counts = Object.fromEntries(LEVELS.map((l) => [l, Object.fromEntries(KINDS.map((k) => [k, 0]))]));
@@ -37,8 +44,41 @@ for (const l of read("content/listening.json")) counts[l.level] && (counts[l.lev
 
 const pct = (n, t) => (t ? Math.min(999, Math.round((n / t) * 100)) : 0);
 
-if (process.argv.includes("--json")) {
-  console.log(JSON.stringify({ target: TARGET, counts, coverage: Object.fromEntries(LEVELS.map((l) => [l, Object.fromEntries(KINDS.map((k) => [k, pct(counts[l][k], TARGET[l][KINDS.indexOf(k)])]))])) }, null, 2));
+const coverage = Object.fromEntries(
+  LEVELS.map((l) => [l, Object.fromEntries(KINDS.map((k, i) => [k, pct(counts[l][k], TARGET[l][i])]))]),
+);
+
+const gaps = [];
+for (const lv of LEVELS) {
+  KINDS.forEach((k, i) => {
+    const p = pct(counts[lv][k], TARGET[lv][i]);
+    if (p < 50) gaps.push({ level: lv, kind: k, count: counts[lv][k], target: TARGET[lv][i], pct: p });
+  });
+}
+
+/* `generatedAt`-ыг зориуд оруулаагүй — файл deterministic байж `--check` ажиллана. */
+const snapshot = () => ({ version: 1, target: TARGET, counts, coverage, gaps });
+const serialized = () => `${JSON.stringify(snapshot(), null, 2)}\n`;
+
+if (process.argv.includes("--write")) {
+  writeFileSync(OUT, serialized(), "utf8");
+  console.log(`✓ coverage snapshot → ${path.relative(ROOT, OUT)} (${gaps.length} цоорхой)`);
+} else if (process.argv.includes("--check")) {
+  let current = "";
+  try {
+    current = readFileSync(OUT, "utf8");
+  } catch {
+    console.error(`✗ ${path.relative(ROOT, OUT)} байхгүй — \`npm run data:coverage:write\``);
+    process.exitCode = 1;
+  }
+  if (current && current !== serialized()) {
+    console.error(`✗ ${path.relative(ROOT, OUT)} хуучирсан — \`npm run data:coverage:write\` ажиллуулна уу`);
+    process.exitCode = 1;
+  } else if (current) {
+    console.log(`OK: coverage snapshot шинэ (${gaps.length} цоорхой)`);
+  }
+} else if (process.argv.includes("--json")) {
+  console.log(JSON.stringify(snapshot(), null, 2));
 } else {
   console.log("түвшин  үг            ханз          дүрэм         уншлага       сонсгол");
   for (const lv of LEVELS) {
@@ -52,12 +92,5 @@ if (process.argv.includes("--json")) {
     console.log(`${lv.padEnd(6)} ${cells.join("  ")}`);
   }
   console.log("\n✓ ≥90% · ~ 50–89% · ! <50%");
-  const gaps = [];
-  for (const lv of LEVELS) {
-    KINDS.forEach((k, i) => {
-      const p = pct(counts[lv][k], TARGET[lv][i]);
-      if (p < 50) gaps.push(`${lv} ${k} ${p}%`);
-    });
-  }
-  console.log(`Хамгийн том цоорхой (${gaps.length}): ${gaps.slice(0, 10).join(" · ")}`);
+  console.log(`Хамгийн том цоорхой (${gaps.length}): ${gaps.slice(0, 10).map((g) => `${g.level} ${g.kind} ${g.pct}%`).join(" · ")}`);
 }

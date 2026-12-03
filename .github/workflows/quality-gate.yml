@@ -52,6 +52,15 @@ jobs:
       - name: Content structure lint
         run: npm run data:lint
 
+      # Хяналтын TUI нь терминалын гадаргуу — CI-д зөвхөн render/өргөний
+      # self-test ажиллана (интерактив биш).
+      - name: Review surface self-test
+        run: npm run data:review:tui:test
+
+      # Апп дахь coverage хуудасны snapshot нь контенттойгоо синхрон байх ёстой.
+      - name: Coverage snapshot check
+        run: npm run data:coverage:check
+
       # Release gate: одоо 0/11,720 хянагдсан тул зориуд улаан. Phase 2-д
       # босго хангагдсаны дараа blocking болгоно (continue-on-error хасна).
       - name: Mongolian review coverage (informational)

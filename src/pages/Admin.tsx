@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ACCOUNT_BACKEND_AVAILABLE, api, type AdminOverview, type QueueItem } from "../lib/api";
 import { navigate } from "../lib/router";
 import { Button, Card, Chip, ErrorBox, Input, PageHeader, Select, SectionTitle, Spinner, Stat, Tabs } from "../components/ui";
+import { CoveragePanel } from "../components/CoveragePanel";
 
 type Tab = "overview" | "queue" | "import";
 
@@ -22,6 +23,9 @@ export default function Admin({ tab = "overview" }: { tab?: string }) {
     return (
       <div className="mx-auto max-w-3xl">
         <PageHeader jp="管理" title="Админ · Агуулгын удирдлага" />
+        <div className="mb-5">
+          <CoveragePanel />
+        </div>
         <Card>
           <SectionTitle title="Энэ build-д админ API байхгүй" />
           <p className="mt-2 text-body-sm leading-relaxed text-sumi-600">

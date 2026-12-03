@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "target": {
+    "N5": [
+      800,
+      100,
+      80,
+      8,
+      8
+    ],
+    "N4": [
+      1500,
+      300,
+      130,
+      10,
+      10
+    ],
+    "N3": [
+      3700,
+      650,
+      200,
+      12,
+      12
+    ],
+    "N2": [
+      6000,
+      1000,
+      250,
+      12,
+      12
+    ],
+    "N1": [
+      10000,
+      2000,
+      300,
+      12,
+      12
+    ]
+  },
+  "counts": {
+    "N5": {
+      "vocab": 1074,
+      "kanji": 84,
+      "grammar": 81,
+      "reading": 4,
+      "listening": 0
+    },
+    "N4": {
+      "vocab": 1080,
+      "kanji": 169,
+      "grammar": 98,
+      "reading": 4,
+      "listening": 0
+    },
+    "N3": {
+      "vocab": 2279,
+      "kanji": 387,
+      "grammar": 101,
+      "reading": 4,
+      "listening": 0
+    },
+    "N2": {
+      "vocab": 2338,
+      "kanji": 400,
+      "grammar": 123,
+      "reading": 4,
+      "listening": 0
+    },
+    "N1": {
+      "vocab": 3690,
+      "kanji": 1754,
+      "grammar": 123,
+      "reading": 4,
+      "listening": 0
+    }
+  },
+  "coverage": {
+    "N5": {
+      "vocab": 134,
+      "kanji": 84,
+      "grammar": 101,
+      "reading": 50,
+      "listening": 0
+    },
+    "N4": {
+      "vocab": 72,
+      "kanji": 56,
+      "grammar": 75,
+      "reading": 40,
+      "listening": 0
+    },
+    "N3": {
+      "vocab": 62,
+      "kanji": 60,
+      "grammar": 51,
+      "reading": 33,
+      "listening": 0
+    },
+    "N2": {
+      "vocab": 39,
+      "kanji": 40,
+      "grammar": 49,
+      "reading": 33,
+      "listening": 0
+    },
+    "N1": {
+      "vocab": 37,
+      "kanji": 88,
+      "grammar": 41,
+      "reading": 33,
+      "listening": 0
+    }
+  },
+  "gaps": [
+    {
+      "level": "N5",
+      "kind": "listening",
+      "count": 0,
+      "target": 8,
+      "pct": 0
+    },
+    {
+      "level": "N4",
+      "kind": "reading",
+      "count": 4,
+      "target": 10,
+      "pct": 40
+    },
+    {
+      "level": "N4",
+      "kind": "listening",
+      "count": 0,
+      "target": 10,
+      "pct": 0
+    },
+    {
+      "level": "N3",
+      "kind": "reading",
+      "count": 4,
+      "target": 12,
+      "pct": 33
+    },
+    {
+      "level": "N3",
+      "kind": "listening",
+      "count": 0,
+      "target": 12,
+      "pct": 0
+    },
+    {
+      "level": "N2",
+      "kind": "vocab",
+      "count": 2338,
+      "target": 6000,
+      "pct": 39
+    },
+    {
+      "level": "N2",
+      "kind": "kanji",
+      "count": 400,
+      "target": 1000,
+      "pct": 40
+    },
+    {
+      "level": "N2",
+      "kind": "grammar",
+      "count": 123,
+      "target": 250,
+      "pct": 49
+    },
+    {
+      "level": "N2",
+      "kind": "reading",
+      "count": 4,
+      "target": 12,
+      "pct": 33
+    },
+    {
+      "level": "N2",
+      "kind": "listening",
+      "count": 0,
+      "target": 12,
+      "pct": 0
+    },
+    {
+      "level": "N1",
+      "kind": "vocab",
+      "count": 3690,
+      "target": 10000,
+      "pct": 37
+    },
+    {
+      "level": "N1",
+      "kind": "grammar",
+      "count": 123,
+      "target": 300,
+      "pct": 41
+    },
+    {
+      "level": "N1",
+      "kind": "reading",
+      "count": 4,
+      "target": 12,
+      "pct": 33
+    },
+    {
+      "level": "N1",
+      "kind": "listening",
+      "count": 0,
+      "target": 12,
+      "pct": 0
+    }
+  ]
+}

@@ -34,6 +34,17 @@ const slug = (l: Level) => l.toLowerCase();
 
 export const loadMeta = () => get<DataMeta>("/data/index/meta.json");
 
+/** `npm run data:coverage:write`-ийн үүсгэсэн бүрхүүлийн snapshot (зөвхөн дотоод хэрэглээ). */
+export interface CoverageSnapshot {
+  version: number;
+  target: Record<Level, number[]>;
+  counts: Record<Level, Record<string, number>>;
+  coverage: Record<Level, Record<string, number>>;
+  gaps: { level: Level; kind: string; count: number; target: number; pct: number }[];
+}
+
+export const loadCoverage = () => get<CoverageSnapshot>("/data/coverage.json");
+
 export const loadVocab = (lvl: Level) => get<Vocab[]>(`/data/vocab/${slug(lvl)}.json`);
 export const loadKanji = (lvl: Level) => get<Kanji[]>(`/data/kanji/${slug(lvl)}.json`);
 export const loadGrammar = (lvl: Level) => get<Grammar[]>(`/data/grammar/${slug(lvl)}.json`);
