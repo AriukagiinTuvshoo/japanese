@@ -24,6 +24,7 @@ import { examTotals } from "./study";
 import {
   backupKeyOf, decodeDoc, docKeyOf, docsEqual, mergeDocs, normalizeDocValue, readDoc, writeDoc, type WriteResult,
 } from "./storage";
+import { clearSnapshot, openSnapshotStore, restoreSnapshot, saveSnapshot, type AsyncKV } from "./snapshot";
 import { clearTodayState } from "./today";
 import { addMistakes as addMistakesToDoc, dropAllMistakes, resolveMistake as resolveMistakeDoc, setFavorite, toggleGrammarDone } from "./deletions";
 import { dayOffset, todayKey } from "./text";
@@ -152,6 +153,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const rev = useRef(0);
   const lastAct = useRef(Date.now());
   const dirty = useRef(false);
+  /* IndexedDB нөөц — боломжгүй орчинд null (апп snapshot-гүйгээр хэвийн ажиллана). */
+  const snapRef = useRef<AsyncKV | null>(null);
 
   /* ── сүлжээний төлөв ── */
   useEffect(() => {
@@ -185,6 +188,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const stop = startHealthPolling(ACCOUNT_BACKEND_AVAILABLE, check);
     return () => { alive = false; stop(); };
   }, []);
+
+  /*
+   * Локал нөөц: localStorage хоосон/гэмтсэн үед л IndexedDB snapshot-оос
+   * сэргээнэ. Хүчинтэй локал баримтыг хэзээ ч дарж бичихгүй.
+   */
+  useEffect(() => {
+    snapRef.current = openSnapshotStore();
+    let alive = true;
+    restoreSnapshot(localStorage, snapRef.current, uid)
+      .then((restored) => {
+        if (!alive || !restored) return;
+        setDoc((prev) => (restored.updatedAt > prev.updatedAt ? restored : prev));
+      })
+      .catch(() => { /* нөөц сэргээгүй нь апп-ыг унагаах ёсгүй */ });
+    return () => { alive = false; };
+  }, [uid]);
 
   /*
    * Бичих: диск дээр илүү шинэ баримт байвал дарахгүй — оронд нь нэгтгэж,
@@ -222,6 +241,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (!res) return;
       if (res.ok) {
         setStorageIssue((cur) => (cur && (cur.kind === "quota" || cur.kind === "error") ? null : cur));
+        /* Нөөц — бичилт амжилттай үед л; алдаа нь чимээгүй.
+           `res.ok` бол persist-ийн бичсэнтэй ижил агуулга. */
+        const snap = snapRef.current;
+        if (snap) void saveSnapshot(snap, uid, doc);
         return;
       }
       // «blocked» = диск дээр гэмтсэн/шинэ хувилбарын өгөгдөл байна.
@@ -579,6 +602,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       writeDoc(localStorage, uid, next, { allowOverwrite: true });
       /* Өдрийн эхэлсэн/хойшлуулсан UI төлөв ч хамт цэвэрлэгдэнэ. */
       clearTodayState(localStorage, todayKey(), uid);
+      void clearSnapshot(snapRef.current, uid);
       setDoc(next);
       setStorageIssue(null);
     },
@@ -603,6 +627,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         return;
       }
       clearTodayState(localStorage, todayKey(), uid);
+      void clearSnapshot(snapRef.current, uid);
       setDoc(next);
       setStorageIssue(null);
     },
