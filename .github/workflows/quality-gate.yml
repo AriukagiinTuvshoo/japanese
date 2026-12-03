@@ -44,6 +44,15 @@ jobs:
       - name: Validate learning content and relationships
         run: npm run data:validate
 
+      # Release gate: одоо 0/11,720 хянагдсан тул зориуд улаан. Phase 2-д
+      # босго хангагдсаны дараа blocking болгоно (continue-on-error хасна).
+      - name: Mongolian review coverage (informational)
+        run: npm run data:review:check
+        continue-on-error: true
+
+      - name: Dependency advisories (production runtime)
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Production build
         run: npm run build
 
