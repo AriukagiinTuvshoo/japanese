@@ -5,7 +5,7 @@ import { useStore } from "../lib/store";
 import { loadSearchIndex } from "../lib/data";
 import { isKana, isKanji, parseFurigana, toHiragana } from "../lib/text";
 import type { Level, SearchIndex } from "../lib/types";
-import { Button, Chip, LevelBadge, SpeakButton } from "./ui";
+import { Button, Chip, LevelBadge, Ruby, SpeakButton } from "./ui";
 
 interface Token {
   text: string;
@@ -112,10 +112,10 @@ export function XRayText({ text, showFurigana = true }: { text: string; showFuri
               doc.srs[t.hit.id] && "underline decoration-matcha-400 decoration-2 underline-offset-4",
             )}
           >
-            {t.ruby && showFurigana ? <ruby>{t.text}<rt>{t.ruby}</rt></ruby> : t.text}
+            {t.ruby && showFurigana ? <Ruby base={t.text} reading={t.ruby} /> : t.text}
           </button>
         ) : (
-          <span key={i}>{t.ruby && showFurigana ? <ruby>{t.text}<rt>{t.ruby}</rt></ruby> : t.text}</span>
+          <span key={i}>{t.ruby && showFurigana ? <Ruby base={t.text} reading={t.ruby} /> : t.text}</span>
         ),
       )}
 
@@ -165,7 +165,7 @@ export function RubyText({ text, show = true, className }: { text: string; show?
   return (
     <span className={cn("font-jp", className)}>
       {parts.map((p, i) =>
-        p.ruby && show ? <ruby key={i}>{p.base}<rt>{p.ruby}</rt></ruby> : <span key={i}>{p.base}</span>,
+        p.ruby && show ? <Ruby key={i} base={p.base} reading={p.ruby} /> : <span key={i}>{p.base}</span>,
       )}
     </span>
   );

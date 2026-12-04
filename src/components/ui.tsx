@@ -173,6 +173,21 @@ export function Ring({
 }
 
 /* ─────────────── Ruby (фуригана) ─────────────── */
+/**
+ * Ruby аннотаци. Дэлгэц уншигч `rt`-ийг суурь текстийн дараа дахин уншиж,
+ * үг бүр давхар сонсогддог байсныг зассан: уншилт нь зөвхөн харагдах
+ * тэмдэглэл болж, `aria-hidden`-оор хэлхээнээс гарна. `ruby` нь ARIA-д
+ * generic role тул `aria-label` хориотой — тиймээс суурь текст шууд уншина.
+ */
+export function Ruby({ base, reading }: { base: string; reading: string }) {
+  return (
+    <ruby>
+      {base}
+      <rt aria-hidden="true">{reading}</rt>
+    </ruby>
+  );
+}
+
 export function Furigana({
   text, show = true, className,
 }: { text: string; show?: boolean; className?: string }) {
@@ -182,7 +197,7 @@ export function Furigana({
     <span className={cn("font-jp", className)}>
       {parts.map((p, i) =>
         p.ruby ? (
-          <ruby key={i}>{p.base}<rt>{p.ruby}</rt></ruby>
+          <Ruby key={i} base={p.base} reading={p.ruby} />
         ) : (
           <span key={i}>{p.base}</span>
         ),
