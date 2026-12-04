@@ -93,7 +93,7 @@ export function Profile() {
             onChange={(e) => setName(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && saveName()}
             placeholder={t.namePlaceholder}
-            className="h-11 flex-1 rounded-xl border border-sumi-900/15 bg-white px-4 text-body-sm font-semibold outline-none focus:border-shu-500"
+            className="h-11 min-w-0 flex-1 rounded-xl border border-sumi-900/15 bg-white px-4 text-body-sm font-semibold outline-none focus:border-shu-500"
           />
           <Button onClick={saveName}>{t.save}</Button>
         </div>

@@ -35,6 +35,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   const [search, setSearch] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const due = useMemo(() => dueCards(doc.srs).length, [doc.srs]);
   const language = doc.profile.language ?? "mn";
@@ -43,19 +44,29 @@ export default function Shell({ children }: { children: ReactNode }) {
 
   useEffect(() => setMenu(false), [route.hash]);
 
+  /** Drawer хаагдахад фокус нээсэн товч руу буцна; эс бөгөөс фокус `inert`
+     болсон цэсэн дотор үлдэж, гар удирдлага «алга болдог». */
+  const closeMenu = () => {
+    setMenu(false);
+    menuButtonRef.current?.focus();
+  };
+
   // Drawer нээгдэхэд фокус дотогш орно. Хаалттай үед `inert` нь ард талын
   // линкүүдийг tab дарааллаас гаргана (өмнө нь далд цэс tab-аар нээгддэг байв).
+  // Escape зөвхөн нээлттэй үед л ажиллана — эс бөгөөс хайлтын цонхны Escape-ыг
+  // булааж, фокусыг толгойн товч руу шилжүүлнэ.
   useEffect(() => {
     if (!menu) return;
     menuRef.current?.querySelector<HTMLElement>("button")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMenu();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [menu]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMenu(false);
-        return;
-      }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearch((v) => !v);
@@ -241,8 +252,8 @@ export default function Shell({ children }: { children: ReactNode }) {
         <div className="flex h-16 items-center gap-3 px-4">
           {Brand}
           <div className="ml-auto flex items-center gap-2">
-            <button onClick={() => setSearch(true)} aria-label={t.searchTitle} className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-washi-50">🔎</button>
-            <button onClick={() => setMenu(true)} aria-label={t.menu} className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-washi-50">
+            <button onClick={() => setSearch(true)} aria-label={t.searchTitle} className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-washi-50">🔎</button>
+            <button ref={menuButtonRef} onClick={() => setMenu(true)} aria-label={t.menu} className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-washi-50">
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
             </button>
           </div>
@@ -260,7 +271,7 @@ export default function Shell({ children }: { children: ReactNode }) {
         className={cn("print-hide fixed inset-0 z-50 lg:hidden", menu ? "pointer-events-auto" : "pointer-events-none")}
       >
         <div
-          onClick={() => setMenu(false)}
+          onClick={closeMenu}
           className={cn("absolute inset-0 bg-sumi-950/50 backdrop-blur-sm transition-opacity duration-300", menu ? "opacity-100" : "opacity-0")}
         />
         <div className={cn(
@@ -269,7 +280,7 @@ export default function Shell({ children }: { children: ReactNode }) {
         )}>
           <div className="mb-5 flex items-center justify-between px-2">
             {Brand}
-            <button onClick={() => setMenu(false)} className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-washi-50" aria-label={t.close}>✕</button>
+            <button onClick={closeMenu} className="grid h-11 w-11 place-items-center rounded-lg bg-white/10 text-washi-50" aria-label={t.close}>✕</button>
           </div>
           <div className="mb-5 flex flex-wrap items-center gap-3 px-2">{levelSwitcher(true)}{languageSwitcher(true)}</div>
           {SideNav}
