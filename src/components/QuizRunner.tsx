@@ -233,7 +233,7 @@ export function QuizRunner({
       <Bar value={(idx + (picked !== null ? 1 : 0)) / total} tone="ai" height={5} />
 
       {/* ── асуулт ── */}
-      <div key={q.id} className="card mt-5 animate-rise p-6 sm:p-7">
+      <div key={q.id} className="card card-hero mt-5 animate-rise p-6 sm:p-7">
         {q.passage && q.passage.length > 0 && (
           <div className="mb-5 rounded-xl border border-sumi-900/8 bg-sumi-900/[0.03] p-4">
             <p className="mb-2 text-caption font-bold uppercase tracking-wide text-sumi-400">{q.kind === "ai-listening" ? t.scriptLabel : t.readingPassageLabel}</p>
@@ -406,7 +406,7 @@ export function ResultView({
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <div className="card p-6 sm:p-8">
+      <div className="card card-hero p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-6">
           <Ring value={pct} size={110} stroke={9} tone={pct >= 0.6 ? "matcha" : pct >= 0.4 ? "kin" : "shu"}>
             <div className="text-center">
@@ -457,7 +457,7 @@ export function ResultView({
       </div>
 
       {wrong.length > 0 && (
-        <div className="card p-5">
+        <div className="card card-quiet p-5">
           <p className="text-body-sm font-extrabold text-sumi-900">{t.wrongTitle(wrong.length)}</p>
           <ul className="mt-3 divide-y divide-sumi-900/8">
             {wrong.map((q) => {

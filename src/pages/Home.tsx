@@ -192,11 +192,23 @@ export default function Home() {
             <span className="tabnum basis-full sm:basis-auto">{t.level} {levelInfo.level} · {doc.xp.toLocaleString()} {t.pointsUnit2}</span>
           </p>
         </div>
-        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          <Button variant="outline" size="md" onClick={() => navigate("placement")}>測 {t.q3}</Button>
-          {/* Нэг гол үйлдэл: хугацаа хэтэрсэн картын бодит тоо, эсвэл шинэ карт. */}
-          <Button size="lg" className="flex-1 sm:flex-none" onClick={() => navigate(due.length ? "review" : `vocab?level=${level}&tab=learn`)}>
+        {/* Утас дээр гол товч бүтэн өргөнөөрөө нэг мөрөнд багтана —
+            өмнө нь «Суралцаж эхлэх» 390px дээр хоёр мөр болж хугардаг байсан. */}
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+          <Button
+            size="lg"
+            className="w-full whitespace-nowrap sm:w-auto"
+            onClick={() => navigate(due.length ? "review" : `vocab?level=${level}&tab=learn`)}
+          >
             {due.length ? t.reviewNBtn(due.length) : t.startLearning}
+          </Button>
+          <Button
+            variant="outline"
+            size="md"
+            className="w-full whitespace-nowrap sm:w-auto"
+            onClick={() => navigate("placement")}
+          >
+            測 {t.q3}
           </Button>
         </div>
       </div>

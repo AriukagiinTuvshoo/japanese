@@ -299,7 +299,7 @@ export function Session({
     const total = items.length;
     const acc = (stats.good + stats.easy) / Math.max(1, total);
     return (
-      <Card className="mx-auto max-w-xl text-center">
+      <Card className="card-hero mx-auto max-w-xl text-center">
         <span className="font-mincho text-[3rem] font-bold text-matcha-500">完</span>
         <h2 className="mt-2 text-lead font-extrabold">{t.sessionDone}</h2>
         <p className="mt-1.5 text-body-sm text-sumi-500">{total} {t.cardsUnit} · {Math.max(1, Math.round((Date.now() - started) / 60000))} {t.minutes}</p>
@@ -358,7 +358,7 @@ export function Session({
         <span className="font-mono text-caption font-bold tabnum text-sumi-500">{idx + 1}/{items.length}</span>
       </div>
 
-      <Card className="min-h-[300px] p-7">
+      <Card className="card-hero min-h-[300px] p-7">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <LevelBadge level={item.level} size="sm" />

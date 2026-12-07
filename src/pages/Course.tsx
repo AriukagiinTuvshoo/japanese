@@ -501,7 +501,7 @@ export default function Course() {
           aria-live="polite"
           className="no-print fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-4 lg:bottom-6"
         >
-          <div className="flex max-w-md items-center gap-3 rounded-2xl bg-sumi-900 px-4 py-3 text-small font-bold text-washi-50 shadow-xl">
+          <div className="flex max-w-md items-center gap-3 rounded-2xl bg-sumi-900 px-4 py-3 text-small font-bold text-washi-50 shadow-float">
             <span>{toast.kind === "done" ? t.courseMarkedDone(toast.day) : t.courseUndone(toast.day)}</span>
             {toast.kind === "done" && (
               <button

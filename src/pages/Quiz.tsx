@@ -118,7 +118,7 @@ export default function Quiz() {
       )}
 
       {doc.mistakes.length > 0 && (
-        <Card>
+        <Card className="card-quiet">
           <SectionTitle jp="間違い" title={t.mistakesTitle2}
             sub={t.mistakesCountSub(mistakeTally.records, mistakeTally.remaining)}
             right={<Button size="sm" variant="outline" onClick={() => navigate("mistakes")}>{t.detailsLink2}</Button>} />

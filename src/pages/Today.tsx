@@ -134,7 +134,7 @@ export default function Today() {
     return (
       <div className="space-y-6">
         <PageHeader jp="今日の学習" title={t.todayHero} sub={t.todayHeroSub} />
-        <Card>
+        <Card className="card-quiet">
           <Empty
             icon="計"
             title={t.todayNoPlanTitle}
@@ -161,7 +161,7 @@ export default function Today() {
         }
       />
 
-      <Card>
+      <Card className="card-hero">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.todayProgressLabel}</p>
