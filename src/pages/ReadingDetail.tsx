@@ -65,18 +65,20 @@ export default function ReadingDetail({ id }: { id: string }) {
 
       {tab === "text" && (
         <Card className="p-0">
-          <div className="flex items-center justify-between border-b border-sumi-900/8 px-5 py-3">
-            <p className="text-caption font-bold text-sumi-500">
+          {/* Утас дээр тайлбар нь товчтой наалдахгүйн тулд өөрийн мөрөндөө гарна. */}
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-sumi-900/8 px-5 py-3">
+            <p className="min-w-0 basis-full text-caption font-bold leading-relaxed text-sumi-500 sm:flex-1 sm:basis-auto">
               {t.tapWordHint}
             </p>
-            <div className="flex items-center gap-2">
+            <div className="ml-auto flex shrink-0 items-center gap-2">
               <FuriganaToggle />
               <SpeakButton text={passage.body.map(stripFurigana).join("。")} className="!h-8 !w-8" />
             </div>
           </div>
+          {/* Мөрийн зайг `.prose-jp` (2.35) удирдана — фуриганатай нягт ханз. */}
           <div className="prose-jp p-6 sm:p-9">
             {passage.body.map((para, i) => (
-              <div key={i} className="font-jp text-reading leading-[2.25] text-sumi-900">
+              <div key={i} className="font-jp text-reading text-sumi-900">
                 <XRayText text={para} showFurigana={doc.profile.furigana} />
               </div>
             ))}

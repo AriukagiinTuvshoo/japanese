@@ -234,8 +234,8 @@ export default function Home() {
         </Card>
       )}
 
-      {/* ── өнөөдрийн эрхэм зорилго ── */}
-      <Card className="overflow-hidden p-0">
+      {/* ── өнөөдрийн эрхэм зорилго — хамгийн гол фокус ── */}
+      <Card className="card-hero overflow-hidden p-0">
         {/* `[&>*]:min-w-0` — 320px дээр grid item-ийн min-content хэвтээ халихаас сэргийлнэ. */}
         <div className="grid gap-0 [&>*]:min-w-0 lg:grid-cols-[1fr_300px]">
           <div className="p-6">
@@ -292,9 +292,14 @@ export default function Home() {
               {/* Цагираг нь зорилгын минут — sidebar-тэй ЯГ ижил тоо (dailyGoalProgress). */}
               <Ring value={goalProgress.pct} size={88} stroke={7} tone="shu" track="rgba(255,255,255,0.1)">
                 <div className="text-center">
-                  <p className="font-mono text-subhead font-extrabold leading-none tabnum">
-                    {Math.round(goalProgress.pct * 100)}%
-                  </p>
+                  {goalProgress.pct === 0 ? (
+                    /* 0% гэж хуурай харуулахгүй — эхлэлийн тэмдэг. */
+                    <p className="font-mincho text-subhead font-bold leading-none text-washi-300">始</p>
+                  ) : (
+                    <p className="font-mono text-subhead font-extrabold leading-none tabnum">
+                      {Math.round(goalProgress.pct * 100)}%
+                    </p>
+                  )}
                 </div>
               </Ring>
               <div className="min-w-0">
@@ -304,6 +309,11 @@ export default function Home() {
                 </p>
               </div>
             </div>
+            {goalProgress.pct === 0 && (
+              <p className="mt-4 rounded-lg bg-white/[0.06] px-3 py-2.5 text-caption leading-relaxed text-washi-300">
+                {t.firstStepHint}
+              </p>
+            )}
 
             <div className="mt-5 space-y-2.5 border-t border-white/10 pt-4">
               {[
@@ -374,7 +384,7 @@ export default function Home() {
           </div>
         </Card>
 
-        <Card>
+        <Card className="card-quiet">
           <SectionTitle jp="分析" title={t.styleTitle} />
           {/* Давталт бүртгэгдээгүй үед 0% гэж хуурай харуулахгүй — шалтгаан
               болон хэрхэн идэвхжүүлэхийг нэг тайлбартайгаар харуулна. */}
@@ -427,7 +437,7 @@ export default function Home() {
       </div>
 
       {/* ── алдааны дэвтэр — буруу/эргэлзсэн хариултаа шууд давтах орц ── */}
-      <Card>
+      <Card className="card-quiet">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-start gap-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-shu-50 font-mincho text-reading font-bold text-shu-600">誤</span>
@@ -459,7 +469,7 @@ export default function Home() {
 
       {/* ── сул тал ба хүчтэй тал ── */}
       {weak.length > 0 && (
-        <Card>
+        <Card className="card-quiet">
           <SectionTitle
             jp="弱点"
             title={t.weakTitle}
@@ -519,7 +529,7 @@ export default function Home() {
       )}
 
       {/* ── идэвхийн зураг ── */}
-      <Card>
+      <Card className="card-quiet">
         <SectionTitle
           jp="学習記録"
           title={t.heatmapTitle}

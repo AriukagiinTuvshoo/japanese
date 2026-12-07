@@ -93,6 +93,16 @@
   --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-pop: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-fade: fade 0.25s ease both;
+
+  /* Картын систем — radius, сүүдэр, хөдөлгөөн нэг эх сурвалжтай.
+     Гол болон туслах карт ижил жинтэй харагдахгүйн тулд 3 түвшин. */
+  --radius-card: 1.125rem;
+  --radius-card-sm: 1rem;
+  --shadow-card: 0 1px 2px rgba(28, 27, 24, 0.04), 0 6px 18px -12px rgba(28, 27, 24, 0.16);
+  --shadow-card-lift: 0 2px 6px rgba(28, 27, 24, 0.05), 0 18px 36px -22px rgba(28, 27, 24, 0.3);
+  --shadow-float: 0 30px 70px -30px rgba(18, 17, 16, 0.5);
+  --duration-quick: 150ms;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes rise {
@@ -136,10 +146,20 @@
   /* Range slider — 24px доод хэмжээ (WCAG 2.5.8 target size). */
   input[type="range"] { min-height: 24px; accent-color: var(--color-shu-500); }
 
-  ruby { ruby-align: center; }
+  /* Бодит хариу үйлдэл: 120–180ms шилжилт ба дарагдсан төлөв.
+     `inline-tap` (текст доторх үг) хөдлөхгүй — мөрийн зай эвдэхгүйн тулд. */
+  button, [role="button"], a { transition-duration: var(--duration-quick); }
+  @media (prefers-reduced-motion: no-preference) {
+    button:active:not(:disabled):not(.inline-tap),
+    [role="button"]:active:not(.inline-tap) { transform: translateY(1px); }
+  }
+
+  ruby { ruby-align: center; ruby-position: over; }
   ruby rt {
     font-size: 0.52em;
-    line-height: 1.15;
+    /* Фуригана нь үндсэн мөрнөөс тусдаа амьсгалтай байх ёстой — нягт ханз
+       дээр ч ханз/фуригана наалдахгүй. */
+    line-height: 1.28;
     font-weight: 500;
     letter-spacing: 0.02em;
     color: var(--color-sumi-500);
@@ -171,13 +191,38 @@
   .card {
     background: color-mix(in srgb, #fff 78%, var(--color-washi-50));
     border: 1px solid color-mix(in srgb, var(--color-sumi-900) 9%, transparent);
-    border-radius: 1.1rem;
-    box-shadow: 0 1px 2px rgba(28, 27, 24, 0.04), 0 6px 18px -12px rgba(28, 27, 24, 0.16);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
   }
   .card-flat {
     background: color-mix(in srgb, #fff 70%, var(--color-washi-50));
     border: 1px solid color-mix(in srgb, var(--color-sumi-900) 8%, transparent);
-    border-radius: 1rem;
+    border-radius: var(--radius-card-sm);
+  }
+  /* Гол фокус — өнөөдрийн зорилго. Дээд ирмэгт нимгэн тамга-улаан зурвас. */
+  .card-hero {
+    position: relative;
+    border-color: color-mix(in srgb, var(--color-shu-500) 20%, transparent);
+    box-shadow: var(--shadow-card-lift);
+  }
+  .card-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-shu-500), var(--color-kin-400) 55%, transparent);
+  }
+  /* Туслах карт — арай бүдэг хүрээ, сүүдэргүй: нүд гол карт дээр тогтоно. */
+  .card-quiet {
+    background: color-mix(in srgb, #fff 55%, var(--color-washi-50));
+    border-color: color-mix(in srgb, var(--color-sumi-900) 6%, transparent);
+    box-shadow: none;
+  }
+  /* Хөвөгч гадаргуу — modal, drawer, popover нэг radius/сүүдэртэй. */
+  .surface-float {
+    border-radius: var(--radius-card);
+    border: 1px solid color-mix(in srgb, var(--color-sumi-900) 12%, transparent);
+    box-shadow: var(--shadow-float);
   }
   .hanko {
     box-shadow: 0 2px 0 color-mix(in srgb, var(--color-shu-700) 70%, transparent);
@@ -197,7 +242,8 @@
   .no-scrollbar { scrollbar-width: none; }
   /* Уншлагын текст — япон хэлэнд тохирсон мөрийн зай.
      DR4: desktop дээр мөр 20–35 ханз байхын тулд 34em-ээр хязгаарлана. */
-  .prose-jp { line-height: 2.1; letter-spacing: 0.01em; }
+  /* Фуриганатай нягт ханзны мөрөнд 2.35 хангалттай амьсгал өгнө. */
+  .prose-jp { line-height: 2.35; letter-spacing: 0.01em; }
   .prose-jp > div { max-width: 34em; }
   .prose-jp p { margin-bottom: 1.15rem; }
 }

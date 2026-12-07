@@ -104,7 +104,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="washi w-full max-w-2xl animate-pop overflow-hidden rounded-2xl border border-sumi-900/12 shadow-2xl"
+        className="washi surface-float w-full max-w-2xl animate-pop overflow-hidden"
       >
         <div className="flex items-center gap-3 border-b border-sumi-900/10 bg-white/70 px-4 py-3">
           <span className="text-reading text-sumi-400">🔎</span>

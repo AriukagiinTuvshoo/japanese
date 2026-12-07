@@ -295,7 +295,7 @@ export default function WordDetail({ id }: { id: string }) {
               {v.ex.map((e, i) => (
                 <li key={i} className="rounded-xl border border-sumi-900/8 bg-white/60 p-4">
                   <div className="flex items-start gap-3">
-                    <Furigana text={e.fg ?? e.ja} show={doc.profile.furigana} className="flex-1 text-reading font-semibold leading-relaxed text-sumi-900" />
+                    <Furigana text={e.fg ?? e.ja} show={doc.profile.furigana} className="flex-1 text-reading font-semibold leading-[1.95] text-sumi-900" />
                     <SpeakButton text={stripFurigana(e.ja)} />
                   </div>
                   {language === "mn" && e.mn && <p className="mt-2 text-small text-sumi-600">{e.mn}</p>}

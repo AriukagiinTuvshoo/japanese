@@ -352,7 +352,7 @@ export default function Shell({ children }: { children: ReactNode }) {
 
       {/* ── Desktop top bar ── */}
       <div className="print-hide sticky top-0 z-30 hidden border-b border-sumi-900/8 bg-washi-100/85 backdrop-blur-lg lg:block lg:pl-[284px]">
-        <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-3 px-6">
+        <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-3 px-6 2xl:max-w-[1320px]">
           <button
             onClick={() => setSearch(true)}
             className="flex h-10 flex-1 max-w-md items-center gap-2.5 rounded-xl border border-sumi-900/10 bg-white/70 px-3.5 text-left text-small font-semibold text-sumi-400 transition hover:border-sumi-900/20 hover:bg-white"
@@ -378,7 +378,7 @@ export default function Shell({ children }: { children: ReactNode }) {
             </button>
           </div>
         </div>
-        <div className="mx-auto max-w-[1240px] px-6 pb-2">
+        <div className="mx-auto max-w-[1240px] px-6 pb-2 2xl:max-w-[1320px]">
           <Bar value={goal.pct} height={3} tone="shu" />
         </div>
       </div>
@@ -392,7 +392,7 @@ export default function Shell({ children }: { children: ReactNode }) {
         {t.skipToContent}
       </a>
       <main id="main" tabIndex={-1} className="lg:pl-[284px] outline-none">
-        <div key={route.hash.split("?")[0]} className="mx-auto max-w-[1240px] animate-rise px-4 pb-[calc(8rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 sm:pt-8 lg:pb-16">
+        <div key={route.hash.split("?")[0]} className="mx-auto max-w-[1240px] animate-rise px-4 pb-[calc(8rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 sm:pt-8 lg:pb-16 2xl:max-w-[1320px]">
           <StorageNotice />
           {route.name !== "today" && route.query.from === "today" && (
             <a
@@ -460,7 +460,7 @@ function Onboarding({ onDone }: { onDone: () => void }) {
       aria-modal="true"
       aria-label={t.onboardWelcome}
     >
-      <div className="washi w-full max-w-lg animate-pop overflow-hidden rounded-3xl border border-sumi-900/10 shadow-2xl">
+      <div className="washi surface-float w-full max-w-lg animate-pop overflow-hidden">
         <div className="relative overflow-hidden bg-sumi-900 px-7 pb-7 pt-8 text-washi-50">
           <div className="seigaiha pointer-events-none absolute inset-0 text-white/[0.05]" />
           <p className="relative font-jp text-small tracking-[0.3em] text-washi-400">ようこそ</p>

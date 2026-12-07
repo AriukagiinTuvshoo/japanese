@@ -121,7 +121,7 @@ export function XRayText({ text, showFurigana = true }: { text: string; showFuri
 
       {active?.hit && pos && (
         <div
-          className="fixed z-[75] w-[280px] animate-pop rounded-2xl border border-sumi-900/12 bg-white p-4 shadow-2xl"
+          className="fixed z-[75] w-[280px] animate-pop surface-float bg-white p-4"
           style={{ left: pos.x, top: pos.y }}
         >
           <div className="flex items-start justify-between gap-2">

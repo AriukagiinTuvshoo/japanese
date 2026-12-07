@@ -63,11 +63,11 @@ export function SectionTitle({
   jp, title, sub, right,
 }: { jp?: string; title: string; sub?: string; right?: ReactNode }) {
   return (
-    <div className="mb-4 flex min-w-0 flex-wrap items-end justify-between gap-x-4 gap-y-1">
+    <div className="mb-5 flex min-w-0 flex-wrap items-end justify-between gap-x-4 gap-y-1">
       <div className="min-w-0 flex-1">
-        {jp && <p className="font-jp text-caption font-medium tracking-[0.28em] text-sumi-500">{jp}</p>}
-        <h2 className="mt-0.5 truncate text-heading font-extrabold tracking-tight text-sumi-900">{title}</h2>
-        {sub && <p className="mt-1 text-small leading-relaxed text-sumi-500">{sub}</p>}
+        {jp && <p className="font-jp text-caption font-medium tracking-[0.3em] text-sumi-500">{jp}</p>}
+        <h2 className="mt-1 truncate text-heading font-extrabold tracking-tight text-sumi-900">{title}</h2>
+        {sub && <p className="mt-1.5 text-small leading-relaxed text-sumi-500">{sub}</p>}
       </div>
       {right}
     </div>
@@ -232,7 +232,8 @@ export function Modal({
       <div
         onClick={(e) => e.stopPropagation()}
         className={cn(
-          "washi flex max-h-[94vh] w-full animate-pop flex-col overflow-hidden rounded-t-3xl border border-sumi-900/10 shadow-2xl sm:rounded-3xl",
+          "washi flex max-h-[94vh] w-full animate-pop flex-col overflow-hidden rounded-t-3xl sm:rounded-card",
+          "shadow-float",
           wide ? "sm:max-w-3xl" : "sm:max-w-lg",
         )}
       >

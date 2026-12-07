@@ -125,7 +125,7 @@ export default function GrammarDetail({ id, level }: { id: string; level?: Level
               {g.ex.map((e, i) => (
                 <li key={i} className="rounded-xl border border-sumi-900/8 bg-white/60 p-4">
                   <div className="flex items-start gap-3">
-                    <Furigana text={e.fg ?? e.ja ?? ""} show={doc.profile.furigana} className="flex-1 text-reading font-semibold leading-relaxed" />
+                    <Furigana text={e.fg ?? e.ja ?? ""} show={doc.profile.furigana} className="flex-1 text-reading font-semibold leading-[1.95]" />
                     {e.ja && <SpeakButton text={stripFurigana(e.ja)} />}
                   </div>
                   {language === "mn" && e.mn && <p className="mt-2 text-body-sm font-semibold text-sumi-800">{t.mnColon} {e.mn}</p>}
