@@ -41,6 +41,8 @@ export interface Vocab {
   src: string;
   sid: string;
   ex: Example[];
+  /** Хэрэглээ / ялгааны тэмдэглэл — сонголтоор; байхгүй бол карт дээр огт гарахгүй. */
+  note?: string | null;
 }
 
 export interface KanjiWord {

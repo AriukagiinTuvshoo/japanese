@@ -9,7 +9,7 @@ import { FuriganaToggle } from "../components/FuriganaToggle";
 import { GRADES, cardStage, previewIntervals, retrievability } from "../lib/srs";
 import { MN_PENDING, ui } from "../lib/i18n";
 import {
-  Bar, Button, Card, Chip, Empty, Furigana, LevelBadge, SectionTitle, SpeakButton, Spinner, Tabs, speak,
+  Bar, Button, Card, Chip, Empty, Furigana, LevelBadge, NuanceNote, SectionTitle, SpeakButton, Spinner, Tabs, speak,
 } from "../components/ui";
 
 export default function WordDetail({ id }: { id: string }) {
@@ -147,6 +147,9 @@ export default function WordDetail({ id }: { id: string }) {
                 )}
               </div>
             </div>
+
+            {/* Хэрэглээ/нюансын тэмдэглэл зөвхөн өгөгдөлд байвал — хоосон зай үлдээхгүй. */}
+            <NuanceNote text={v.note} title={t.nuance} className="mt-5" />
 
             {v.kd.length > 0 && (
               <div className="mt-6 border-t border-sumi-900/8 pt-5">

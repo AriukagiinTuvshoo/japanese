@@ -404,6 +404,19 @@ export function Pager({
   );
 }
 
+/** Хэрэглээ / ялгааны тэмдэглэл. Текст байхгүй бол огт зурахгүй —
+ *  карт дээр хоосон хүрээ, хоосон зай үлдээхгүй. */
+export function NuanceNote({ text, title, className }: { text?: string | null; title: string; className?: string }) {
+  const body = text?.trim();
+  if (!body) return null;
+  return (
+    <div className={cn("rounded-2xl border border-ai-100 bg-ai-50/60 p-4", className)}>
+      <p className="text-caption font-bold uppercase tracking-[0.2em] text-ai-600">{title}</p>
+      <p className="mt-2 whitespace-pre-line text-body-sm leading-relaxed text-ai-700">{body}</p>
+    </div>
+  );
+}
+
 /* ─────────────── Аудио товч ─────────────── */
 export function SpeakButton({
   text, rate = 1, className, label, lang = "mn",

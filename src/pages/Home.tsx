@@ -4,7 +4,7 @@ import { href, navigate } from "../lib/router";
 import { useStore } from "../lib/store";
 import { loadFullData, CURRICULUM, LISTENING, READING } from "../lib/data";
 import type { DataMeta, Level } from "../lib/types";
-import { LEVEL_LABEL, todayKey, dayOffset } from "../lib/text";
+import { LEVEL_JP, LEVEL_LABEL, todayKey, dayOffset } from "../lib/text";
 import { dueCards, memoryStats, reviewHistory, type Card as SrsCard } from "../lib/srs";
 import { weakKinds } from "../lib/stats";
 import { quizModeLabel } from "../lib/study";
@@ -182,7 +182,7 @@ export default function Home() {
             {greeting}{doc.profile.name ? `, ${doc.profile.name}` : ""}
           </h1>
           <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-sumi-500">
-            <span>{LEVEL_LABEL[language][level]} ({level}) · {LEVEL_JP_LABEL(level)}</span>
+            <span>{LEVEL_LABEL[language][level]} ({level}) · {LEVEL_JP[level]}</span>
             {/* Мобайл дээр мөр тасрахад тусгаарлагч ганцаараа үлддэг байсан тул
                 `sm`-ээс доош тусгаарлагчийг нууж, сүүлийн хэсгийг шинэ мөрөнд
                 гаргана. Ингэснээр «·»/зураас хэзээ ч дан үлдэхгүй. */}
@@ -376,41 +376,86 @@ export default function Home() {
 
         <Card>
           <SectionTitle jp="分析" title={t.styleTitle} />
-          <div className="space-y-4">
-            <div>
-              <div className="flex items-baseline justify-between">
-                <span className="text-small font-bold text-sumi-700">{t.memoryStability}</span>
-                <span className="font-mono text-small font-bold tabnum text-sumi-500">{Math.round(mem.retention * 100)}%</span>
-              </div>
-              <Bar value={mem.retention} tone="ai" className="mt-2" />
-              <p className="mt-1.5 text-caption text-sumi-500">{t.memoryStabilitySub}</p>
+          {/* Давталт бүртгэгдээгүй үед 0% гэж хуурай харуулахгүй — шалтгаан
+              болон хэрхэн идэвхжүүлэхийг нэг тайлбартайгаар харуулна. */}
+          {mem.reviews === 0 ? (
+            <div className="rounded-2xl border border-dashed border-sumi-900/15 bg-sumi-900/[0.02] p-4">
+              <p className="text-small font-extrabold text-sumi-800">{t.memoryEmptyTitle}</p>
+              <p className="mt-1.5 text-caption leading-relaxed text-sumi-500">{t.memoryEmptyBody}</p>
+              <Button
+                size="sm"
+                className="mt-3"
+                onClick={() => navigate(due.length ? "review" : `vocab?level=${level}&tab=learn`)}
+              >
+                {t.memoryEmptyCta}
+              </Button>
             </div>
-            <div>
-              <div className="flex items-baseline justify-between">
-                <span className="text-small font-bold text-sumi-700">{t.reviewAccuracy}</span>
-                <span className="font-mono text-small font-bold tabnum text-sumi-500">{Math.round(mem.accuracy * 100)}%</span>
+          ) : (
+            <div className="space-y-4">
+              <div>
+                <div className="flex items-baseline justify-between">
+                  <span className="text-small font-bold text-sumi-700">{t.memoryStability}</span>
+                  <span className="font-mono text-small font-bold tabnum text-sumi-500">{Math.round(mem.retention * 100)}%</span>
+                </div>
+                <Bar value={mem.retention} tone="ai" className="mt-2" />
+                <p className="mt-1.5 text-caption text-sumi-500">{t.memoryStabilitySub}</p>
               </div>
-              <Bar value={mem.accuracy} tone="matcha" className="mt-2" />
-              <p className="mt-1.5 text-caption text-sumi-500">{t.reviewAccuracySub}</p>
-            </div>
-            <div>
-              <div className="flex items-baseline justify-between">
-                <span className="text-small font-bold text-sumi-700">{t.confidenceRow}</span>
-                <span className="font-mono text-small font-bold tabnum text-sumi-500">{Math.round(mem.confidence * 100)}%</span>
+              <div>
+                <div className="flex items-baseline justify-between">
+                  <span className="text-small font-bold text-sumi-700">{t.reviewAccuracy}</span>
+                  <span className="font-mono text-small font-bold tabnum text-sumi-500">{Math.round(mem.accuracy * 100)}%</span>
+                </div>
+                <Bar value={mem.accuracy} tone="matcha" className="mt-2" />
+                <p className="mt-1.5 text-caption text-sumi-500">{t.reviewAccuracySub}</p>
               </div>
-              <Bar value={mem.confidence} tone="murasaki" className="mt-2" />
-              <p className="mt-1.5 text-caption text-sumi-500">{t.confidenceSub}</p>
+              <div>
+                <div className="flex items-baseline justify-between">
+                  <span className="text-small font-bold text-sumi-700">{t.confidenceRow}</span>
+                  <span className="font-mono text-small font-bold tabnum text-sumi-500">{Math.round(mem.confidence * 100)}%</span>
+                </div>
+                <Bar value={mem.confidence} tone="murasaki" className="mt-2" />
+                <p className="mt-1.5 text-caption text-sumi-500">{t.confidenceSub}</p>
+              </div>
             </div>
-          </div>
-          <p className="mt-4 border-t border-sumi-900/8 pt-3 text-caption leading-relaxed text-sumi-500">
-            {due.length > 0
-              ? t.dueWarn(due.length)
-              : mem.reviews > 0
-                ? t.noDue
-                : t.getStarted}
-          </p>
+          )}
+          {mem.reviews > 0 && (
+            <p className="mt-4 border-t border-sumi-900/8 pt-3 text-caption leading-relaxed text-sumi-500">
+              {due.length > 0 ? t.dueWarn(due.length) : t.noDue}
+            </p>
+          )}
         </Card>
       </div>
+
+      {/* ── алдааны дэвтэр — буруу/эргэлзсэн хариултаа шууд давтах орц ── */}
+      <Card>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-start gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-shu-50 font-mincho text-reading font-bold text-shu-600">誤</span>
+            <div className="min-w-0">
+              <p className="flex flex-wrap items-center gap-2 text-body-sm font-extrabold text-sumi-900">
+                {t.mistakesTitle}
+                {doc.mistakes.length > 0 && <Chip tone="shu">{t.recordsN(doc.mistakes.length)}</Chip>}
+              </p>
+              <p className="mt-1 text-caption leading-relaxed text-sumi-500">
+                {doc.mistakes.length > 0 ? t.mistakesHomeSub(doc.mistakes.length) : t.emptyMistakesSub}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {doc.mistakes.length > 0 ? (
+              <>
+                <Button size="sm" onClick={() => navigate("quiz?mode=mistakes")}>{t.drillMistakes}</Button>
+                <Button size="sm" variant="outline" onClick={() => navigate("mistakes")}>{t.mistakesOpenList}</Button>
+              </>
+            ) : (
+              <Button size="sm" variant="outline" onClick={() => navigate("quiz")}>{t.startDrill}</Button>
+            )}
+            {weak.length > 0 && (
+              <Button size="sm" variant="ghost" onClick={() => navigate("quiz?mode=weak")}>{t.weakDrillCta}</Button>
+            )}
+          </div>
+        </div>
+      </Card>
 
       {/* ── сул тал ба хүчтэй тал ── */}
       {weak.length > 0 && (
@@ -535,9 +580,6 @@ interface MissionItem {
   to: string;
   urgent?: number;
 }
-
-/** JLPT-ийн стандарт зэрэглэл — MN шошготой (Дунд-дээд г.м.) нийцнэ. */
-const LEVEL_JP_LABEL = (l: Level) => ({ N5: "入門", N4: "初級", N3: "中級", N2: "中上級", N1: "上級" })[l];
 
 function ResumeCard({ id }: { id: string }) {
   const { doc, actions } = useStore();

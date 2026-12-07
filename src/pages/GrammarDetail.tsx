@@ -5,7 +5,7 @@ import { loadGrammar } from "../lib/data";
 import type { Grammar, Level } from "../lib/types";
 import { grammarLabel, LEVEL_LABEL, stripFurigana } from "../lib/text";
 import { structureLabel } from "../lib/grammar-structure";
-import { Button, Card, Chip, Empty, Furigana, LevelBadge, SectionTitle, SpeakButton, Spinner, Tabs } from "../components/ui";
+import { Button, Card, Chip, Empty, Furigana, LevelBadge, NuanceNote, SectionTitle, SpeakButton, Spinner, Tabs } from "../components/ui";
 import { MN_PENDING, grammarEn, grammarMnMissing, ui } from "../lib/i18n";
 
 /** `level` (жишээ: `#/grammar/ni-saishite?level=N2`) байвал эхлээд тэр түвшинг хайна. */
@@ -73,12 +73,8 @@ export default function GrammarDetail({ id, level }: { id: string; level?: Level
             {language === "en" ? (en || MN_PENDING) : <span className="italic">{MN_PENDING}</span>}
           </p>
         )}
-        {g.note && (
-          <div className="mt-4 rounded-2xl border border-ai-100 bg-ai-50/60 p-4">
-            <p className="text-caption font-bold uppercase tracking-[0.2em] text-ai-600">{t.nuance}</p>
-            <p className="mt-2 whitespace-pre-line text-body-sm leading-relaxed text-ai-700">{g.note}</p>
-          </div>
-        )}
+        {/* Нюансын тэмдэглэл нэг дор; өгөгдөлд байхгүй бол огт гарахгүй. */}
+        <NuanceNote text={g.note} title={t.nuance} className="mt-4" />
         {!g.mn && en && (
           <p className="mt-3 text-small text-sumi-500">{t.enSource2} {en}</p>
         )}
@@ -95,7 +91,7 @@ export default function GrammarDetail({ id, level }: { id: string; level?: Level
       ]} />
 
       {tab === "detail" && (
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-5">
           <Card>
             <SectionTitle jp="形" title={t.structure} />
             {g.form ? (
@@ -117,19 +113,6 @@ export default function GrammarDetail({ id, level }: { id: string; level?: Level
                 <span className="font-semibold">OpenJLPT (CC-BY-SA-4.0)</span>
               </div>
             </div>
-          </Card>
-
-          <Card>
-            <SectionTitle jp="よくある間違い" title={t.commonMistakes} />
-            {g.note ? (
-              <p className="text-body-sm leading-relaxed text-sumi-700">{g.note}</p>
-            ) : (
-              <p className="text-small text-sumi-500">
-                {t.mistakesMissingPre}
-                <a href={href("admin")} className="mx-1 font-bold text-ai-600 underline underline-offset-4">{t.mistakesMissingLink}</a>
-                {t.mistakesMissingPost}
-              </p>
-            )}
           </Card>
         </div>
       )}

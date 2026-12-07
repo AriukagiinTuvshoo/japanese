@@ -251,7 +251,8 @@ export const LEVEL_LABEL: Record<Language, Record<Level, string>> = {
   },
 };
 
-export const LEVEL_JP: Record<Level, string> = { N5: "入門", N4: "基礎", N3: "中級", N2: "上級", N1: "最上級" };
+/** JLPT-ийн стандарт япон шошго — `src/data/levels.ts`-той ижил (N2 = 中上級, N1 = 上級). */
+export const LEVEL_JP: Record<Level, string> = { N5: "入門", N4: "初級", N3: "中級", N2: "中上級", N1: "上級" };
 
 export const TYPE_LABEL: Record<Language, Record<string, string>> = {
   mn: {
