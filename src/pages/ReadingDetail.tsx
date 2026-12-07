@@ -5,6 +5,7 @@ import { useStore } from "../lib/store";
 import { ui } from "../lib/i18n";
 import { passageById } from "../lib/data";
 import { stripFurigana } from "../lib/text";
+import { FuriganaToggle } from "../components/FuriganaToggle";
 import { XRayText } from "../components/XRayText";
 import { Bar, Button, Card, Chip, Empty, LevelBadge, SectionTitle, SpeakButton, Tabs } from "../components/ui";
 
@@ -68,7 +69,10 @@ export default function ReadingDetail({ id }: { id: string }) {
             <p className="text-caption font-bold text-sumi-500">
               {t.tapWordHint}
             </p>
-            <SpeakButton text={passage.body.map(stripFurigana).join("。")} className="!h-8 !w-8" />
+            <div className="flex items-center gap-2">
+              <FuriganaToggle />
+              <SpeakButton text={passage.body.map(stripFurigana).join("。")} className="!h-8 !w-8" />
+            </div>
           </div>
           <div className="prose-jp p-6 sm:p-9">
             {passage.body.map((para, i) => (

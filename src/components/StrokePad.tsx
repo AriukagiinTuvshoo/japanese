@@ -24,6 +24,10 @@ export function StrokePad({
   trace?: boolean;
 }) {
   const target: Stroke[] = useMemo(() => parseKanji(paths), [paths]);
+  /* Талбарын хэмжээ контейнерээс хамаарна: 320px дэлгэц дээр тогтмол 320px
+     талбар нь картаас халин гардаг байсан. */
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [side, setSide] = useState(size);
   const [userStrokes, setUserStrokes] = useState<UserStroke[]>([]);
   const [live, setLive] = useState<[number, number][]>([]);
   const [result, setResult] = useState<CompareResult | null>(null);
@@ -36,19 +40,32 @@ export function StrokePad({
    *  уншихад React 19 үед `currentTarget` null болж хуудсыг унагадаг байв. */
   const liveRef = useRef<[number, number][]>([]);
 
-  const t = useMemo(() => scaleFor(size), [size]);
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const fit = () => {
+      const w = Math.floor(el.clientWidth);
+      if (w > 0) setSide(Math.max(180, Math.min(size, w)));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [size]);
+
+  const t = useMemo(() => scaleFor(side), [side]);
 
   /* ── зурлагыг дахин зурах ── */
   useEffect(() => {
     const c = canvasRef.current;
     if (!c) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    c.width = size * dpr;
-    c.height = size * dpr;
+    c.width = side * dpr;
+    c.height = side * dpr;
     const ctx = c.getContext("2d");
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, size, size);
+    ctx.clearRect(0, 0, side, side);
 
     // KanjiVG-ийн координатын систем рүү шилжих transform
     const enter = () => {
@@ -114,15 +131,15 @@ export function StrokePad({
       ctx.fill();
     });
     ctx.restore();
-  }, [size, t, target, userStrokes, live, trace, hint]);
+  }, [side, t, target, userStrokes, live, trace, hint]);
 
   /* ── pointer ── */
   const pos = useCallback((e: React.PointerEvent<HTMLCanvasElement>): [number, number] => {
     const r = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * size;
-    const y = ((e.clientY - r.top) / r.height) * size;
+    const x = ((e.clientX - r.left) / r.width) * side;
+    const y = ((e.clientY - r.top) / r.height) * side;
     return [(x - t.ox) / t.k, (y - t.oy) / t.k];
-  }, [size, t]);
+  }, [side, t]);
 
   const down = (e: React.PointerEvent<HTMLCanvasElement>) => {
     try {
@@ -177,12 +194,12 @@ export function StrokePad({
 
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-      <div className="mx-auto shrink-0 sm:mx-0">
-        <div className="relative rounded-2xl border border-sumi-900/12 bg-white p-1.5 shadow-sm">
-          <div className="grid-paper relative overflow-hidden rounded-xl" style={{ width: size, height: size }}>
+      <div ref={wrapRef} className="w-full shrink-0 sm:w-auto">
+        <div className="relative mx-auto rounded-2xl border border-sumi-900/12 bg-white p-1.5 shadow-sm sm:mx-0">
+          <div className="grid-paper relative overflow-hidden rounded-xl" style={{ width: side, height: side }}>
             <canvas
               ref={canvasRef}
-              style={{ width: size, height: size, touchAction: "none" }}
+              style={{ width: side, height: side, touchAction: "none" }}
               className="absolute inset-0 cursor-crosshair"
               onPointerDown={down}
               onPointerMove={move}
@@ -193,7 +210,7 @@ export function StrokePad({
             {userStrokes.length === 0 && live.length === 0 && (
               <span
                 className="pointer-events-none absolute inset-0 grid select-none place-items-center font-mincho font-bold text-sumi-900/[0.07]"
-                style={{ fontSize: size * 0.58 }}
+                style={{ fontSize: side * 0.58 }}
               >
                 {kanji}
               </span>

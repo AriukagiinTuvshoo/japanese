@@ -5,6 +5,7 @@ import { useStore } from "../lib/store";
 import { loadFullData } from "../lib/data";
 import type { Vocab } from "../lib/types";
 import { MQ_LABEL, TYPE_LABEL, LEVEL_LABEL, stripFurigana, toRomaji } from "../lib/text";
+import { FuriganaToggle } from "../components/FuriganaToggle";
 import { GRADES, cardStage, previewIntervals, retrievability } from "../lib/srs";
 import { MN_PENDING, ui } from "../lib/i18n";
 import {
@@ -108,8 +109,9 @@ export default function WordDetail({ id }: { id: string }) {
                 <p className="mt-2.5 font-jp text-reading text-sumi-500">{v.r}</p>
                 <p className="mt-1 font-mono text-small text-sumi-400">{v.rm || toRomaji(v.r)}</p>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <SpeakButton text={v.w} rate={doc.profile.rate} className="!h-11 !w-11 !text-reading" />
+                <FuriganaToggle />
                 <Button
                   variant="outline" size="md"
                   onClick={() => speak(v.w, Math.max(0.5, doc.profile.rate - 0.3))}

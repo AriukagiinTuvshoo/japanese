@@ -1,0 +1,74 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/**
+ * Гар утсаны хэмжилт — хэвтээ халилт ба хүрэх талбар.
+ *
+ * 320px бол хамгийн нарийн бодит дэлгэц (iPhone SE, хуучин Android).
+ * Энэ тест нь «нүдээр хараагүй» регрессийг барина: шинэ карт/товч нэмэхэд
+ * халилт эсвэл 44px-ээс жижиг талбар гарвал CI улаан болно.
+ *
+ * Дүрэм:
+ *  - `document.scrollWidth` контентын өргөнөөс хэтрэхгүй (ховолтын 1px хүлцээ);
+ *  - бүх товч/сонголт ≥44px өндөр; зөвхөн дүрсэн (`aria-label`) товчны
+ *    өргөн ч ≥44px байна;
+ *  - хаалттай drawer (`inert`) тооцохгүй — тэнд байгаа линк харагдахгүй.
+ */
+const ROUTES: [string, string][] = [
+  ["нүүр", "#/"],
+  ["үгийн сан", "#/vocab?level=N5"],
+  ["уншлага", "#/reading?level=N5"],
+  ["бичих", "#/write?level=N5"],
+  ["ахиц", "#/progress"],
+];
+
+async function open(page: Page, hash: string) {
+  await page.goto(`/${hash}`);
+  const skip = page.getByRole("button", { name: "Алгасах", exact: true });
+  if (await skip.isVisible().catch(() => false)) await skip.click();
+  await expect(page.locator("main h1").first()).toBeVisible();
+  await page.waitForTimeout(600);
+}
+
+interface Report {
+  overflow: number;
+  small: string[];
+}
+
+async function measure(page: Page): Promise<Report> {
+  return page.evaluate(() => {
+    const vw = document.documentElement.clientWidth;
+    const visible = (el: Element) => {
+      if (el.closest("[inert]")) return false;
+      const style = getComputedStyle(el as HTMLElement);
+      if (style.visibility === "hidden" || style.display === "none") return false;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    };
+    const small: string[] = [];
+    for (const el of document.querySelectorAll("button, select, [role=button]")) {
+      if (!visible(el)) continue;
+      const rect = el.getBoundingClientRect();
+      const iconOnly = el.hasAttribute("aria-label");
+      if (rect.height < 43.5 || (iconOnly && rect.width < 43.5)) {
+        const text = (el.textContent ?? el.getAttribute("aria-label") ?? "").trim().slice(0, 16);
+        small.push(`${el.tagName.toLowerCase()} ${Math.round(rect.width)}×${Math.round(rect.height)} «${text}»`);
+      }
+    }
+    return {
+      overflow: document.documentElement.scrollWidth - vw,
+      small: small.slice(0, 6),
+    };
+  });
+}
+
+for (const width of [320, 390]) {
+  test(`${width}px: халилтгүй, хүрэх талбар ≥44px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 720 });
+    for (const [name, hash] of ROUTES) {
+      await open(page, hash);
+      const report = await measure(page);
+      expect(report.overflow, `${name}: хэвтээ халилт ${report.overflow}px`).toBeLessThanOrEqual(1);
+      expect(report.small, `${name}: 44px-ээс жижир талбар`).toEqual([]);
+    }
+  });
+}

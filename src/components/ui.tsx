@@ -20,10 +20,11 @@ const VARIANTS: Record<Variant, string> = {
   danger: "bg-shu-50 text-shu-700 hover:bg-shu-100",
 };
 const SIZES: Record<Size, string> = {
-  sm: "h-8 px-3 text-small rounded-lg gap-1.5",
-  md: "h-10 px-4 text-body-sm rounded-xl gap-2",
+  /* `min-h-11` — гар утсан дээр хүрэх талбар ≥44px; desktop дээр хуучин өндөр. */
+  sm: "h-8 min-h-11 px-3 text-small rounded-lg gap-1.5 sm:min-h-0",
+  md: "h-10 min-h-11 px-4 text-body-sm rounded-xl gap-2 sm:min-h-0",
   lg: "h-12 px-6 text-body rounded-xl gap-2",
-  icon: "h-9 w-9 rounded-lg justify-center",
+  icon: "h-9 w-9 min-h-11 min-w-11 rounded-lg justify-center sm:min-h-0 sm:min-w-0",
 };
 
 export function Button({
@@ -263,7 +264,7 @@ export function Tabs<T extends string>({
           onClick={() => onChange(it.id)}
           className={cn(
             "relative flex items-center justify-center gap-1.5 rounded-lg font-bold transition-all sm:shrink-0 sm:justify-start",
-            size === "sm" ? "px-2.5 py-1.5 text-caption" : "px-3.5 py-2 text-small",
+            size === "sm" ? "min-h-11 px-2.5 py-1.5 text-caption sm:min-h-0" : "min-h-11 px-3.5 py-2 text-small sm:min-h-0",
             value === it.id ? "bg-white text-sumi-900 shadow-sm" : "text-sumi-500 hover:text-sumi-800",
           )}
         >
@@ -361,7 +362,7 @@ export function Select<T extends string>({
     <select
       value={value}
       onChange={(e) => onChange(e.target.value as T)}
-      className={cn("h-10 rounded-xl border border-sumi-900/12 bg-white/80 px-3 text-small font-bold text-sumi-800 outline-none focus:border-shu-400", className)}
+      className={cn("h-10 min-h-11 rounded-xl border border-sumi-900/12 bg-white/80 px-3 text-small font-bold text-sumi-800 outline-none focus:border-shu-400 sm:min-h-0", className)}
     >
       {options.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
     </select>
@@ -420,7 +421,7 @@ export function SpeakButton({
       title={lang === "en" ? "Listen" : "Сонсох"}
       aria-label={lang === "en" ? `Listen to ${text}` : `${text} дуудлагыг сонсох`}
       className={cn(
-        "relative grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-sumi-900/10 bg-white/80 text-body-sm transition",
+        "relative grid h-8 w-8 min-h-11 min-w-11 shrink-0 place-items-center rounded-lg border border-sumi-900/10 bg-white/80 text-body-sm transition sm:min-h-0 sm:min-w-0",
         "after:absolute after:-inset-1.5 after:content-['']",
         "hover:border-ai-400 hover:text-ai-600",
         on && "scale-95 bg-ai-50",
