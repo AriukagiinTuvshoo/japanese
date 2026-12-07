@@ -275,11 +275,16 @@ export function Session({
       // 2 товчны горим: Z = мэдэхгүй (Again), X = мэднэ (Good).
       if (revealed && (e.key === "z" || e.key === "Z")) grade(binaryToGrade("unknown"));
       if (revealed && (e.key === "x" || e.key === "X")) grade(binaryToGrade("know"));
+      // R — карт/жишээг дахин сонсох (товч хайхгүйгээр).
+      if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        speak(item?.audio ?? stripFurigana(item?.back.join(" · ") ?? ""), doc.profile.rate);
+      }
       if (e.key === "Escape") onExit();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [revealed, grade, onExit]);
+  }, [revealed, grade, onExit, item, doc.profile.rate]);
 
   useEffect(() => {
     if (item?.audio && direction === "listen") {
@@ -473,11 +478,11 @@ export function Session({
       <p className="mt-3 text-center text-caption text-sumi-400">
         {mode === "binary" ? (
           <>
-            <kbd className="font-mono">Space</kbd> {t.kbReveal} · <kbd className="font-mono">Z</kbd>/<kbd className="font-mono">X</kbd> {t.kbBinary} · <kbd className="font-mono">Esc</kbd> {t.kbExit}
+            <kbd className="font-mono">Space</kbd> {t.kbReveal} · <kbd className="font-mono">Z</kbd>/<kbd className="font-mono">X</kbd> {t.kbBinary} · <kbd className="font-mono">R</kbd> {t.kbReplay} · <kbd className="font-mono">Esc</kbd> {t.kbExit}
           </>
         ) : (
           <>
-            <kbd className="font-mono">Space</kbd> {t.kbReveal} · <kbd className="font-mono">1–4</kbd> {t.kbRate} · <kbd className="font-mono">Esc</kbd> {t.kbExit}
+            <kbd className="font-mono">Space</kbd> {t.kbReveal} · <kbd className="font-mono">1–4</kbd> {t.kbRate} · <kbd className="font-mono">R</kbd> {t.kbReplay} · <kbd className="font-mono">Esc</kbd> {t.kbExit}
           </>
         )}
       </p>

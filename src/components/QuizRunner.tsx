@@ -155,6 +155,8 @@ export function QuizRunner({
       if (picked === null && /^[1-4]$/.test(e.key)) choose(Number(e.key) - 1);
       else if (e.key === "Enter" && picked !== null) advance();
       else if (e.key === "ArrowRight" && picked !== null) advance();
+      // R — сонсголын асуултыг дахин тоглуулна.
+      else if ((e.key === "r" || e.key === "R") && q?.audio) speak(q.audio, doc.profile.rate);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

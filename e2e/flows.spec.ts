@@ -80,6 +80,20 @@ test("толь бичгээс «水» хайхад илэрц олдоно", asy
   await expect(page.locator('main a[href*="#/kanji/"], main a[href*="#/vocab/"]').first()).toBeVisible();
 });
 
+test("цэсийн бүлэг хураагдаж, сонголт дахин ачаалахад хадгалагдана", async ({ page }) => {
+  await open(page, "#/today");
+  await page.getByRole("button", { name: "Цэс", exact: true }).click();
+
+  const library = page.getByRole("button", { name: "Сурах сан", exact: true });
+  await expect(library).toHaveAttribute("aria-expanded", "true");
+  await library.click();
+  await expect(library).toHaveAttribute("aria-expanded", "false");
+
+  await page.reload();
+  await page.getByRole("button", { name: "Цэс", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Сурах сан", exact: true })).toHaveAttribute("aria-expanded", "false");
+});
+
 test("кана шалгалтад нэг зөв хариулт өгнө", async ({ page }) => {
   await open(page, "#/kana");
   // Анхдагч харагдац нь үсгийн хүснэгт — шалгалтын таб руу шилжинэ.

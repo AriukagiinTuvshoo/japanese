@@ -11,12 +11,29 @@ import { SearchPalette } from "./SearchPalette";
 import { AccountModal } from "./AccountModal";
 import { StorageNotice } from "./StorageNotice";
 
+type NavGroup = "daily" | "library" | "skills" | "tools";
+
+const NAV_GROUPS: NavGroup[] = ["daily", "library", "skills", "tools"];
+const NAV_COLLAPSED_KEY = "nd:nav-collapsed";
+
+/** Хураасан бүлгүүд — зөвхөн энэ төхөөрөмжийн UI төлөв тул doc-т бичихгүй. */
+function readNavCollapsed(): NavGroup[] {
+  try {
+    const raw = localStorage.getItem(NAV_COLLAPSED_KEY);
+    const list: unknown = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(list)) return [];
+    return NAV_GROUPS.filter((g) => list.includes(g));
+  } catch {
+    return [];
+  }
+}
+
 interface NavItem {
   id: string;
   to: string;
   k: string;
   label: string;
-  group: string;
+  group: NavGroup;
   badge?: number;
 }
 
@@ -38,6 +55,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const due = useMemo(() => dueCards(doc.srs).length, [doc.srs]);
+  const [collapsed, setCollapsed] = useState<NavGroup[]>(readNavCollapsed);
   const language = doc.profile.language ?? "mn";
   const t = ui[language];
   const level = (route.query.level as Level | undefined) ?? (doc.profile.current === "zero" ? doc.profile.target : doc.profile.current);
@@ -77,71 +95,110 @@ export default function Shell({ children }: { children: ReactNode }) {
   }, []);
 
   const nav: NavItem[] = [
-    { id: "home", to: "home", k: "家", label: t.home, group: t.start },
-    { id: "today", to: "today", k: "今", label: t.todayNav, group: t.start },
-    { id: "course", to: "course", k: "課", label: t.courseNav, group: t.start },
-    { id: "plan", to: "plan", k: "計", label: t.plan, group: t.start },
-    { id: "progress", to: "progress", k: "統", label: t.progress, group: t.start },
-    { id: "vocab", to: `vocab?level=${level}`, k: "語", label: t.vocab, group: t.library, badge: due },
-    { id: "kanji", to: `kanji?level=${level}`, k: "漢", label: t.kanji, group: t.library },
-    { id: "write", to: `write?level=${level}`, k: "筆", label: t.writing, group: t.library },
-    { id: "grammar", to: `grammar?level=${level}`, k: "文", label: t.grammar, group: t.library },
-    { id: "kana", to: "kana", k: "あ", label: t.kana, group: t.library },
-    { id: "reading", to: `reading?level=${level}`, k: "読", label: t.reading, group: t.skills },
-    { id: "listening", to: `listening?level=${level}`, k: "聴", label: t.listening, group: t.skills },
-    { id: "review", to: "review", k: "復", label: t.review, group: t.practice, badge: due },
-    { id: "quiz", to: `quiz?level=${level}`, k: "題", label: t.quiz, group: t.practice },
-    { id: "mock", to: "mock", k: "試", label: t.mock, group: t.practice },
-    { id: "placement", to: "placement", k: "測", label: t.placement, group: t.practice },
-    { id: "dict", to: "dict", k: "辞", label: t.dictionary, group: t.tools },
-    { id: "achievements", to: "achievements", k: "賞", label: t.achievements, group: t.tools },
-    { id: "book", to: "book", k: "冊", label: t.book, group: t.tools },
-    { id: "account", to: "account", k: "人", label: t.profileNav, group: t.tools },
-    { id: "about", to: "about", k: "元", label: t.sources, group: t.tools },
-    { id: "admin", to: "admin", k: "管", label: t.admin, group: t.tools },
+    /* Өдөр тутмын төв — нээхэд шууд үйлдэл. */
+    { id: "home", to: "home", k: "家", label: t.home, group: "daily" },
+    { id: "today", to: "today", k: "今", label: t.todayNav, group: "daily" },
+    { id: "review", to: "review", k: "復", label: t.review, group: "daily", badge: due },
+    { id: "course", to: "course", k: "課", label: t.courseNav, group: "daily" },
+    /* Сурах сан — хамгийн их нээгддэг контент. */
+    { id: "vocab", to: `vocab?level=${level}`, k: "語", label: t.vocab, group: "library", badge: due },
+    { id: "kanji", to: `kanji?level=${level}`, k: "漢", label: t.kanji, group: "library" },
+    { id: "grammar", to: `grammar?level=${level}`, k: "文", label: t.grammar, group: "library" },
+    { id: "kana", to: "kana", k: "あ", label: t.kana, group: "library" },
+    { id: "write", to: `write?level=${level}`, k: "筆", label: t.writing, group: "library" },
+    /* Чадвар ба явц — дасгал, шалгалт, төлөвлөгөө. */
+    { id: "reading", to: `reading?level=${level}`, k: "読", label: t.reading, group: "skills" },
+    { id: "listening", to: `listening?level=${level}`, k: "聴", label: t.listening, group: "skills" },
+    { id: "quiz", to: `quiz?level=${level}`, k: "題", label: t.quiz, group: "skills" },
+    { id: "mock", to: "mock", k: "試", label: t.mock, group: "skills" },
+    { id: "placement", to: "placement", k: "測", label: t.placement, group: "skills" },
+    { id: "plan", to: "plan", k: "計", label: t.plan, group: "skills" },
+    { id: "progress", to: "progress", k: "統", label: t.progress, group: "skills" },
+    /* Хэрэгсэл — ховор хэрэглэгддэг, хураагаад байж болно. */
+    { id: "dict", to: "dict", k: "辞", label: t.dictionary, group: "tools" },
+    { id: "mistakes", to: "mistakes", k: "誤", label: t.mistakesTitle, group: "tools" },
+    { id: "achievements", to: "achievements", k: "賞", label: t.achievements, group: "tools" },
+    { id: "book", to: "book", k: "冊", label: t.book, group: "tools" },
+    { id: "account", to: "account", k: "人", label: t.profileNav, group: "tools" },
+    { id: "about", to: "about", k: "元", label: t.sources, group: "tools" },
+    { id: "admin", to: "admin", k: "管", label: t.admin, group: "tools" },
   ];
 
-  const groups = [...new Set(nav.map((n) => n.group))];
+  const groupLabel: Record<NavGroup, string> = {
+    daily: t.groupDaily, library: t.groupLibrary, skills: t.groupSkills, tools: t.groupTools,
+  };
+  const activeGroup = nav.find((n) => n.id === route.name)?.group;
+
+  const toggleGroup = (g: NavGroup) => {
+    setCollapsed((prev) => {
+      const next = prev.includes(g) ? prev.filter((x) => x !== g) : [...prev, g];
+      try { localStorage.setItem(NAV_COLLAPSED_KEY, JSON.stringify(next)); } catch { /* private mode */ }
+      return next;
+    });
+  };
+
+  /* Одоогийн хуудасны бүлэг автоматаар нээгдэнэ — хураасан цэс дотроос
+     «хаана байгаагаа» алдахгүйн тулд. Хадгалагдахгүй: refresh-ийн дараа
+     хэрэглэгчийн өөрийн сонголт хэвээр үлдэнэ. */
+  useEffect(() => {
+    if (!activeGroup) return;
+    setCollapsed((prev) => (prev.includes(activeGroup) ? prev.filter((g) => g !== activeGroup) : prev));
+  }, [activeGroup]);
   const goalPct = Math.min(1, today.min / Math.max(1, doc.profile.dailyGoal));
 
   const SideNav = (
-    <nav aria-label={t.menu} className="flex flex-col gap-4">
-      {groups.map((g) => (
-        <div key={g}>
-          <p className="mb-1 px-3 font-mono text-caption font-semibold uppercase tracking-[0.22em] text-washi-500">{g}</p>
-          <ul className="space-y-0.5">
-            {nav.filter((n) => n.group === g).map((n) => {
-              const on = route.name === n.id;
-              return (
-                <li key={n.id}>
-                  <a
-                    href={href(n.to)}
-                    aria-current={on ? "page" : undefined}
-                    title={n.label}
-                    className={cn(
-                      "group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-all duration-200",
-                      on ? "bg-washi-50 text-sumi-900" : "text-washi-300 hover:bg-white/[0.06] hover:text-washi-50",
-                    )}
-                  >
-                    <span className={cn(
-                      "grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mincho text-reading font-bold transition-colors",
-                      on ? "bg-shu-500 text-washi-50" : "bg-white/[0.06] text-washi-200 group-hover:bg-white/10",
-                    )}>
-                      {n.k}
-                    </span>
-                    <span className="flex-1 truncate text-body-sm font-bold">{n.label}</span>
-                    {!!n.badge && (
-                      <span className={cn("rounded-full px-1.5 py-0.5 font-mono text-caption font-bold tabnum", on ? "bg-shu-500 text-white" : "bg-white/10 text-washi-200")}>
-                        {n.badge}
-                      </span>
-                    )}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+    <nav aria-label={t.menu} className="flex flex-col gap-0.5">
+      {NAV_GROUPS.map((g) => {
+        const items = nav.filter((n) => n.group === g);
+        if (!items.length) return null;
+        const open = !collapsed.includes(g);
+        return (
+          <div key={g} className="min-w-0">
+            <button
+              type="button"
+              onClick={() => toggleGroup(g)}
+              aria-expanded={open}
+              className="flex min-h-[44px] w-full items-center gap-2 rounded-lg px-3 text-left transition-colors hover:bg-white/[0.05]"
+            >
+              <span className="flex-1 truncate font-mono text-caption font-semibold uppercase tracking-[0.18em] text-washi-500">{groupLabel[g]}</span>
+              <span aria-hidden className="shrink-0 text-caption text-washi-500">{open ? "▾" : "▸"}</span>
+            </button>
+            {open && (
+              <ul className="mb-1 space-y-0.5">
+                {items.map((n) => {
+                  const on = route.name === n.id;
+                  return (
+                    <li key={n.id}>
+                      <a
+                        href={href(n.to)}
+                        aria-current={on ? "page" : undefined}
+                        title={n.label}
+                        className={cn(
+                          "group relative flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-all duration-200",
+                          on ? "bg-washi-50 text-sumi-900" : "text-washi-300 hover:bg-white/[0.06] hover:text-washi-50",
+                        )}
+                      >
+                        <span className={cn(
+                          "grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mincho text-reading font-bold transition-colors",
+                          on ? "bg-shu-500 text-washi-50" : "bg-white/[0.06] text-washi-200 group-hover:bg-white/10",
+                        )}>
+                          {n.k}
+                        </span>
+                        <span className="flex-1 truncate text-body-sm font-bold">{n.label}</span>
+                        {!!n.badge && (
+                          <span className={cn("rounded-full px-1.5 py-0.5 font-mono text-caption font-bold tabnum", on ? "bg-shu-500 text-white" : "bg-white/10 text-washi-200")}>
+                            {n.badge}
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        );
+      })}
     </nav>
   );
 
@@ -299,9 +356,10 @@ export default function Shell({ children }: { children: ReactNode }) {
           </button>
           <div className="ml-auto flex items-center gap-2">
             {languageSwitcher()}
-            {/* 1024–1279px дээр хайлт 131px болж шахагддаг байсан тул
-                түвшний сонголтыг `xl`-ээс доош нууна (sidebar/drawer-т бий). */}
-            <div className="hidden xl:block">{levelSwitcher()}</div>
+            {/* Түвшний сонголт нь байнга хэрэгтэй тул зөөврийн дэлгэц (lg)-ээс
+                эхлэн харагдана; өмнө нь `xl`-ээс доош нуугдаж, 1024–1279px дээр
+                зөвхөн drawer-ээс сольж болдог байв. */}
+            {levelSwitcher()}
             <Chip tone="shu" className="hidden gap-1.5 xl:flex">{streak} {t.days}</Chip>
             <button
               onClick={() => setAccountOpen(true)}
