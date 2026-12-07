@@ -12,8 +12,8 @@ import {
   completedPlanDays, currentPlanDay, dailyQuota, estimateMinutes, planCoverage, planLag, planMission,
   todayFromActivity, type PlanContent, type PlanIds,
 } from "../lib/plan";
-import { buildTodayTasks, readSkipped, reviewProgress, skippedCount } from "../lib/today";
-import { Bar, Button, Card, Chip, LevelBadge, Ring, SectionTitle, Spinner, Stat } from "../components/ui";
+import { buildTodayTasks, dailyGoalProgress, missionTotals, readSkipped, reviewProgress, skippedCount } from "../lib/today";
+import { Bar, Button, Card, Chip, Furigana, LevelBadge, Ring, SectionTitle, SpeakButton, Spinner, Stat } from "../components/ui";
 import { ui, type Language } from "../lib/i18n";
 
 export default function Home() {
@@ -104,8 +104,11 @@ export default function Home() {
     ];
   }, [goal, today, due.length, doc, level, language, writingToday, plan, planData, planItems, t]);
 
-  const missionTotal = mission.reduce((a, m) => a + m.target, 0);
-  const missionDone = mission.reduce((a, m) => a + Math.min(m.target, m.done), 0);
+  /* Нэг эх сурвалж: sidebar болон энэ хуудас ижил тоог харуулна. */
+  const goalProgress = dailyGoalProgress(today, goal);
+  const totals = missionTotals(mission);
+  const missionTotal = totals.target;
+  const missionDone = totals.done;
   const estimated = Math.max(8, Math.round(goal * (1 - missionDone / Math.max(1, missionTotal))));
 
   /* ── сул тал — Quiz/Progress-той ижил нэг тооцоо ── */
@@ -189,9 +192,10 @@ export default function Home() {
             <span className="tabnum basis-full sm:basis-auto">{t.level} {levelInfo.level} · {doc.xp.toLocaleString()} {t.pointsUnit2}</span>
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
           <Button variant="outline" size="md" onClick={() => navigate("placement")}>測 {t.q3}</Button>
-          <Button size="md" onClick={() => navigate(due.length ? "review" : `vocab?level=${level}&tab=learn`)}>
+          {/* Нэг гол үйлдэл: хугацаа хэтэрсэн картын бодит тоо, эсвэл шинэ карт. */}
+          <Button size="lg" className="flex-1 sm:flex-none" onClick={() => navigate(due.length ? "review" : `vocab?level=${level}&tab=learn`)}>
             {due.length ? t.reviewNBtn(due.length) : t.startLearning}
           </Button>
         </div>
@@ -268,7 +272,6 @@ export default function Home() {
                       <span className="min-w-0 flex-1">
                         <span className="flex items-baseline gap-2">
                           <span className="text-body-sm font-bold text-sumi-800">{m.label}</span>
-                          <span className="font-jp text-caption text-sumi-400">{m.jp}</span>
                           {m.urgent ? <Chip tone="shu" className="ml-1">{t.overdueChip(m.urgent)}</Chip> : null}
                         </span>
                       </span>
@@ -286,16 +289,19 @@ export default function Home() {
           <div className="border-t border-sumi-900/8 bg-sumi-900 p-6 text-washi-50 lg:border-l lg:border-t-0">
             <p className="font-jp text-caption tracking-[0.28em] text-washi-400">進捗</p>
             <div className="mt-4 flex items-center gap-4">
-              <Ring value={missionTotal ? missionDone / missionTotal : 0} size={88} stroke={7} tone="shu" track="rgba(255,255,255,0.1)">
+              {/* Цагираг нь зорилгын минут — sidebar-тэй ЯГ ижил тоо (dailyGoalProgress). */}
+              <Ring value={goalProgress.pct} size={88} stroke={7} tone="shu" track="rgba(255,255,255,0.1)">
                 <div className="text-center">
                   <p className="font-mono text-subhead font-extrabold leading-none tabnum">
-                    {Math.round((missionTotal ? missionDone / missionTotal : 0) * 100)}%
+                    {Math.round(goalProgress.pct * 100)}%
                   </p>
                 </div>
               </Ring>
               <div className="min-w-0">
-                <p className="text-small font-bold">{missionDone}/{missionTotal} {t.taskCardN(0).replace("0 ", "")}</p>
-                <p className="mt-1 text-caption text-washi-400">{t.todayStat(today.min, today.xp)}</p>
+                <p className="text-small font-bold tabnum">{goalProgress.minutes}/{goalProgress.goal} {t.minutes}</p>
+                <p className="mt-1 text-caption text-washi-400 tabnum">
+                  {missionDone}/{missionTotal} {t.taskUnit} · {today.xp} {t.pointsUnit2}
+                </p>
               </div>
             </div>
 
@@ -377,6 +383,7 @@ export default function Home() {
                 <span className="font-mono text-small font-bold tabnum text-sumi-500">{Math.round(mem.retention * 100)}%</span>
               </div>
               <Bar value={mem.retention} tone="ai" className="mt-2" />
+              <p className="mt-1.5 text-caption text-sumi-500">{t.memoryStabilitySub}</p>
             </div>
             <div>
               <div className="flex items-baseline justify-between">
@@ -384,6 +391,7 @@ export default function Home() {
                 <span className="font-mono text-small font-bold tabnum text-sumi-500">{Math.round(mem.accuracy * 100)}%</span>
               </div>
               <Bar value={mem.accuracy} tone="matcha" className="mt-2" />
+              <p className="mt-1.5 text-caption text-sumi-500">{t.reviewAccuracySub}</p>
             </div>
             <div>
               <div className="flex items-baseline justify-between">
@@ -391,6 +399,7 @@ export default function Home() {
                 <span className="font-mono text-small font-bold tabnum text-sumi-500">{Math.round(mem.confidence * 100)}%</span>
               </div>
               <Bar value={mem.confidence} tone="murasaki" className="mt-2" />
+              <p className="mt-1.5 text-caption text-sumi-500">{t.confidenceSub}</p>
             </div>
           </div>
           <p className="mt-4 border-t border-sumi-900/8 pt-3 text-caption leading-relaxed text-sumi-500">
@@ -527,20 +536,30 @@ interface MissionItem {
   urgent?: number;
 }
 
-const LEVEL_JP_LABEL = (l: Level) => ({ N5: "入門", N4: "基礎", N3: "中級", N2: "上級", N1: "最上級" })[l];
+/** JLPT-ийн стандарт зэрэглэл — MN шошготой (Дунд-дээд г.м.) нийцнэ. */
+const LEVEL_JP_LABEL = (l: Level) => ({ N5: "入門", N4: "初級", N3: "中級", N2: "中上級", N1: "上級" })[l];
 
 function ResumeCard({ id }: { id: string }) {
   const { doc, actions } = useStore();
   const language = doc.profile.language ?? "mn";
   const t = ui[language];
-  const [word, setWord] = useState<{ w: string; r: string; mn: string[] | null; en: string[] } | null>(null);
+  const [word, setWord] = useState<{
+    w: string; r: string; mn: string[] | null; en: string[];
+    ex?: { ja: string; mn?: string; en?: string };
+  } | null>(null);
+  const [showExample, setShowExample] = useState(false);
 
   useEffect(() => {
     loadFullData().then((d) => {
       const v = d.byId.get(id);
       const k = d.kanjiByChar.get(id);
-      if (v) setWord({ w: v.w, r: v.r, mn: v.mn, en: v.en });
-      else if (k) setWord({ w: k.k, r: k.on[0] ?? "", mn: k.mn, en: k.en });
+      if (v) {
+        const ex = v.ex[0];
+        setWord({
+          w: v.w, r: v.r, mn: v.mn, en: v.en,
+          ex: ex ? { ja: ex.ja, mn: ex.mn ?? undefined, en: ex.en ?? undefined } : undefined,
+        });
+      } else if (k) setWord({ w: k.k, r: k.on[0] ?? "", mn: k.mn, en: k.en });
     });
   }, [id]);
 
@@ -555,8 +574,34 @@ function ResumeCard({ id }: { id: string }) {
           {card && <Chip tone="sumi">{t.stableDaysChip(Math.round(card.st))}</Chip>}
         </div>
         <p className="mt-3 font-jp text-display font-bold leading-none text-sumi-900">{word.w}</p>
-        <p className="mt-1.5 font-jp text-small text-sumi-500">{word.r}</p>
+        <div className="mt-1.5 flex items-center gap-2">
+          <p className="font-jp text-small text-sumi-500">{word.r}</p>
+          <SpeakButton text={word.w} rate={doc.profile.rate} lang={language} label={t.audioPlay} />
+        </div>
         <p className="mt-2 line-clamp-2 text-small text-sumi-700">{language === "en" ? (word.en.join("; ") || word.mn?.join(", ")) : (word.mn?.join(", ") || word.en.join("; "))}</p>
+        {word.ex && (
+          <div className="mt-2">
+            <button
+              onClick={() => setShowExample((v) => !v)}
+              aria-expanded={showExample}
+              className="rounded-lg border border-sumi-900/15 px-2.5 py-1.5 text-caption font-bold text-sumi-600 transition hover:border-shu-300 hover:text-shu-700"
+            >
+              {showExample ? t.exampleHide : t.exampleShow}
+            </button>
+            {showExample && (
+              <div className="mt-2 rounded-lg bg-sumi-900/[0.035] px-3 py-2">
+                <p className="text-small leading-relaxed text-sumi-800">
+                  <Furigana text={word.ex.ja} show={doc.profile.furigana} />
+                </p>
+                {(word.ex.mn || word.ex.en) && (
+                  <p className="mt-1 text-caption text-sumi-500">
+                    {language === "en" ? word.ex.en ?? word.ex.mn : word.ex.mn ?? word.ex.en}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        )}
       </div>
       <div className="mt-4 flex gap-2">
         <Button size="sm" className="flex-1" onClick={() => actions.grade(id, 2)}>{t.knowBtn}</Button>

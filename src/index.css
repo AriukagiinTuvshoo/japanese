@@ -681,7 +681,8 @@
 @media screen {
   /* `sumi-400` нь цайвар дэвсгэр дээр 3.83:1 — 12px caption-д AA хүрэхгүй.
      Зөвхөн caption хэмжээтэй текстэд `sumi-500` (4.82:1) хэрэглэнэ. */
-  .text-caption.text-sumi-400 { color: var(--color-sumi-500); }
+  .text-caption.text-sumi-400,
+  .text-small.text-sumi-400 { color: var(--color-sumi-500); }
 
   @media (max-width: 480px) {
     .course-sheet { padding: 1.25rem 1rem; border-radius: 0.875rem; }

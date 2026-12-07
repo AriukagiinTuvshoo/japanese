@@ -259,6 +259,34 @@ export function skippedCount(tasks: readonly TodayTask[]): number {
   return tasks.filter((task) => task.skipped).length;
 }
 
+/**
+ * Өдрийн зорилгын НЭГ тооцоо — Shell (sidebar) болон Home хоёулаа үүнийг
+ * ашиглана. Өмнө нь хоёр газар өөр өөр хувь бодож, «1/60 мин» ба «0/95»
+ * зэрэг зөрүүтэй тоо зэрэг харагддаг байв.
+ */
+export function dailyGoalProgress(
+  today: Pick<ActivityDay, "min">,
+  goal: number,
+): { minutes: number; goal: number; pct: number } {
+  const minutes = Math.max(0, Math.round(today.min || 0));
+  const target = Math.max(1, Math.round(goal || 0));
+  return { minutes, goal: target, pct: Math.min(1, minutes / target) };
+}
+
+/** Даалгаврын нийлбэр — Home-ийн mission жагсаалтаас (нэг эх сурвалж). */
+export function missionTotals(
+  items: readonly { target: number; done: number }[],
+): { target: number; done: number; pct: number } {
+  let target = 0;
+  let done = 0;
+  for (const m of items) {
+    const t = Math.max(0, Math.round(m.target) || 0);
+    target += t;
+    done += Math.min(t, Math.max(0, Math.round(m.done) || 0));
+  }
+  return { target, done, pct: target ? Math.min(1, done / target) : 0 };
+}
+
 export function flowSummary(tasks: TodayTask[]): FlowSummary {
   const total = tasks.length;
   const completed = tasks.filter((t) => t.status === "done").length;

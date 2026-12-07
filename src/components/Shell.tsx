@@ -5,6 +5,7 @@ import { useStore } from "../lib/store";
 import { LEVELS, type Level } from "../lib/types";
 import { LEVEL_LABEL } from "../lib/text";
 import { dueCards } from "../lib/srs";
+import { dailyGoalProgress } from "../lib/today";
 import { ui } from "../lib/i18n";
 import { Bar, Button, Chip, Ring } from "./ui";
 import { SearchPalette } from "./SearchPalette";
@@ -144,7 +145,8 @@ export default function Shell({ children }: { children: ReactNode }) {
     if (!activeGroup) return;
     setCollapsed((prev) => (prev.includes(activeGroup) ? prev.filter((g) => g !== activeGroup) : prev));
   }, [activeGroup]);
-  const goalPct = Math.min(1, today.min / Math.max(1, doc.profile.dailyGoal));
+  /* Home-той ижил тооцоо — хоёр газарт өөр хувь гарахгүй. */
+  const goal = dailyGoalProgress(today, doc.profile.dailyGoal);
 
   const SideNav = (
     <nav aria-label={t.menu} className="flex flex-col gap-0.5">
@@ -246,10 +248,14 @@ export default function Shell({ children }: { children: ReactNode }) {
             navigate(`${base}?level=${l}`, { keepScroll: true });
           }}
           title={`${l} — ${LEVEL_LABEL[language][l]}`}
+          aria-pressed={level === l}
           className={cn(
             "h-7 rounded-lg px-2 font-mono text-caption font-extrabold transition",
-            route.query.level === l
-              ? onDark ? "bg-washi-50 text-sumi-900" : "bg-sumi-900 text-washi-50"
+            /* Идэвхтэй түвшин нь route.query-д байхгүй ч (профайлаас ирсэн) тод харагдана. */
+            level === l
+              ? onDark
+                ? "bg-washi-50 text-sumi-900 ring-2 ring-shu-400"
+                : "bg-sumi-900 text-washi-50 ring-2 ring-shu-400"
               : onDark ? "text-washi-300 hover:text-washi-50" : "text-sumi-500 hover:text-sumi-900",
           )}
         >
@@ -267,11 +273,11 @@ export default function Shell({ children }: { children: ReactNode }) {
         <div className="relative shrink-0 px-2">{Brand}</div>
 
         <div className="relative mx-1 mt-6 flex shrink-0 items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.04] p-3">
-          <Ring value={goalPct} size={46} stroke={5} tone="shu" track="rgba(255,255,255,0.08)">
-            <span className="font-mono text-caption font-bold text-washi-50 tabnum">{Math.min(99, Math.round(goalPct * 100))}%</span>
+          <Ring value={goal.pct} size={46} stroke={5} tone="shu" track="rgba(255,255,255,0.08)">
+            <span className="font-mono text-caption font-bold text-washi-50 tabnum">{Math.min(99, Math.round(goal.pct * 100))}%</span>
           </Ring>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-caption font-bold text-washi-100">{t.today} {today.min}/{doc.profile.dailyGoal} {t.minutes}</p>
+            <p className="truncate text-caption font-bold text-washi-100 tabnum">{t.today} {goal.minutes}/{goal.goal} {t.minutes}</p>
             {/* Нэг мөрөнд багтана: 244px картад 3 мета өгөгдөл хуваагдаж
                 «2 / өдөр» гэж хуваагддаг байсныг зассан. Түвшин нь доод
                 профайл болон дээд бар дээр харагдана. */}
@@ -373,7 +379,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
         <div className="mx-auto max-w-[1240px] px-6 pb-2">
-          <Bar value={goalPct} height={3} tone="shu" />
+          <Bar value={goal.pct} height={3} tone="shu" />
         </div>
       </div>
 

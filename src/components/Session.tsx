@@ -436,7 +436,7 @@ export function Session({
                 >
                   <span className="block text-body-sm font-extrabold text-shu-700">{t.gradeUnknown}</span>
                   <span className="mt-0.5 block font-mono text-caption text-sumi-500">{previews[0]?.label}</span>
-                  <span className="mt-0.5 block font-mono text-caption text-sumi-300">Z</span>
+                  <span className="mt-0.5 block font-mono text-caption text-sumi-500">Z</span>
                 </button>
                 <button
                   onClick={() => grade(binaryToGrade("know"))}
@@ -444,7 +444,7 @@ export function Session({
                 >
                   <span className="block text-body-sm font-extrabold text-matcha-600">{t.gradeKnow}</span>
                   <span className="mt-0.5 block font-mono text-caption text-sumi-500">{previews[2]?.label}</span>
-                  <span className="mt-0.5 block font-mono text-caption text-sumi-300">X</span>
+                  <span className="mt-0.5 block font-mono text-caption text-sumi-500">X</span>
                 </button>
               </div>
             ) : (
