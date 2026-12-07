@@ -74,15 +74,17 @@ function Chart() {
                     {row.cells.map((cell, i) => (
                       <td key={i} className="p-0">
                         {cell ? (
-                          <div className="group relative flex h-[76px] flex-col items-center justify-center rounded-xl border border-sumi-900/8 bg-white/70 transition hover:border-shu-200">
+                          <div className="group relative flex min-h-[76px] flex-col items-center justify-center rounded-xl border border-sumi-900/8 bg-white/70 px-1 py-2 transition hover:border-shu-200 sm:h-[76px] sm:px-0 sm:py-0">
                             <span className="font-jp text-title font-semibold leading-none text-sumi-900">
                               {script === "h" ? cell[0] : toKata(cell[0])}
                             </span>
                             <span className="mt-1.5 font-mono text-caption text-sumi-500">{cell[1]}</span>
-                            <SpeakButton text={cell[0]} className="absolute right-1 top-1 opacity-0 transition group-hover:opacity-100" />
+                            {/* Утас дээр 44px товч нь үсгийг дардаг байсан — доор нь
+                                байрлуулна; desktop дээр хуучин буланд, hover-оор. */}
+                            <SpeakButton text={cell[0]} className="mt-1.5 sm:absolute sm:right-1 sm:top-1 sm:mt-0 sm:!h-8 sm:!w-8 sm:opacity-0 sm:transition sm:group-hover:opacity-100" />
                           </div>
                         ) : (
-                          <div className="h-[76px]" />
+                          <div className="min-h-[76px] sm:h-[76px]" />
                         )}
                       </td>
                     ))}

@@ -107,7 +107,7 @@ export function XRayText({ text, showFurigana = true }: { text: string; showFuri
             key={i}
             onClick={(e) => open(t, e)}
             className={cn(
-              "rounded-[3px] transition-colors",
+              "inline-tap rounded-[3px] transition-colors",
               active === t ? "bg-shu-500 text-white" : "hover:bg-shu-100/70",
               doc.srs[t.hit.id] && "underline decoration-matcha-400 decoration-2 underline-offset-4",
             )}

@@ -10,13 +10,17 @@ import { expect, test, type Page } from "@playwright/test";
  * Дүрэм:
  *  - `document.scrollWidth` контентын өргөнөөс хэтрэхгүй (ховолтын 1px хүлцээ);
  *  - бүх товч/сонголт ≥44px өндөр; зөвхөн дүрсэн (`aria-label`) товчны
- *    өргөн ч ≥44px байна;
+ *    өргөн ч ≥44px байна. Өгүүлбэр доторх үг-товч (`.inline-tap`, X-Ray
+ *    уншилт) нь мөрийн зайг эвдэхгүйн тулд чөлөөлөгдөнө — WCAG 2.5.8-ийн
+ *    «текст доторх зорилт» үл хамаарах дүрэм;
  *  - хаалттай drawer (`inert`) тооцохгүй — тэнд байгаа линк харагдахгүй.
  */
 const ROUTES: [string, string][] = [
   ["нүүр", "#/"],
   ["үгийн сан", "#/vocab?level=N5"],
   ["уншлага", "#/reading?level=N5"],
+  ["уншлагын текст", "#/reading/read-n5-1"],
+  ["кана", "#/kana"],
   ["бичих", "#/write?level=N5"],
   ["ахиц", "#/progress"],
 ];
@@ -46,6 +50,7 @@ async function measure(page: Page): Promise<Report> {
     };
     const small: string[] = [];
     for (const el of document.querySelectorAll("button, select, [role=button]")) {
+      if (el.classList.contains("inline-tap")) continue;
       if (!visible(el)) continue;
       const rect = el.getBoundingClientRect();
       const iconOnly = el.hasAttribute("aria-label");
