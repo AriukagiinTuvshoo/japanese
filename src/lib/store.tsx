@@ -28,6 +28,7 @@ import { clearSnapshot, openSnapshotStore, restoreSnapshot, saveSnapshot, type A
 import { clearTodayState } from "./today";
 import { addMistakes as addMistakesToDoc, dropAllMistakes, resolveMistake as resolveMistakeDoc, setFavorite, toggleGrammarDone } from "./deletions";
 import { dayOffset, todayKey } from "./text";
+import { applyImport, inspectImport, type ImportMode, type ImportResult } from "./importProgress";
 import type { Level } from "./types";
 
 /* ─────────────── Төрлүүд ─────────────── */
@@ -126,6 +127,8 @@ export interface Actions {
 
   exportJSON: () => string;
   importJSON: (json: string) => boolean;
+  /** Баталгаажсан JSON-ыг нэгтгэх эсвэл бүрэн орлуулах (нөөцөлж). */
+  importProgress: (raw: string, mode: ImportMode) => ImportResult;
   reset: () => void;
 
   /* хадгалалт */
@@ -587,6 +590,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     syncNow: async () => { await push(true); await pull(); },
 
     exportJSON: () => JSON.stringify({ ...docRef.current, v: SCHEMA_VERSION }, null, 2),
+
+    importProgress: (raw, mode) => {
+      const inspected = inspectImport(raw);
+      if (!inspected.ok) return inspected;
+      try {
+        localStorage.setItem(backupKeyOf(uid, `pre-import-${Date.now()}`), JSON.stringify(docRef.current));
+      } catch {
+        /* нөөц хадгалагдахгүй бол ч schema шалгалт хамгаална */
+      }
+      const next = applyImport(docRef.current, inspected.doc, mode, Date.now());
+      writeDoc(localStorage, uid, next, { allowOverwrite: true });
+      setDoc(next);
+      setStorageIssue(null);
+      return { ok: true, doc: next, summary: inspected.summary };
+    },
 
     importJSON: (raw) => {
       // Зөвхөн баталгаажсан баримт хүлээж авна; одоогийнхыг нөөцөлж хадгална.

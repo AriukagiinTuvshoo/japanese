@@ -31,13 +31,16 @@ async function open(page: Page, hash: string) {
   await page.goto(`/${hash}`);
   const skip = page.getByRole("button", { name: "Алгасах", exact: true });
   if (await skip.isVisible().catch(() => false)) await skip.click();
-  await expect(page.locator("main h1").first()).toBeVisible();
+  // 8 зэрэгцээ worker дээр lazy chunk ачаалах нь 5с-ээс хэтэрч болно —
+  // агуулга харагдахыг л хүлээнэ (assertion сулруулахгүй).
+  await expect(page.locator("main h1").first()).toBeVisible({ timeout: 15_000 });
   await page.waitForTimeout(600);
 }
 
 interface Report {
   overflow: number;
   small: string[];
+  zoom: string[];
 }
 
 async function measure(page: Page): Promise<Report> {
@@ -61,9 +64,18 @@ async function measure(page: Page): Promise<Report> {
         small.push(`${el.tagName.toLowerCase()} ${Math.round(rect.width)}×${Math.round(rect.height)} «${text}»`);
       }
     }
+    /* iOS Safari фокус дээр автоматаар томруулдаг — 16px-ээс бага талбар.
+       `font-size` нь CSS-ээр 16px болсон эсэхийг шалгана. */
+    const zoom: string[] = [];
+    for (const el of document.querySelectorAll("input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea")) {
+      if (!visible(el)) continue;
+      const size = parseFloat(getComputedStyle(el as HTMLElement).fontSize);
+      if (size < 15.5) zoom.push(`${el.tagName.toLowerCase()} ${size}px`);
+    }
     return {
       overflow: document.documentElement.scrollWidth - vw,
       small: small.slice(0, 6),
+      zoom: zoom.slice(0, 6),
     };
   });
 }
@@ -85,6 +97,7 @@ for (const width of [320, 390]) {
       const report = await measure(page);
       expect(report.overflow, `${name}: хэвтээ халилт ${report.overflow}px`).toBeLessThanOrEqual(1);
       expect(report.small, `${name}: 44px-ээс жижир талбар`).toEqual([]);
+      expect(report.zoom, `${name}: iOS zoom өдөөх <16px талбар`).toEqual([]);
     }
   });
 }

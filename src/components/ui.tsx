@@ -228,7 +228,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] grid place-items-end bg-sumi-950/55 backdrop-blur-[3px] sm:place-items-center sm:p-6"
+      className="fixed inset-0 z-[70] grid place-items-end bg-sumi-950/55 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] backdrop-blur-[3px] sm:place-items-center sm:p-6"
       onClick={onClose}
       role="dialog"
       aria-modal
@@ -236,7 +236,7 @@ export function Modal({
       <div
         onClick={(e) => e.stopPropagation()}
         className={cn(
-          "washi flex max-h-[94vh] w-full animate-pop flex-col overflow-hidden rounded-t-3xl sm:rounded-card",
+          "washi sheet-max-h flex w-full animate-pop flex-col overflow-hidden rounded-t-3xl sm:rounded-card",
           "shadow-float",
           wide ? "sm:max-w-3xl" : "sm:max-w-lg",
         )}

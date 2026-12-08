@@ -270,7 +270,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="washi min-h-screen">
+    <div className="washi app-min-h">
       {/* ── Desktop sidebar ── */}
       <aside className="print-hide fixed inset-y-0 left-0 z-40 hidden w-[284px] flex-col overflow-hidden bg-sumi-900 px-4 pb-4 pt-6 lg:flex">
         <div className="seigaiha pointer-events-none absolute inset-x-0 bottom-0 h-48 text-white/[0.035]" />
@@ -312,7 +312,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       </aside>
 
       {/* ── Mobile top bar ── */}
-      <header className="print-hide sticky top-0 z-40 border-b border-sumi-900/10 bg-sumi-900 lg:hidden">
+      <header className="print-hide sticky top-0 z-40 border-b border-sumi-900/10 bg-sumi-900 pt-[env(safe-area-inset-top)] lg:hidden">
         <div className="flex h-16 items-center gap-3 px-4">
           {Brand}
           <div className="ml-auto flex items-center gap-2">
@@ -339,7 +339,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           className={cn("absolute inset-0 bg-sumi-950/50 backdrop-blur-sm transition-opacity duration-300", menu ? "opacity-100" : "opacity-0")}
         />
         <div className={cn(
-          "absolute inset-y-0 left-0 w-[86%] max-w-[330px] overflow-y-auto bg-sumi-900 px-4 pb-6 pt-5 transition-transform duration-300",
+          "absolute inset-y-0 left-0 w-[86%] max-w-[330px] overflow-y-auto bg-sumi-900 px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] transition-transform duration-300",
           menu ? "translate-x-0" : "-translate-x-full",
         )}>
           <div className="mb-5 flex items-center justify-between px-2">
@@ -459,12 +459,12 @@ function Onboarding({ onDone }: { onDone: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-[80] grid place-items-center bg-sumi-950/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[80] grid place-items-center overflow-y-auto bg-sumi-950/70 p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={t.onboardWelcome}
     >
-      <div className="washi surface-float w-full max-w-lg animate-pop overflow-hidden">
+      <div className="washi surface-float sheet-max-h w-full max-w-lg animate-pop overflow-y-auto">
         <div className="relative overflow-hidden bg-sumi-900 px-7 pb-7 pt-8 text-washi-50">
           <div className="seigaiha pointer-events-none absolute inset-0 text-white/[0.05]" />
           <p className="relative font-jp text-small tracking-[0.3em] text-washi-400">ようこそ</p>

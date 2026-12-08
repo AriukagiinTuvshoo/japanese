@@ -240,7 +240,7 @@ export default function KanjiList() {
                 className={cn(
                   "self-start",
                   selected
-                    ? "fixed inset-x-0 bottom-0 z-50 max-h-[72vh] overflow-y-auto border-t border-sumi-900/10 bg-washi-50 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-float sm:px-6 xl:sticky xl:left-auto xl:right-auto xl:bottom-auto xl:top-20 xl:z-0 xl:max-h-[calc(100vh-7rem)] xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none"
+                    ? "quick-sheet-h fixed inset-x-0 bottom-0 z-50 overflow-y-auto border-t border-sumi-900/10 bg-washi-50 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-float sm:px-6 kanji-aside-h xl:sticky xl:left-auto xl:right-auto xl:bottom-auto xl:top-20 xl:z-0 xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none"
                     : "hidden xl:block",
                 )}
               >

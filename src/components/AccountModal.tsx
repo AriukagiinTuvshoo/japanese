@@ -6,6 +6,8 @@ import { LEVELS, type Level } from "../lib/types";
 import { LEVEL_LABEL } from "../lib/text";
 import { ui } from "../lib/i18n";
 import { mistakeCounts } from "../lib/deletions";
+import { backupFilename, downloadJson } from "../lib/download";
+import { inspectImport, type ImportMode, type ImportSummary } from "../lib/importProgress";
 
 type Tab = "profile" | "settings" | "backup";
 
@@ -224,18 +226,45 @@ export function BackupPanel() {
   const t = ui[language];
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState("");
+  const [err, setErr] = useState("");
+  const [pending, setPending] = useState<{ text: string; summary: ImportSummary } | null>(null);
   const mistakeTally = mistakeCounts(doc.mistakes);
+  const en = language === "en";
+  const copy = en ? {
+    importTitle: "Review before restoring",
+    importBody: "The file passed schema validation. Merge keeps both sides' SRS history; Replace overwrites this device.",
+    merge: "Merge",
+    replace: "Replace all",
+    cancel: "Cancel",
+    replaceConfirm: "Replace ALL local progress with this file? A backup of the current data is saved first.",
+    merged: "Progress merged.",
+    replaced: "Progress restored (replaced).",
+  } : {
+    importTitle: "Сэргээхийн өмнө шалгана уу",
+    importBody: "Файл schema шалгалтад тэнцлээ. «Нэгтгэх» нь хоёр талын SRS-ийг хадгална; «Орлуулах» нь энэ төхөөрөмжийн ахицыг бүрэн солино.",
+    merge: "Нэгтгэх",
+    replace: "Бүгдийг орлуулах",
+    cancel: "Цуцлах",
+    replaceConfirm: "Энэ төхөөрөмжийн БҮХ ахицыг файлаар солих уу? Одоогийн баримт эхлээд нөөцлөгдөнө.",
+    merged: "Ахиц нэгтгэгдлээ.",
+    replaced: "Ахиц сэргээгдлээ (орлуулсан).",
+  };
 
   useEffect(() => { if (!msg) return; const timer = setTimeout(() => setMsg(""), 5000); return () => clearTimeout(timer); }, [msg]);
 
   const exportData = () => {
-    const blob = new Blob([actions.exportJSON()], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `nihongo-dojo-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    downloadJson(backupFilename(), actions.exportJSON());
     setMsg(t.backupSaved);
+  };
+
+  const runImport = (mode: ImportMode) => {
+    if (!pending) return;
+    if (mode === "replace" && !window.confirm(copy.replaceConfirm)) return;
+    const res = actions.importProgress(pending.text, mode);
+    if (!res.ok) { setErr(res.message); return; }
+    setErr("");
+    setPending(null);
+    setMsg(`${mode === "merge" ? copy.merged : copy.replaced} · ${res.summary.srsCards} ${t.srsCardsRow}`);
   };
 
   return (
@@ -258,8 +287,11 @@ export function BackupPanel() {
             onChange={async (e) => {
               const f = e.target.files?.[0];
               if (!f) return;
-              const ok = actions.importJSON(await f.text());
-              setMsg(ok ? t.restoreOk : t.restoreBad);
+              const res = inspectImport(await f.text());
+              e.target.value = "";
+              if (!res.ok) { setPending(null); setErr(res.message); return; }
+              setErr("");
+              setPending({ text: JSON.stringify(res.doc), summary: res.summary });
             }} />
           <Button size="sm" variant="danger" className="ml-auto"
             onClick={() => { if (window.confirm(t.resetConfirm)) { actions.reset(); setMsg(t.resetDone); } }}>
@@ -273,6 +305,25 @@ export function BackupPanel() {
         </div>
       </div>
 
+      {pending && (
+        <div className="rounded-2xl border border-ai-200 bg-ai-50/70 p-4">
+          <p className="text-body-sm font-extrabold text-ai-700">{copy.importTitle}</p>
+          <p className="mt-1 text-caption leading-relaxed text-sumi-600">{copy.importBody}</p>
+          <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-caption tabnum text-sumi-700">
+            <dt className="text-sumi-500">{t.srsCardsRow}</dt><dd className="font-bold">{pending.summary.srsCards.toLocaleString()}</dd>
+            <dt className="text-sumi-500">XP</dt><dd className="font-bold">{pending.summary.xp.toLocaleString()}</dd>
+            <dt className="text-sumi-500">{en ? "Profile" : "Профайл"}</dt><dd className="truncate font-bold">{pending.summary.name || "—"}</dd>
+            <dt className="text-sumi-500">{en ? "Exported" : "Нөөцлөсөн"}</dt>
+            <dd className="font-bold">{pending.summary.updatedAt ? new Date(pending.summary.updatedAt).toLocaleDateString() : "—"}</dd>
+          </dl>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button size="sm" variant="dark" onClick={() => runImport("merge")}>{copy.merge}</Button>
+            <Button size="sm" variant="danger" onClick={() => runImport("replace")}>{copy.replace}</Button>
+            <Button size="sm" variant="ghost" onClick={() => setPending(null)}>{copy.cancel}</Button>
+          </div>
+        </div>
+      )}
+      {err && <p role="alert" className="rounded-xl bg-shu-50 px-3.5 py-2.5 text-small font-bold text-shu-600">{err}</p>}
       {msg && <p className="rounded-xl bg-matcha-50 px-3.5 py-2.5 text-small font-bold text-matcha-600">{msg}</p>}
     </div>
   );

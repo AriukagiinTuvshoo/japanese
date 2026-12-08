@@ -97,7 +97,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-start justify-center bg-sumi-950/60 p-4 pt-[8vh] backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex items-start justify-center bg-sumi-950/60 p-4 pt-[calc(3.5rem+env(safe-area-inset-top))] pb-[env(safe-area-inset-bottom)] backdrop-blur-sm sm:pt-[8vh]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -133,7 +133,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
           <kbd className="rounded-md border border-sumi-900/12 bg-white px-1.5 py-0.5 font-mono text-caption font-bold text-sumi-400">ESC</kbd>
         </div>
 
-        <div className="max-h-[58vh] overflow-y-auto">
+        <div className="search-list-h overflow-y-auto">
           {!index && <Spinner label={t.loadingSearch} lang={language} />}
           {index && !q && (
             <div className="px-5 py-6">

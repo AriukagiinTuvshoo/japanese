@@ -15,6 +15,7 @@ import {
 } from "../lib/plan";
 import { buildTodayTasks, dailyGoalProgress, missionTotals, readSkipped, reviewProgress, skippedCount } from "../lib/today";
 import { Bar, Button, Card, Chip, Furigana, LevelBadge, Ring, SectionTitle, SpeakButton, Spinner, Stat } from "../components/ui";
+import { GuestBackupBanner } from "../components/GuestBackupBanner";
 import { ui, type Language } from "../lib/i18n";
 
 export default function Home() {
@@ -242,6 +243,9 @@ export default function Home() {
           </div>
         </Card>
       )}
+
+      {/* Зөвхөн бодит ахицтай зочинд — нэг мөр, саадгүй. */}
+      <GuestBackupBanner />
 
       {/* ── өнөөдрийн эрхэм зорилго — хамгийн гол фокус ── */}
       <Card className="card-hero overflow-hidden p-0">

@@ -131,6 +131,11 @@
   html {
     -webkit-text-size-adjust: 100%;
   }
+  /* iOS Safari: хурдан давхар товшилтын zoom-ыг унтраана. Range-г орхино —
+     чирэх үйлдэл нь native range handler-т шаардлагатай. */
+  button, a, [role="button"], input:not([type="range"]), select, textarea {
+    touch-action: manipulation;
+  }
   body {
     margin: 0;
     background: var(--color-washi-100);
@@ -154,8 +159,10 @@
     [role="button"]:active:not(.inline-tap) { transform: translateY(1px); }
   }
 
-  ruby { ruby-align: center; ruby-position: over; }
+  ruby { ruby-align: center; ruby-position: over; overflow-wrap: anywhere; }
   ruby rt {
+    /* Урт фуригана 320px дээр таслагдахгүй, мөр унахгүй. */
+    white-space: nowrap;
     font-size: 0.52em;
     /* Фуригана нь үндсэн мөрнөөс тусдаа амьсгалтай байх ёстой — нягт ханз
        дээр ч ханз/фуригана наалдахгүй. */
@@ -181,6 +188,15 @@
 }
 
 @layer utilities {
+  /* ── iOS viewport + 100dvh fallback ── */
+  .app-min-h { min-height: 100vh; min-height: 100dvh; }
+  .sheet-max-h { max-height: 94vh; max-height: 94dvh; }
+  .search-list-h { max-height: 58vh; max-height: 58dvh; }
+  .quick-sheet-h { max-height: 72vh; max-height: 72dvh; }
+  @media (min-width: 1280px) {
+    .kanji-aside-h { max-height: calc(100vh - 7rem); max-height: calc(100dvh - 7rem); }
+  }
+
   .tabnum { font-variant-numeric: tabular-nums; }
   .washi {
     background-color: var(--color-washi-100);
@@ -243,7 +259,7 @@
   /* Уншлагын текст — япон хэлэнд тохирсон мөрийн зай.
      DR4: desktop дээр мөр 20–35 ханз байхын тулд 34em-ээр хязгаарлана. */
   /* Фуриганатай нягт ханзны мөрөнд 2.35 хангалттай амьсгал өгнө. */
-  .prose-jp { line-height: 2.35; letter-spacing: 0.01em; }
+  .prose-jp { line-height: 2.35; letter-spacing: 0.01em; overflow-wrap: anywhere; line-break: strict; }
   .prose-jp > div { max-width: 34em; }
   .prose-jp p { margin-bottom: 1.15rem; }
 }
@@ -763,6 +779,7 @@
   @media (max-width: 480px) {
     /* iOS нь 16px-ээс жижиг талбарт автоматаар томруулдаг — үсэг 16px. */
     input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+    select,
     textarea { font-size: 16px; }
   }
 }
