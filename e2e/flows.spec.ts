@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { toRomaji } from "../src/lib/text";
 
 /**
  * Interaction smoke — render биш, үйлдэл.
@@ -13,7 +14,11 @@ async function open(page: Page, hash: string) {
   await page.goto(`/${hash}`);
   const skip = page.getByRole("button", { name: "Алгасах", exact: true });
   if (await skip.isVisible().catch(() => false)) await skip.click();
-  await expect(page.locator("main h1").first()).toBeVisible();
+  // Суралцах сесс идэвхтэй үед хуудасны h1 нуугддаг тул сессийн карт эсвэл
+  // гарчгийн аль нэгийг хүлээнэ.
+  await expect(
+    page.locator("main h1").or(page.getByRole("button", { name: "Хариултыг харах" })).first(),
+  ).toBeVisible();
 }
 
 test("3 карт үнэлэхэд SRS-д бичигдэнэ", async ({ page }) => {
@@ -99,13 +104,13 @@ test("кана шалгалтад нэг зөв хариулт өгнө", async 
   // Анхдагч харагдац нь үсгийн хүснэгт — шалгалтын таб руу шилжинэ.
   await page.getByRole("button", { name: /Шалгалт/ }).click();
 
-  const option = page.getByRole("button", { name: /^[a-z]+$/ }).first();
-  let correct = false;
-  for (let attempt = 0; attempt < 8 && !correct; attempt++) {
-    await expect(option).toBeVisible({ timeout: 15_000 });
-    await option.click();
-    correct = await page.getByText(/Зөв!/).isVisible();
-    if (!correct) await page.getByRole("button", { name: /Дараагийн →/ }).click();
-  }
-  expect(correct).toBe(true);
+  /* Сонголтууд санамсаргүй эрэмбэлэгддэг тул «эхний ромажийг дарах» нь
+     ~25% магадлалтайгаар буруу байсан (8 оролдлогоор ч тогтворгүй).
+     Үсгийн дуудлагын товчны шошгоноос канаг уншиж, ромажийг бодно. */
+  const speak = page.getByRole("button", { name: /дуудлагыг сонсох/ }).first();
+  await expect(speak).toBeVisible({ timeout: 15_000 });
+  const kana = ((await speak.getAttribute("aria-label")) ?? "").replace(" дуудлагыг сонсох", "").trim();
+  await page.getByRole("button", { name: toRomaji(kana), exact: true }).click();
+
+  await expect(page.getByText(/Зөв!/)).toBeVisible();
 });

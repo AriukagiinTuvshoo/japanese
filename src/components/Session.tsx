@@ -31,7 +31,11 @@ export interface SessionItem {
 }
 
 /* ─────────────── Тохиргоо ─────────────── */
-export function SessionSetup({ kind = "vocab", level, quick }: { kind?: SessionKind; level: Level; quick?: number }) {
+export function SessionSetup({ kind = "vocab", level, quick, onActiveChange }: {
+  kind?: SessionKind; level: Level; quick?: number;
+  /** Сесс эхлэх/дуусах үед хуудасны chrome-ыг нуух дохио. */
+  onActiveChange?: (active: boolean) => void;
+}) {
   const { doc, actions } = useStore();
   const language = doc.profile.language ?? "mn";
   const t = ui[language];
@@ -90,6 +94,11 @@ export function SessionSetup({ kind = "vocab", level, quick }: { kind?: SessionK
     autoStarted.current = true;
     void start({ count: quick, onlyDue: false, grading: "binary", direction: "jp-mn" });
   }, [quick, start]);
+
+  /* Сесс эхэлсэн/дууссан эсэхийг эцэг хуудсанд мэдэгдэнэ. */
+  useEffect(() => {
+    onActiveChange?.(!!run);
+  }, [run, onActiveChange]);
 
   if (run) {
     return (
@@ -229,6 +238,8 @@ export function Session({
   const t = ui[language];
   const [idx, setIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  /* Урд талын «Тусламж» — зөвхөн хүссэн үедээ нээгдэнэ. */
+  const [hint, setHint] = useState(false);
   const [mode, setMode] = useState<GradingMode>(grading ?? doc.profile.session.grading);
   /* `quick` сесс нь «2 товч»-оор эхэлдэг — эхний карт руу орохдоо аль хэдийн
      шинэчлэгдсэн prop-ыг авах ёстой (useState зөвхөн mount дээр уншдаг). */
@@ -248,6 +259,22 @@ export function Session({
   const card = item ? doc.srs[item.id] : undefined;
   const previews = useMemo(() => previewIntervals(card, language), [card, language]);
 
+  /* Сануулга нь хариултыг бүтнээр өгөхгүй — жишээ өгүүлбэрт зориулсан үгийг
+     нуух, жишээ байхгүй бол уншлагын эхний тэмдэгтийг л харуулна. */
+  const hintCue = useMemo(() => {
+    if (!item) return null;
+    const target = item.front;
+    const ex = item.examples?.[0];
+    if (ex && target && ex.ja.includes(target)) {
+      return {
+        kind: "example" as const,
+        text: ex.ja.split(target).join("＿".repeat(Math.max(1, [...target].length))),
+      };
+    }
+    if (item.reading) return { kind: "reading" as const, text: item.reading };
+    return null;
+  }, [item]);
+
   const toggleMode = useCallback(() => {
     const next: GradingMode = mode === "binary" ? "srs" : "binary";
     setMode(next);
@@ -264,6 +291,7 @@ export function Session({
     } else {
       setIdx(idx + 1);
       setRevealed(false);
+      setHint(false);
     }
   }, [item, card, actions, idx, items.length, onFinish, stats.again, started]);
 
@@ -275,6 +303,11 @@ export function Session({
       // 2 товчны горим: Z = мэдэхгүй (Again), X = мэднэ (Good).
       if (revealed && (e.key === "z" || e.key === "Z")) grade(binaryToGrade("unknown"));
       if (revealed && (e.key === "x" || e.key === "X")) grade(binaryToGrade("know"));
+      // H — урд талын сануулгыг нээх/хаах (хариулт харагдахаас өмнө).
+      if ((e.key === "h" || e.key === "H") && !revealed) {
+        e.preventDefault();
+        setHint((v) => !v);
+      }
       // R — карт/жишээг дахин сонсох (товч хайхгүйгээр).
       if (e.key === "r" || e.key === "R") {
         e.preventDefault();
@@ -390,6 +423,35 @@ export function Session({
           {item.reading && (frontIsJapanese(direction) ? revealed && needsReading(item.front, item.reading) : true) && (
             <p className="mt-3 font-jp text-body text-sumi-500">{item.reading}</p>
           )}
+          {/* Урд талын фокус тусламгууд — аудио ба сануулга. Хариулт харагдахаас өмнө. */}
+          {!revealed && direction !== "listen" && (
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+              <SpeakButton text={item.audio ?? item.front} rate={doc.profile.rate} lang={language} />
+              {hintCue && (
+                <button
+                  onClick={() => setHint((v) => !v)}
+                  aria-expanded={hint}
+                  aria-controls="study-hint"
+                  className={cn("min-h-11 rounded-lg border px-3 text-caption font-bold transition",
+                    hint ? "border-kin-300 bg-kin-50 text-kin-600" : "border-sumi-900/10 bg-white/70 text-sumi-500 hover:border-kin-300 hover:text-kin-600")}
+                >
+                  💡 {t.studyHelp}
+                </button>
+              )}
+            </div>
+          )}
+          {hint && !revealed && hintCue && (
+            <div id="study-hint" className="mt-3 w-full max-w-md rounded-xl border border-dashed border-kin-200 bg-kin-50/50 px-4 py-3 text-left">
+              <p className="text-caption font-bold uppercase tracking-[0.18em] text-kin-600">
+                {hintCue.kind === "example" ? t.studyHintExample : t.studyHintReading}
+              </p>
+              <p className="mt-1 font-jp text-body leading-relaxed text-sumi-800">
+                {hintCue.kind === "example"
+                  ? hintCue.text
+                  : t.studyReadingHint([...hintCue.text][0] ?? "", [...hintCue.text].length)}
+              </p>
+            </div>
+          )}
         </div>
 
         {!revealed ? (
@@ -476,11 +538,11 @@ export function Session({
       <p className="mt-3 text-center text-caption text-sumi-400">
         {mode === "binary" ? (
           <>
-            <kbd className="font-mono">Space</kbd> {t.kbReveal} · <kbd className="font-mono">Z</kbd>/<kbd className="font-mono">X</kbd> {t.kbBinary} · <kbd className="font-mono">R</kbd> {t.kbReplay} · <kbd className="font-mono">Esc</kbd> {t.kbExit}
+            <kbd className="font-mono">Space</kbd> {t.kbReveal} · <kbd className="font-mono">Z</kbd>/<kbd className="font-mono">X</kbd> {t.kbBinary} · <kbd className="font-mono">H</kbd> {t.kbHint} · <kbd className="font-mono">R</kbd> {t.kbReplay} · <kbd className="font-mono">Esc</kbd> {t.kbExit}
           </>
         ) : (
           <>
-            <kbd className="font-mono">Space</kbd> {t.kbReveal} · <kbd className="font-mono">1–4</kbd> {t.kbRate} · <kbd className="font-mono">R</kbd> {t.kbReplay} · <kbd className="font-mono">Esc</kbd> {t.kbExit}
+            <kbd className="font-mono">Space</kbd> {t.kbReveal} · <kbd className="font-mono">1–4</kbd> {t.kbRate} · <kbd className="font-mono">H</kbd> {t.kbHint} · <kbd className="font-mono">R</kbd> {t.kbReplay} · <kbd className="font-mono">Esc</kbd> {t.kbExit}
           </>
         )}
       </p>

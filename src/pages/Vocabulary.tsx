@@ -34,6 +34,8 @@ export default function Vocabulary() {
   const [state, setState] = useState<ExplorerState>("all");
   const [sort, setSort] = useState<"level" | "freq" | "kana" | "random">("level");
   const [page, setPage] = useState(1);
+  /* Суралцах сесс идэвхтэй эсэх — идэвхтэй үед хуудасны толгой/табуудыг нууна. */
+  const [studying, setStudying] = useState(false);
 
   useEffect(() => {
     setWords(null);
@@ -86,33 +88,46 @@ export default function Vocabulary() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">単語帳</p>
-          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.vocab}</h1>
-          <p className="mt-1.5 text-body-sm text-sumi-500">
-            {LEVEL_LABEL[language][level]} ({level}) · {words ? `${words.length.toLocaleString()} ${t.wordsUnit}` : "…"}
-            {levelDue > 0 && <> · <span className="font-bold text-shu-600">{levelDue} {t.toReview}</span></>}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => navigate(`review?level=${level}`)}>復 {t.reviewBtn}</Button>
-          <Button onClick={() => set({ tab: "learn" })}>語 {t.learnBtn}</Button>
-        </div>
-      </div>
+      {/* Сесс идэвхтэй үед зөвхөн карт, прогресс, гарах товч үлдэнэ —
+          давхардсан горимын табууд болон үйлдлийн товчнууд нуугдана. */}
+      {!studying && (
+        <>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-jp text-caption tracking-[0.3em] text-shu-500">単語帳</p>
+              <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.vocab}</h1>
+              <p className="mt-1.5 text-body-sm text-sumi-500">
+                {LEVEL_LABEL[language][level]} ({level}) · {words ? `${words.length.toLocaleString()} ${t.wordsUnit}` : "…"}
+                {levelDue > 0 && <> · <span className="font-bold text-shu-600">{levelDue} {t.toReview}</span></>}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" onClick={() => navigate(`review?level=${level}`)}>復 {t.reviewBtn}</Button>
+              <Button onClick={() => set({ tab: "learn" })}>語 {t.learnBtn}</Button>
+            </div>
+          </div>
 
-      <Tabs
-        value={tab}
-        onChange={(v) => set({ tab: v })}
-        items={[
-          { id: "browse", label: t.listTab, icon: "一", badge: filtered.length || undefined },
-          { id: "learn", label: t.learnTab, icon: "学" },
-          { id: "network", label: t.networkTab, icon: "網" },
-          { id: "stats", label: t.statsTab, icon: "統" },
-        ]}
-      />
+          <Tabs
+            value={tab}
+            onChange={(v) => set({ tab: v })}
+            items={[
+              { id: "browse", label: t.listTab, icon: "一", badge: filtered.length || undefined },
+              { id: "learn", label: t.learnTab, icon: "学" },
+              { id: "network", label: t.networkTab, icon: "網" },
+              { id: "stats", label: t.statsTab, icon: "統" },
+            ]}
+          />
+        </>
+      )}
 
-      {tab === "learn" && <SessionSetup kind="vocab" level={level} quick={quick || undefined} />}
+      {tab === "learn" && (
+        <SessionSetup
+          kind="vocab"
+          level={level}
+          quick={quick || undefined}
+          onActiveChange={setStudying}
+        />
+      )}
 
       {tab === "network" && <WordNetwork level={level} />}
 

@@ -283,7 +283,6 @@ export default function Home() {
               >
                 {due.length ? t.reviewNBtn(due.length) : `▶ ${t.nextStepBtn}`}
               </Button>
-              <span className="text-caption text-sumi-500 tabnum">{t.paceSub(goal)}</span>
             </div>
 
             <div className="mt-5 space-y-3.5">
