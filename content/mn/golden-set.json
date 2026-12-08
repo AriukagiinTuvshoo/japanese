@@ -19,7 +19,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "c92e3c4478191c92c67553b0c84d1b893efae35667d6bffc2d65323592029005"
     },
     {
       "id": "0a38c65004",
@@ -37,7 +39,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "da8d03372c57c01ee7cf69a6ae0cb734ab5134a64bc4279f835c7ccd7c4122e3"
     },
     {
       "id": "12d9487797",
@@ -56,7 +60,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "d82f66c9d206bc7dfaefec7f8edcff930e4f2ccd30ae23f9860353bf89aed74b"
     },
     {
       "id": "1ed0362cc3",
@@ -75,7 +81,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "247ae912f7fac16c18158a5d5a9ffc435af5aab88a1c761652f0a7129f5bfa84"
     },
     {
       "id": "28111455cd",
@@ -93,7 +101,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "3846040b9f9d9e12dfb0734721d4e1932fb7fc80ccc80ccce458d2f3e2ce5697"
     },
     {
       "id": "34108268e1",
@@ -111,7 +121,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "46d494dbb191a77578aad3d8055e68997e96a79629808461f2413ad34f696072"
     },
     {
       "id": "3af80b5b2a",
@@ -129,7 +141,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "c7507c9cc75226941d4d2685fba5f244405e3013b850c8a188aa9f9361a0217f"
     },
     {
       "id": "45c705d5b2",
@@ -147,7 +161,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "880069184059bf0198a3a00dc837a136bd60a7006bcfe6274bd955aaeb732daf"
     },
     {
       "id": "4fee5be397",
@@ -165,7 +181,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "05df5a1d7c0f2262c57418041b08b01fdb4d1e13c006ed81b3a7f3edde636e70"
     },
     {
       "id": "5bae559507",
@@ -184,7 +202,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "21dc2e117047d2fd80618e3ca575a38c53cc21af52f9b5d6a6e8423a6a07894a"
     },
     {
       "id": "6313cc9cb5",
@@ -202,7 +222,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "e61f1f39b9890818a9ac22c0d3f60cc7efd20d37af2ca91e125932b0ffa8e4c0"
     },
     {
       "id": "6a39701228",
@@ -220,7 +242,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "b0cf725750f1ad607503c91516548d51fc4e97953f7a41c62cc9a92a1009897e"
     },
     {
       "id": "750786cc55",
@@ -239,7 +263,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "9633365c87d4da685f0b8cf8d5df5dab7a5a2aceefd4fbebaff9809c12feac12"
     },
     {
       "id": "7ce7f7d305",
@@ -257,7 +283,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "a04851a80961f51e460caac8d2d240561d33fdfbcd975b5b71f79e8b8ca9d823"
     },
     {
       "id": "8997f64f52",
@@ -275,7 +303,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "d2c04fc0bd92d2babf81ce4a9536521e7ee5a237e69730573e848d5ebf24efa7"
     },
     {
       "id": "93461820fe",
@@ -293,7 +323,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "fc70ebe7f582df95f2b594a0c07399992b2f2c302556101c2a0eb5e3605865f3"
     },
     {
       "id": "9cd7c780c3",
@@ -311,7 +343,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "3d9e6829b6bd7ee1eaa619ccfd3e8f8ebe50995ce0b538fc7469be70987e1ddf"
     },
     {
       "id": "a3f296ad9a",
@@ -329,7 +363,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "4f06eb9ad84264b7b8c57c060048e5f5b12b028cd5b001e9469ccc9fbde27baa"
     },
     {
       "id": "ad884a3b70",
@@ -347,7 +383,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "346c08350dd4bdc0b39907002f36cbeb30c06edbc96fb403731e4a875176c645"
     },
     {
       "id": "b8c4cd80db",
@@ -365,7 +403,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "cf0024bdd7250e7307bf057b215dae21f77032a508ce7d2cc85b35daa7dcaddb"
     },
     {
       "id": "c7e14d8454",
@@ -383,7 +423,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "7b9bb9d2198e930269eded066ac024a5de980249513710d4f9903efcadf633dc"
     },
     {
       "id": "d10bb92f3e",
@@ -401,7 +443,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "a966306e599d91bbf627b2a1e1be81ed5a671581434d5e327b7634ce688376c1"
     },
     {
       "id": "d9c88143a2",
@@ -419,7 +463,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "8498fea0878d7adda45f3d46f557ec3c7a312b91f915d46952f4d7c10b60bcbd"
     },
     {
       "id": "e1978f90df",
@@ -437,7 +483,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "6f6e0f152e586e06c24cdb4a20609c34378b1f1dc04365adccc2a3ce950dac8a"
     },
     {
       "id": "eb7e675902",
@@ -455,7 +503,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "609421289eba63755deb0186d4d7bf6fe685e60897b9e6c5261d6a4f0d99d572"
     },
     {
       "id": "f586d7d023",
@@ -473,7 +523,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "b76837d6a2edc51f45ad00c287d553b4ff746753f48464f1e05045c6a48c7990"
     },
     {
       "id": "j1004690",
@@ -488,7 +540,9 @@
       "currentMn": "саяхан, тэр үед",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "7724475e2f4d592f0e77cffa4d4e9440b7d752b7a42ce06adc6b3428a0a584b2"
     },
     {
       "id": "j1165580",
@@ -502,7 +556,9 @@
       "currentMn": "нэгдүгээр курсийн сурагч; нэг жилийн ургац",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "01238cd19646e80b93c3607fcd25b2723933d5e76ca503c4c99f20194edde1c2"
     },
     {
       "id": "j1259550",
@@ -516,7 +572,9 @@
       "currentMn": "зохион байгуулсан танилцалт (гэрлэлтийн уулзалт)",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "4902fbfd7af2a1dd168735bd643863edbb6ba172e0591e951b757005ee0207b8"
     },
     {
       "id": "j1301000",
@@ -529,7 +587,9 @@
       "currentMn": "гурван хүн",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "ec9edd69c04f9ccf55fe9728c825c526cdda2087f35fe21f2531f938c61bdbd8"
     },
     {
       "id": "j1352410",
@@ -544,7 +604,9 @@
       "currentMn": "өндөрт өргөх; бичиж тэмдэглэх",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "55cdc25980b05368eac7ce734038e328f2c6459f601bb91220346aee17c54b22"
     },
     {
       "id": "j1377540",
@@ -558,7 +620,9 @@
       "currentMn": "шударга ёс, зөв шударга байдал",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "fda0a5275339de43d93a03a1f9384daa564e4531ee7ad4aa4a2302488f070388"
     },
     {
       "id": "j1414300",
@@ -571,7 +635,9 @@
       "currentMn": "дуу ихтэй, чанга дуу",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "9d561ecca001f172215b1395e0ef635af271cff8702b9068559774c2675c2e52"
     },
     {
       "id": "j1452680",
@@ -586,7 +652,9 @@
       "currentMn": "тэр ном, дээрх ном",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "28e96fecd64dac90692fe188b27c3fb806906afb55cdc667b82b733c52cbd7ca"
     },
     {
       "id": "j1469220",
@@ -600,7 +668,9 @@
       "currentMn": "жилийн эхэн, шинэ жил эхэлсэн үе",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "61505452672a3904a2975a541a04fe69e2b18f1be54bb01b6277e34a331a9cb0"
     },
     {
       "id": "j1544190",
@@ -614,7 +684,9 @@
       "currentMn": "талаас харах, анхаарал төөрөх",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "49e29e2d5e4604ae8f4c7dab6cc3f62c48ca946458776a44eec4cfdd66b7c5be"
     },
     {
       "id": "j1604610",
@@ -629,7 +701,9 @@
       "currentMn": "саадгүй хараа, харааны хүрээ",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "df560f06398057910e1004d103eba6f4fb7a0e6e3224fd56199e2e08b82cafac"
     },
     {
       "id": "j1730200",
@@ -642,7 +716,9 @@
       "currentMn": "өдөр тутмын хэрэглээ",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "df59952b0747680c4bcda2230bd7746f06d161e2414c2d15251dc70633674be8"
     },
     {
       "id": "j1922010",
@@ -655,7 +731,9 @@
       "currentMn": "шашидийн дээшлэсэн явдал",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "209fd28b1747308b23363ba28873f940f065bf8551ca0da0c3709b1fb12f6f6c"
     },
     {
       "id": "j2105800",
@@ -668,7 +746,9 @@
       "currentMn": "зааварлагч, хөтөч",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "3204445b8a71b3f09dac7a1562359696f50fa0e8683ebfa1df7374c0c61e6800"
     },
     {
       "id": "0039e17a55",
@@ -687,7 +767,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "375330ead23203b816826ccfe358ad98b3ca52165e43f3116c8a2835a0716c73"
     },
     {
       "id": "0dd54894db",
@@ -705,7 +787,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "97e6efda32f0f05aa1eefe0b4b2fa6a410ae96c275667487d155276081594b57"
     },
     {
       "id": "1587d6fbcf",
@@ -723,7 +807,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "eb5208344fff9a5e6040620b2a4b10c398d2be9bdca8929e7a0c6b3111086932"
     },
     {
       "id": "2078b08350",
@@ -741,7 +827,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "4470a8126f9e7f9b7f677a045b2dc2fdfc16411ac73381dd54d24ab188e920c1"
     },
     {
       "id": "2c7db27d62",
@@ -759,7 +847,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "f320f6443ff8a9b1bea69ebf467d2c4bc04254d9679f6c6c9518c1065a8be945"
     },
     {
       "id": "376ccb94c4",
@@ -772,7 +862,9 @@
       "currentMn": "хий",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "e27bdfbc9fb6207468aeb61283695321943b1d8ecb82b185da0ee04108319324"
     },
     {
       "id": "45d920815a",
@@ -790,7 +882,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "cad3d9bb5e002efaaffaf1a31af994d3dd95b849fc41ad5defd8d0e015434336"
     },
     {
       "id": "520cc83d87",
@@ -808,7 +902,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "3b5e896833c3736c0c5fece16a800557efe0810b36b94bb7c5825c349620e1c8"
     },
     {
       "id": "5cda324083",
@@ -827,7 +923,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "fa18bbd47b52d1daf7600c16dbf519a964aba58c8acc36efe204512093dc8db4"
     },
     {
       "id": "67fb8c065d",
@@ -846,7 +944,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "3bf830f49a8ce932c271185334191fb8389bb5faa3899abbe04c92192e9ede73"
     },
     {
       "id": "7225b79db5",
@@ -864,7 +964,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "11f058a4cd4d71053cea20f59b86c6be8c44789cd3419bdba0f9760cf84d8efe"
     },
     {
       "id": "7c74c440e5",
@@ -883,7 +985,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "ab9ba5d7b16375833881dabccf0f55342d80819036ed42d53614e187c01f8e8a"
     },
     {
       "id": "856f1c8216",
@@ -902,7 +1006,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "8253510af2722166469d86c9fee782016420433095d59cb5adb3185b235322f3"
     },
     {
       "id": "8ff4f12975",
@@ -920,7 +1026,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "84dc8a09d5358e06348ff6fd3fb4cd1e6347835ec842c213cbd25015edd7a7cd"
     },
     {
       "id": "9b3ce398bd",
@@ -938,7 +1046,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "941d8d68932523a7b91496d2f561640ec94e6babae77ec4331180d822d03bf95"
     },
     {
       "id": "a6d55823a0",
@@ -956,7 +1066,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "09a39ddac433ea3893558865323e91a7b5d47bc82b03b662ed7afdd1ea587da7"
     },
     {
       "id": "af80712b7b",
@@ -975,7 +1087,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "1d086a88fa8208ae807c6c68e98174af48c2437f03bf856adfb6591968eca5fc"
     },
     {
       "id": "ba74488833",
@@ -993,7 +1107,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "2bab84eae23268b6c816cefa48f4eb2c7f26dca598686b88d7a599b5f70830b3"
     },
     {
       "id": "c206b05b9d",
@@ -1012,7 +1128,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "c4ea4360a304eaa0ac73f5c2908298e49215f4e1dc8f209a192c23a487a92c99"
     },
     {
       "id": "cd95253850",
@@ -1030,7 +1148,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "69b80e25c65322220e2c179cb9f52b9d3194ed0504699b3a8b756089c1a7fe3f"
     },
     {
       "id": "d48ed47f5e",
@@ -1048,7 +1168,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "3ca60f0ffbad0d5072a04f5b9185c067a5af27d675f901051c7291eeee21ba54"
     },
     {
       "id": "df83eb2b9c",
@@ -1066,7 +1188,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "c5946315eeb837bdb03f229f5a1f098dee081b81c8e3b498e9b81e1b016fda57"
     },
     {
       "id": "ee0c991348",
@@ -1085,7 +1209,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "e9fb34f0ad294b6daaa407d9345b04efa79debf1684b4247b778bfc5ac5b1038"
     },
     {
       "id": "fb53d716c6",
@@ -1103,7 +1229,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "89f3fdffeb91ac48c6bdbea7fe6c3214451693c7875792390e6bb7056ade9489"
     },
     {
       "id": "j1198330",
@@ -1116,7 +1244,9 @@
       "currentMn": "хуралдааны хугацаа, чуулганы үе",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "4e22f21f9d9ecae6549e295e96880afeaf4bfcfc6a57701a9f7500acf936760a"
     },
     {
       "id": "j1270290",
@@ -1130,7 +1260,9 @@
       "currentMn": "хамтын ажиллагаа, тусламж",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "64544a1828d6c33a0a939c224ed3b5a29b865516ad29b9696c9443be565d869c"
     },
     {
       "id": "j1310280",
@@ -1145,7 +1277,9 @@
       "currentMn": "зарагч, тэргүүн",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "bf7a589a3bfa989c363fb66e215689697a4005555bb8de950a07d1108efbf18e"
     },
     {
       "id": "j1328080",
@@ -1160,7 +1294,9 @@
       "currentMn": "гар хөл, туслах (багийн)",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "cf95cbc451781dd3d33e340b4fcecd0dff0946329dca191e50e0f825e1db4b8b"
     },
     {
       "id": "j1376630",
@@ -1175,7 +1311,9 @@
       "currentMn": "засах, зөв болгох",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "0ba56d3c1d95b2018e913bb15e590eb272b5d23fb28d9be79759a70ac2d9ff0b"
     },
     {
       "id": "j1409640",
@@ -1188,7 +1326,9 @@
       "currentMn": "биеийн дотор, бие дотор",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "892f55f55665bdea7e413abf67608c44ac2d43f9fa771cc8da50e9532be722f4"
     },
     {
       "id": "j1454300",
@@ -1203,7 +1343,9 @@
       "currentMn": "замын ажил",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "001cfb345b22e646805cca469a0a6180704b4d748fbf79118392c2867bbed9ca"
     },
     {
       "id": "j1505550",
@@ -1217,7 +1359,9 @@
       "currentMn": "заидллага, шууданлан",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "8fec15f646342e501a9608e9c1f5ddddd2236ad771af46e1fb41d9473ab10b78"
     },
     {
       "id": "j1549120",
@@ -1232,7 +1376,9 @@
       "currentMn": "хэтрүүлэн ашиглах, завшилт",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "ba450bf5223276233d92fca82846f822971ca9dd872e0002e7b13065fa9f2b50"
     },
     {
       "id": "j1611400",
@@ -1247,7 +1393,9 @@
       "currentMn": "гэнэт, битүүхэндээ",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "8e7699e38fd903b2dc78ef3187c20c7c56902e8f06c8e527269c64c6de80e748"
     },
     {
       "id": "j1680230",
@@ -1260,7 +1408,9 @@
       "currentMn": "эсрэг хөдөлгөөн",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "7ca745a615c2b7972e6241e357d13be151e5e20cac68f7921788ede01880d3cf"
     },
     {
       "id": "j1800020",
@@ -1273,7 +1423,9 @@
       "currentMn": "уралдаан, тэмцээн",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "9599d0f8f6b3154a837c19276f65ab943db2adfe474228ac209ffcfca9eeb1ed"
     },
     {
       "id": "j1989500",
@@ -1288,7 +1440,9 @@
       "currentMn": "нээлт, завсар; хатаасан загас",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "a7dd54da4e4c3ba4c27456dae7e1c835bc07354e99ca3f34651ef0e5d98e9b61"
     },
     {
       "id": "j2131430",
@@ -1302,7 +1456,9 @@
       "currentMn": "өөрийгөө удирдах",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "538349a74c23b1b9c47a44b298d779c7babcd60f57c0d2699332aef2b34eeb68"
     },
     {
       "id": "j2410220",
@@ -1317,7 +1473,9 @@
       "currentMn": "санаа тавих, анхаарах",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "0771b7461c57f894ce4f16fa30d463b247d8c2c9622924af1cd0552e42f8507c"
     },
     {
       "id": "j2753890",
@@ -1332,7 +1490,9 @@
       "currentMn": "анхан шатны суралцагч",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "27bf94d027f7c543a5c224e7b62c513703e7e04b0e4ae49faaedc17bb99bef17"
     },
     {
       "id": "00077af4b5",
@@ -1350,7 +1510,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "264622023f86b7fb0c85761e4b42d8f2e6749281986f183ffd7aa8927d6fc78b"
     },
     {
       "id": "070c3ea238",
@@ -1370,7 +1532,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "916a891395d5175726a5baec0bc2bec740c6e9c6cf8d0f4c03a3240f93424850"
     },
     {
       "id": "0e79e4a9e2",
@@ -1388,7 +1552,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "b46071bc6b263a9143b670da5c82cfac69d7b01989d13766de8fcd3f543dcad0"
     },
     {
       "id": "17dc7366d9",
@@ -1407,7 +1573,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "0f2766f64c34370eb289d936dda135fa59b9b28a6cdf282244ecd0e259c027b4"
     },
     {
       "id": "1f3f0c4bb0",
@@ -1426,7 +1594,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "a1bde989e677232bce64d73836e0f61c9274f1cc4df1008cb07f30731aee7424"
     },
     {
       "id": "264ec34f18",
@@ -1446,7 +1616,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "28b63537c5462b725f9c3a961da616f78baafb3f977845fc4963f333e024aae6"
     },
     {
       "id": "2ebc49d99b",
@@ -1465,7 +1637,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "2b19a604c48f1fffdb0d91621cbda9a9abfb367315b8dcdf721900916b9756a6"
     },
     {
       "id": "3793fa82cf",
@@ -1483,7 +1657,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "9cfde8e41d49d723c62b236bdd59fd32d3423431db39049831d742a24bea7145"
     },
     {
       "id": "3fa8d2f8ed",
@@ -1503,7 +1679,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "0c92f555109b3a39af340100ffa8a3486b8d6fe3250e17b032e796df9be438d2"
     },
     {
       "id": "47dd731c9f",
@@ -1521,7 +1699,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "4f84ac8ccfd19b9cc3695867224a2048c054944397ec1c78a0286196e7651281"
     },
     {
       "id": "526233614e",
@@ -1541,7 +1721,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "ed594c2f9561bacdad5015ce1310aba7dd2414134b360e2a9a4c99c04da13f57"
     },
     {
       "id": "5ab4faa7de",
@@ -1561,7 +1743,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "edc4495fcd746af86e60df32ca9360eefbfdb74a285a53274221d99ad16a8786"
     },
     {
       "id": "61ddee48f6",
@@ -1580,7 +1764,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "9ebc99669c04b33f3ec5ae02356e8f077bbe55c97550afe2a6c283af2158911b"
     },
     {
       "id": "6a886bb014",
@@ -1600,7 +1786,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "17be762058bbe693df9da71f2ed15d3d569d9f2ff3514a8f0092b9f2d8dc8523"
     },
     {
       "id": "74d028f694",
@@ -1619,7 +1807,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "77740d5607a91cd9191c4577e5e24c373e7a3928d4ff407374b9bf19e4a8ddb9"
     },
     {
       "id": "7e7306e3ec",
@@ -1639,7 +1829,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "96f0b5a4e85307bb733f03064438b527203c5dc1fec28178cccc9d83ede2eeb1"
     },
     {
       "id": "888b58c5e4",
@@ -1658,7 +1850,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "fd887117a9df554a062886d3cde08475f545ee08b774e76328468d2d26392cd5"
     },
     {
       "id": "905e143f7a",
@@ -1677,7 +1871,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "ebf3220af235cee1c2810ece96ac026e72291057d5bcd96910ec48ee62373cd5"
     },
     {
       "id": "999ca0b1df",
@@ -1695,7 +1891,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "cc50226a8d2b13918ca41fb9d3b2d236ddad465fbf4d5421e632a1c7c21f87d1"
     },
     {
       "id": "a0ea038f9b",
@@ -1714,7 +1912,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "03e6310094d2cd33966756d53effc0031fbbd3cff37afb5080aa07bac15a3280"
     },
     {
       "id": "a9c92c47c3",
@@ -1734,7 +1934,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "2905c2ba450425ac28b5d91508417c19b2c6a1a7311b628bbd718b815a8e502f"
     },
     {
       "id": "b30544a54e",
@@ -1754,7 +1956,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "82c3fdf426e88e7b271adb61ce65021015ff719dbf094302f95d5ab71a45465e"
     },
     {
       "id": "b937b60491",
@@ -1772,7 +1976,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "893828dc4b5cd3c2eb4c9c22051a79bd4f2d65f38ee936ae8ee9acc82cad2a73"
     },
     {
       "id": "c1f6a386a7",
@@ -1790,7 +1996,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "7e0bd792f0511d569293e0a414de3386de52ed4800ed6497915e1d907d5b3dfe"
     },
     {
       "id": "cab1bc201f",
@@ -1810,7 +2018,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "e41f3ec0aa975f0aa46f5109a0222aaae27621532c6bdf882f591ede6f2ff361"
     },
     {
       "id": "d2fd46f58a",
@@ -1830,7 +2040,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "bb33d988b6b2b2756ae4ff5eecb342f01bb2c25febf25f426d5e0c167f049e76"
     },
     {
       "id": "de6ed799d8",
@@ -1848,7 +2060,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "ef35a561a86a00127548a9332a33a619f102500104c162d1198c917840bfbc7e"
     },
     {
       "id": "e7344aa7e1",
@@ -1866,7 +2080,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "48b51745e7ab160998d4d0b1648180fe69637568135d9373b7367b7b8440483e"
     },
     {
       "id": "ef9bb7868b",
@@ -1886,7 +2102,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "b7bb8113bdb86f140c1f150db4c4a189ce68566ba9053885cfeed64e50af9b01"
     },
     {
       "id": "f91ef8a089",
@@ -1904,7 +2122,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "4497c7fef5e501770310b4d81a4e72e8c9f2418fc6d037aed4da89ac50474f98"
     },
     {
       "id": "j1158960",
@@ -1919,7 +2139,9 @@
       "currentMn": "хууль бус",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "ff5461ab5977c44d83ba7a4f24463f1c9c828133a686082a6e1e8054d88efd53"
     },
     {
       "id": "j1275400",
@@ -1933,7 +2155,9 @@
       "currentMn": "зузаан будалт; хүнд будалт",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "69e59a48a79a5d5f9fdba0fb8923c531e12f0ab228e56a7526dae222822c6fad"
     },
     {
       "id": "j1343370",
@@ -1946,7 +2170,9 @@
       "currentMn": "орлогын албан татвар",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "c2bd7e6ed27434c8904fadc6e6b9773e9ed32a8b9b9096ff3ef2539e3742fdba"
     },
     {
       "id": "j1408190",
@@ -1961,7 +2187,9 @@
       "currentMn": "махлаг; өөх тос; булцгар",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "ab34d9099024e5b0fecdf559c0bb7805677aa3bd859f3a111330e232b1fb22cb"
     },
     {
       "id": "j1484300",
@@ -1976,7 +2204,9 @@
       "currentMn": "бие бялдар; таргалалт",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "0421f6389a5cea113790f4831abc92717674902a9db3aee1b8a3391837e7ac1e"
     },
     {
       "id": "j1552340",
@@ -1990,7 +2220,9 @@
       "currentMn": "зулбах; үр хөндөлтгүй төрөлт",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "5b4ba81980071fb0b761224f36b72dbbaf4f43febc4bb26a63dfb8d59fd8fbe9"
     },
     {
       "id": "j1608110",
@@ -2003,7 +2235,9 @@
       "currentMn": "Хэйсэй эрин (1989.1.8-2019.4.30)",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "3fc440d1634e7f446b647237e16390741ad05da7e2d2f26e599a6eaf5bcf8225"
     },
     {
       "id": "j1742500",
@@ -2016,7 +2250,9 @@
       "currentMn": "илүү цагаар (ажил)",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "bce3a682f6a17f8e6270ba4766613159a2baa84a78e0253b44aa0cec30b890f4"
     },
     {
       "id": "j2021210",
@@ -2031,7 +2267,9 @@
       "currentMn": "идэх; оролцох",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "0f094e5a93946085759c09b6837d80dd98e57edee678b5c09565aedb50d4fa54"
     },
     {
       "id": "j2402260",
@@ -2044,7 +2282,9 @@
       "currentMn": "хүний амьдралыг богиносгох",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "9a9061ab86cef3f394d909485854152f0a2696724c80ad39f86eab02bc36bbf3"
     },
     {
       "id": "0011c40f28",
@@ -2064,7 +2304,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "5309c5fa0490719e75d0f459d628a5ef629324bd0fd355eec15facbf157b3b3b"
     },
     {
       "id": "0823382f19",
@@ -2082,7 +2324,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "8f28daaf5c5a302d041c4a1cd84da92049d52ab76545d1a24f55edd51ab7c9fe"
     },
     {
       "id": "1202a0faaf",
@@ -2102,7 +2346,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "21609e78baf0a1af1b5b4f24f3c09c3a9331f6a072bb9cdc9474108d87bde249"
     },
     {
       "id": "1b67b6cb7e",
@@ -2122,7 +2368,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "ef841772a92bf2e494b01b044de96a4743a00e4d6c325d0fc19b43de1c3eb095"
     },
     {
       "id": "23425c2306",
@@ -2135,7 +2383,9 @@
       "currentMn": "моноральс",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "c007e1c3bd9d3ab191d5c69672d453d185efe307437e2afae3785427ff11b87c"
     },
     {
       "id": "2a68d3e319",
@@ -2153,7 +2403,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "c854a349f3139252889052d2225ab0d4277f566156295b1db42efc7ed974ed3b"
     },
     {
       "id": "318006f78a",
@@ -2172,7 +2424,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "4c47fae59d0bf879fe1a7e234217440b3d08bf4a6de66e02fe34f7e7888a6a91"
     },
     {
       "id": "3957b9283e",
@@ -2192,7 +2446,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "dd7c5a089021addd82bf9943b4e2a3047861b66d82dc9d1a133b0c2000f94d43"
     },
     {
       "id": "42c4654587",
@@ -2212,7 +2468,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "7acb04f92d44d0389236edba4a10022b1e003798b92eb9b987a62bbae2177dd0"
     },
     {
       "id": "4baa1bbded",
@@ -2230,7 +2488,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "164906b7bee98661a8d43c3b1d52d3ed471554b5b2d11b98b4e492f4aa6df3a5"
     },
     {
       "id": "547660574d",
@@ -2248,7 +2508,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "b7129ba4c824b2f876158e601593ffdc668cb04ce11cbec159740e7c47ac3f78"
     },
     {
       "id": "5a52759eec",
@@ -2267,7 +2529,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "0e9acf31bd2407503849101f2b8dfc363a780e6a7b03f38fb96b0254d4630b14"
     },
     {
       "id": "60a9dc46c6",
@@ -2281,7 +2545,9 @@
       "currentMn": "ариутгал",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "31a6beb7b1f22a167131e7091701451991481420977e0aad230bedc36eeef569"
     },
     {
       "id": "68378c2685",
@@ -2300,7 +2566,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "8301d3a52f32a5907f96edfee3c0adbd8e15607f0ce7dbecc378c8c797681150"
     },
     {
       "id": "706b032557",
@@ -2319,7 +2587,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "3064c65b45941bbbd785a3c6428a3eecced63f78f17025cf681a851b9983aec6"
     },
     {
       "id": "7c2c754f5f",
@@ -2339,7 +2609,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "1b483f531f4e5d03068421f6b6d7fc88ea6b07df2ff48111e088b24b0ff05c4a"
     },
     {
       "id": "84fe109bdf",
@@ -2357,7 +2629,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "d326db330c8ae8ad32831ec363a3b504332c68089392fcd26a4d3c92a3ff9d95"
     },
     {
       "id": "8de1df895d",
@@ -2377,7 +2651,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "3ef950461919973d66a4fa74e1eed0d8d0dfb935016b7998792574cee50779c4"
     },
     {
       "id": "95304f709a",
@@ -2397,7 +2673,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "c2417347790a73545cfc001b6b82fd84e7401d3f845d17d9af954509412b1b18"
     },
     {
       "id": "9be6756fdb",
@@ -2415,7 +2693,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "16ae9ce6aa0e97e05732517c7f2a0e684ef69ca857c344a00c3c98a29fc9defe"
     },
     {
       "id": "a653025024",
@@ -2433,7 +2713,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "e3583cb5dd5ab1994a5505ea412a09cd2a1bd90e449be2fa33713f2f4e0e19ae"
     },
     {
       "id": "ae06c53ace",
@@ -2453,7 +2735,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "c0da3d90066a7ee0fbd79203d31cc7318fc881f0a5eb3359ff51eeadbf1106d9"
     },
     {
       "id": "b683e19feb",
@@ -2473,7 +2757,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "f15a10718918a80c0e6722bb82d436c9f23c3d42bc656f6eb63d8fb8fa236321"
     },
     {
       "id": "be99846d43",
@@ -2491,7 +2777,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "6b90ff5fa809d829fe9eb3c9dd3ac7e25f16d0043e309ed86c6efc6116343e8e"
     },
     {
       "id": "c552523349",
@@ -2511,7 +2799,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "f73c30c664fa269b733905a0ce2a7b9d043653a7facf8cc12cdf853eae66a6dc"
     },
     {
       "id": "cea0736426",
@@ -2529,7 +2819,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "baf86e333f5a080c0a1b668ed1c133e98c81a592faaedd0a60cccfc7ce8f6aa4"
     },
     {
       "id": "d6a3f85dab",
@@ -2548,7 +2840,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "8b851cc60f02067af0fc0e05cd8939d475ca0272caa1f18443680cb9b521a617"
     },
     {
       "id": "e0669895cc",
@@ -2568,7 +2862,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "e9af9577381d427113a88dc05a5ff3c1056ec7246ea60779a5c1f07f3fc6ec79"
     },
     {
       "id": "ea25add742",
@@ -2586,7 +2882,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "6fcadbd1a5e3633d0cef7000308196ca76bedac27c88ebb7ee6908850423a817"
     },
     {
       "id": "f28c668862",
@@ -2604,7 +2902,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "203d5a74cb2cf8874f84069f262126ecd70d0e44bd5d7156aa2fb7ad996ee3e1"
     },
     {
       "id": "f9af9e0e0e",
@@ -2624,7 +2924,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "e02aacb35dcd8c580853f155667c1a4be638ebcc8bb4b27d9f7a6ffec270ef6e"
     },
     {
       "id": "j1200770",
@@ -2637,7 +2939,9 @@
       "currentMn": "бүртгэлтэй тамгаа солих",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "b301866d5640aa2dfed2fc16878f9babd22e61c69558c1edbc87d80c0866d933"
     },
     {
       "id": "j1248680",
@@ -2650,7 +2954,9 @@
       "currentMn": "цэргийн хэрэгсэл",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "697a86738c3f497a5cf423bb20aa401df5f043127fb260355fafcc01a74783b0"
     },
     {
       "id": "j1389450",
@@ -2665,7 +2971,9 @@
       "currentMn": "Би үүнийг авсан; зүгээр",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "459ec00d317a8b3dccdb033f6a5dc4895c329df310c6f956a4e4823b0bc4e681"
     },
     {
       "id": "j1503430",
@@ -2678,7 +2986,9 @@
       "currentMn": "хороолол",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "9c1cb8f87816302e1f417c531ddd55ff4021c952ddb230e97085f6054c2314ed"
     },
     {
       "id": "j1595020",
@@ -2692,7 +3002,9 @@
       "currentMn": "шар буурцаг сумс; шою",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "855cae7074103a0e945e6d1f6d066a492a415eab1956d13c18c669853907fa04"
     },
     {
       "id": "j1708590",
@@ -2706,7 +3018,9 @@
       "currentMn": "ерөнхий тойм (жишээ нь, хичээлээ); хувцаслалтын бэлтгэл",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "380b18eaa1d88e8eefdbd0482b4d334f4bb3f04f125358c77e8f7eb11dda152c"
     },
     {
       "id": "j1876480",
@@ -2721,7 +3035,9 @@
       "currentMn": "тав тухтай; тааламжтай; баяртайгаар",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "7c9c1a037f7c8b1285a57b723aa1ff75b8ed96b46e91182f93794ecd58a4ab4f"
     },
     {
       "id": "j2265630",
@@ -2736,7 +3052,9 @@
       "currentMn": "хоол хийх, тухайлбал. хайруулын тавган дээр шарах эсвэл хутгах; халаалт; аашлах",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "223e34c432d3f35728843c19f01f8a8fa75bcf65b812f6358b11c5aa96b168ad"
     },
     {
       "id": "j2652430",
@@ -2750,7 +3068,9 @@
       "currentMn": "оношлогооны үзлэг; хайгуул",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "99f88a1384b7e6c667ae701a33cb260046dfbb7e16fa24cae26772cb11472dfb"
     },
     {
       "id": "000e220ab0",
@@ -2768,7 +3088,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "e9e4db6e12a01930ab7d51d6934beae504ce0724bd69f3f576fa50be258d0c0f"
     },
     {
       "id": "082f3292f2",
@@ -2788,7 +3110,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "a5d298d9685cc6aa85617bc38d7ae6a74a6d07299e7798d9b78f483352643922"
     },
     {
       "id": "101cdef592",
@@ -2808,7 +3132,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "e05dfbfed0458e2f1dcf5917fa3f6b09b803825231cf757a3e72829c41a9c380"
     },
     {
       "id": "159906d23f",
@@ -2827,7 +3153,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "5ba35222a8bb84c3754bdbad3c25949903d2c41d1e7b5dbcc7e19a5ee719fb39"
     },
     {
       "id": "1e8904b5b7",
@@ -2846,7 +3174,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "0e4c922869ad515a1ed8f0b4332d38a693c31fd554cb3a6d7a888139c78ee06a"
     },
     {
       "id": "260de2f79a",
@@ -2864,7 +3194,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "d3ab1c22c89f85f0023a49001b6bf315cae4f1bf8c1fa4b0a81eed1dff4000f9"
     },
     {
       "id": "2da612d928",
@@ -2882,7 +3214,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "a0f57625bf7cff37dfb7ddf38708016afdb7ba8a7d2691706b16591eff49a10d"
     },
     {
       "id": "353975152e",
@@ -2902,7 +3236,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "ef3e03f1f9458867ccacd3d120b34467bcbf0b8c9cdb829dddb0c37de8ae9cf0"
     },
     {
       "id": "3cad90a857",
@@ -2921,7 +3257,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "69517d57be312b2a37b25e69cb5609ce11993c4e36d2d9b6f3514359a4b2144d"
     },
     {
       "id": "451a92254d",
@@ -2941,7 +3279,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "f5fddca09c7b8b43484230f535e00a68d3e43c96698f8fa0a5aec0f86e61b955"
     },
     {
       "id": "4bc51f4a57",
@@ -2960,7 +3300,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "eee3207365eea5f91a6005b979d5ebea18e44c98f18756244813ef1218205bc6"
     },
     {
       "id": "545b44f6b8",
@@ -2978,7 +3320,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "8ebe2efa7c7f3350b2c0903c8c858d8857452361b1c6b6ec5ff2008fca134734"
     },
     {
       "id": "5cbdba75ac",
@@ -2997,7 +3341,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "734b6233bd726ce7a687fccd9dc19fc60ada9f6b9bb8296883f1ce849f0483c1"
     },
     {
       "id": "632cd5989c",
@@ -3017,7 +3363,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "ba6b9fe8ecc66feca0c74519e69160b7be7e62675ac62709f488f819476707c1"
     },
     {
       "id": "69d9557e28",
@@ -3036,7 +3384,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "ca88841e1a2047c95c0654565c32818b5461ceabdf889cb9dff58e85c6bb01c2"
     },
     {
       "id": "7169d757fd",
@@ -3056,7 +3406,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "e11dca5647a8543fd8336f57d21598e865eb37dab3621a5bdd584b891735f5d4"
     },
     {
       "id": "789e5505bb",
@@ -3074,7 +3426,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "52c7fc4fa8912fa0207bc9af562bdd9a7ca5c0382eed42e150a8b694953acba9"
     },
     {
       "id": "818ef1c8d8",
@@ -3094,7 +3448,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "9951bd5619b1fa6eb0af0d3f55c118af99846710d14c7481dbeea48b178eb8da"
     },
     {
       "id": "8a4aed3134",
@@ -3108,7 +3464,9 @@
       "currentMn": "буцаах; нөхөн сэргээлт",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "daf24c1ef97fd1263d59f5615789d8758765f3e4cf1e71623cbf3639253a1b47"
     },
     {
       "id": "9200a3f01e",
@@ -3127,7 +3485,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "13ee5c7ddf2d9129ecd5c4eb25155a7b76e43939bed70bb768c01aa4708bc184"
     },
     {
       "id": "9ac5d77795",
@@ -3146,7 +3506,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "075d8278e56a1797834805d37a3056b6e77665139ecf72f1e3558ca37dcb97c9"
     },
     {
       "id": "a25819a086",
@@ -3165,7 +3527,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "a45d06604ed3a2ffe2382615a5ac73cab3834d18aba2701aa6975030bb541be3"
     },
     {
       "id": "aa1c7f06ce",
@@ -3185,7 +3549,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "042e11c9d8f7bcafc02985c4b853bf95473bc20690cc2fc3cb344283d18dc0d5"
     },
     {
       "id": "b1f1dc3610",
@@ -3204,7 +3570,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "fb955bcbbcffccdfabf333cab878d5c5df29e22f99c1a9db4320124f70781125"
     },
     {
       "id": "ba175a37df",
@@ -3224,7 +3592,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "7fc839d7c3be8e07b6d86e691172b75bdc35598142aba884ed09dcc11e5f7653"
     },
     {
       "id": "c11852e9f0",
@@ -3244,7 +3614,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "4ceefe6c0ffccd501020a0fd8290d928b9f32838e91b45fd23633bcb2eb5f92a"
     },
     {
       "id": "c88a44b1e4",
@@ -3264,7 +3636,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "db6c551f89357aae3f8250d03c9f24bf5ccf01b7c405a71a4a9704c11a890c4e"
     },
     {
       "id": "d05c2603fa",
@@ -3283,7 +3657,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "3b475a64d9e50ab74a96301aabb0ab5f76010c48ce520fcb9e68d6cb46b8ea8d"
     },
     {
       "id": "d6fa203e33",
@@ -3302,7 +3678,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "9ef3e5134016b61c9c7f583e1a454e8a360dea1985428078833ad2c097012dbf"
     },
     {
       "id": "df00842b13",
@@ -3322,7 +3700,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "695dc25b0550a0aa3396cedbb2edaa9da4946a8f2f90eeb01f4d290bd18bd91e"
     },
     {
       "id": "e6a2f28faa",
@@ -3336,7 +3716,9 @@
       "currentMn": "гүүр барих; зуучлал",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "6f260e4a14edd8b7a04cd1a69dc3a89e65ed496f976bbc404e6a5998ba9790c1"
     },
     {
       "id": "ee63103aa9",
@@ -3354,7 +3736,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "f191d05f359220bfc9ff4a53927b4458092c2aea1a063b4f06f454c425bcc8a6"
     },
     {
       "id": "f5be5f6d73",
@@ -3372,7 +3756,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "5a8269e7437977105fda86b6f152f5d12d5e15eda4c5edb3e2084a1aefb177d1"
     },
     {
       "id": "fd3790e0c9",
@@ -3390,7 +3776,9 @@
         }
       ],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "024f0e14205c168c39aa49cbf18003d7a851dccce1c8239989c249adf1b88032"
     },
     {
       "id": "j1237480",
@@ -3405,7 +3793,9 @@
       "currentMn": "галзуурал; жигд бус байдал",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "55442a51929b2905096e8833a952d9de12214f48dcc14fae40169d2076e270bc"
     },
     {
       "id": "j1418070",
@@ -3419,7 +3809,9 @@
       "currentMn": "уй гашуу; гашуудал",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "a4fcbfb559e74b5c11bb6f6505875dfb244a5e3453147ecf8c9c0e73dc5d4d2b"
     },
     {
       "id": "j1585680",
@@ -3434,7 +3826,9 @@
       "currentMn": "цайз; бэхлэлт",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "26aabbae330beb9205117fc818cb79d4d9caafb77da87cd2c87a55e4a192f260"
     },
     {
       "id": "j1742040",
@@ -3448,7 +3842,9 @@
       "currentMn": "цөхрөнгөө барсан арга хэмжээ; эцсийн арга хэмжээ авах нь зүйтэй",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "ebafbce7c6f63ceb361ced9bd8aa89016f88e308a2d2f642b7bf545318558333"
     },
     {
       "id": "j2059320",
@@ -3462,7 +3858,9 @@
       "currentMn": "дурдсан хүн; зорилтот (хүн)",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "e9b91af0b185d68990cbd579e168319031e461f1243542b6bf5fb192945c7099"
     },
     {
       "id": "j2570210",
@@ -3476,7 +3874,9 @@
       "currentMn": "Саохим; хаврын бурхан",
       "examples": [],
       "verdict": null,
-      "note": null
+      "note": null,
+      "kind": "vocab",
+      "contentHash": "f55f96e542dee3d3d4c1f5d961a682397bf9ddcb255f5cb2ccecf9ee1d92d025"
     }
   ]
 }

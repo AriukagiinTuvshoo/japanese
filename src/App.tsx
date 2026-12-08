@@ -35,6 +35,8 @@ const About = lazy(() => import("./pages/About"));
 const Admin = lazy(() => import("./pages/Admin"));
 const Book = lazy(() => import("./pages/Book"));
 const Course = lazy(() => import("./pages/Course"));
+// DEV-only хяналтын гадаргуу: production build-д dynamic import бүрэлзэхгүй.
+const DevReview = import.meta.env.DEV ? lazy(() => import("./pages/DevReview")) : null;
 
 function Router() {
   const route = useRoute();
@@ -102,6 +104,7 @@ function Router() {
       case "about": return <About />;
       case "admin": return <Admin tab={arg ?? "overview"} />;
       case "book": return <Book />;
+      case "dev": return DevReview && arg === "review" ? <DevReview /> : <NotFound name={route.name} />;
       default: return <NotFound name={route.name} />;
     }
   })();
