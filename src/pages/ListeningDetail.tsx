@@ -45,7 +45,7 @@ export default function ListeningDetail({ id }: { id: string }) {
   useEffect(() => {
     if (!lesson) return;
     if ((allAnswered || audioFinished) && !doc.listeningDone.includes(lesson.id)) {
-      actions.markListening(lesson.id);
+      actions.markListening(lesson.id, lesson.minutes);
     }
   }, [lesson, allAnswered, audioFinished, doc.listeningDone, actions]);
 

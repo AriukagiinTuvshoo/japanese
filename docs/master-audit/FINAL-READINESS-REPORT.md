@@ -163,3 +163,30 @@
 - 1.7 main ↔ branch merge + deploy — push/merge зөвшөөрөл хэрэгтэй.
 - 1.9 Branch protection — GitHub UI дээр гараар.
 - Admin хуудас, onboarding текстийг **browser-оор хараагүй** (зөвхөн typecheck/build).
+
+---
+
+## 9. Бүтээгдэхүүний Phase 1–4 hardening — бодит төлөв (2026-12-08)
+
+> Энэ хэсэг нь дээрх master-roadmap-ийн Phase 1–4 **биш**; 2026-12-07–08-нд
+> хийсэн бүтээгдэхүүний hardening дараалал (Home/SRS, content gate, TTS, mobile)
+> юм. Хүний хяналтын тоо, iPhone шалгалтыг **хэтрүүлээгүй**. 
+
+| Шат | Checkpoint | Бодит төлөв |
+|---|---|---|
+| Phase 1 — Home/SRS truth | `8a496a3` | Нэг өдрийн прогресс (минут), 15/30/60 минутын 3 pace, mission counters нэг эх сурвалжтай. |
+| Phase 2 — Golden review gate | `cabe12d` | 200 Golden item; **0 approved / 0 edited / 0 rejected / 200 pending**. `READY_FOR_TTS: NO`. |
+| Phase 3 — TTS listening + 1-click SRS | `e0ddf40` | 4 **demo** хичээл (verified 0), native `ja-JP` TTS, Reading/Listening-оос шууд SRS. |
+| Phase 4 — Safari/mobile + guest backup | `8d285dc` | `100dvh`/safe-area, ruby wrap, 16px input, guest banner + JSON merge/replace import, `docs/mobile-qa-checklist.md`. |
+| Phase 5 — integration sweep | энэ commit | Listening дуусгахад хичээлийн тооцоолсон минут `activity.min`-д орж Home-ийн цагираг шинэчлэгддэг болсон. |
+
+**Хэмжсэн шалгалт (Phase 4-ийн дараа):** typecheck 0 · vitest **571/571 (40 файл)** ·
+`data:lint` 0 error / 21 warning · build 0 (`index` 489.17 kB / gzip 156.74 kB;
+`Home` 26.27 kB / gzip 8.11 kB) · Chromium E2E **12/12** (320/390/1280px).
+
+**Хараахан батлагдаагүй:**
+- Хүний MN Golden review **0/200** — TTS content gate хаалттай хэвээр.
+- Биет iPhone/Safari шалгалт **хийгээгүй**; WebKit Playwright browser суулгагдаагүй.
+  Chromium дээрх 320/390/1280 үр дүн нь зөвхөн layout/tap/input-ийг барина.
+- 1-click SRS болон listening урокийн Home тоолуурын урсгал Chromium E2E-ээр
+  батлагдсан; бодит iOS дээр давтан шалгах шаардлагатай.

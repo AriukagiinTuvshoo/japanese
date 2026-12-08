@@ -13,7 +13,7 @@ const readDoc = (page: Page) => page.evaluate(() => {
   return raw ? JSON.parse(raw) as {
     srs?: Record<string, unknown>;
     listeningDone?: string[];
-    activity?: Record<string, { listening?: number }>;
+    activity?: Record<string, { listening?: number; min?: number }>;
   } : null;
 });
 
@@ -46,6 +46,16 @@ test("TTS хичээл: горим солих, асуултад хариулах
     const days = Object.values(doc?.activity ?? {});
     return days.reduce((a, d) => Math.max(a, d.listening ?? 0), 0);
   }, { timeout: 10_000 }).toBeGreaterThanOrEqual(1);
+
+  /* Phase 1 × Phase 3: хичээлийн минут нэгдсэн өдрийн зорилгод орсон эсэх. */
+  await expect.poll(async () => {
+    const doc = await readDoc(page);
+    const days = Object.values(doc?.activity ?? {});
+    return days.reduce((a, d) => Math.max(a, d.min ?? 0), 0);
+  }, { timeout: 10_000 }).toBeGreaterThanOrEqual(2);
+
+  await open(page, "#/");
+  await expect(page.locator("main").getByText(/2\/30/).first()).toBeVisible({ timeout: 10_000 });
 });
 
 test("Уншлагын үгийг 1 дарлтаар SRS-д нэмнэ", async ({ page }) => {

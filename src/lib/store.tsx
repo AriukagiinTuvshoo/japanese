@@ -96,7 +96,7 @@ export interface Actions {
 
   toggleGrammar: (id: string, level: Level, on?: boolean) => void;
   markReading: (id: string) => void;
-  markListening: (id: string) => void;
+  markListening: (id: string, minutes?: number) => void;
   recordWriting: (kanji: string, score: number) => void;
   setMnemonic: (kanji: string, text: string) => void;
   /** Номын мөр «суралцсан» — дахин дарахад унтарна. */
@@ -474,10 +474,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       ...bumpDayInto(d, { xp: XP.readingDone, reading: 1 }),
     })),
 
-    markListening: (id) => patch((d) => (d.listeningDone.includes(id) ? d : {
+    markListening: (id, minutes = 0) => patch((d) => (d.listeningDone.includes(id) ? d : {
       ...d,
       listeningDone: [...d.listeningDone, id],
-      ...bumpDayInto(d, { xp: XP.listeningDone, listening: 1 }),
+      /* Хичээлийн тооцоолсон минут Home-ийн өдрийн зорилгод орно —
+         Phase 1-ийн нэг цагираг Phase 3-ийн хичээлтэй нийлнэ. */
+      ...bumpDayInto(d, { xp: XP.listeningDone, listening: 1, min: Math.max(0, minutes) }),
     })),
 
     recordWriting: (kanji, score) => patch((d) => recordWritingResult(d, kanji, score)),
