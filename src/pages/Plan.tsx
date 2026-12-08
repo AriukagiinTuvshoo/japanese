@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { cn } from "../utils/cn";
 import { href, navigate } from "../lib/router";
 import { useStore } from "../lib/store";
-import { loadFullData, CURRICULUM, LISTENING, READING } from "../lib/data";
+import { loadFullData, loadListeningLibrary, CURRICULUM, READING } from "../lib/data";
 import type { Level } from "../lib/types";
 import { LEVELS } from "../lib/types";
 import { LEVEL_LABEL, todayKey } from "../lib/text";
@@ -14,10 +14,14 @@ import {
   currentPlanDay,
   dailyQuota,
   estimateMinutes,
+  paceOf,
+  planCatchUp,
   planCoverage,
-  planLag,
+  planDailyLoad,
   planMission,
   planSchedule,
+  rebaselinePlanDays,
+  scaleQuota,
   suggestPlanDays,
   todayFromActivity,
   zeroQuota,
@@ -25,9 +29,17 @@ import {
   type PlanIds,
 } from "../lib/plan";
 import { Bar, Button, Card, Chip, LevelBadge, ProgressRow, SectionTitle, Select, Spinner } from "../components/ui";
+import { PaceSwitch } from "../components/PaceSwitch";
 import { ui } from "../lib/i18n";
-import { buildTodayTasks, readSkipped, skippedCount } from "../lib/today";
+import { buildTodayTasks, readSkipped, reviewProgress, skippedCount } from "../lib/today";
 import { dueCards } from "../lib/srs";
+
+interface PlanData {
+  content: PlanContent;
+  ids: PlanIds;
+  /** Phase 3-ийн бодит TTS сан — gate төлөвийг тусдаа харуулна. */
+  listen: { total: number; verified: number; demo: number };
+}
 
 export default function Plan() {
   const { doc, uid, actions, today } = useStore();
@@ -37,30 +49,39 @@ export default function Plan() {
   const [level, setLevel] = useState<Level>(cur?.level ?? doc.profile.target);
   const [days, setDays] = useState(() => clampPlanDays(cur?.days ?? DEFAULT_PLAN_DAYS));
   const [goal, setGoal] = useState(doc.profile.dailyGoal);
-  const [data, setData] = useState<{ content: PlanContent; ids: PlanIds } | null>(null);
+  const [data, setData] = useState<PlanData | null>(null);
 
-  /* Контентын хэмжээ ба ID-ууд — зөвхөн сонгосон түвшинээс. */
+  /* Контентын хэмжээ ба ID-ууд — зөвхөн сонгосон түвшинээс.
+     Сонсгол нь Phase 3-ийн TTS сангаас ирнэ (`content/listening.json` хоосон). */
   useEffect(() => {
     let alive = true;
-    loadFullData().then((d) => {
+    Promise.all([
+      loadFullData(),
+      loadListeningLibrary().catch(() => null),
+    ]).then(([d, lib]) => {
       if (!alive) return;
       const passages = READING.filter((r) => r.level === level);
-      const lessons = LISTENING.filter((l) => l.level === level && (!l.status || l.status === "approved"));
+      const lessons = (lib?.lessons ?? []).filter((l) => l.level === level);
+      /* Gate NO үед зөвхөн ЗАГВАР хичээлүүд байна — тэдгээрийг өдрийн
+         квотод оруулахгүй (хүний хяналт хүлээж байгаа контент), зөвхөн
+         боломжтой гэдгийг тодорхой мэдэгдэнэ. */
+      const verifiedLessons = lessons.filter((l) => l.reviewStatus === "verified");
       setData({
         content: {
           vocab: d.vocabByLevel[level].length,
           kanji: d.kanjiByLevel[level].length,
           grammar: d.grammarByLevel[level].length,
           reading: passages.length,
-          listening: lessons.length,
+          listening: verifiedLessons.length,
         },
         ids: {
           vocab: d.vocabByLevel[level].map((v) => v.id),
           kanji: d.kanjiByLevel[level].map((k) => k.k),
           grammar: d.grammarByLevel[level].map((g) => g.id),
           reading: passages.map((p) => p.id),
-          listening: lessons.map((l) => l.id),
+          listening: verifiedLessons.map((l) => l.id),
         },
+        listen: { total: lessons.length, verified: verifiedLessons.length, demo: lessons.length - verifiedLessons.length },
       });
     });
     return () => { alive = false; };
@@ -69,6 +90,8 @@ export default function Plan() {
   const meta = LEVEL_META[level];
   const activeDays = cur ? clampPlanDays(cur.days) : 0;
   const previewDays = clampPlanDays(days);
+  /* Өдрийн хэмжээ нь Home/Sidebar-тай ижил ЭХ СУРВАЛЖ — `profile.dailyGoal`. */
+  const pace = paceOf(doc.profile.dailyGoal);
 
   /* Шалгалтын огноо байвал түүн рүү, эс бөгөөс цаг + ALP-ийн тооцоогоор санал болгоно. */
   const examDays = useMemo(() => {
@@ -80,12 +103,14 @@ export default function Plan() {
     if (!cur) setDays(examDays > 0 ? clampPlanDays(examDays) : suggestPlanDays(goal, meta.hours));
   }, [level, goal, cur, meta.hours, examDays]);
 
-  const activeQuota = useMemo(() => (data && cur ? dailyQuota(data.content, activeDays) : null), [data, cur, activeDays]);
+  const activeQuota = useMemo(
+    () => (data && cur ? planDailyLoad(data.content, activeDays, doc.profile.dailyGoal).quota : null),
+    [data, cur, activeDays, doc.profile.dailyGoal],
+  );
   const previewQuota = useMemo(() => (data ? dailyQuota(data.content, previewDays) : null), [data, previewDays]);
   const coverage = useMemo(() => (data ? planCoverage(doc, data.ids) : zeroQuota()), [doc, data]);
   const day = cur ? currentPlanDay(cur.startedAt, activeDays) : 0;
   const doneDays = activeQuota ? Math.min(activeDays, completedPlanDays(coverage, activeQuota)) : 0;
-  const behind = cur ? planLag(day, doneDays) : 0;
   const writingToday = useMemo(
     () => Object.values(doc.writing).filter((w) => todayKey(new Date(w.at)) === todayKey()).length,
     [doc.writing],
@@ -93,8 +118,10 @@ export default function Plan() {
   /* Хойшлуулсан даалгавар — Today-той ижил бодит даалгаврын жагсаалтаас. */
   const done = useMemo(() => todayFromActivity(today, writingToday, cur?.level), [today, writingToday, cur?.level]);
   const mission = useMemo(
-    () => (cur && data && activeQuota ? planMission({ quota: activeQuota, content: data.content, coverage, done, level: cur.level }) : []),
-    [cur, data, activeQuota, coverage, done],
+    () => (cur && data && activeQuota
+      ? planMission({ quota: activeQuota, content: data.content, coverage, done, level: cur.level, scale: pace.scale })
+      : []),
+    [cur, data, activeQuota, coverage, done, pace.scale],
   );
   const skippedToday = useMemo(() => (cur
     ? skippedCount(buildTodayTasks({
@@ -105,14 +132,32 @@ export default function Plan() {
       newCards: today.newCards,
       started: [],
       skipped: readSkipped(localStorage, todayKey(), uid),
+      reviewCap: pace.reviewCap,
     }))
-    : 0), [cur, mission, doc.srs, today.reviews, today.newCards, uid]);
+    : 0), [cur, mission, doc.srs, today.reviews, today.newCards, uid, pace.reviewCap]);
+  /* Хуваарь нь өнөөдрийн ажилтай ижил scale-тай — 15/30/60 мин солиход
+     «Ойрын өдрүүд» ч хамт өөрчлөгдөнө. */
+  const scheduleQuota = useMemo(
+    () => (activeQuota ? scaleQuota(activeQuota, pace.scale) : null),
+    [activeQuota, pace.scale],
+  );
   const schedule = useMemo(
-    () => (cur && data && activeQuota ? planSchedule({ quota: activeQuota, content: data.content, coverage, day, days: activeDays }) : []),
-    [cur, data, activeQuota, coverage, day, activeDays],
+    () => (cur && data && scheduleQuota ? planSchedule({ quota: scheduleQuota, content: data.content, coverage, day, days: activeDays }) : []),
+    [cur, data, scheduleQuota, coverage, day, activeDays],
   );
 
-  const minutes = activeQuota ? estimateMinutes(activeQuota) : 0;
+  /* Гүйцэлтийн бодит үнэлгээ — «200% нэмэгдүүлж гүйцнэ» гэж худлаа амлахгүй. */
+  const verdict = cur ? planCatchUp({ day, doneDays, days: activeDays }) : null;
+  const finalDay = !!cur && day >= activeDays;
+  const rebaselineDays = cur ? rebaselinePlanDays(activeDays, doneDays) : activeDays;
+
+  /* SRS давталт — Today/Home-той ижил `reviewProgress` (preset cap-тай). */
+  const review = reviewProgress(
+    { reviews: today.reviews, newCards: today.newCards },
+    dueCards(doc.srs).length,
+    pace.reviewCap,
+  );
+
   const previewMinutes = previewQuota ? estimateMinutes(previewQuota) : 0;
   const planMeta = cur ? CURRICULUM[cur.level] : undefined;
   const labels: Record<string, string> = {
@@ -125,6 +170,21 @@ export default function Plan() {
     { id: "grammar", label: t.grammar, tone: "murasaki" },
     { id: "reading", label: t.reading, tone: "matcha" },
     { id: "listening", label: t.listening, tone: "kin" },
+  ];
+
+  const todayRows = [
+    ...mission.map((m) => ({
+      id: m.id as string,
+      label: labels[m.id],
+      icon: icons[m.id],
+      to: m.to,
+      target: m.target,
+      done: m.done,
+      demo: m.id === "listening" && (data?.listen.demo ?? 0) > 0,
+    })),
+    ...(cur && review.target > 0
+      ? [{ id: "review", label: t.todayReview, icon: "復", to: `review?level=${cur.level}`, target: review.target, done: review.done, demo: false }]
+      : []),
   ];
 
   return (
@@ -140,7 +200,7 @@ export default function Plan() {
       {cur ? (
         <Card>
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
+            <div className="min-w-0">
               <Chip tone="shu">{t.activePlan}</Chip>
               <h2 className="mt-2.5 text-heading font-extrabold">{t.planDaysN(cur.level, activeDays)}</h2>
               <p className="mt-1 text-small text-sumi-500">
@@ -148,7 +208,8 @@ export default function Plan() {
               </p>
               {planMeta?.summary && <p className="mt-1.5 max-w-2xl text-small text-sumi-500">{planMeta.summary}</p>}
             </div>
-            <div className="flex flex-wrap gap-2">
+            {/* Үндсэн хоёр үйлдэл тод; устгах/дахин эхлүүлэх нь салангид «⋯» цэсэнд. */}
+            <div className="flex flex-wrap items-center gap-2">
               <Button size="sm" onClick={() => navigate("today")}>{t.todayOpenFlow}</Button>
               {skippedToday > 0 && (
                 <a href={href("today")}>
@@ -156,14 +217,37 @@ export default function Plan() {
                 </a>
               )}
               <Button variant="outline" size="sm" onClick={() => navigate(`mock?level=${cur.level}`)}>{t.mockExamBtn}</Button>
-              <Button variant="outline" size="sm" onClick={() => {
-                if (confirm(t.deletePlanQ)) actions.startCurriculum(cur.level, activeDays);
-              }}>
-                {t.restartPlan}
-              </Button>
-              <Button variant="danger" size="sm" onClick={() => { if (confirm(t.deletePlanQ)) actions.cancelCurriculum(); }}>
-                {t.planDelete}
-              </Button>
+              <details className="relative shrink-0">
+                <summary
+                  aria-label={t.planMore}
+                  title={t.planMore}
+                  className="inline-flex min-h-11 cursor-pointer list-none items-center justify-center rounded-xl border border-sumi-900/10 bg-white/60 px-3 text-small font-bold leading-none text-sumi-500 transition hover:border-sumi-900/25 hover:text-sumi-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shu-500/40 sm:min-h-0 sm:py-2 [&::-webkit-details-marker]:hidden"
+                >
+                  ⋯
+                </summary>
+                <div className="absolute right-0 z-20 mt-2 w-56 rounded-xl border border-sumi-900/10 bg-white p-1.5 shadow-card">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open");
+                      if (confirm(t.deletePlanQ)) actions.startCurriculum(cur.level, activeDays);
+                    }}
+                    className="flex min-h-11 w-full items-center rounded-lg px-3 text-left text-small font-bold text-sumi-600 transition hover:bg-sumi-900/[0.04] hover:text-sumi-900"
+                  >
+                    {t.restartPlan}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open");
+                      if (confirm(t.deletePlanQ)) actions.cancelCurriculum();
+                    }}
+                    className="flex min-h-11 w-full items-center rounded-lg px-3 text-left text-small font-bold text-shu-600 transition hover:bg-shu-50"
+                  >
+                    {t.planDelete}
+                  </button>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -174,75 +258,137 @@ export default function Plan() {
             </div>
             <div className="card-flat px-4 py-3">
               <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.lagRow}</p>
-              <p className={cn("mt-1 font-mono text-lead font-extrabold tabnum leading-none", behind > 0 && "text-shu-600")}>
-                {behind > 0 ? `${behind} ${t.days}` : "—"}
+              <p className={cn("mt-1 font-mono text-lead font-extrabold tabnum leading-none", (verdict?.lag ?? 0) > 0 && "text-shu-600")}>
+                {(verdict?.lag ?? 0) > 0 ? `${verdict?.lag} ${t.days}` : "—"}
               </p>
             </div>
             <div className="card-flat col-span-2 px-4 py-3 sm:col-span-1">
               <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.adjustedTime}</p>
-              <p className="mt-1 font-mono text-lead font-extrabold tabnum leading-none">{minutes} {t.minutes}</p>
+              <p className="mt-1 font-mono text-lead font-extrabold tabnum leading-none">{pace.minutes} {t.minutes}</p>
+              <p className="mt-1 text-caption text-sumi-400">{t.paceSub(pace.minutes)}</p>
             </div>
+          </div>
+
+          {/* Хэмжээ солих нь Home/Sidebar/Plan-ийг нэгэн зэрэг шинэчилнэ. */}
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="text-caption font-bold text-sumi-500">{t.paceTitle}</span>
+            <PaceSwitch value={pace.id} onChange={(m) => actions.patchProfile({ dailyGoal: m })} />
           </div>
 
           <Bar value={doneDays / Math.max(1, activeDays)} tone="shu" className="mt-5" height={8} />
 
-          {behind > 0 && (
-            <p className="mt-3 rounded-xl bg-shu-50 px-4 py-3 text-small font-bold text-shu-700">
-              {t.catchUp(behind, Math.min(200, Math.round(((day + 1) / Math.max(1, doneDays + 1)) * 100)))}
-            </p>
+          {verdict?.status === "catch-up" && (
+            <div className="mt-6 rounded-xl border border-kin-200 bg-kin-50 px-4 py-3">
+              <p className="text-small font-bold text-kin-700">{t.planCatchUp(verdict.lag, verdict.loadPct)}</p>
+              <p className="mt-1 text-caption leading-relaxed text-sumi-600">{t.planCatchUpHint}</p>
+              {pace.id !== "intense" && (
+                <Button size="sm" variant="outline" className="mt-3" onClick={() => actions.patchProfile({ dailyGoal: 60 })}>
+                  {t.planCatchUpAction}
+                </Button>
+              )}
+            </div>
           )}
 
-          <SectionTitle jp="今日の仕事" title={t.planTodayTitle} sub={t.planAutoNote} />
-          <div className="space-y-2">
-            {mission.map((m) => {
-              const pct = m.target > 0 ? Math.min(1, m.done / m.target) : 0;
-              return (
-                <a key={m.id} href={href(`today?focus=${m.id}`)} className="flex flex-wrap items-center gap-3 rounded-xl border border-sumi-900/8 bg-white/60 px-4 py-3 transition hover:border-shu-300">
-                  <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mincho text-body-sm font-bold",
-                    pct >= 1 ? "bg-matcha-500 text-white" : "bg-sumi-900/6 text-sumi-600")}>
-                    {pct >= 1 ? "✓" : icons[m.id]}
+          {verdict?.status === "rebaseline" && (
+            <div className="mt-6 rounded-xl border border-shu-200 bg-shu-50 px-4 py-3">
+              <p className="text-small font-extrabold text-shu-700">
+                {finalDay ? t.planFinalTitle : t.planRebaselineTitle}
+              </p>
+              <p className="mt-1 text-small leading-relaxed text-sumi-600">
+                {verdict.lag > 0 ? t.planRebaselineBody(verdict.lag) : t.planFinalBody}
+              </p>
+              <Button size="sm" className="mt-3" onClick={() => actions.rebaselineCurriculum(rebaselineDays)}>
+                {t.planRebaselineBtn}
+              </Button>
+            </div>
+          )}
+
+          <div className="mt-6">
+            <SectionTitle jp="今日の仕事" title={t.planTodayTitle} sub={t.planAutoNote} />
+            <div className="space-y-2">
+              {todayRows.map((row) => {
+                const pct = row.target > 0 ? Math.min(1, row.done / row.target) : 0;
+                return (
+                  <a
+                    key={row.id}
+                    href={href(row.to)}
+                    className="group flex min-h-11 items-center gap-3 rounded-xl border border-sumi-900/8 bg-white/60 px-4 py-3 transition hover:border-shu-300 hover:bg-white focus-visible:border-shu-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shu-500/40"
+                  >
+                    <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mincho text-body-sm font-bold",
+                      pct >= 1 ? "bg-matcha-500 text-white" : "bg-sumi-900/6 text-sumi-600")}>
+                      {pct >= 1 ? "✓" : row.icon}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-2">
+                        <span className="block truncate text-small font-bold text-sumi-800">{row.label}</span>
+                        {row.demo && <Chip tone="sumi">TTS · demo</Chip>}
+                      </span>
+                      <Bar value={pct} tone={pct >= 1 ? "matcha" : "shu"} className="mt-1.5" height={4} />
+                    </span>
+                    <span className="shrink-0 font-mono text-small font-bold tabnum text-sumi-500">
+                      {row.done}/{row.target}
+                    </span>
+                    <span aria-hidden className="shrink-0 text-body-sm text-sumi-300 transition group-hover:translate-x-0.5 group-hover:text-shu-600">→</span>
+                  </a>
+                );
+              })}
+              {todayRows.length === 0 && (
+                <p className="rounded-xl bg-matcha-50 px-4 py-3 text-small font-bold text-matcha-700">{t.planDoneForNow}</p>
+              )}
+              {data && data.listen.total === 0 && (
+                <p className="px-1 text-caption text-sumi-400">{t.planNoListening}</p>
+              )}
+              {data && data.listen.total > 0 && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-caption text-sumi-500">
+                  <span>
+                    {data.listen.verified > 0
+                      ? t.planVerifiedListening(data.listen.verified)
+                      : t.planDemoListening(data.listen.demo)}
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-small font-bold text-sumi-800">{labels[m.id]}</span>
-                    <Bar value={pct} tone={pct >= 1 ? "matcha" : "shu"} className="mt-1.5" height={4} />
-                  </span>
-                  <span className="shrink-0 font-mono text-small font-bold tabnum text-sumi-500">
-                    {m.done}/{m.target}
-                  </span>
-                </a>
-              );
-            })}
-            {mission.length === 0 && (
-              <p className="rounded-xl bg-matcha-50 px-4 py-3 text-small font-bold text-matcha-700">{t.planDoneForNow}</p>
-            )}
-            {data && data.content.listening === 0 && (
-              <p className="text-caption text-sumi-400">{t.planNoListening}</p>
-            )}
+                  <a href={href(`listening?level=${cur.level}`)} className="font-bold text-ai-600 underline underline-offset-4">
+                    {t.planListeningLink}
+                  </a>
+                </div>
+              )}
+            </div>
           </div>
 
-          <SectionTitle jp="今週の予定" title={t.upcomingDays} />
-          <div className="space-y-2">
-            {schedule.map((s) => (
-              <div key={s.day} className={cn("flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3",
-                s.done ? "border-matcha-200 bg-matcha-50/50" : s.current ? "border-shu-300 bg-shu-50/50" : "border-sumi-900/8 bg-white/60")}>
-                <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mono text-caption font-bold",
-                  s.done ? "bg-matcha-500 text-white" : s.current ? "bg-shu-500 text-white" : "bg-sumi-900/6 text-sumi-600")}>
-                  {s.done ? "✓" : s.day}
-                </span>
-                <div className="flex flex-wrap gap-x-3.5 gap-y-1 text-small text-sumi-600">
-                  {s.target.vocab > 0 && <span>{t.dayVocab(s.target.vocab)}</span>}
-                  {s.target.kanji > 0 && <span>{t.dayKanji(s.target.kanji)}</span>}
-                  {s.target.grammar > 0 && <span>{t.dayGrammar(s.target.grammar)}</span>}
-                  {s.target.reading > 0 && <span>{t.dayReading(s.target.reading)}</span>}
-                  {s.target.listening > 0 && <span>{t.dayListening(s.target.listening)}</span>}
-                </div>
-                <div className="ml-auto flex items-center gap-2">
-                  {s.current && !s.done && <Chip tone="shu">{t.today}</Chip>}
-                  {s.done && <Chip tone="matcha">{t.doneChip}</Chip>}
-                </div>
+          {finalDay ? (
+            <div className="mt-6 rounded-2xl border border-matcha-200 bg-matcha-50/60 px-4 py-4">
+              <p className="text-small font-extrabold text-matcha-700">{t.planFinalTitle}</p>
+              <p className="mt-1 text-small leading-relaxed text-sumi-600">{t.planFinalBody}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button size="sm" variant="outline" onClick={() => navigate(`mock?level=${cur.level}`)}>{t.mockExamBtn}</Button>
+                <Button size="sm" onClick={() => actions.rebaselineCurriculum(rebaselineDays)}>{t.planRebaselineBtn}</Button>
               </div>
-            ))}
-          </div>
+            </div>
+          ) : (
+            <div className="mt-6">
+              <SectionTitle jp="今週の予定" title={t.upcomingDays} />
+              <div className="space-y-2">
+                {schedule.map((s) => (
+                  <div key={s.day} className={cn("flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3",
+                    s.done ? "border-matcha-200 bg-matcha-50/50" : s.current ? "border-shu-300 bg-shu-50/50" : "border-sumi-900/8 bg-white/60")}>
+                    <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mono text-caption font-bold",
+                      s.done ? "bg-matcha-500 text-white" : s.current ? "bg-shu-500 text-white" : "bg-sumi-900/6 text-sumi-600")}>
+                      {s.done ? "✓" : s.day}
+                    </span>
+                    <div className="flex flex-wrap gap-x-3.5 gap-y-1 text-small text-sumi-600">
+                      {s.target.vocab > 0 && <span>{t.dayVocab(s.target.vocab)}</span>}
+                      {s.target.kanji > 0 && <span>{t.dayKanji(s.target.kanji)}</span>}
+                      {s.target.grammar > 0 && <span>{t.dayGrammar(s.target.grammar)}</span>}
+                      {s.target.reading > 0 && <span>{t.dayReading(s.target.reading)}</span>}
+                      {s.target.listening > 0 && <span>{t.dayListening(s.target.listening)}</span>}
+                    </div>
+                    <div className="ml-auto flex items-center gap-2">
+                      {s.current && !s.done && <Chip tone="shu">{t.today}</Chip>}
+                      {s.done && <Chip tone="matcha">{t.doneChip}</Chip>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </Card>
       ) : (
         <Card>
@@ -291,7 +437,12 @@ export default function Plan() {
                 ))}
               </div>
               <p className="mt-3 text-caption text-sumi-400">{t.planDerived}</p>
-              {data.content.listening === 0 && <p className="mt-1 text-caption text-sumi-400">{t.planNoListening}</p>}
+              {data.listen.total === 0 && <p className="mt-1 text-caption text-sumi-400">{t.planNoListening}</p>}
+              {data.listen.total > 0 && (
+                <p className="mt-1 text-caption text-sumi-400">
+                  {data.listen.verified > 0 ? t.planVerifiedListening(data.listen.verified) : t.planDemoListening(data.listen.demo)}
+                </p>
+              )}
             </div>
           )}
 

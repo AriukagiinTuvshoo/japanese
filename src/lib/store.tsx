@@ -11,7 +11,7 @@ import {
 } from "react";
 import { ACCOUNT_BACKEND_AVAILABLE, api, setToken, type Account } from "./api";
 import { startHealthPolling } from "./health";
-import { clampPlanDays } from "./plan";
+import { clampPlanDays, shiftPlan } from "./plan";
 import {
   SCHEMA_VERSION, emptyDay, freshDoc,
   type ActivityDay, type Doc, type ExamRecord, type Mistake, type Profile, type QuizRecord,
@@ -113,6 +113,8 @@ export interface Actions {
   setPlacement: (level: Level | "zero", detail: Record<string, Level>) => void;
   startCurriculum: (level: Level, days: number) => void;
   cancelCurriculum: () => void;
+  /** Үлдсэн ажлыг өнөөдрөөс эхлэн шинээр хуваарилна — хийсэн ахиц хэвээр. */
+  rebaselineCurriculum: (days: number) => void;
   completeCurriculumDay: (day: number, counts: Partial<{ vocab: number; kanji: number; grammar: number; reading: number; listening: number }>) => void;
   /** «Дууссан» тэмдэглэлийг буцаана (toast-ийн Буцаах). XP хэвээр үлдэнэ. */
   uncompleteCurriculumDay: (day: number) => void;
@@ -525,6 +527,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       curriculum: { level, days: clampPlanDays(days), startedAt: Date.now(), done: {} },
       profile: { ...d.profile, target: level },
     })),
+
+    rebaselineCurriculum: (days) => patch((d) => (d.curriculum
+      ? { ...d, curriculum: shiftPlan(d.curriculum, days) }
+      : d)),
 
     /** Төлөвлөгөөг бүрэн устгана — 0 хоногийн «хоосон» план үлдээхгүй. */
     cancelCurriculum: () => patch((d) => {

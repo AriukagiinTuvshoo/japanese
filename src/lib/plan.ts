@@ -268,6 +268,95 @@ export function planSchedule(opts: {
   return out;
 }
 
+/**
+ * Өдрийн ачаалал — Plan хуудас Home/Sidebar/Today-той ИЖИЛ эх сурвалжтай
+ * байхын тулд квот, scale, зорилтот минутыг нэг дор буцаана.
+ */
+export function planDailyLoad(
+  content: PlanContent,
+  days: number,
+  minutes: number | null | undefined,
+): { quota: PlanQuota; pace: PacePreset; scale: number; targetMinutes: number } {
+  const pace = paceOf(minutes);
+  return { quota: dailyQuota(content, days), pace, scale: pace.scale, targetMinutes: pace.minutes };
+}
+
+/** Квотыг өдрийн хэмжээний scale-аар үржүүлнэ (0 бол өөрчлөлтгүй). */
+export function scaleQuota(quota: PlanQuota, scale: number): PlanQuota {
+  const s = Number.isFinite(scale) && scale > 0 ? scale : 1;
+  const out = zeroQuota();
+  for (const k of PLAN_TYPES) out[k] = Math.max(0, Math.round(quota[k] * s));
+  return out;
+}
+
+/* ─────────────── Гүйцэлт ба дахин төлөвлөлт ─────────────── */
+
+/** Гүйцэхийн тулд зөвшөөрөх дээд өдрийн ачаалал (%). */
+export const CATCH_UP_MAX_LOAD_PCT = 200;
+/** Үүнээс олон хоног хоцорвол «гүйцнэ» гэж амлахгүй. */
+export const CATCH_UP_MAX_LAG_DAYS = 7;
+
+export type CatchUpStatus = "on-track" | "catch-up" | "rebaseline";
+export type CatchUpReason = "late" | "final-day" | "impossible";
+
+export interface CatchUpVerdict {
+  status: CatchUpStatus;
+  lag: number;
+  /** Үлдсэн ажлыг үлдсэн хугацаанд хийхэд шаардагдах өдрийн ачаалал (%). */
+  loadPct: number;
+  /** Өнөөдрийг оруулаад үлдсэн хугацаа. */
+  daysLeft: number;
+  reason?: CatchUpReason;
+}
+
+/**
+ * «Гүйцэх боломжтой» гэдгийг бодитоор шалгана.
+ * — хоцролтгүй → on-track
+ * — сүүлийн өдөр/хугацаа дууссан → rebaseline (final-day)
+ * — 7-оос олон хоног хоцорсон → rebaseline (late)
+ * — үлдсэн хугацаанд 200%-иас дээш ачаалал шаардлагатай → rebaseline (impossible)
+ * — бусад → catch-up (≤200%)
+ */
+export function planCatchUp(opts: { day: number; doneDays: number; days: number }): CatchUpVerdict {
+  const total = clampPlanDays(opts.days);
+  const day = Math.min(total, Math.max(1, Math.round(opts.day) || 1));
+  const done = Math.max(0, Math.min(total, Math.round(opts.doneDays) || 0));
+  const lag = planLag(day, done);
+  const daysLeft = Math.max(0, total - day + 1);
+  const requiredDays = Math.max(0, total - done);
+  const loadPct = daysLeft > 0
+    ? Math.ceil((requiredDays / daysLeft) * 100)
+    : Number.POSITIVE_INFINITY;
+
+  if (lag <= 0) return { status: "on-track", lag, loadPct, daysLeft };
+  if (day >= total) return { status: "rebaseline", lag, loadPct, daysLeft, reason: "final-day" };
+  if (lag > CATCH_UP_MAX_LAG_DAYS) return { status: "rebaseline", lag, loadPct, daysLeft, reason: "late" };
+  if (loadPct > CATCH_UP_MAX_LOAD_PCT) return { status: "rebaseline", lag, loadPct, daysLeft, reason: "impossible" };
+  return { status: "catch-up", lag, loadPct, daysLeft };
+}
+
+/**
+ * Үлдсэн ажлын өдрүүдийг өнөөдрөөс эхлэн дахин хуваарилах хугацаа.
+ * Хийсэн ажил (coverage) хөндөгдөхгүй — зөвхөн үлдсэн өдрийн тоо буурна.
+ */
+export function rebaselinePlanDays(days: number, doneDays: number): number {
+  const total = clampPlanDays(days);
+  const done = Math.max(0, Math.min(total, Math.round(doneDays) || 0));
+  return clampPlanDays(total - done);
+}
+
+/**
+ * Curriculum-ийг өнөөдрөөс эхлүүлж, үлдсэн хугацааг шинэчилнэ.
+ * `done` (өдрийн тэмдэглэл) болон `level` хэвээр — ахиц алдагдахгүй.
+ */
+export function shiftPlan(
+  curriculum: import("./doc").CurriculumState,
+  days: number,
+  now = Date.now(),
+): import("./doc").CurriculumState {
+  return { ...curriculum, days: clampPlanDays(days), startedAt: now };
+}
+
 /** Өдрийн ачааллын ойролцоо минут (UI-д «~»-тэй харуулна). */
 export function estimateMinutes(quota: PlanQuota): number {
   let total = 0;
