@@ -20,6 +20,8 @@ const ROUTES: [string, string][] = [
   ["үгийн сан", "#/vocab?level=N5"],
   ["уншлага", "#/reading?level=N5"],
   ["уншлагын текст", "#/reading/read-n5-1"],
+  ["сонсгол", "#/listening?level=N5"],
+  ["сонсголын хичээл", "#/listening/listen-n5-schedule"],
   ["кана", "#/kana"],
   ["бичих", "#/write?level=N5"],
   ["ахиц", "#/progress"],
@@ -65,6 +67,15 @@ async function measure(page: Page): Promise<Report> {
     };
   });
 }
+
+test("1280px: бүх үндсэн хуудас халилтгүй", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const [name, hash] of ROUTES) {
+    await open(page, hash);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `${name}: хэвтээ халилт ${overflow}px`).toBeLessThanOrEqual(1);
+  }
+});
 
 for (const width of [320, 390]) {
   test(`${width}px: халилтгүй, хүрэх талбар ≥44px`, async ({ page }) => {

@@ -85,6 +85,8 @@ export interface Actions {
   patchProfile: (p: Partial<Profile>) => void;
 
   grade: (id: string, g: Grade, meta?: { isNew?: boolean; level?: Level }) => void;
+  /** Уншилт/сонсголын үгийг SRS-д нэмнэ — давхар байвал хөндөхгүй. */
+  queueSrs: (id: string, level: Level) => void;
   gradeMany: (items: { id: string; g: Grade; isNew?: boolean }[]) => void;
   addXP: (n: number) => void;
   addMinutes: (n: number) => void;
@@ -415,6 +417,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     grade: (id, g, meta) => patch((d) => {
       return applyGrade(d, id, g, { isNew: meta?.isNew, level: meta?.level });
     }),
+
+    /* 1-дарлалтын SRS: карт байвал дахин хуваарилахгүй (давхардал хориотой). */
+    queueSrs: (id, level) => patch((d) => (d.srs[id]
+      ? d
+      : applyGrade(d, id, 2, { isNew: true, level }))),
 
     gradeMany: (items) => patch((d) => {
       const srs = { ...d.srs };

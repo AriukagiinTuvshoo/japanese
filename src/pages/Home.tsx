@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { cn } from "../utils/cn";
 import { href, navigate } from "../lib/router";
 import { useStore } from "../lib/store";
-import { loadFullData, CURRICULUM, LISTENING, READING } from "../lib/data";
+import { loadFullData, loadListeningLibrary, CURRICULUM, READING } from "../lib/data";
+import type { TtsLesson } from "../lib/ttsLesson";
 import type { DataMeta, Level } from "../lib/types";
 import { LEVEL_JP, LEVEL_LABEL, needsReading, todayKey, dayOffset } from "../lib/text";
 import { dueCards, memoryStats, reviewHistory, type Card as SrsCard } from "../lib/srs";
@@ -21,6 +22,7 @@ export default function Home() {
   const language: Language = doc.profile.language ?? "mn";
   const t = ui[language];
   const [data, setData] = useState<DataMeta | null>(null);
+  const [lessons, setLessons] = useState<TtsLesson[]>([]);
   const [planData, setPlanData] = useState<{ content: PlanContent; ids: PlanIds } | null>(null);
   const level: Level = doc.profile.current === "zero" ? doc.profile.target : doc.profile.current;
   /* Төлөвлөгөөний тоо нь планы түвшнээр байх ёстой — профайлын түвшин өөр байж болно. */
@@ -30,25 +32,32 @@ export default function Home() {
     loadFullData().then((d) => {
       setData(d.meta);
       const passages = READING.filter((r) => r.level === planLevel);
-      const lessons = LISTENING.filter((l) => l.level === planLevel && (!l.status || l.status === "approved"));
+      const planLessons = lessons.filter((l) => l.level === planLevel);
       setPlanData({
         content: {
           vocab: d.vocabByLevel[planLevel].length,
           kanji: d.kanjiByLevel[planLevel].length,
           grammar: d.grammarByLevel[planLevel].length,
           reading: passages.length,
-          listening: lessons.length,
+          listening: planLessons.length,
         },
         ids: {
           vocab: d.vocabByLevel[planLevel].map((v) => v.id),
           kanji: d.kanjiByLevel[planLevel].map((k) => k.k),
           grammar: d.grammarByLevel[planLevel].map((g) => g.id),
           reading: passages.map((p) => p.id),
-          listening: lessons.map((l) => l.id),
+          listening: planLessons.map((l) => l.id),
         },
       });
     });
-  }, [level, planLevel]);
+  }, [level, planLevel, lessons]);
+
+  /* TTS сонсголын сан — Phase 2 gate-тэй JSON (байхгүй бол listening даалгавар гарахгүй). */
+  useEffect(() => {
+    loadListeningLibrary()
+      .then((lib) => setLessons(lib.lessons))
+      .catch(() => setLessons([]));
+  }, []);
 
   const due = useMemo(() => dueCards(doc.srs), [doc.srs]);
   const mem = useMemo(() => memoryStats(doc.srs), [doc.srs]);
@@ -97,7 +106,7 @@ export default function Home() {
       ];
     }
 
-    const hasListening = LISTENING.length > 0;
+    const hasListening = lessons.length > 0;
     return [
       { id: "vocab", icon: "語", label: t.wordSg, jp: "単語", target: Math.max(3, Math.round(20 * scale)), unit: t.wordSg.toLowerCase(), done: today.newCards, to: `vocab?level=${level}&tab=learn` },
       ...(review ? [review] : []),
@@ -154,9 +163,9 @@ export default function Home() {
   })();
 
   const nextLesson = useMemo(() => {
-    const l = LISTENING.filter((x) => x.level === level && !doc.listeningDone.includes(x.id));
-    return l[Math.floor(Math.random() * Math.max(1, l.length))] ?? LISTENING[0];
-  }, [level, doc.listeningDone]);
+    const l = lessons.filter((x) => x.level === level && !doc.listeningDone.includes(x.id));
+    return l[Math.floor(Math.random() * Math.max(1, l.length))] ?? lessons[0];
+  }, [lessons, level, doc.listeningDone]);
 
   const nextReading = useMemo(() => {
     const r = READING.filter((x) => x.level === level && !doc.readingDone.includes(x.id));
@@ -395,8 +404,8 @@ export default function Home() {
                 to={`listening/${nextLesson.id}`}
                 k="聴"
                 tone="murasaki"
-                title={nextLesson.title}
-                sub={`${nextLesson.channel} · ${nextLesson.minutes} ${t.minutes}`}
+                title={nextLesson.titleMn}
+                sub={`TTS · ${Math.max(1, Math.ceil(nextLesson.durationSec / 60))} ${t.minutes}`}
                 badge={nextLesson.level}
               />
             )}
@@ -608,7 +617,7 @@ export default function Home() {
           <Stat label={t.vocab} value={data.counts.vocab.toLocaleString()} sub="N5 → N1" icon="語" tone="shu" />
           <Stat label={t.kanji} value={data.counts.kanji.toLocaleString()} sub={t.strokesSubStat(data.counts.strokes.toLocaleString())} icon="漢" tone="ai" />
           <Stat label={t.grammar} value={data.counts.grammar} sub={t.mnTranslated} icon="文" tone="murasaki" />
-          <Stat label={t.readingListeningStat} value={`${READING.length} · ${LISTENING.length}`} sub={t.inMongolian} icon="読" tone="matcha" />
+          <Stat label={t.readingListeningStat} value={`${READING.length} · ${lessons.length}`} sub={t.inMongolian} icon="読" tone="matcha" />
         </div>
       )}
 

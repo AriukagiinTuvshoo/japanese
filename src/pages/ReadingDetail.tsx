@@ -7,6 +7,7 @@ import { passageById } from "../lib/data";
 import { stripFurigana } from "../lib/text";
 import { FuriganaToggle } from "../components/FuriganaToggle";
 import { XRayText } from "../components/XRayText";
+import { WordChip } from "../components/WordChip";
 import { Bar, Button, Card, Chip, Empty, LevelBadge, SectionTitle, SpeakButton, Tabs } from "../components/ui";
 
 export default function ReadingDetail({ id }: { id: string }) {
@@ -153,17 +154,10 @@ export default function ReadingDetail({ id }: { id: string }) {
 
       {tab === "vocab" && (
         <Card>
-          <SectionTitle jp="語彙" title={t.lessonVocab} sub={t.tapToSrs} />
+          <SectionTitle jp="語彙" title={t.lessonVocab} sub="Дарж утгыг хараад + SRS-д нэмэх — шууд давталтын санд орно." />
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {passage.glossary.map((g, i) => (
-              <div key={i} className="card-flat flex items-center gap-3 px-3.5 py-3">
-                <span className="font-jp text-reading font-bold">{g.w}</span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-small text-sumi-700">{g.mn}</span>
-                  <span className="block font-jp text-caption text-sumi-400">{g.r}</span>
-                </span>
-                <SpeakButton text={g.w} className="!h-7 !w-7" />
-              </div>
+              <WordChip key={i} word={{ w: g.w, r: g.r, mn: g.mn }} />
             ))}
           </div>
         </Card>

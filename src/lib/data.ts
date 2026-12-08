@@ -9,6 +9,7 @@ import type {
   DataMeta, Grammar, Kanji, Level, ListeningLesson, ReadingPassage, SearchIndex, StrokeMap, Vocab, CurriculumPlan,
 } from "./types";
 import { LEVELS } from "./types";
+import type { ListeningLibrary } from "./ttsLesson";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 const cache = new Map<string, Promise<unknown>>();
@@ -50,6 +51,9 @@ export const loadKanji = (lvl: Level) => get<Kanji[]>(`/data/kanji/${slug(lvl)}.
 export const loadGrammar = (lvl: Level) => get<Grammar[]>(`/data/grammar/${slug(lvl)}.json`);
 export const loadStrokes = (lvl: Level) => get<StrokeMap>(`/data/strokes/${slug(lvl)}.json`);
 export const loadSearchIndex = () => get<SearchIndex>("/data/index/search.json");
+
+/** TTS сонсголын хичээлүүд — Phase 2 gate-тэй, `listening:build`-ээр үүснэ. */
+export const loadListeningLibrary = () => get<ListeningLibrary>("/data/listening/lessons.json");
 
 /** Бүх түвшний үгийг нэгтгэнэ (SRS, хайлт, курс). */
 export async function loadAllVocab(): Promise<Vocab[]> {
