@@ -95,7 +95,7 @@ export interface Actions {
   recordExam: (r: ExamRecord) => void;
 
   toggleGrammar: (id: string, level: Level, on?: boolean) => void;
-  markReading: (id: string) => void;
+  markReading: (id: string, minutes?: number) => void;
   markListening: (id: string, minutes?: number) => void;
   recordWriting: (kanji: string, score: number) => void;
   setMnemonic: (kanji: string, text: string) => void;
@@ -468,10 +468,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         : res.doc;
     }),
 
-    markReading: (id) => patch((d) => (d.readingDone.includes(id) ? d : {
+    markReading: (id, minutes = 0) => patch((d) => (d.readingDone.includes(id) ? d : {
       ...d,
       readingDone: [...d.readingDone, id],
-      ...bumpDayInto(d, { xp: XP.readingDone, reading: 1 }),
+      /* Уншлагын тооцоолсон минут Home-ийн өдрийн зорилгод орно —
+         сонсголтой ижил Phase 1 × Phase 2 холболт. */
+      ...bumpDayInto(d, { xp: XP.readingDone, reading: 1, min: Math.max(0, minutes) }),
     })),
 
     markListening: (id, minutes = 0) => patch((d) => (d.listeningDone.includes(id) ? d : {

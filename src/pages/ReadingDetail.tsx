@@ -54,7 +54,7 @@ export default function ReadingDetail({ id }: { id: string }) {
           <Button size="sm" variant="outline" onClick={() => setShowMn((v) => !v)}>{showMn ? t.hideMnBtn : t.showMnBtn}</Button>
           {isDone
             ? <Button size="sm" variant="soft">{t.doneBtn}</Button>
-            : <Button size="sm" onClick={() => actions.markReading(id)}>{t.markDone}</Button>}
+            : <Button size="sm" onClick={() => actions.markReading(id, passage.minutes)}>{t.markDone}</Button>}
         </div>
       </div>
 
@@ -137,7 +137,7 @@ export default function ReadingDetail({ id }: { id: string }) {
                   {t.correctN(correct, passage.questions.length)}
                 </Chip>
                 <Button variant="outline" onClick={() => { setAnswers(passage.questions.map(() => null)); setRevealed(false); }}>{t.retake}</Button>
-                {!isDone && <Button onClick={() => actions.markReading(id)}>{t.finishLesson}</Button>}
+                {!isDone && <Button onClick={() => actions.markReading(id, passage.minutes)}>{t.finishLesson}</Button>}
               </>
             )}
           </div>

@@ -178,15 +178,16 @@
 | Phase 2 — Golden review gate | `cabe12d` | 200 Golden item; **0 approved / 0 edited / 0 rejected / 200 pending**. `READY_FOR_TTS: NO`. |
 | Phase 3 — TTS listening + 1-click SRS | `e0ddf40` | 4 **demo** хичээл (verified 0), native `ja-JP` TTS, Reading/Listening-оос шууд SRS. |
 | Phase 4 — Safari/mobile + guest backup | `8d285dc` | `100dvh`/safe-area, ruby wrap, 16px input, guest banner + JSON merge/replace import, `docs/mobile-qa-checklist.md`. |
-| Phase 5 — integration sweep | энэ commit | Listening дуусгахад хичээлийн тооцоолсон минут `activity.min`-д орж Home-ийн цагираг шинэчлэгддэг болсон. |
+| Phase 5 — integration sweep | `7fd7ab5` | Listening дуусгахад хичээлийн тооцоолсон минут `activity.min`-д орж Home-ийн цагираг шинэчлэгддэг болсон. |
+| Phase 5b — Reading minutes | энэ commit | Мөн адил `markReading(id, minutes)` — Уншлага дуусгахад `passage.minutes` нэгдсэн өдрийн зорилгод орно. |
 
 **Хэмжсэн шалгалт (Phase 4-ийн дараа):** typecheck 0 · vitest **571/571 (40 файл)** ·
-`data:lint` 0 error / 21 warning · build 0 (`index` 489.17 kB / gzip 156.74 kB;
+`data:lint` 0 error / 21 warning · build 0 (`index` 489.22 kB / gzip 156.74 kB;
 `Home` 26.27 kB / gzip 8.11 kB) · Chromium E2E **12/12** (320/390/1280px).
 
 **Хараахан батлагдаагүй:**
 - Хүний MN Golden review **0/200** — TTS content gate хаалттай хэвээр.
 - Биет iPhone/Safari шалгалт **хийгээгүй**; WebKit Playwright browser суулгагдаагүй.
   Chromium дээрх 320/390/1280 үр дүн нь зөвхөн layout/tap/input-ийг барина.
-- 1-click SRS болон listening урокийн Home тоолуурын урсгал Chromium E2E-ээр
-  батлагдсан; бодит iOS дээр давтан шалгах шаардлагатай.
+- 1-click SRS, listening болон reading урокийн Home минутын урсгал Chromium
+  E2E-ээр батлагдсан; бодит iOS дээр давтан шалгах шаардлагатай.

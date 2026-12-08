@@ -12,8 +12,9 @@ const readDoc = (page: Page) => page.evaluate(() => {
   const raw = localStorage.getItem("nd:doc:local");
   return raw ? JSON.parse(raw) as {
     srs?: Record<string, unknown>;
+    readingDone?: string[];
     listeningDone?: string[];
-    activity?: Record<string, { listening?: number; min?: number }>;
+    activity?: Record<string, { reading?: number; listening?: number; min?: number }>;
   } : null;
 });
 
@@ -67,6 +68,19 @@ test("Уншлагын үгийг 1 дарлтаар SRS-д нэмнэ", async (
   await page.getByRole("button", { name: "+ SRS-д нэмэх" }).last().click();
   await expect(page.getByRole("button", { name: "✓ SRS-д орсон" })).toBeVisible();
   await expect.poll(async () => Object.keys((await readDoc(page))?.srs ?? {}).length, { timeout: 10_000 }).toBe(1);
+
+  /* Phase 1 × Phase 2: уншлагын минут нэгдсэн өдрийн зорилгод орсон эсэх. */
+  await page.getByRole("button", { name: "✓ Дуусгах", exact: true }).click();
+  await expect.poll(async () => (await readDoc(page))?.readingDone ?? [], { timeout: 10_000 })
+    .toContain("read-n5-1");
+  await expect.poll(async () => {
+    const doc = await readDoc(page);
+    const days = Object.values(doc?.activity ?? {});
+    return days.reduce((a, d) => Math.max(a, d.min ?? 0), 0);
+  }, { timeout: 10_000 }).toBeGreaterThanOrEqual(2);
+
+  await open(page, "#/");
+  await expect(page.locator("main").getByText(/2\/30/).first()).toBeVisible({ timeout: 10_000 });
 });
 
 test("Сонсголын үгийг 1 дарлтаар SRS-д нэмнэ (давхардалгүй)", async ({ page }) => {
