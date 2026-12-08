@@ -6,6 +6,7 @@ import { LEVELS, type Level } from "../lib/types";
 import { LEVEL_LABEL } from "../lib/text";
 import { dueCards } from "../lib/srs";
 import { dailyGoalProgress } from "../lib/today";
+import { paceOf } from "../lib/plan";
 import { ui } from "../lib/i18n";
 import { Bar, Button, Chip, Ring } from "./ui";
 import { SearchPalette } from "./SearchPalette";
@@ -106,8 +107,8 @@ export default function Shell({ children }: { children: ReactNode }) {
     { id: "kanji", to: `kanji?level=${level}`, k: "漢", label: t.kanji, group: "library" },
     { id: "grammar", to: `grammar?level=${level}`, k: "文", label: t.grammar, group: "library" },
     { id: "kana", to: "kana", k: "あ", label: t.kana, group: "library" },
-    { id: "write", to: `write?level=${level}`, k: "筆", label: t.writing, group: "library" },
-    /* Чадвар ба явц — дасгал, шалгалт, төлөвлөгөө. */
+    /* Чадвар ба явц — дасгал, бичих, шалгалт, төлөвлөгөө. */
+    { id: "write", to: `write?level=${level}`, k: "筆", label: t.writing, group: "skills" },
     { id: "reading", to: `reading?level=${level}`, k: "読", label: t.reading, group: "skills" },
     { id: "listening", to: `listening?level=${level}`, k: "聴", label: t.listening, group: "skills" },
     { id: "quiz", to: `quiz?level=${level}`, k: "題", label: t.quiz, group: "skills" },
@@ -147,6 +148,8 @@ export default function Shell({ children }: { children: ReactNode }) {
   }, [activeGroup]);
   /* Home-той ижил тооцоо — хоёр газарт өөр хувь гарахгүй. */
   const goal = dailyGoalProgress(today, doc.profile.dailyGoal);
+  const pace = paceOf(doc.profile.dailyGoal);
+  const paceLabel = { light: t.paceLight, steady: t.paceSteady, intense: t.paceIntense }[pace.id];
 
   const SideNav = (
     <nav aria-label={t.menu} className="flex flex-col gap-0.5">
@@ -162,8 +165,9 @@ export default function Shell({ children }: { children: ReactNode }) {
               aria-expanded={open}
               className="flex min-h-[44px] w-full items-center gap-2 rounded-lg px-3 text-left transition-colors hover:bg-white/[0.05]"
             >
-              <span className="flex-1 truncate font-mono text-caption font-semibold uppercase tracking-[0.18em] text-washi-500">{groupLabel[g]}</span>
-              <span aria-hidden className="shrink-0 text-caption text-washi-500">{open ? "▾" : "▸"}</span>
+              {/* Бүлгийн шошго нь харанхуй дэвсгэр дээр AA хангахын тулд washi-300. */}
+              <span className="flex-1 truncate font-mono text-caption font-semibold uppercase tracking-[0.18em] text-washi-300">{groupLabel[g]}</span>
+              <span aria-hidden className="shrink-0 text-caption text-washi-300">{open ? "▾" : "▸"}</span>
             </button>
             {open && (
               <ul className="mb-1 space-y-0.5">
@@ -254,8 +258,8 @@ export default function Shell({ children }: { children: ReactNode }) {
             /* Идэвхтэй түвшин нь route.query-д байхгүй ч (профайлаас ирсэн) тод харагдана. */
             level === l
               ? onDark
-                ? "bg-washi-50 text-sumi-900 ring-2 ring-shu-400"
-                : "bg-sumi-900 text-washi-50 ring-2 ring-shu-400"
+                ? "bg-washi-50 text-sumi-900 shadow-card ring-2 ring-shu-500"
+                : "bg-sumi-900 text-washi-50 shadow-card ring-2 ring-shu-500"
               : onDark ? "text-washi-300 hover:text-washi-50" : "text-sumi-500 hover:text-sumi-900",
           )}
         >
@@ -278,12 +282,9 @@ export default function Shell({ children }: { children: ReactNode }) {
           </Ring>
           <div className="min-w-0 flex-1">
             <p className="truncate text-caption font-bold text-washi-100 tabnum">{t.today} {goal.minutes}/{goal.goal} {t.minutes}</p>
-            {/* Нэг мөрөнд багтана: 244px картад 3 мета өгөгдөл хуваагдаж
-                «2 / өдөр» гэж хуваагддаг байсныг зассан. Түвшин нь доод
-                профайл болон дээд бар дээр харагдана. */}
-            <p className="mt-1 truncate text-caption text-washi-400 tabnum">
-              {streak} {t.days} · {doc.xp.toLocaleString()} {t.pointsUnit2}
-            </p>
+            {/* Цуваа/XP нь зөвхөн дээд бар дээр — энд өдрийн хэмжээг л харуулна
+                (утас дээр давхардаж «2 өдөр · 45 оноо» харагддаг байв). */}
+            <p className="mt-1 truncate text-caption text-washi-400 tabnum">{paceLabel} · {goal.goal} {t.minutes}</p>
           </div>
         </div>
 
@@ -366,7 +367,10 @@ export default function Shell({ children }: { children: ReactNode }) {
                 эхлэн харагдана; өмнө нь `xl`-ээс доош нуугдаж, 1024–1279px дээр
                 зөвхөн drawer-ээс сольж болдог байв. */}
             {levelSwitcher()}
-            <Chip tone="shu" className="hidden gap-1.5 xl:flex">{streak} {t.days}</Chip>
+            {/* Цуваа + XP-ийн цорын ганц газар — нүүр болон sidebar дээр давхцахгүй. */}
+            <Chip tone="shu" className="hidden gap-1.5 xl:flex">
+              {streak} {t.days} · {doc.xp.toLocaleString()} {t.pointsUnit2}
+            </Chip>
             <button
               onClick={() => setAccountOpen(true)}
               className="flex items-center gap-2 rounded-xl border border-sumi-900/10 bg-white/70 py-1.5 pl-1.5 pr-3 transition hover:bg-white"

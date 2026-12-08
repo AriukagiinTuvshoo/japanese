@@ -6,7 +6,7 @@ import { loadFullData, shuffle } from "../lib/data";
 import { GRADES, dueCards, memoryStats, previewIntervals, retrievability, type Grade } from "../lib/srs";
 import { binaryToGrade, makeOnce } from "../lib/flashcard";
 import type { Direction, GradingMode } from "../lib/doc";
-import { MQ_LABEL, TYPE_LABEL, stripFurigana } from "../lib/text";
+import { MQ_LABEL, TYPE_LABEL, needsReading, stripFurigana } from "../lib/text";
 import { MN_PENDING, ui, type Language } from "../lib/i18n";
 import { mistakeCounts } from "../lib/deletions";
 import type { Kanji, Level, Vocab } from "../lib/types";
@@ -386,10 +386,8 @@ export function Session({
             <p className="text-title font-extrabold leading-tight text-sumi-900">{item.front}</p>
           )}
 
-          {frontIsJapanese(direction) && item.reading && revealed && (
-            <p className="mt-3 font-jp text-body text-sumi-500">{item.reading}</p>
-          )}
-          {!frontIsJapanese(direction) && item.reading && (
+          {/* Урд тал нь ханзгүй кана бол уншлага нь ижил мөр — давхар хэвлэхгүй. */}
+          {item.reading && (frontIsJapanese(direction) ? revealed && needsReading(item.front, item.reading) : true) && (
             <p className="mt-3 font-jp text-body text-sumi-500">{item.reading}</p>
           )}
         </div>

@@ -4,20 +4,20 @@ import { href, navigate } from "../lib/router";
 import { useStore } from "../lib/store";
 import { loadFullData, CURRICULUM, LISTENING, READING } from "../lib/data";
 import type { DataMeta, Level } from "../lib/types";
-import { LEVEL_JP, LEVEL_LABEL, todayKey, dayOffset } from "../lib/text";
+import { LEVEL_JP, LEVEL_LABEL, needsReading, todayKey, dayOffset } from "../lib/text";
 import { dueCards, memoryStats, reviewHistory, type Card as SrsCard } from "../lib/srs";
 import { weakKinds } from "../lib/stats";
 import { quizModeLabel } from "../lib/study";
 import {
-  completedPlanDays, currentPlanDay, dailyQuota, estimateMinutes, planCoverage, planLag, planMission,
-  todayFromActivity, type PlanContent, type PlanIds,
+  PACE_PRESETS, completedPlanDays, currentPlanDay, dailyQuota, estimateMinutes, paceOf, planCoverage, planLag,
+  planMission, todayFromActivity, type PaceId, type PlanContent, type PlanIds,
 } from "../lib/plan";
 import { buildTodayTasks, dailyGoalProgress, missionTotals, readSkipped, reviewProgress, skippedCount } from "../lib/today";
 import { Bar, Button, Card, Chip, Furigana, LevelBadge, Ring, SectionTitle, SpeakButton, Spinner, Stat } from "../components/ui";
 import { ui, type Language } from "../lib/i18n";
 
 export default function Home() {
-  const { doc, uid, today, streak, levelInfo, nextAchievement } = useStore();
+  const { doc, uid, today, streak, nextAchievement, actions } = useStore();
   const language: Language = doc.profile.language ?? "mn";
   const t = ui[language];
   const [data, setData] = useState<DataMeta | null>(null);
@@ -56,6 +56,9 @@ export default function Home() {
 
   /* ── өнөөдрийн даалгавар ── */
   const goal = doc.profile.dailyGoal;
+  /* Өдрийн хэмжээ — минут + квотын scale + давталтын хязгаарын нэг эх сурвалж. */
+  const pace = paceOf(goal);
+  const paceLabel = { light: t.paceLight, steady: t.paceSteady, intense: t.paceIntense }[pace.id];
   const plan = doc.curriculum;
   const writingToday = useMemo(
     () => Object.values(doc.writing).filter((w) => todayKey(new Date(w.at)) === todayKey()).length,
@@ -68,17 +71,20 @@ export default function Home() {
       coverage: planCoverage(doc, planData.ids),
       done: todayFromActivity(today, writingToday, plan.level),
       level: plan.level,
+      scale: pace.scale,
     })
-    : []), [plan, planData, doc, today, writingToday]);
+    : []), [plan, planData, doc, today, writingToday, pace.scale]);
   const mission = useMemo<MissionItem[]>(() => {
-    const scale = goal / 30;
-    /* Шинэ картын үнэлгээг давталтаас хасна — давхар тооцохгүй. */
-    const rp = reviewProgress({ reviews: today.reviews, newCards: today.newCards }, due.length);
-    const review = {
+    const scale = pace.scale;
+    /* Шинэ картын үнэлгээг давталтаас хасна — давхар тооцохгүй.
+       Зорилго нь БОДИТ хугацаа хэтэрсэн карт (preset-ийн хязгаараар) —
+       1 карт хэтэрсэн бол «0/1», 40 байвал «0/15». Хиймэл доод хязгааргүй. */
+    const rp = reviewProgress({ reviews: today.reviews, newCards: today.newCards }, due.length, pace.reviewCap);
+    const review: MissionItem | null = rp.target > 0 ? {
       id: "review", icon: "復", label: t.reviewN, jp: "復習",
-      target: Math.max(5, Math.round(15 * scale), rp.target), unit: t.cardUnit,
+      target: rp.target, unit: t.cardUnit,
       done: rp.done, to: "review", urgent: due.length,
-    };
+    } : null;
 
     /* Төлөвлөгөөтэй бол өдрийн даалгавар нь тухайн түвшний бодит контентоос бодогдоно. */
     if (plan && planData) {
@@ -87,22 +93,22 @@ export default function Home() {
       const jp: Record<string, string> = { vocab: "単語", kanji: "漢字", grammar: "文法", reading: "読解", listening: "聴解" };
       return [
         ...planItems.map((it) => ({ id: it.id, icon: icon[it.id], label: label[it.id], jp: jp[it.id], target: it.target, unit: "", done: it.done, to: `today?focus=${it.id}` })),
-        review,
+        ...(review ? [review] : []),
       ];
     }
 
     const hasListening = LISTENING.length > 0;
     return [
-      { id: "vocab", icon: "語", label: t.wordSg, jp: "単語", target: Math.max(5, Math.round(20 * scale)), unit: t.wordSg.toLowerCase(), done: today.newCards, to: `vocab?level=${level}&tab=learn` },
-      review,
-      { id: "kanji", icon: "漢", label: t.kanji, jp: "漢字", target: Math.max(3, Math.round(10 * scale)), unit: t.kanji.toLowerCase(), done: writingToday, to: `kanji?level=${level}` },
+      { id: "vocab", icon: "語", label: t.wordSg, jp: "単語", target: Math.max(3, Math.round(20 * scale)), unit: t.wordSg.toLowerCase(), done: today.newCards, to: `vocab?level=${level}&tab=learn` },
+      ...(review ? [review] : []),
+      { id: "kanji", icon: "漢", label: t.kanji, jp: "漢字", target: Math.max(2, Math.round(10 * scale)), unit: t.kanji.toLowerCase(), done: writingToday, to: `kanji?level=${level}` },
       { id: "grammar", icon: "文", label: t.grammar, jp: "文法", target: Math.max(2, Math.round(4 * scale)), unit: t.grammar.toLowerCase(), done: today.grammar, to: `grammar?level=${level}` },
       { id: "reading", icon: "読", label: t.reading, jp: "読解", target: 1, unit: t.lessonUnit, done: today.reading, to: `reading?level=${level}` },
       ...(hasListening
         ? [{ id: "listening", icon: "聴", label: t.listening, jp: "聴解", target: 1, unit: t.lessonUnit, done: today.listening, to: `listening?level=${level}` }]
         : []),
     ];
-  }, [goal, today, due.length, doc, level, language, writingToday, plan, planData, planItems, t]);
+  }, [goal, today, due.length, doc, level, language, writingToday, plan, planData, planItems, t, pace.scale, pace.reviewCap]);
 
   /* Нэг эх сурвалж: sidebar болон энэ хуудас ижил тоог харуулна. */
   const goalProgress = dailyGoalProgress(today, goal);
@@ -110,6 +116,12 @@ export default function Home() {
   const missionTotal = totals.target;
   const missionDone = totals.done;
   const estimated = Math.max(8, Math.round(goal * (1 - missionDone / Math.max(1, missionTotal))));
+  /* Нэг л үндсэн CTA: хугацаа хэтэрсэн давталт → дараагийн дуусаагүй даалгавар. */
+  const primaryTo = due.length
+    ? "review"
+    : (planItems.find((it) => it.done < it.target)?.to
+      ?? mission.find((m) => m.done < m.target)?.to
+      ?? "today");
 
   /* ── сул тал — Quiz/Progress-той ижил нэг тооцоо ── */
   const weak = useMemo(() => weakKinds(doc.quizzes, { limit: 3 }), [doc.quizzes]);
@@ -181,35 +193,11 @@ export default function Home() {
           <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">
             {greeting}{doc.profile.name ? `, ${doc.profile.name}` : ""}
           </h1>
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-sumi-500">
-            <span>{LEVEL_LABEL[language][level]} ({level}) · {LEVEL_JP[level]}</span>
-            {/* Мобайл дээр мөр тасрахад тусгаарлагч ганцаараа үлддэг байсан тул
-                `sm`-ээс доош тусгаарлагчийг нууж, сүүлийн хэсгийг шинэ мөрөнд
-                гаргана. Ингэснээр «·»/зураас хэзээ ч дан үлдэхгүй. */}
-            <span aria-hidden className="hidden h-3 w-px shrink-0 bg-sumi-300 sm:block" />
-            <span>{t.streakN(streak)}</span>
-            <span aria-hidden className="hidden h-3 w-px shrink-0 bg-sumi-300 sm:block" />
-            <span className="tabnum basis-full sm:basis-auto">{t.level} {levelInfo.level} · {doc.xp.toLocaleString()} {t.pointsUnit2}</span>
+          {/* Цуваа ба түвшин/XP нь толгойн навч/хажуугийн нэг л газарт —
+              энд давхардаж хэвлэхгүй. */}
+          <p className="mt-1.5 text-small text-sumi-500">
+            {LEVEL_LABEL[language][level]} ({level}) · {LEVEL_JP[level]}
           </p>
-        </div>
-        {/* Утас дээр гол товч бүтэн өргөнөөрөө нэг мөрөнд багтана —
-            өмнө нь «Суралцаж эхлэх» 390px дээр хоёр мөр болж хугардаг байсан. */}
-        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
-          <Button
-            size="lg"
-            className="w-full whitespace-nowrap sm:w-auto"
-            onClick={() => navigate(due.length ? "review" : `vocab?level=${level}&tab=learn`)}
-          >
-            {due.length ? t.reviewNBtn(due.length) : t.startLearning}
-          </Button>
-          <Button
-            variant="outline"
-            size="md"
-            className="w-full whitespace-nowrap sm:w-auto"
-            onClick={() => navigate("placement")}
-          >
-            測 {t.q3}
-          </Button>
         </div>
       </div>
 
@@ -251,47 +239,64 @@ export default function Home() {
         {/* `[&>*]:min-w-0` — 320px дээр grid item-ийн min-content хэвтээ халихаас сэргийлнэ. */}
         <div className="grid gap-0 [&>*]:min-w-0 lg:grid-cols-[1fr_300px]">
           <div className="p-6">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-              <div>
+            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
+              <div className="min-w-0">
                 <p className="font-jp text-caption tracking-[0.28em] text-sumi-500">今日のミッション</p>
                 <h2 className="mt-0.5 text-subhead font-extrabold">{t.missionTitle}</h2>
+                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                  <Chip tone={missionDone >= missionTotal ? "matcha" : "kin"}>
+                    {missionDone >= missionTotal ? t.missionDone : t.missionLeft(estimated)}
+                  </Chip>
+                  {plan && (
+                    <a href={href("today")} className="text-caption font-bold text-ai-600 underline underline-offset-4">{t.todayOpenFlow}</a>
+                  )}
+                  {plan && skippedToday > 0 && (
+                    <a href={href("today")}>
+                      <Chip tone="shu">{t.todaySkippedCount(skippedToday)}</Chip>
+                    </a>
+                  )}
+                </div>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                {plan && (
-                  <Button size="sm" variant="outline" onClick={() => navigate("today")}>{t.todayOpenFlow}</Button>
-                )}
-                {plan && skippedToday > 0 && (
-                  <a href={href("today")}>
-                    <Chip tone="shu">{t.todaySkippedCount(skippedToday)}</Chip>
-                  </a>
-                )}
-                <Chip tone={missionDone >= missionTotal ? "matcha" : "kin"}>
-                  {missionDone >= missionTotal ? t.missionDone : t.missionLeft(estimated)}
-                </Chip>
-              </div>
+              <PaceSwitch value={pace.id} onChange={(minutes) => actions.patchProfile({ dailyGoal: minutes })} />
+            </div>
+
+            {/* Нэг л үндсэн үйлдэл — толгойн навчийг бөглөхгүйгээр. */}
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <Button
+                size="md"
+                className="w-full whitespace-nowrap sm:w-auto"
+                onClick={() => navigate(primaryTo)}
+              >
+                {due.length ? t.reviewNBtn(due.length) : `▶ ${t.nextStepBtn}`}
+              </Button>
+              <span className="text-caption text-sumi-500 tabnum">{t.paceSub(goal)}</span>
             </div>
 
             <div className="mt-5 space-y-3.5">
               {mission.map((m) => {
                 const pct = Math.min(1, m.done / m.target);
                 return (
-                  <a key={m.id} href={href(m.to)} className="block rounded-xl px-2 py-1 transition hover:bg-sumi-900/4">
-                    <div className="flex items-center gap-3">
-                      <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mincho text-body font-bold",
-                        pct >= 1 ? "bg-matcha-500 text-white" : "bg-sumi-900/6 text-sumi-600")}>
-                        {pct >= 1 ? "✓" : m.icon}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-baseline gap-2">
-                          <span className="text-body-sm font-bold text-sumi-800">{m.label}</span>
-                          {m.urgent ? <Chip tone="shu" className="ml-1">{t.overdueChip(m.urgent)}</Chip> : null}
-                        </span>
-                      </span>
-                      <span className="shrink-0 font-mono text-small font-bold tabnum text-sumi-500">
+                  <a
+                    key={m.id}
+                    href={href(m.to)}
+                    aria-label={`${m.label} — ${Math.min(m.done, m.target)}/${m.target}`}
+                    className="group grid grid-cols-[2rem_1fr_auto] items-center gap-x-3 gap-y-1.5 rounded-xl px-2 py-2 transition hover:bg-sumi-900/4 focus-visible:bg-sumi-900/4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shu-500/40"
+                  >
+                    <span className={cn("grid h-8 w-8 place-items-center rounded-lg font-mincho text-body font-bold",
+                      pct >= 1 ? "bg-matcha-500 text-white" : "bg-sumi-900/6 text-sumi-600")}>
+                      {pct >= 1 ? "✓" : m.icon}
+                    </span>
+                    <span className="flex min-w-0 flex-wrap items-baseline gap-2">
+                      <span className="text-body-sm font-bold text-sumi-800">{m.label}</span>
+                      {m.urgent ? <Chip tone="shu">{t.overdueChip(m.urgent)}</Chip> : null}
+                    </span>
+                    <span className="flex shrink-0 items-center gap-1.5">
+                      <span className="font-mono text-small font-bold tabnum text-sumi-500">
                         {Math.min(m.done, m.target)}/{m.target}
                       </span>
-                    </div>
-                    <Bar value={pct} tone={pct >= 1 ? "matcha" : "shu"} className="ml-11 mt-2 w-[calc(100%-2.75rem)]" height={5} />
+                      <span aria-hidden className="text-body-sm text-sumi-300 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-shu-500">→</span>
+                    </span>
+                    <Bar value={pct} tone={pct >= 1 ? "matcha" : "shu"} className="col-span-2 col-start-2" height={5} />
                   </a>
                 );
               })}
@@ -317,7 +322,7 @@ export default function Home() {
               <div className="min-w-0">
                 <p className="text-small font-bold tabnum">{goalProgress.minutes}/{goalProgress.goal} {t.minutes}</p>
                 <p className="mt-1 text-caption text-washi-400 tabnum">
-                  {missionDone}/{missionTotal} {t.taskUnit} · {today.xp} {t.pointsUnit2}
+                  {paceLabel} · {missionDone}/{missionTotal} {t.taskUnit}
                 </p>
               </div>
             </div>
@@ -350,6 +355,15 @@ export default function Home() {
                   </div>
                 </div>
                 <Bar value={nextAchievement.pct} tone="kin" className="mt-2.5" height={4} />
+                {/* 7 өдрийн цувааны карт — долоон цэгээр одоогийн ахиц. */}
+                {nextAchievement.id.startsWith("streak") && (
+                  <div className="mt-2 flex items-center gap-1" aria-label={t.streakMini(streak)}>
+                    {Array.from({ length: 7 }, (_, i) => (
+                      <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < Math.min(7, streak) ? "bg-matcha-400" : "bg-white/15")} />
+                    ))}
+                    <span className="ml-1 shrink-0 font-mono text-caption font-bold tabnum text-washi-300">{t.streakMini(streak)}</span>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -400,10 +414,22 @@ export default function Home() {
           <SectionTitle jp="分析" title={t.styleTitle} />
           {/* Давталт бүртгэгдээгүй үед 0% гэж хуурай харуулахгүй — шалтгаан
               болон хэрхэн идэвхжүүлэхийг нэг тайлбартайгаар харуулна. */}
-          {mem.reviews === 0 ? (
+          {/* 10-аас цөөн давталттай, гурван үзүүлэлт бүгд 0% бол хуурай баар биш —
+              хэзээ нээгдэхийг харуулсан урамшуулалт хоосон төлөв. */}
+          {mem.reviews < 10 && mem.retention === 0 && mem.accuracy === 0 && mem.confidence === 0 ? (
             <div className="rounded-2xl border border-dashed border-sumi-900/15 bg-sumi-900/[0.02] p-4">
-              <p className="text-small font-extrabold text-sumi-800">{t.memoryEmptyTitle}</p>
-              <p className="mt-1.5 text-caption leading-relaxed text-sumi-500">{t.memoryEmptyBody}</p>
+              <p className="text-small font-extrabold text-sumi-800">{t.insightLockTitle}</p>
+              <p className="mt-1.5 text-caption leading-relaxed text-sumi-500">
+                {mem.reviews === 0 ? t.memoryEmptyBody : t.insightLockBody(mem.reviews)}
+              </p>
+              <div className="mt-3 flex items-center gap-2">
+                <div className="flex flex-1 gap-1" aria-hidden>
+                  {Array.from({ length: 10 }, (_, i) => (
+                    <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < Math.min(10, mem.reviews) ? "bg-murasaki-400" : "bg-sumi-900/10")} />
+                  ))}
+                </div>
+                <span className="shrink-0 font-mono text-caption font-bold tabnum text-sumi-500">{Math.min(10, mem.reviews)}/10</span>
+              </div>
               <Button
                 size="sm"
                 className="mt-3"
@@ -591,6 +617,34 @@ export default function Home() {
   );
 }
 
+/** Өдрийн хэмжээний гурван сонголт — 15 / 30 / 60 мин, профайлд хадгална. */
+function PaceSwitch({ value, onChange }: { value: PaceId; onChange: (minutes: number) => void }) {
+  const { doc } = useStore();
+  const t = ui[doc.profile.language ?? "mn"];
+  const names: Record<PaceId, string> = { light: t.paceLight, steady: t.paceSteady, intense: t.paceIntense };
+  return (
+    <div role="group" aria-label={t.paceTitle} className="grid w-full grid-cols-3 items-center gap-0.5 rounded-xl border border-sumi-900/10 bg-sumi-900/[0.04] p-1 sm:flex sm:w-auto sm:gap-1">
+      {PACE_PRESETS.map((p) => (
+        <button
+          key={p.id}
+          type="button"
+          onClick={() => onChange(p.minutes)}
+          aria-pressed={value === p.id}
+          title={`${names[p.id]} · ${t.paceSub(p.minutes)}`}
+          className={cn(
+            "min-h-11 min-w-0 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-bold transition sm:min-h-0 sm:flex-none sm:px-2 sm:py-1.5 sm:text-caption",
+            value === p.id
+              ? "bg-white text-sumi-900 shadow-sm ring-1 ring-sumi-900/10"
+              : "text-sumi-500 hover:text-sumi-900",
+          )}
+        >
+          {names[p.id]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 interface MissionItem {
   id: string;
   icon: string;
@@ -639,7 +693,8 @@ function ResumeCard({ id }: { id: string }) {
         </div>
         <p className="mt-3 font-jp text-display font-bold leading-none text-sumi-900">{word.w}</p>
         <div className="mt-1.5 flex items-center gap-2">
-          <p className="font-jp text-small text-sumi-500">{word.r}</p>
+          {/* Ханзгүй үгэнд уншлага нь бичлэгтэйгээ ижил — давхар хэвлэхгүй. */}
+          {needsReading(word.w, word.r) && <p className="font-jp text-small text-sumi-500">{word.r}</p>}
           <SpeakButton text={word.w} rate={doc.profile.rate} lang={language} label={t.audioPlay} />
         </div>
         <p className="mt-2 line-clamp-2 text-small text-sumi-700">{language === "en" ? (word.en.join("; ") || word.mn?.join(", ")) : (word.mn?.join(", ") || word.en.join("; "))}</p>
@@ -667,9 +722,11 @@ function ResumeCard({ id }: { id: string }) {
           </div>
         )}
       </div>
+      {/* «Мэднэ» нь ногоон (зөв, тайван), «Дахин» нь зөөлөн шар сануулга —
+          улаан нь буруу гэсэн рефлекс төрүүлдэг байв. */}
       <div className="mt-4 flex gap-2">
-        <Button size="sm" className="flex-1" onClick={() => actions.grade(id, 2)}>{t.knowBtn}</Button>
-        <Button size="sm" variant="outline" className="flex-1" onClick={() => actions.grade(id, 0)}>{t.againBtn}</Button>
+        <Button size="sm" variant="matcha" className="flex-1" onClick={() => actions.grade(id, 2)}>{t.knowBtn}</Button>
+        <Button size="sm" variant="kin" className="flex-1" onClick={() => actions.grade(id, 0)}>{t.againBtn}</Button>
       </div>
     </div>
   );

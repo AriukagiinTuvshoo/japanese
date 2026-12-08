@@ -6,7 +6,7 @@ import { LISTENING, READING, loadFullData } from "../lib/data";
 import type { Level } from "../lib/types";
 import { todayKey } from "../lib/text";
 import {
-  currentPlanDay, dailyQuota, estimateMinutes, planCoverage, planMission, todayFromActivity,
+  currentPlanDay, dailyQuota, estimateMinutes, paceOf, planCoverage, planMission, todayFromActivity,
   type PlanContent, type PlanIds,
 } from "../lib/plan";
 import {
@@ -22,6 +22,8 @@ export default function Today() {
   const { query } = useQuery();
   const language = doc.profile.language ?? "mn";
   const t = ui[language];
+  /* Home-той ижил өдрийн хэмжээ — квот, давталтын хязгаар ижил байх ёстой. */
+  const pace = paceOf(doc.profile.dailyGoal);
   const cur = doc.curriculum;
   const level: Level = cur?.level ?? doc.profile.target;
   const [data, setData] = useState<{ content: PlanContent; ids: PlanIds } | null>(null);
@@ -75,15 +77,16 @@ export default function Today() {
   const coverage = useMemo(() => (data ? planCoverage(doc, data.ids) : null), [doc, data]);
   const mission = useMemo(
     () => (cur && data && quota && coverage
-      ? planMission({ quota, content: data.content, coverage, done, level: cur.level })
+      ? planMission({ quota, content: data.content, coverage, done, level: cur.level, scale: pace.scale })
       : []),
-    [cur, data, quota, coverage, done],
+    [cur, data, quota, coverage, done, pace.scale],
   );
   const tasks = useMemo(
     () => buildTodayTasks({
       mission, level, due: dueCount, reviews: today.reviews, newCards: today.newCards, started, skipped,
+      reviewCap: pace.reviewCap,
     }),
-    [mission, level, dueCount, today.reviews, today.newCards, started, skipped],
+    [mission, level, dueCount, today.reviews, today.newCards, started, skipped, pace.reviewCap],
   );
   const summary = flowSummary(tasks);
   const next = nextTask(tasks);

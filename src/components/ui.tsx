@@ -8,7 +8,7 @@ import type { Level } from "../lib/types";
 import { parseFurigana } from "../lib/text";
 
 /* ─────────────── Товчлуур ─────────────── */
-type Variant = "primary" | "ghost" | "outline" | "soft" | "danger" | "dark";
+type Variant = "primary" | "ghost" | "outline" | "soft" | "danger" | "dark" | "matcha" | "kin";
 type Size = "sm" | "md" | "lg" | "icon";
 
 const VARIANTS: Record<Variant, string> = {
@@ -18,6 +18,10 @@ const VARIANTS: Record<Variant, string> = {
   outline: "border border-sumi-900/15 bg-white/70 text-sumi-800 hover:border-sumi-900/30 hover:bg-white",
   soft: "bg-sumi-900/6 text-sumi-800 hover:bg-sumi-900/10",
   danger: "bg-shu-50 text-shu-700 hover:bg-shu-100",
+  /* «Мэднэ» — улаан нь буруу гэсэн рефлекс төрүүлдэг тул ногоон, тайван. */
+  matcha: "bg-matcha-500 text-white hover:bg-matcha-600 active:bg-matcha-700 shadow-sm",
+  /* «Дахин» — зөөлөн сануулга, шинэ оролдлого. */
+  kin: "border border-kin-200 bg-kin-50 text-kin-700 hover:bg-kin-100",
 };
 const SIZES: Record<Size, string> = {
   /* `min-h-11` — гар утсан дээр хүрэх талбар ≥44px; desktop дээр хуучин өндөр. */

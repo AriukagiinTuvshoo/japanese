@@ -40,6 +40,40 @@ export interface PlanDay {
 }
 
 export const PLAN_TYPES: PlanType[] = ["vocab", "kanji", "grammar", "reading", "listening"];
+
+/**
+ * ӨДРИЙН ХЭМЖЭЭНИЙ PRESET — Home, Plan, Today нэг эх сурвалж.
+ * Минут нь `profile.dailyGoal`-д хадгалагдана (хуучин талбарыг дахин
+ * ашиглах тул migration шаардлагагүй), `scale` нь квотын хэмжээ.
+ */
+export type PaceId = "light" | "steady" | "intense";
+
+export interface PacePreset {
+  id: PaceId;
+  minutes: number;
+  scale: number;
+  /** Нэг өдрийн давталтын дээд хязгаар. */
+  reviewCap: number;
+}
+
+export const PACE_PRESETS: readonly PacePreset[] = [
+  { id: "light", minutes: 15, scale: 0.5, reviewCap: 8 },
+  { id: "steady", minutes: 30, scale: 1, reviewCap: 15 },
+  { id: "intense", minutes: 60, scale: 2, reviewCap: 30 },
+];
+
+/** Шинэ/зочин хэрэглэгчид зориулсан анхдагч — 30 мин. */
+export const DEFAULT_PACE: PacePreset = PACE_PRESETS[1];
+
+/** Хамгийн ойрын preset; хуучин 45 мин гэх мэт утга ч тогтвортой ажиллана. */
+export function paceOf(minutes: number | null | undefined): PacePreset {
+  const m = Number.isFinite(minutes) && (minutes as number) > 0 ? (minutes as number) : DEFAULT_PACE.minutes;
+  return PACE_PRESETS.reduce(
+    (best, p) => (Math.abs(p.minutes - m) < Math.abs(best.minutes - m) ? p : best),
+    DEFAULT_PACE,
+  );
+}
+
 export const PLAN_MIN_DAYS = 14;
 export const PLAN_MAX_DAYS = 365;
 export const DEFAULT_PLAN_DAYS = 120;
@@ -185,13 +219,18 @@ export function planMission(opts: {
   coverage: PlanQuota;
   done: PlanQuota;
   level: Level;
+  /** Өдрийн хэмжээний preset (0.5 / 1 / 2). Өгөөгүй бол 1 — хуучин зан төлөв. */
+  scale?: number;
 }): PlanMissionItem[] {
   const { quota, content, coverage, done, level } = opts;
+  const scale = opts.scale && opts.scale > 0 ? opts.scale : 1;
   const routes = ROUTES(level);
   const out: PlanMissionItem[] = [];
   for (const k of PLAN_TYPES) {
     const remaining = Math.max(0, content[k] - coverage[k]);
-    const target = Math.min(quota[k], remaining);
+    const scaled = quota[k] * scale;
+    if (!(scaled > 0) || remaining <= 0) continue;
+    const target = Math.min(remaining, Math.max(1, Math.round(scaled)));
     if (target <= 0) continue;
     out.push({ id: k, target, done: Math.min(target, Math.max(0, done[k])), to: routes[k] });
   }

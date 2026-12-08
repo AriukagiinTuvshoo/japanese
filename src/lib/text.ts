@@ -71,6 +71,16 @@ export function hasKanji(s: string) {
   return [...s].some(isKanji);
 }
 
+/**
+ * Давхар уншлагыг харуулах уу? Ханзгүй (хирагана/катакана) үгэнд уншлага нь
+ * бичлэгтэйгээ ижил байдаг тул «あいかわらず / あいかわらず» гэж хоёр удаа
+ * хэвлэхгүй. */
+export function needsReading(front: string, reading?: string | null): boolean {
+  if (!reading) return false;
+  if (!hasKanji(front)) return false;
+  return stripFurigana(reading).trim() !== stripFurigana(front).trim();
+}
+
 /** Катакана → хирагана (хайлт, уншилт харьцуулахад). */
 export function toHiragana(s: string) {
   return [...s]

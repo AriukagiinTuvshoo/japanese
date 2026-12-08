@@ -158,9 +158,15 @@ export function canSkip(task: TodayTask): boolean {
 export function reviewProgress(
   today: Pick<ActivityDay, "reviews" | "newCards">,
   due: number,
+  /** Өдрийн давталтын дээд хязгаар (preset). Өгөөгүй бол бүх хугацаа хэтэрсэн карт. */
+  cap?: number,
 ): { target: number; done: number } {
   const reviewed = Math.max(0, Math.round(today.reviews || 0) - Math.round(today.newCards || 0));
-  const target = Math.max(0, Math.round(due) || 0) + reviewed;
+  const dueN = Math.max(0, Math.round(due) || 0);
+  /* Хязгаар нь зорилгыг хэтэрхий өсгөхгүй — 40 карт хугацаа хэтэрсэн ч
+     «0/15»-аас эхэлж, 15 давталтын дараа дуусна (0/40 биш). */
+  const limited = cap && cap > 0 ? Math.min(dueN + reviewed, Math.round(cap)) : dueN + reviewed;
+  const target = Math.max(reviewed, limited);
   return { target, done: Math.min(target, reviewed) };
 }
 
@@ -198,6 +204,8 @@ export function buildTodayTasks(opts: {
   newCards: number;
   started: string[];
   skipped?: string[];
+  /** Preset-ийн өдрийн давталтын дээд хязгаар. */
+  reviewCap?: number;
 }): TodayTask[] {
   const { mission, level, due, reviews, newCards } = opts;
   const started = new Set(opts.started);
@@ -220,7 +228,7 @@ export function buildTodayTasks(opts: {
     });
   }
 
-  const rp = reviewProgress({ reviews, newCards }, due);
+  const rp = reviewProgress({ reviews, newCards }, due, opts.reviewCap);
   if (rp.target > 0) {
     const status = statusOf(rp.done, rp.target, started.has("review"));
     out.push({
