@@ -26,6 +26,10 @@ export interface Question {
   refKanji?: string;
   options: string[];
   answer: number;
+  /** `★` од дараалах асуулт — зөв эрэмбэ (сонголтын индексээр).
+   *  `answer` нь энэ эрэмбийн код (`encodeStarOrder`) тул үнэлгээ нь
+   *  бусад асуулттай ижил `answers[i] === q.answer` дүрмээр ажиллана. */
+  star?: { answer: number[] };
   /** Уншиж ойлгох асуултад харуулах эх текст (мөрүүдээр). */
   passage?: string[];
   /** Зөв хариултын тайлбар (монгол). */

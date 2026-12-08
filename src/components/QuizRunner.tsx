@@ -8,7 +8,14 @@ import { quizLogTarget } from "../lib/quizKind";
 import { Bar, Button, Chip, Furigana, LevelBadge, Ring } from "./ui";
 import { speak } from "./ui";
 import { relTime } from "../lib/text";
+import { decodeStarOrder, encodeStarOrder, starOrderText } from "../lib/jlpt";
 import { ui } from "../lib/i18n";
+
+/** Сонголт/од дарааллын хариултыг хүн уншихаар. */
+export function answerText(q: Question, code: number | null): string {
+  if (q.star) return starOrderText(q.options, code);
+  return code !== null ? q.options[code] ?? "—" : "—";
+}
 
 export interface QuizResult {
   correct: number;
@@ -17,6 +24,12 @@ export interface QuizResult {
   wrong: Question[];
   /** Хугацаа дууссан тул автоматаар илгээгдсэн эсэх. */
   timedOut?: boolean;
+  /** Өгсөн хариултууд — debrief болон шалгалтын түүхэнд. */
+  answers?: (number | null)[];
+  /** Асуулт тус бүрд зарцуулсан цаг (ms) — pacing телеметр. */
+  spentMs?: number[];
+  /** «Тэмдэглэсэн» асуултын индексүүд. */
+  flagged?: number[];
 }
 
 /** Дуудагчийн тохиргоо. */
@@ -44,6 +57,8 @@ export interface RunnerOptions {
   initialIndex?: number;
   /** Хариулт эсвэл байрлал өөрчлөгдөх бүрд дуудагдана — шалгалтын зурваст. */
   onProgress?: (p: { index: number; answers: (number | null)[] }) => void;
+  /** Шалгалтын горим: асуултын навигатор, 🚩 тэмдэглэх, асуулт тус бүрийн цаг. */
+  exam?: boolean;
 }
 
 export function QuizRunner({
@@ -62,6 +77,14 @@ export function QuizRunner({
   const [done, setDone] = useState(false);
   const startRef = useRef(Date.now());
   const [left, setLeft] = useState<number | null>(options.timed ? options.timed * 60 : null);
+  /** `★` од дарааллын одоогийн байрлал (сонголтын индексээр). */
+  const [starPick, setStarPick] = useState<number[]>([]);
+  /** «Тэмдэглэсэн» асуултууд — дараа нь эргэж үзэхэд. */
+  const [flags, setFlags] = useState<number[]>([]);
+  const [nav, setNav] = useState(false);
+  /** Асуулт тус бүрийн цаг — commitTime() түүнийг хуримтлуулна. */
+  const spentRef = useRef<number[]>(questions.map(() => 0));
+  const shownAt = useRef(Date.now());
   const wrongRef = useRef<Question[]>([]);
   const answersRef = useRef<(number | null)[]>(answers);
   const finishedRef = useRef(false);
@@ -77,11 +100,51 @@ export function QuizRunner({
   const q = questions[idx];
   const total = questions.length;
 
+  /* Одоогийн асуултад зарцуулсан цагийг хуримтлуулна. */
+  const commitTime = (at = Date.now()) => {
+    spentRef.current[idx] += Math.max(0, at - shownAt.current);
+    shownAt.current = at;
+  };
+
+  /* ── ★ од дараалал ── */
+  const placeStar = (piece: number) => {
+    if (done || !q?.star) return;
+    if (starPick.includes(piece) || starPick.length >= q.options.length) return;
+    const nextOrder = [...starPick, piece];
+    setStarPick(nextOrder);
+    const code = nextOrder.length === q.options.length ? encodeStarOrder(nextOrder) : null;
+    setAnswers((a) => {
+      const next = a.slice();
+      next[idx] = code;
+      return next;
+    });
+  };
+
+  const removeStar = (slot: number) => {
+    if (done || !q?.star) return;
+    const nextOrder = starPick.filter((_, k) => k !== slot);
+    setStarPick(nextOrder);
+    setAnswers((a) => {
+      const next = a.slice();
+      next[idx] = null;
+      return next;
+    });
+  };
+
+  /* Асуулт солигдоход од дарааллыг хадгалагдсан хариултаас сэргээнэ. */
+  useEffect(() => {
+    const code = answersRef.current[idx];
+    const qq = questions[idx];
+    setStarPick(qq?.star && typeof code === "number" ? decodeStarOrder(code, qq.options.length) : []);
+  }, [idx, questions]);
+
   /* ── дуусгах ── */
   const finish = useCallback((finalAnswers: (number | null)[], timedOut = false) => {
     // Нэг л удаа илгээнэ: таймер ба товч зэрэг дуудсан ч давхар бүртгэхгүй.
     if (finishedRef.current) return;
     finishedRef.current = true;
+    commitTime();
+    const spentMs = spentRef.current.slice();
     const correct = questions.reduce((a, qq, i) => a + (finalAnswers[i] === qq.answer ? 1 : 0), 0);
     const minutes = Math.max(1, Math.round((Date.now() - startRef.current) / 60000));
     const wrong = questions.filter((qq, i) => finalAnswers[i] !== qq.answer);
@@ -91,7 +154,10 @@ export function QuizRunner({
     if (target) actions.logQuiz({ ...target, correct, total, minutes });
 
     // Алдааны дэвтэрт бүртгэх
+    /* Од дарааллын асуулт нь толь/ханзны id-гүй тул алдааны дэвтэрт
+       бичихгүй — тэдгээр нь зөвхөн шалгалтын debrief-д үлдэнэ. */
     const mistakes = wrong
+      .filter((qq) => !qq.star)
       .map((qq) => {
         const i = questions.indexOf(qq);
         return {
@@ -112,8 +178,8 @@ export function QuizRunner({
     });
 
     setDone(true);
-    options.onFinish?.({ correct, total, minutes, wrong, timedOut });
-  }, [questions, actions, options, total]);
+    options.onFinish?.({ correct, total, minutes, wrong, timedOut, answers: finalAnswers.slice(), spentMs, flagged: flags.slice() });
+  }, [questions, actions, options, total, idx, flags]);
 
   /* ── таймер ── */
   useEffect(() => {
@@ -126,7 +192,7 @@ export function QuizRunner({
   }, [left, done, finish]);
 
   const choose = (i: number) => {
-    if (picked !== null || done) return;
+    if (picked !== null || done || q?.star) return;
     setPicked(i);
     setAnswers((a) => {
       const next = a.slice();
@@ -139,6 +205,7 @@ export function QuizRunner({
   };
 
   const advance = (override?: number) => {
+    commitTime();
     const answersNow = answers.slice();
     if (override !== undefined) answersNow[idx] = override;
     if (idx + 1 >= total) {
@@ -149,10 +216,23 @@ export function QuizRunner({
     }
   };
 
+  /* Навигатороос асуулт руу шилжих — хариулт хадгалагдана. */
+  const goTo = (i: number) => {
+    if (done || i === idx) { setNav(false); return; }
+    commitTime();
+    setIdx(i);
+    setPicked(answers[i] ?? null);
+    setNav(false);
+  };
+
+  const toggleFlag = () => {
+    setFlags((f) => (f.includes(idx) ? f.filter((x) => x !== idx) : [...f, idx]));
+  };
+
   /* ── keyboard ── */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (picked === null && /^[1-4]$/.test(e.key)) choose(Number(e.key) - 1);
+      if (picked === null && !q?.star && /^[1-4]$/.test(e.key)) choose(Number(e.key) - 1);
       else if (e.key === "Enter" && picked !== null) advance();
       else if (e.key === "ArrowRight" && picked !== null) advance();
       // R — сонсголын асуултыг дахин тоглуулна.
@@ -208,7 +288,9 @@ export function QuizRunner({
   }
 
   const isCorrect = picked !== null && picked === q.answer;
-  const showReveal = options.reveal !== false && picked !== null;
+  const showReveal = options.reveal !== false && picked !== null && !q.star;
+  /* Од дарааллалт бүрэн байрласан эсэх — дараагийн асуулт руу гарах нөхцөл. */
+  const canAdvance = q.star ? starPick.length === q.options.length : picked !== null;
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -219,18 +301,78 @@ export function QuizRunner({
             <LevelBadge level={q.level} size="sm" />
             <Chip tone="sumi">{options.sectionLabel?.(q) ?? q.section}</Chip>
             {q.kind === "grammar" && <Chip tone="murasaki">{t.grammarChip}</Chip>}
+            {q.star && <Chip tone="kin">★ {t.starChip}</Chip>}
           </div>
           <p className="mt-1.5 font-mono text-caption font-bold tabnum text-sumi-500">
             {t.questionN} {idx + 1} / {total}
-            {stats.answered > 0 && <> · {t.correctShort} {stats.correct}</>}
+            {!options.exam && stats.answered > 0 && <> · {t.correctShort} {stats.correct}</>}
           </p>
         </div>
         {left !== null && <Timer seconds={left} />}
         <div className="flex items-center gap-2">
+          {options.exam && (
+            <>
+              <Button
+                size="sm"
+                variant={flags.includes(idx) ? "outline" : "ghost"}
+                className={cn("min-h-11", flags.includes(idx) && "border-kin-300 bg-kin-50 text-kin-700")}
+                aria-pressed={flags.includes(idx)}
+                aria-label={t.flagBtn}
+                onClick={toggleFlag}
+              >
+                🚩{flags.length > 0 ? ` ${flags.length}` : ""}
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="min-h-11"
+                aria-expanded={nav}
+                aria-label={t.navigatorTitle}
+                onClick={() => setNav((v) => !v)}
+              >
+                ⚏
+              </Button>
+            </>
+          )}
           {onClose && <Button size="sm" variant="ghost" onClick={onClose}>{t.exitShort}</Button>}
         </div>
       </div>
-      <Bar value={(idx + (picked !== null ? 1 : 0)) / total} tone="ai" height={5} />
+      <Bar value={(idx + (picked !== null || answers[idx] !== null ? 1 : 0)) / total} tone="ai" height={5} />
+
+      {/* ── асуултын навигатор (шалгалт) ── */}
+      {options.exam && nav && (
+        <div className="card-quiet mt-3 p-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-caption font-bold text-sumi-600">{t.navigatorTitle}</p>
+            <span className="ml-auto text-caption text-sumi-400">
+              {t.answeredN(answers.filter((a) => a !== null).length, total)}
+            </span>
+          </div>
+          <div className="mt-2 grid grid-cols-5 gap-1.5 sm:grid-cols-8 md:grid-cols-10">
+            {questions.map((qq, i) => {
+              const answered = answers[i] !== null;
+              const flagged = flags.includes(i);
+              return (
+                <button
+                  key={qq.id}
+                  onClick={() => goTo(i)}
+                  aria-current={i === idx ? "true" : undefined}
+                  aria-label={t.goToQuestion(i + 1)}
+                  className={cn(
+                    "relative grid min-h-11 place-items-center rounded-lg border text-small font-bold tabnum transition",
+                    i === idx ? "border-shu-500 bg-shu-50 text-shu-700 ring-2 ring-shu-500/30"
+                      : answered ? "border-sumi-900/10 bg-sumi-900 text-washi-50"
+                        : "border-sumi-900/10 bg-white/70 text-sumi-500 hover:border-sumi-400",
+                  )}
+                >
+                  {i + 1}
+                  {flagged && <span aria-hidden className="absolute right-0.5 top-0 text-caption leading-none">🚩</span>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* ── асуулт ── */}
       <div key={q.id} className="card card-hero mt-5 animate-rise p-6 sm:p-7">
@@ -275,7 +417,53 @@ export function QuizRunner({
           )}
         </div>
 
-        {/* ── сонголтууд ── */}
+        {/* ── ★ од дараалал ── */}
+        {q.star ? (
+          <div className="mt-6" data-testid="star-order">
+            <p className="text-caption font-bold uppercase tracking-[0.2em] text-sumi-400">{t.starSlots}</p>
+            <div className="mt-2 grid grid-cols-4 gap-2">
+              {Array.from({ length: q.options.length }, (_, slot) => {
+                const piece = starPick[slot];
+                return (
+                  <button
+                    key={slot}
+                    data-testid="star-slot"
+                    onClick={() => removeStar(slot)}
+                    disabled={piece === undefined}
+                    aria-label={piece !== undefined ? t.starRemove(q.options[piece] ?? "") : t.starEmptySlot(slot + 1)}
+                    className={cn(
+                      "grid min-h-[72px] w-full place-items-center rounded-xl border-2 p-2 text-center font-jp text-small leading-snug transition",
+                      piece === undefined ? "border-dashed border-sumi-900/15 bg-sumi-900/[0.02] text-sumi-300"
+                        : "border-kin-300 bg-kin-50/70 text-sumi-900 hover:border-kin-400",
+                    )}
+                  >
+                    {piece === undefined ? <span className="font-mono text-caption">{slot + 1}</span> : q.options[piece]}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {q.options.map((piece, i) => {
+                const placed = starPick.includes(i);
+                return (
+                  <button
+                    key={i}
+                    data-testid="star-part"
+                    onClick={() => placeStar(i)}
+                    disabled={placed}
+                    className={cn(
+                      "min-h-11 rounded-lg border px-3 py-2 font-jp text-body font-semibold transition",
+                      placed ? "border-sumi-900/8 bg-sumi-900/5 text-sumi-300" : "border-sumi-900/12 bg-white/80 text-sumi-900 hover:border-ai-400",
+                    )}
+                  >
+                    {piece}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-3 text-caption leading-relaxed text-sumi-500">{t.starHint}</p>
+          </div>
+        ) : (
         <div className="mt-6 space-y-2.5">
           {q.options.map((o, i) => {
             const isAnswer = i === q.answer;
@@ -306,6 +494,7 @@ export function QuizRunner({
             );
           })}
         </div>
+        )}
 
         {/* ── тайлбар ── */}
         {showReveal && (
@@ -337,15 +526,22 @@ export function QuizRunner({
         )}
 
         <div className="mt-5 flex items-center gap-3">
-          {picked !== null ? (
+          {canAdvance ? (
             <Button size="lg" onClick={() => advance()} className="flex-1 sm:flex-none">
               {idx + 1 >= total ? t.finishBtn2 : t.nextBtn}
             </Button>
           ) : (
-            <p className="text-small text-sumi-400">{t.chooseAnswer}</p>
+            <p className="text-small text-sumi-400">{q.star ? t.starPickHint : t.chooseAnswer}</p>
           )}
-          {picked === null && idx + 1 < total && (
-            <Button variant="ghost" size="sm" className="ml-auto" onClick={() => advance(-1)}>{t.skipBtn}</Button>
+          {!canAdvance && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="ml-auto"
+              onClick={() => (idx + 1 >= total ? finish(answers.slice()) : advance())}
+            >
+              {idx + 1 >= total ? t.finishShort : t.skipBtn}
+            </Button>
           )}
           {picked !== null && idx + 1 < total && (
             <Button variant="ghost" size="sm" className="ml-auto" onClick={() => finish(answers.slice())}>{t.finishShort}</Button>
@@ -470,8 +666,8 @@ export function ResultView({
                       <p className="font-jp text-body font-bold text-sumi-900">{q.prompt}</p>
                       {q.promptSub && <p className="text-caption text-sumi-500">{q.promptSub}</p>}
                       <p className="mt-1 text-small text-sumi-600">
-                        {t.correctLabel} <span className="font-bold text-matcha-600">{q.options[q.answer] ?? "—"}</span>
-                        {answers[i] !== null && <> · {t.yourAnswerLabel} <span className="font-bold text-shu-600">{q.options[answers[i] as number] ?? "—"}</span></>}
+                        {t.correctLabel} <span className="font-bold text-matcha-600">{answerText(q, q.answer)}</span>
+                        {answers[i] !== null && <> · {t.yourAnswerLabel} <span className="font-bold text-shu-600">{answerText(q, answers[i])}</span></>}
                         {answers[i] === null && <> · {t.unanswered}</>}
                       </p>
                     </div>

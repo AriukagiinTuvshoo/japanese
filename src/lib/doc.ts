@@ -34,6 +34,24 @@ export interface QuizPrefs {
   count: number;
 }
 
+export type ExamMode = "full" | "sprint";
+export type ExamVerdict = "pass" | "borderline" | "at-risk";
+
+/** Debrief-ийн нэг асуултын товч — export/import-д normalize хийнэ. */
+export interface ExamReviewItem {
+  /** Хэсгийн id (`lang`, `read`, `listen`, `sprint-star`). */
+  sid: string;
+  prompt: string;
+  given: string;
+  correct: string;
+  explain?: string;
+  flagged: boolean;
+  spentMs: number;
+  ok: boolean;
+  /** `★` од дараалах асуулт — debrief-д тэмдэглэнэ. */
+  star?: boolean;
+}
+
 export interface ExamRecord {
   id: string;
   level: Level;
@@ -44,6 +62,12 @@ export interface ExamRecord {
   passed: boolean;
   minutes: number;
   mock: boolean;
+  /** `full` = бүтэн симуляц, `sprint` = хэсэгчилсэн давтлага. Хуучин бичлэгт байхгүй. */
+  mode?: ExamMode;
+  sprint?: string;
+  verdict?: ExamVerdict;
+  /** Асуулт тус бүрийн товч — debrief болон түүхийн дэлгэрэнгүйд. */
+  review?: ExamReviewItem[];
 }
 
 export interface QuizRecord {

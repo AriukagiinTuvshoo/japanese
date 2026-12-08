@@ -14,6 +14,7 @@ import {
   type QuizRecord,
 } from "./doc";
 import { quizKindOf } from "./quizKind";
+import { normalizeExamHistory } from "./jlpt";
 import { FAVORITE_PREFIX, GRAMMAR_PREFIX, mistakeDeleted, mistakeRemaining } from "./deletions";
 import type { Card } from "./srs";
 import type { Level } from "./types";
@@ -333,31 +334,9 @@ function normalizeNumberMap(raw: unknown): Record<string, number> {
 }
 
 function normalizeExams(raw: unknown): ExamRecord[] {
-  if (!Array.isArray(raw)) return [];
-  const out: ExamRecord[] = [];
-  for (const e of raw) {
-    if (!isRecord(e) || typeof e.id !== "string" || !isLevel(e.level)) continue;
-    out.push({
-      id: e.id.slice(0, 64),
-      level: e.level,
-      at: num(e.at, 0),
-      sections: Array.isArray(e.sections)
-        ? e.sections.filter(isRecord).map((s) => ({
-            name: str(s.name, "").slice(0, 80),
-            correct: Math.max(0, int(s.correct, 0)),
-            total: Math.max(0, int(s.total, 0)),
-            score: Math.max(0, num(s.score, 0)),
-            max: Math.max(0, num(s.max, 0)),
-          }))
-        : [],
-      total: Math.max(0, num(e.total, 0)),
-      max: Math.max(0, num(e.max, 0)),
-      passed: bool(e.passed, false),
-      minutes: Math.max(0, num(e.minutes, 0)),
-      mock: bool(e.mock, false),
-    });
-  }
-  return out;
+  /* Бүх талбарын шалгалт, review/pacing normalize нь `jlpt.ts`-д — тэнд
+     тестээр шууд хамгаалагддаг (export/import-ийн аюулгүй байдал). */
+  return normalizeExamHistory(raw);
 }
 
 function normalizeQuizzes(raw: unknown): QuizRecord[] {

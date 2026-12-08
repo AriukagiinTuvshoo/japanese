@@ -5,14 +5,20 @@ import { useStore } from "../lib/store";
 import { READING, loadFullData } from "../lib/data";
 import { EXAM_BLUEPRINTS, buildExam, scoreExam, sectionPassMark, type Question } from "../lib/study";
 import {
+  SPRINTS, assessJlpt, assessSprint, buildSprint, clock, pacingReport,
+  type ExamAssessment, type SprintDef, type SprintId,
+} from "../lib/jlpt";
+import {
   DRAFT_VERSION, clearExamDraft, readExamDraft, saveExamDraft, type DraftResult, type DraftSection,
 } from "../lib/examSession";
+import type { ExamMode, ExamReviewItem } from "../lib/doc";
 import type { Level } from "../lib/types";
 import { LEVELS } from "../lib/types";
 import { LEVEL_LABEL } from "../lib/text";
 import { LEVEL_META } from "../data/levels";
-import { Button, Card, Chip, LevelBadge, Ring, SectionTitle, Spinner } from "../components/ui";
-import { QuizRunner, type QuizResult } from "../components/QuizRunner";
+import { Button, Card, Chip, LevelBadge, SectionTitle, Spinner } from "../components/ui";
+import { QuizRunner, answerText, type QuizResult } from "../components/QuizRunner";
+import { ExamDebrief, type DebriefPacing } from "../components/ExamDebrief";
 import { AiExamPanel } from "../components/AiExamPanel";
 import { ui } from "../lib/i18n";
 
@@ -30,9 +36,20 @@ export default function MockExam() {
   const [results, setResults] = useState<DraftResult[]>([]);
   const [answersBySec, setAnswersBySec] = useState<(number | null)[][]>([]);
   const [idxBySec, setIdxBySec] = useState<number[]>([]);
+  /** Хэсэг бүрийн асуулт тус бүрийн цаг — pacing телеметр. */
+  const [spentBySec, setSpentBySec] = useState<number[][]>([]);
+  /** Хэсэг бүрийн 🚩 тэмдэглэсэн асуултууд. */
+  const [flagsBySec, setFlagsBySec] = useState<number[][]>([]);
+  const [mode, setMode] = useState<ExamMode>("full");
+  const [sprintId, setSprintId] = useState<SprintId | null>(null);
+  const [review, setReview] = useState<ExamReviewItem[]>([]);
+  const [assessment, setAssessment] = useState<ExamAssessment | null>(null);
+  const [pacing, setPacing] = useState<DebriefPacing[]>([]);
+  const [raw, setRaw] = useState({ correct: 0, total: 0 });
+  const [finishedMinutes, setFinishedMinutes] = useState<number | null>(null);
+  const [emptySprint, setEmptySprint] = useState(false);
   const [resumed, setResumed] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [finishedMinutes, setFinishedMinutes] = useState<number | null>(null);
   const [startedAt, setStartedAt] = useState(() => Date.now());
   /** AI-аар үүсгэсэн дасгалын асуултууд (шалгалтын түүхэнд орохгүй). */
   const [aiQuestions, setAiQuestions] = useState<Question[]>([]);
@@ -46,6 +63,9 @@ export default function MockExam() {
 
   const bp = EXAM_BLUEPRINTS[level];
   const meta = LEVEL_META[level];
+  const isSprint = mode === "sprint";
+  const displayName = (s: DraftSection["section"]) =>
+    language === "en" ? s.nameEn ?? s.name : s.name;
 
   /* `#/mock?level=N2` гүн холбоос нь аль хэдийн нээлттэй байсан ч түвшинг сольж өгнө. */
   useEffect(() => {
@@ -64,15 +84,18 @@ export default function MockExam() {
     setResults([]);
     setAnswersBySec([]);
     setIdxBySec([]);
+    setSpentBySec([]);
+    setFlagsBySec([]);
     setResumed(false);
     clearExamDraft(sessionStorage);
   }, [level]);
 
-  /* Refresh хийсэн бол дуусаагүй шалгалтыг (хариулт, хэсэг, цаг) сэргээнэ. */
+  /* Refresh хийсэн бол дуусаагүй БҮТЭН шалгалтыг (хариулт, хэсэг, цаг) сэргээнэ. */
   useEffect(() => {
     const draft = readExamDraft(sessionStorage);
     if (!draft) return;
     restoredRef.current = true;
+    setMode("full");
     setLevel(draft.level);
     setStage(draft.stage);
     setSecIdx(draft.secIdx);
@@ -84,195 +107,220 @@ export default function MockExam() {
     setResumed(true);
   }, []);
 
-  /* Шалгалтын явцыг тогтмол хадгална — refresh хийхэд алдагдахгүй. */
+  /* Бүтэн шалгалтын явцыг тогтмол хадгална — sprint богино тул зурвасгүй. */
   useEffect(() => {
+    if (mode !== "full") return;
     if (stage !== "running" && stage !== "sectionResult") return;
     if (!sections.length) return;
     saveExamDraft(sessionStorage, {
       v: DRAFT_VERSION, level, stage: stage as "running" | "sectionResult", secIdx, startedAt,
       updatedAt: Date.now(), sections, results, answers: answersBySec, index: idxBySec,
     });
-  }, [stage, level, secIdx, startedAt, sections, results, answersBySec, idxBySec]);
+  }, [mode, stage, level, secIdx, startedAt, sections, results, answersBySec, idxBySec]);
+
+  const blankAnswers = (built: DraftSection[]) => built.map((s) => s.questions.map(() => null));
+
+  const resetAttempt = (nextSections: DraftSection[]) => {
+    clearExamDraft(sessionStorage);
+    setSections(nextSections);
+    setSecIdx(0);
+    setResults([]);
+    setAnswersBySec(blankAnswers(nextSections));
+    setIdxBySec(nextSections.map(() => 0));
+    setSpentBySec(nextSections.map((s) => s.questions.map(() => 0)));
+    setFlagsBySec(nextSections.map(() => []));
+    setReview([]);
+    setAssessment(null);
+    setPacing([]);
+    setRaw({ correct: 0, total: 0 });
+    setStartedAt(Date.now());
+    setFinishedMinutes(null);
+    setResumed(false);
+    setEmptySprint(false);
+    recordedRef.current = false;
+    setStage("running");
+  };
 
   const start = async () => {
     setLoading(true);
     const data = await loadFullData();
     const built = buildExam(bp, { vocab: data.vocab, kanji: data.kanji, grammar: data.grammar, reading: READING }, language);
-    clearExamDraft(sessionStorage);
-    setSections(built);
-    setSecIdx(0);
-    setResults([]);
-    setAnswersBySec(built.map((s) => s.questions.map(() => null)));
-    setIdxBySec(built.map(() => 0));
-    setStartedAt(Date.now());
-    setFinishedMinutes(null);
-    setResumed(false);
-    recordedRef.current = false;
-    setStage("running");
+    setMode("full");
+    setSprintId(null);
+    resetAttempt(built);
     setLoading(false);
+  };
+
+  const startSprint = async (def: SprintDef) => {
+    setLoading(true);
+    const data = await loadFullData();
+    const built = buildSprint(def, level, {
+      vocab: data.vocab, kanji: data.kanji, grammar: data.grammar, reading: READING,
+    }, language);
+    setLoading(false);
+    if (!built.questions.length) {
+      setEmptySprint(true);
+      return;
+    }
+    setMode("sprint");
+    setSprintId(def.id);
+    resetAttempt([built]);
   };
 
   const current = sections[secIdx];
 
-  const onFinishSection = (r: QuizResult) => {
-    if (!current) return;
-    const next = [...results, { section: current.section, correct: r.correct, total: r.total, timedOut: r.timedOut }];
-    setResults(next);
-
-    if (next.length < sections.length) {
-      setStage("sectionResult");
-      return;
-    }
-
-    /* Бүх хэсэг дууссан үед л түүхэнд бүртгэнэ — хагас шалгалт дүн гэж хадгалахгүй.
-       Таймер ба товч зэрэг дуудсан ч давхар бүртгэхгүй. */
+  const finalize = (
+    allResults: DraftResult[],
+    answers: (number | null)[][],
+    spent: number[][],
+    flags: number[][],
+    quizMinutes: number,
+  ) => {
+    /* Таймер ба товч зэрэг дуудсан ч давхар бүртгэхгүй. */
     if (recordedRef.current) return;
     recordedRef.current = true;
-    const minutes = Math.max(1, Math.round((Date.now() - startedAt) / 60000));
-    const scored = scoreExam(bp, next, minutes);
-    setFinishedMinutes(minutes);
+
+    const minutes = Math.max(1, quizMinutes || Math.round((Date.now() - startedAt) / 60000));
+    const scored = scoreExam(bp, allResults, minutes);
+    const judged = mode === "sprint" && scored.sections[0]
+      ? assessSprint(level, scored.sections[0])
+      : assessJlpt(level, scored.sections, scored.total);
+
+    const items: ExamReviewItem[] = sections.flatMap((s, si) =>
+      s.questions.map((q, qi) => {
+        const code = answers[si]?.[qi] ?? null;
+        return {
+          sid: s.section.id,
+          prompt: q.prompt,
+          given: answerText(q, code),
+          correct: answerText(q, q.answer),
+          explain: q.explain,
+          flagged: flags[si]?.includes(qi) ?? false,
+          spentMs: spent[si]?.[qi] ?? 0,
+          ok: code === q.answer,
+          star: !!q.star,
+        };
+      }),
+    );
+
+    const pace: DebriefPacing[] = sections.map((s, si) => ({
+      id: s.section.id,
+      name: displayName(s.section),
+      report: pacingReport(s.section.minutes, s.questions.length, spent[si] ?? []),
+    }));
+
     actions.recordExam({
       id: `ex-${Date.now()}`,
       level,
       at: Date.now(),
       sections: scored.sections,
-      total: scored.total,
-      max: scored.max,
-      passed: scored.passed,
+      total: judged.total,
+      max: judged.max,
+      passed: judged.passed,
       minutes,
-      mock: true,
+      mock: mode === "full",
+      mode,
+      sprint: sprintId ?? undefined,
+      verdict: judged.verdict,
+      review: items,
     });
+
+    setFinishedMinutes(minutes);
+    setAssessment(judged);
+    setReview(items);
+    setPacing(pace);
+    setRaw(scored.raw);
     clearExamDraft(sessionStorage);
     setStage("final");
   };
 
-  /* ── эцсийн үр дүн ── */
-  if (stage === "final") {
-    const minutesTaken = finishedMinutes ?? Math.max(1, Math.round((Date.now() - startedAt) / 60000));
-    const scored = scoreExam(bp, results, minutesTaken);
-    const weakest = [...scored.sections].sort((a, b) => a.score / a.max - b.score / b.max)[0];
-    const verdict = scored.total >= bp.passTotal
-      ? t.verdictPass
-      : scored.total >= bp.passTotal * 0.85 ? t.verdictBorder : t.verdictFail;
+  const onFinishSection = (r: QuizResult) => {
+    if (!current) return;
+    const next = [...results, { section: current.section, correct: r.correct, total: r.total, timedOut: r.timedOut }];
+    const nextAnswers = answersBySec.slice();
+    nextAnswers[secIdx] = r.answers ?? answersBySec[secIdx] ?? current.questions.map(() => null);
+    const nextSpent = spentBySec.slice();
+    nextSpent[secIdx] = r.spentMs ?? spentBySec[secIdx] ?? [];
+    const nextFlags = flagsBySec.slice();
+    nextFlags[secIdx] = r.flagged ?? flagsBySec[secIdx] ?? [];
 
+    setResults(next);
+    setAnswersBySec(nextAnswers);
+    setSpentBySec(nextSpent);
+    setFlagsBySec(nextFlags);
+
+    if (!isSprint && next.length < sections.length) {
+      setStage("sectionResult");
+      return;
+    }
+    finalize(next, nextAnswers, nextSpent, nextFlags, r.minutes);
+  };
+
+  /* ── эцсийн дүгнэлт ── */
+  if (stage === "final" && assessment) {
+    const sprintDef = SPRINTS.find((s) => s.id === sprintId);
+    const title = isSprint && sprintDef
+      ? `${level} · ${sprintDef.name}`
+      : `${level} · ${language === "en" ? bp.titleEn : bp.title}`;
     return (
-      <div className="mx-auto max-w-3xl space-y-5">
-        <div className="text-center">
-          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">結果発表</p>
-          <h1 className="mt-1 text-title font-extrabold">{t.resultOf2(language === "en" ? bp.titleEn : bp.title)}</h1>
-        </div>
-
-        <Card>
-          <div className="flex flex-wrap items-center gap-6">
-            <Ring value={scored.total / scored.max} size={118} stroke={10} tone={scored.passed ? "matcha" : "shu"}>
-              <div className="text-center">
-                <p className="font-mono text-title font-extrabold leading-none tabnum">{scored.total}</p>
-                <p className="mt-0.5 text-caption font-bold text-sumi-400">/ {scored.max}</p>
-                <p className="mt-1 text-caption font-bold leading-tight text-sumi-400">{t.examEstLabel}</p>
-              </div>
-            </Ring>
-            <div className="min-w-0 flex-1">
-              <Chip tone={scored.passed ? "matcha" : "shu"}>{verdict}</Chip>
-              <p className="mt-2 font-mono text-small font-bold tabnum text-sumi-700">
-                {t.examRaw(scored.raw.correct, scored.raw.total, Math.round(scored.raw.accuracy * 100))}
-              </p>
-              <p className="mt-3 text-body-sm leading-relaxed text-sumi-600">
-                {t.examNote}
-              </p>
-              <p className="mt-2 text-small text-sumi-500">
-                {t.spentPre(minutesTaken, bp.passTotal, scored.max)}
-              </p>
-              {scored.failed.length > 0 && (
-                <div className="mt-3 rounded-xl border border-shu-200 bg-shu-50 p-3">
-                  <p className="text-small font-extrabold text-shu-700">{t.sectionFloorTitle}</p>
-                  <ul className="mt-1 space-y-0.5">
-                    {scored.failed.map((f) => (
-                      <li key={f.name} className="text-small text-shu-700">{t.sectionFloor(f.name, f.score, f.mark)}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-6 space-y-4">
-            {scored.sections.map((s) => (
-              <div key={s.name}>
-                <div className="flex items-baseline justify-between">
-                  <span className="text-body-sm font-bold text-sumi-800">{s.name}</span>
-                  <span className="font-mono text-small font-bold tabnum text-sumi-500">
-                    {s.correct}/{s.total} · {s.score}/{s.max} ({t.examEstShort})
-                  </span>
-                </div>
-                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-sumi-900/8">
-                  <div className={cn("h-full rounded-full", s.score / s.max >= 0.6 ? "bg-matcha-500" : "bg-shu-500")}
-                    style={{ width: `${(s.score / s.max) * 100}%` }} />
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="mt-3 text-caption leading-relaxed text-sumi-400">{t.examEstNote}</p>
-
-          <div className="mt-6 rounded-2xl border border-kin-200 bg-kin-50 p-4">
-            <p className="text-body-sm font-extrabold text-kin-700">{t.weakestPre}{weakest.name}</p>
-            <p className="mt-1 text-small text-sumi-600">{t.nextStep}</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Button size="sm" variant="outline" onClick={() => navigate(`quiz?mode=mixed&level=${level}`)}>{t.mixedDrill}</Button>
-              <Button size="sm" variant="outline" onClick={() => navigate("review")}>{t.srsReviewBtn}</Button>
-              <Button size="sm" variant="outline" onClick={() => navigate(`reading?level=${level}`)}>{t.readingBtn}</Button>
-              <Button size="sm" variant="outline" onClick={() => navigate(`listening?level=${level}`)}>{t.listeningBtn}</Button>
-            </div>
-          </div>
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            <Button onClick={() => { clearExamDraft(sessionStorage); setStage("pick"); setResults([]); setSecIdx(0); setAnswersBySec([]); setIdxBySec([]); setResumed(false); }}>{t.retakeBtn}</Button>
-            <Button variant="ghost" onClick={() => navigate("progress")}>{t.analysisLink}</Button>
-          </div>
-        </Card>
-
-        <Card>
-          <SectionTitle jp="統計" title={t.timingTitle} />
-          <div className="space-y-2.5 text-small">
-            {meta.minutes.map((m, i) => (
-              <div key={i} className="flex items-center gap-3">
-                <span className="w-32 shrink-0 font-bold text-sumi-600">{language === "en" ? (meta.minuteLabelsEn?.[i] ?? meta.minuteLabels[i]) : meta.minuteLabels[i]}</span>
-                <span className="font-mono font-bold tabnum">{m} {t.minutes}</span>
-                <span className="text-caption text-sumi-400">{t.officialNote}</span>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-caption leading-relaxed text-sumi-400">
-            {t.timingFoot}
-          </p>
-        </Card>
-      </div>
+      <ExamDebrief
+        level={level}
+        title={title}
+        assessment={assessment}
+        review={review}
+        pacing={pacing}
+        minutes={finishedMinutes ?? 0}
+        raw={raw}
+        onRetake={() => { setStage("pick"); setResults([]); setSecIdx(0); setResumed(false); }}
+        onExit={() => setStage("pick")}
+      />
     );
   }
 
-  /* ── хэсэг хоорондын завсарлага ── */
+  /* ── хэсэг хоорондын завсарлага (бүтэн шалгалт) ── */
   if (stage === "sectionResult") {
     const last = results[results.length - 1];
+    const spent = spentBySec[secIdx] ?? [];
+    const pace = last ? pacingReport(last.section.minutes, last.total, spent) : null;
     return (
       <div className="mx-auto max-w-xl">
         <Card className="text-center">
           <span className="font-mincho text-[2.6rem] font-bold text-ai-500">区</span>
-          <h2 className="mt-2 text-heading font-extrabold">{t.sectionDone(language === "en" ? last.section.nameEn ?? last.section.name : last.section.name)}</h2>
+          <h2 className="mt-2 text-heading font-extrabold">{t.sectionDone(last ? displayName(last.section) : "")}</h2>
           <p className="mt-2 text-body-sm text-sumi-600">
-            {last.correct} / {last.total} зөв · {Math.round((last.correct / last.total) * 100)}%
+            {last.correct} / {last.total} зөв · {Math.round((last.correct / Math.max(1, last.total)) * 100)}%
           </p>
+          {pace && (
+            <p className="mt-2 font-mono text-caption tabnum text-sumi-500">
+              {t.examPaceTarget(clock(pace.budgetMs))} · {t.examPaceSpent(clock(pace.spentMs))}
+              {" · "}
+              <span className={pace.onPace ? "text-matcha-600" : "text-shu-600"}>
+                {pace.onPace ? t.examPaceUnder(clock(-pace.deltaMs)) : t.examPaceOver(clock(pace.deltaMs))}
+              </span>
+            </p>
+          )}
           <p className="mt-4 rounded-xl bg-sumi-900/[0.045] px-4 py-3 text-small leading-relaxed text-sumi-500">
             {t.afterExamNote}
           </p>
-          {last.timedOut && (
+          {last?.timedOut && (
             <p className="mt-2 rounded-xl border border-kin-200 bg-kin-50 px-4 py-2 text-caption font-bold text-kin-700">
               {t.examAutoSubmitted}
             </p>
           )}
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             <Button onClick={() => { setSecIdx(secIdx + 1); setStage("running"); }}>
-              {t.nextSection(sections[secIdx + 1] ? (language === "en" ? sections[secIdx + 1].section.nameEn ?? sections[secIdx + 1].section.name : sections[secIdx + 1].section.name) : "")}
+              {t.nextSection(sections[secIdx + 1] ? displayName(sections[secIdx + 1].section) : "")}
             </Button>
-            <Button variant="ghost" onClick={() => setStage("final")}>{t.finishAll}</Button>
+            <Button variant="ghost"
+              onClick={() => finalize(
+                results,
+                answersBySec,
+                spentBySec,
+                flagsBySec,
+                Math.max(1, Math.round((Date.now() - startedAt) / 60000)),
+              )}>
+              {t.finishAll}
+            </Button>
           </div>
         </Card>
       </div>
@@ -306,22 +354,23 @@ export default function MockExam() {
       <div className="space-y-5">
         <div className="flex flex-wrap items-center gap-3">
           <LevelBadge level={level} size="sm" />
-          <Chip tone="shu">{bp.title}</Chip>
+          <Chip tone={isSprint ? "kin" : "shu"}>{isSprint ? t.examModeChipSprint : t.examModeChipFull}</Chip>
           <span className="text-small text-sumi-500">
-            {t.sectionN(secIdx + 1, sections.length, language === "en" ? current.section.nameEn ?? current.section.name : current.section.name, current.section.jp)}
+            {t.sectionN(secIdx + 1, sections.length, displayName(current.section), current.section.jp)}
           </span>
           <span className="ml-auto text-caption text-sumi-400">
             {t.spentN(Math.round((Date.now() - startedAt) / 60000))}
           </span>
         </div>
         <QuizRunner
-          key={secIdx}
+          key={`${secIdx}-${mode}`}
           questions={current.questions}
           options={{
             timed: current.section.minutes,
             reveal: false,
-            title: `${language === "en" ? bp.titleEn : bp.title} · ${language === "en" ? current.section.nameEn ?? current.section.name : current.section.name}`,
-            sectionLabel: () => (language === "en" ? current.section.nameEn ?? current.section.name : current.section.name),
+            exam: true,
+            title: `${language === "en" ? bp.titleEn : bp.title} · ${displayName(current.section)}`,
+            sectionLabel: () => displayName(current.section),
             initialAnswers: answersBySec[secIdx],
             initialIndex: idxBySec[secIdx],
             onProgress: (p) => {
@@ -355,6 +404,7 @@ export default function MockExam() {
           {t.mockWarn}
         </p>
         <p className="mt-2 text-caption leading-relaxed text-sumi-500">{t.examListeningTts}</p>
+        <p className="mt-1 text-caption leading-relaxed text-sumi-400">{t.sprintListeningGate}</p>
         {resumed && (
           <p className="mt-3 rounded-xl border border-ai-200 bg-ai-50 px-4 py-3 text-small font-bold text-ai-700">
             {t.examResumed}
@@ -381,27 +431,79 @@ export default function MockExam() {
         })}
       </div>
 
-      <Card>
-        <SectionTitle jp="試験構成" title={t.structureOf(language === "en" ? bp.titleEn : bp.title)} sub={t.totalQ(bp.sections.reduce((a, s2) => a + s2.count, 0), bp.minutes)} />
-        <div className="space-y-3">
-          {bp.sections.map((s, i) => (
-            <div key={s.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-sumi-900/8 bg-white/60 p-4">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sumi-900 font-mono text-small font-bold text-washi-50">{i + 1}</span>
-              <div className="min-w-0 flex-1">
-                <p className="text-body-sm font-extrabold">{language === "en" ? s.nameEn ?? s.name : s.name} <span className="font-jp text-sumi-400">{s.jp}</span></p>
-                <p className="mt-0.5 text-caption text-sumi-500">
-                  {s.count} {t.qUnit} · {s.minutes} {t.minutes} · {t.maxScore} {s.max} · {t.sectionMin} {sectionPassMark(s.max)}
-                </p>
+      <SectionTitle jp="モード" title={t.examModeTitle} />
+
+      <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
+        {/* ── Бүтэн симуляц ── */}
+        <Card>
+          <div className="flex flex-wrap items-center gap-2">
+            <Chip tone="shu">{t.examModeChipFull}</Chip>
+            <span className="font-mono text-caption tabnum text-sumi-500">
+              {t.totalQ(bp.sections.reduce((a, s2) => a + s2.count, 0), bp.minutes)}
+            </span>
+          </div>
+          <h3 className="mt-2 text-heading font-extrabold">{t.examModeFull}</h3>
+          <p className="mt-1 text-small leading-relaxed text-sumi-500">{t.examModeFullSub}</p>
+
+          <div className="mt-4 space-y-2.5">
+            {bp.sections.map((s, i) => (
+              <div key={s.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-sumi-900/8 bg-white/60 p-3.5">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sumi-900 font-mono text-small font-bold text-washi-50">{i + 1}</span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-body-sm font-extrabold">{displayName(s)} <span className="font-jp text-sumi-400">{s.jp}</span></p>
+                  <p className="mt-0.5 text-caption text-sumi-500">
+                    {s.count} {t.qUnit} · {s.minutes} {t.minutes} · {t.maxScore} {s.max} · {t.sectionMin} {sectionPassMark(s.max)}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-        <p className="mt-4 text-small text-sumi-500">{language === "en" ? bp.noteEn : bp.note}</p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          <Button size="lg" onClick={start} disabled={loading}>{loading ? t.preparing : t.startExam}</Button>
-          <Button variant="outline" size="lg" onClick={() => navigate(`quiz?level=${level}`)}>{t.practiceFirst}</Button>
-        </div>
-      </Card>
+            ))}
+          </div>
+          <p className="mt-3 text-small text-sumi-500">{language === "en" ? bp.noteEn : bp.note}</p>
+          <p className="mt-1 text-caption text-sumi-400">
+            {t.examScaleLine(bp.sections.reduce((a, s2) => a + s2.max, 0), bp.passTotal)}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Button size="lg" onClick={start} disabled={loading}>{loading ? t.preparing : t.startExam}</Button>
+            <Button variant="outline" size="lg" onClick={() => navigate(`quiz?level=${level}`)}>{t.practiceFirst}</Button>
+          </div>
+        </Card>
+
+        {/* ── Sprint ── */}
+        <Card>
+          <Chip tone="kin">{t.examModeChipSprint}</Chip>
+          <h3 className="mt-2 text-heading font-extrabold">{t.examModeSprint}</h3>
+          <p className="mt-1 text-small leading-relaxed text-sumi-500">{t.examModeSprintSub}</p>
+          <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+            {SPRINTS.map((sp) => (
+              <button
+                key={sp.id}
+                onClick={() => void startSprint(sp)}
+                disabled={loading}
+                className="flex min-h-11 items-start gap-3 rounded-xl border border-sumi-900/10 bg-white/70 p-3.5 text-left transition hover:-translate-y-0.5 hover:border-kin-400 disabled:opacity-50"
+              >
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-kin-50 font-mincho text-body font-bold text-kin-600">
+                  {sp.jp}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-baseline gap-2">
+                    <span className="text-small font-extrabold text-sumi-900">{language === "en" ? sp.nameEn : sp.name}</span>
+                    <span className="font-mono text-caption tabnum text-sumi-400">{t.sprintMinutes(sp.minutes)}</span>
+                  </span>
+                  <span className="mt-0.5 block text-caption leading-snug text-sumi-500">
+                    {language === "en" ? sp.descEn : sp.desc}
+                  </span>
+                </span>
+                <span aria-hidden className="text-caption font-bold text-kin-600">{t.startSprint}</span>
+              </button>
+            ))}
+          </div>
+          {emptySprint && (
+            <p className="mt-3 rounded-xl border border-kin-200 bg-kin-50 px-3.5 py-2.5 text-small text-kin-700">
+              {t.emptyQSub}
+            </p>
+          )}
+        </Card>
+      </div>
 
       <AiExamPanel
         level={level}
@@ -423,12 +525,15 @@ export default function MockExam() {
               <li key={e.id} className="flex flex-wrap items-center gap-3 py-3">
                 <LevelBadge level={e.level} size="sm" />
                 <span className="text-small font-bold">{e.total}/{e.max}</span>
-                <Chip tone={e.passed ? "matcha" : "shu"}>{e.passed ? t.passedC : t.failedC}</Chip>
+                <Chip tone={e.verdict === "pass" || e.passed ? "matcha" : e.verdict === "borderline" ? "kin" : "shu"}>
+                  {e.verdict === "pass" || (e.passed && !e.verdict) ? t.passedC : e.verdict === "borderline" ? t.examVerdictBorder : t.failedC}
+                </Chip>
+                <Chip tone="sumi">{e.mode === "sprint" ? t.examHistorySprint : t.examHistoryFull}</Chip>
                 <span className="text-caption text-sumi-400">
                   {new Date(e.at).toLocaleDateString(language === "en" ? "en-US" : "mn-MN")} · {e.minutes} {t.minutes}
                 </span>
                 <span className="ml-auto text-caption text-sumi-400">
-                  {e.sections.map((s) => `${s.name.slice(0, 6)} ${Math.round((s.score / s.max) * 100)}%`).join(" · ")}
+                  {e.sections.map((s) => `${s.name.slice(0, 6)} ${Math.round((s.score / Math.max(1, s.max)) * 100)}%`).join(" · ")}
                 </span>
               </li>
             ))}
@@ -436,8 +541,23 @@ export default function MockExam() {
         </Card>
       )}
 
+      {meta && (
+        <Card>
+          <SectionTitle jp="試験時間" title={t.timingTitle} />
+          <div className="space-y-2 text-small">
+            {meta.minutes.map((m, i) => (
+              <div key={i} className="flex flex-wrap items-center gap-3">
+                <span className="w-32 shrink-0 font-bold text-sumi-600">{language === "en" ? (meta.minuteLabelsEn?.[i] ?? meta.minuteLabels[i]) : meta.minuteLabels[i]}</span>
+                <span className="font-mono font-bold tabnum">{m} {t.minutes}</span>
+                <span className="text-caption text-sumi-400">{t.officialNote}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-caption leading-relaxed text-sumi-400">{t.timingFoot}</p>
+        </Card>
+      )}
+
       {loading && <Spinner label={t.genQ} lang={language} />}
     </div>
   );
 }
-
