@@ -414,7 +414,7 @@ export const ui = {
     dictFooter: "Толь нь OpenJLPT (CC-BY-SA-4.0) болон JMdict өгөгдөлд суурилна.",
     sourcesLink: "Эх сурвалж →",
     // dashboard
-    greetNight: "Сайн шөнө", greetMorning: "Өглөөний мэнд", greetDay: "Сайн байна уу", greetEvening: "Оройн мэнд",
+    greetNight: "Шөнийн мэнд", greetMorning: "Өглөөний мэнд", greetDay: "Сайн байна уу", greetEvening: "Оройн мэнд",
     streakN: (n: number) => `${n} өдрийн цуваа`,
     reviewNBtn: (n: number) => `復 Давтах (${n})`, startLearning: "語 Суралцаж эхлэх",
     firstMinutes: "Эхний 5 минут",
