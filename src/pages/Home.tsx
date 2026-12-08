@@ -396,7 +396,8 @@ export default function Home() {
             {resume && <ResumeCard id={resume.id} />}
             {nextReading && (
               <TaskCard
-                to={`reading/${nextReading.id}`}
+                to="reading"
+                arg={nextReading.id}
                 k="読"
                 tone="ai"
                 title={nextReading.titleJp}
@@ -406,7 +407,8 @@ export default function Home() {
             )}
             {nextLesson && (
               <TaskCard
-                to={`listening/${nextLesson.id}`}
+                to="listening"
+                arg={nextLesson.id}
                 k="聴"
                 tone="murasaki"
                 title={nextLesson.titleMn}
@@ -720,14 +722,14 @@ function ResumeCard({ id }: { id: string }) {
 }
 
 function TaskCard({
-  to, k, tone, title, sub, badge,
-}: { to: string; k: string; tone: "shu" | "ai" | "matcha" | "murasaki" | "kin"; title: string; sub: string; badge?: string }) {
+  to, arg, k, tone, title, sub, badge,
+}: { to: string; arg?: string; k: string; tone: "shu" | "ai" | "matcha" | "murasaki" | "kin"; title: string; sub: string; badge?: string }) {
   const tones: Record<string, string> = {
     shu: "bg-shu-50 text-shu-600", ai: "bg-ai-50 text-ai-600",
     matcha: "bg-matcha-50 text-matcha-600", murasaki: "bg-murasaki-50 text-murasaki-600", kin: "bg-kin-50 text-kin-600",
   };
   return (
-    <a href={href(to)} className="card-flat flex min-w-0 items-start gap-3 p-4 transition hover:-translate-y-0.5 hover:border-shu-300">
+    <a href={href(to, arg)} className="card-flat flex min-w-0 items-start gap-3 p-4 transition hover:-translate-y-0.5 hover:border-shu-300">
       <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl font-mincho text-reading font-bold", tones[tone])}>{k}</span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-body-sm font-bold text-sumi-900">{title}</span>

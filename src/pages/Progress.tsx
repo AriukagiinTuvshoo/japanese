@@ -196,7 +196,7 @@ export default function Progress() {
                   <span className="font-mono text-small tabnum text-sumi-500">{t.readyPct(Math.round(p.score * 100))}</span>
                   {p.score >= 0.6 && <Chip tone="matcha">{t.masteredChip}</Chip>}
                   <div className="ml-auto flex gap-2">
-                    <a href={href("vocab", { level: p.level } as never)} className="text-caption font-bold text-ai-600 underline underline-offset-4">{t.vocabLink}</a>
+                    <a href={href(`vocab?level=${p.level}`)} className="text-caption font-bold text-ai-600 underline underline-offset-4">{t.vocabLink}</a>
                   </div>
                 </div>
                 <Bar value={p.score} tone={p.score >= 0.6 ? "matcha" : p.score >= 0.3 ? "kin" : "shu"} className="mt-2.5" height={8} />

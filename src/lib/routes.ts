@@ -45,7 +45,12 @@ export function href(name: string, ...rest: (string | number | undefined)[]) {
   const qIdx = name.indexOf("?");
   const path = qIdx >= 0 ? name.slice(0, qIdx) : name;
   const query = qIdx >= 0 ? name.slice(qIdx + 1) : "";
-  const parts = [path, ...rest.filter((x) => x !== undefined && x !== "")].map((s) => encodeURIComponent(String(s)));
+  /* `/` нь замын ТУСГААРЛАГЧ — кодлогдвол `#/reading%2Fread-n2-2` болж,
+     router нэрийг `reading/read-n2-2` гэж уншаад 404 өгдөг байв. */
+  const parts = [path, ...rest.filter((x) => x !== undefined && x !== "")]
+    .flatMap((s) => String(s).split("/"))
+    .filter(Boolean)
+    .map((s) => encodeURIComponent(s));
   return `#/${parts.join("/")}${query ? `?${query}` : ""}`;
 }
 

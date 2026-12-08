@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect } from "react";
 import Shell from "./components/Shell";
 import { StoreProvider } from "./lib/store";
-import { useRoute } from "./lib/router";
+import { href, navigate, titleFor, useRoute } from "./lib/router";
 import { routeArg, routeLevel } from "./lib/routes";
 import { useStore } from "./lib/store";
 import { Spinner } from "./components/ui";
@@ -43,9 +43,26 @@ function Router() {
   const { doc } = useStore();
   const language = doc.profile.language ?? "mn";
   const t = ui[language];
-  // `#/<name>/<arg>` — аргумент нь params[0] (href() ийн гаргадаг хэлбэр).
-  const arg = routeArg(route);
-  const level = routeLevel(route);
+  /* `#/<name>/<arg>` — аргумент нь params[0] (href() ийн гаргадаг хэлбэр).
+     Хуучин `%2F` линк дээр нэр нь `reading/read-n2-2` болж ирдэг тул
+     render-ийн ӨМНӨ задарна — 404 нь гялсхийхгүй. */
+  const legacy = route.name.includes("/") ? route.name.split("/") : null;
+  const view = legacy && ["vocab", "kanji", "grammar", "reading", "listening", "write", "admin"].includes(legacy[0])
+    ? { ...route, name: legacy[0], params: [...legacy.slice(1), ...route.params] }
+    : route;
+  const arg = routeArg(view);
+  const level = routeLevel(view);
+
+  /* ХУУЧИН линк (`#/reading%2Fread-n2-2`) — `href()` slash-ыг кодолсны улмаас
+     route нэр нь `reading/read-n2-2` болж 404 өгдөг байв. Ижил хадгалагдсан
+     bookmark/history-г зөв хаяг руу автоматаар шилжүүлнэ. */
+    useEffect(() => {
+    if (!route.name.includes("/")) return;
+    const [head, ...rest] = route.name.split("/");
+    if (!["vocab", "kanji", "grammar", "reading", "listening", "write", "admin"].includes(head)) return;
+    const qs = new URLSearchParams(route.query).toString();
+    navigate(`${head}/${rest.filter(Boolean).join("/")}${qs ? `?${qs}` : ""}`, { replace: true });
+  }, [route.hash, route.name, route.query]);
 
   // Таб, түүх, дэлгэц уншигчид хуудасны нэрийг зөв өгнө; `lang`-ийг UI хэлээр тааруулна.
   useEffect(() => {
@@ -79,7 +96,7 @@ function Router() {
   }, [route.name, language]);
 
   const page = (() => {
-    switch (route.name) {
+    switch (view.name) {
       case "home": return <Home />;
       case "vocab": return arg ? <WordDetail id={arg} /> : <Vocabulary />;
       case "review": return <Review />;
@@ -104,8 +121,8 @@ function Router() {
       case "about": return <About />;
       case "admin": return <Admin tab={arg ?? "overview"} />;
       case "book": return <Book />;
-      case "dev": return DevReview && arg === "review" ? <DevReview /> : <NotFound name={route.name} />;
-      default: return <NotFound name={route.name} />;
+      case "dev": return DevReview && arg === "review" ? <DevReview /> : <NotFound name={view.name} />;
+      default: return <NotFound name={view.name} />;
     }
   })();
 
@@ -114,13 +131,28 @@ function Router() {
 
 function NotFound({ name }: { name: string }) {
   const { doc } = useStore();
-  const t = ui[doc.profile.language ?? "mn"];
+  const language = doc.profile.language ?? "mn";
+  const t = ui[language];
+  /* Хэсгийн сэргээх товч — `#/reading/typo` гэх мэтэд жагсаалт руу буцаана. */
+  const section = name.split("/")[0];
+  const sectionTitle = titleFor({ name: section, params: [], query: {}, hash: "" }, language).title;
+  const knownSection = !!section && sectionTitle !== "Nihongo Dōjō" && section !== "home";
   return (
     <div className="grid place-items-center py-24 text-center">
       <span className="font-mincho text-[4rem] font-bold text-sumi-900/10">無</span>
       <h1 className="mt-3 text-lead font-extrabold">{t.notFound}</h1>
       <p className="mt-1.5 font-mono text-small text-sumi-500">#/{name}</p>
-      <a href="#/home" className="mt-5 rounded-xl bg-shu-500 px-5 py-2.5 text-body-sm font-bold text-white">{t.homeLink}</a>
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+        <a href="#/home" className="rounded-xl bg-shu-500 px-5 py-2.5 text-body-sm font-bold text-white">{t.homeLink}</a>
+        {knownSection && (
+          <a
+            href={href(section)}
+            className="rounded-xl border border-sumi-900/15 bg-white/70 px-5 py-2.5 text-body-sm font-bold text-sumi-700 transition hover:border-shu-300 hover:text-shu-700"
+          >
+            ← {sectionTitle}
+          </a>
+        )}
+      </div>
     </div>
   );
 }

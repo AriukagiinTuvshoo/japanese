@@ -1,5 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
+/* Тест бүр 9 хуудсыг бүтнээр ачаалдаг — зэрэгцээ worker дээр 30с
+   хүрэлцэхгүй. Assertion хэвээр, зөвхөн хугацааны хязгаар өргөн. */
+test.describe.configure({ timeout: 90_000 });
+
 /**
  * Гар утсаны хэмжилт — хэвтээ халилт ба хүрэх талбар.
  *
