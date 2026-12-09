@@ -9,7 +9,7 @@ import type { Direction, GradingMode } from "../lib/doc";
 import { MQ_LABEL, TYPE_LABEL, needsReading, stripFurigana } from "../lib/text";
 import { MN_PENDING, ui, type Language } from "../lib/i18n";
 import { mistakeCounts } from "../lib/deletions";
-import type { Kanji, Level, Vocab } from "../lib/types";
+import type { Grammar, Kanji, Level, Vocab } from "../lib/types";
 import {
   Bar, Button, Card, Chip, Furigana, LevelBadge, Ring, SectionTitle, SpeakButton, speak,
 } from "./ui";
@@ -23,7 +23,7 @@ export interface SessionItem {
   reading: string;
   back: string[];
   extra?: string;
-  kind: "vocab" | "kanji";
+  kind: "vocab" | "kanji" | "grammar";
   level: Level;
   audio?: string;
   examples?: { ja: string; fg?: string; mn?: string | null; en?: string }[];
@@ -395,7 +395,7 @@ export function Session({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <LevelBadge level={item.level} size="sm" />
-            <Chip tone="sumi">{item.kind === "kanji" ? t.kanji : t.wordSg}</Chip>
+            <Chip tone="sumi">{item.kind === "kanji" ? t.kanji : item.kind === "grammar" ? t.grammar : t.wordSg}</Chip>
             {item.word && "t" in item.word && <Chip tone="sumi">{TYPE_LABEL[language][(item.word as Vocab).t]}</Chip>}
           </div>
           {card && (
@@ -578,6 +578,24 @@ export function vocabToItem(v: Vocab, _d: Direction, language: Language = "mn"):
     audio: v.w,
     examples: v.ex.map((e) => ({ ja: e.ja, fg: e.fg, mn: e.mn ?? undefined, en: e.en })),
     word: v,
+  };
+}
+
+/** Дүрмийн SRS карт — `g:<id>` түлхүүрээр (үг/ханзтай мөргөлдөхгүй). */
+export function grammarToItem(g: Grammar, _d: Direction, language: Language = "mn"): SessionItem {
+  const en = Array.isArray(g.en) ? g.en.join("; ") : g.en;
+  return {
+    id: `g:${g.id}`,
+    kind: "grammar",
+    level: g.lvl,
+    front: g.p,
+    reading: "",
+    back: language === "en" ? [en || MN_PENDING] : [g.mn ?? en ?? MN_PENDING],
+    extra: g.note ?? g.form ?? undefined,
+    examples: (g.ex ?? [])
+      .filter((e): e is typeof e & { ja: string } => typeof e.ja === "string")
+      .slice(0, 2)
+      .map((e) => ({ ja: e.ja, fg: e.fg, mn: e.mn ?? undefined, en: e.en })),
   };
 }
 

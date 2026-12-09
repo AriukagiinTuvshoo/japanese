@@ -254,6 +254,8 @@ function grammarQuestion(g: Grammar, pool: Grammar[], language: Language = "mn")
   const meaningOf = (x: Grammar) => meaning(x);
   return {
     id: `g-${g.id}`, kind: "grammar", level: g.lvl, section: SECTION_LABEL[language]["Дүрэм"] ?? "Дүрэм",
+    /* Алдааны дэвтэр ба SRS нь дүрмийн ЖИНХЭНЭ id-г ашиглана. */
+    refId: g.id,
     prompt: g.p, promptSub: PROMPT_SUB[language]["Энэ дүрмийн утга аль вэ?"] ?? "Энэ дүрмийн утга аль вэ?",
     options: opts.map(meaningOf), answer: opts.indexOf(g),
     explain: `${clean(g.p)} — ${meaningOf(g)}${g.note ? `\n${g.note}` : ""}`,

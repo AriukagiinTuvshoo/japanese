@@ -9,6 +9,7 @@ import { Bar, Button, Chip, Furigana, LevelBadge, Ring } from "./ui";
 import { speak } from "./ui";
 import { relTime } from "../lib/text";
 import { decodeStarOrder, encodeStarOrder, starOrderText } from "../lib/jlpt";
+import { sectionOfKind } from "../lib/mistakes";
 import { ui } from "../lib/i18n";
 
 /** Сонголт/од дарааллын хариултыг хүн уншихаар. */
@@ -59,6 +60,8 @@ export interface RunnerOptions {
   onProgress?: (p: { index: number; answers: (number | null)[] }) => void;
   /** Шалгалтын горим: асуултын навигатор, 🚩 тэмдэглэх, асуулт тус бүрийн цаг. */
   exam?: boolean;
+  /** Алдааны дэвтэрт бичих эх сурвалж (анхдагч: quiz). */
+  mistakeSource?: "quiz" | "exam" | "sprint" | "reading" | "listening";
 }
 
 export function QuizRunner({
@@ -168,6 +171,12 @@ export function QuizRunner({
           answer: qq.options[qq.answer] ?? "",
           given: finalAnswers[i] !== null ? qq.options[finalAnswers[i] as number] ?? "—" : "—",
           note: qq.promptSub,
+          section: sectionOfKind(qq.kind),
+          source: options.mistakeSource ?? "quiz",
+          /* Re-test-д зориулсан snapshot — контент дахин ачаалахгүй. */
+          options: qq.options.slice(0, 4),
+          answerIndex: qq.answer,
+          explain: qq.explain,
         };
       })
       .filter((m) => !!m.id);

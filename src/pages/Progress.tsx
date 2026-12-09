@@ -5,12 +5,13 @@ import { useStore, longestStreak } from "../lib/store";
 import { loadFullData } from "../lib/data";
 import { LEVELS } from "../lib/types";
 import { dayOffset, todayKey, LEVEL_LABEL } from "../lib/text";
-import { cardStage, memoryStats, retrievability } from "../lib/srs";
+import { cardStage, leechCards, memoryStats, retrievability } from "../lib/srs";
 import { dayAccuracy, weakestAreas } from "../lib/stats";
 import { quizModeLabel } from "../lib/study";
 import { isLegacyExamKind, legacyExamLevel } from "../lib/quizKind";
 import { mistakeCounts } from "../lib/deletions";
 import { Bar, Button, Card, Chip, LevelBadge, Ring, SectionTitle, Spinner, Stat, Tabs } from "../components/ui";
+import { ReadinessCard } from "../components/ReadinessCard";
 import { ui } from "../lib/i18n";
 
 export default function Progress() {
@@ -25,6 +26,7 @@ export default function Progress() {
   const mem = useMemo(() => memoryStats(doc.srs), [doc.srs]);
   const best = useMemo(() => longestStreak(doc.activity), [doc.activity]);
   const mistakeTally = useMemo(() => mistakeCounts(doc.mistakes), [doc.mistakes]);
+  const leeches = useMemo(() => leechCards(doc.srs), [doc.srs]);
 
   const perLevel = useMemo(() => {
     if (!meta) return [];
@@ -95,6 +97,8 @@ export default function Progress() {
         <Stat label={t.totalReviewsStat} value={mem.reviews.toLocaleString()} sub={t.forgottenStat(mem.lapses)} icon="復" tone="matcha" />
         <Stat label={t.xpStat} value={doc.xp.toLocaleString()} sub={`${t.level} ${levelInfo.level} · ${levelInfo.into}/${levelInfo.need}`} icon="功" tone="kin" />
       </div>
+
+      <ReadinessCard />
 
       <Tabs value={tab} onChange={setTab} items={[
         { id: "overview", label: t.tabOverview, icon: "要" },
@@ -245,6 +249,25 @@ export default function Progress() {
             )}
             {weakWords.length > 0 && (
               <Button className="mt-4" onClick={() => navigate("review?mode=weak")}>{t.reviewWeakBtn}</Button>
+            )}
+          </Card>
+
+          <Card>
+            <SectionTitle jp="難カード" title={t.leechTitle} sub={t.leechCountLabel(leeches.length)} />
+            {leeches.length > 0 ? (
+              <>
+                <ul className="space-y-1.5">
+                  {leeches.slice(0, 5).map(([id, c]) => (
+                    <li key={id} className="flex items-center justify-between gap-2 text-small">
+                      <span className="min-w-0 truncate font-mono text-sumi-700">{id.replace(/^g:/, "")}</span>
+                      <Chip tone="shu">{t.lapsesN(c.l)}</Chip>
+                    </li>
+                  ))}
+                </ul>
+                <Button className="mt-3 w-full" size="sm" onClick={() => navigate("review?mode=leech")}>{t.leechRescue}</Button>
+              </>
+            ) : (
+              <p className="text-small text-sumi-500">{t.noWeakCards}</p>
             )}
           </Card>
 

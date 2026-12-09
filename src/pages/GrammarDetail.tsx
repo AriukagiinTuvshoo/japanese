@@ -7,6 +7,7 @@ import { grammarLabel, LEVEL_LABEL, stripFurigana } from "../lib/text";
 import { structureLabel } from "../lib/grammar-structure";
 import { Button, Card, Chip, Empty, Furigana, LevelBadge, NuanceNote, SectionTitle, SpeakButton, Spinner, Tabs } from "../components/ui";
 import { MN_PENDING, grammarEn, grammarMnMissing, ui } from "../lib/i18n";
+import { GrammarContrastBlock } from "../components/GrammarContrast";
 
 /** `level` (жишээ: `#/grammar/ni-saishite?level=N2`) байвал эхлээд тэр түвшинг хайна. */
 export default function GrammarDetail({ id, level }: { id: string; level?: Level }) {
@@ -139,6 +140,7 @@ export default function GrammarDetail({ id, level }: { id: string; level?: Level
 
       {tab === "compare" && (
         <Card>
+          <GrammarContrastBlock grammarId={g.id} className="mb-4" />
           <SectionTitle jp="比較" title={t.compareTitle} sub={t.compareSub} />
           {similar.length === 0 ? <Empty icon="比" title={t.compareNotFound} /> : (
             <div className="grid gap-3 sm:grid-cols-2">

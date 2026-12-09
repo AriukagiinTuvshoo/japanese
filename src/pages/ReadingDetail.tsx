@@ -130,7 +130,36 @@ export default function ReadingDetail({ id }: { id: string }) {
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             {!revealed ? (
-              <Button onClick={() => setRevealed(true)} disabled={answers.every((a) => a === null)}>{t.checkAnswers}</Button>
+                              <Button
+                  onClick={() => {
+                    setRevealed(true);
+                    /* Уншлагын буруу хариултыг Алдааны дэвтэрт автоматаар бүртгэнэ. */
+                    const wrong = passage.questions
+                      .map((q, qi) => {
+                        const picked = answers[qi];
+                        if (picked === null || picked === q.a) return null;
+                        return {
+                          id: `r-${passage.id}-${qi}`,
+                          kind: "reading",
+                          level: passage.level,
+                          prompt: q.q,
+                          answer: q.opts[q.a] ?? "",
+                          given: q.opts[picked] ?? "—",
+                          note: q.why,
+                          section: "reading" as const,
+                          source: "reading" as const,
+                          options: q.opts.slice(0, 4),
+                          answerIndex: q.a,
+                          explain: q.why,
+                        };
+                      })
+                      .filter((m): m is NonNullable<typeof m> => !!m);
+                    if (wrong.length) actions.addMistakes(wrong);
+                  }}
+                  disabled={answers.every((a) => a === null)}
+                >
+                  {t.checkAnswers}
+                </Button>
             ) : (
               <>
                 <Chip tone={correct === passage.questions.length ? "matcha" : correct / passage.questions.length > 0.6 ? "kin" : "shu"}>

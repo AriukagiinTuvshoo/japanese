@@ -191,12 +191,31 @@ export default function ListeningDetail({ id }: { id: string }) {
                             key={oi}
                             type="button"
                             disabled={answered}
-                            onClick={() => setAnswers((a) => {
-                              const next = a.slice();
-                              while (next.length < lesson.questions.length) next.push(null);
-                              next[qi] = oi;
-                              return next;
-                            })}
+                            onClick={() => {
+                              setAnswers((a) => {
+                                const next = a.slice();
+                                while (next.length < lesson.questions.length) next.push(null);
+                                next[qi] = oi;
+                                return next;
+                              });
+                              /* Буруу сонголтыг Алдааны дэвтэрт бүртгэнэ. */
+                              if (oi !== q.a) {
+                                actions.addMistakes([{
+                                  id: `listen-${lesson.id}-${qi}`,
+                                  kind: "listening",
+                                  level: lesson.level,
+                                  prompt: q.q,
+                                  answer: q.opts[q.a] ?? "",
+                                  given: q.opts[oi] ?? "—",
+                                  note: q.why ?? undefined,
+                                  section: "listening",
+                                  source: "listening",
+                                  options: q.opts.slice(0, 4),
+                                  answerIndex: q.a,
+                                  explain: q.why ?? undefined,
+                                }]);
+                              }
+                            }}
                             className={cn(
                               "flex w-full items-center gap-3 rounded-xl border-2 px-3.5 py-2.5 text-left text-body-sm font-semibold transition",
                               answered && right ? "border-matcha-400 bg-matcha-50"

@@ -10,7 +10,7 @@ import type { Language } from "./i18n";
 import type { Level } from "./types";
 
 /** Хадгалагдсан баримтын одоогийн схем хувилбар. */
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 /** Картын урд талын чиглэл. */
 export type Direction = "jp-mn" | "mn-jp" | "listen" | "write";
@@ -79,6 +79,13 @@ export interface QuizRecord {
   minutes: number;
 }
 
+/** Алдааны хэсэг — JLPT-ийн 3 тулгуур ба Алдааны дэвтрийн шүүлтүүр. */
+export type MistakeSection = "vocab" | "kanji" | "grammar" | "reading" | "listening";
+/** Алдаа хаанаас бүртгэгдсэн — эх сурвалжийг тодорхой харуулна. */
+export type MistakeSource = "quiz" | "exam" | "sprint" | "reading" | "listening" | "srs";
+/** 1 товчлолын алдааны шалтгаан. */
+export type MistakeReason = "vocab" | "grammar" | "kanji" | "time" | "listening";
+
 export interface Mistake {
   id: string;
   kind: string;
@@ -90,10 +97,27 @@ export interface Mistake {
   at: number;
   /** Нийт хэдэн удаа буруу хариулсан — зөвхөн өснө (merge-д max). */
   count: number;
+  /** Сүүлд алдсан цаг — `at`-тай ижил; тусдаа талбар нь ирээдүйн migration-д. */
+  last?: number;
   /** Хэдэн удаа «Ойлголоо» дарсан — monotonic counter, merge-д max.
    *  Үлдсэн давталт = `count - resolved`. Хуучин өгөгдөлд байхгүй (0). */
   resolved?: number;
+  /** Дараалсан зөв re-test — 2 хүрэхэд идэвхтэй дараалалаас гарна. */
+  passes?: number;
+  /** Тухайн хэсэг — `Үг·Ханз`, `Дүрэм`, `Уншлага`, `Сонсгол`. */
+  section?: MistakeSection;
+  /** Эх сурвалж: шалгалт, sprint, дасгал, уншлага, сонсгол, SRS. */
+  source?: MistakeSource;
+  /** Сонголтот алдааны шалтгаан (заавал биш). */
+  reason?: MistakeReason;
+  /** Re-test-д зориулсан сонголтын snapshot — контент дахин ачаалахгүй. */
+  options?: string[];
+  answerIndex?: number;
+  explain?: string;
 }
+
+/** Шинэ алдаа бүртгэх оролт — цаг/тоо нь store-оос бодогдоно. */
+export type MistakeInput = Omit<Mistake, "at" | "count" | "resolved" | "passes">;
 
 export interface Profile {
   name: string;

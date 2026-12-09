@@ -14,7 +14,7 @@ import { startHealthPolling } from "./health";
 import { clampPlanDays, shiftPlan } from "./plan";
 import {
   SCHEMA_VERSION, emptyDay, freshDoc,
-  type ActivityDay, type Doc, type ExamRecord, type Mistake, type Profile, type QuizRecord,
+  type ActivityDay, type Doc, type ExamRecord, type MistakeInput, type Profile, type QuizRecord,
 } from "./doc";
 import { ACHIEVEMENTS, XP, xpLevel, type AchievementInput } from "./gamification";
 import { applyGrade } from "./flashcard";
@@ -26,14 +26,20 @@ import {
 } from "./storage";
 import { clearSnapshot, openSnapshotStore, restoreSnapshot, saveSnapshot, type AsyncKV } from "./snapshot";
 import { clearTodayState } from "./today";
-import { addMistakes as addMistakesToDoc, dropAllMistakes, resolveMistake as resolveMistakeDoc, setFavorite, toggleGrammarDone } from "./deletions";
+import {
+  addMistakes as addMistakesToDoc, dropAllMistakes, resolveMistake as resolveMistakeDoc,
+  setFavorite, setMistakeReason as setMistakeReasonDoc, toggleGrammarDone,
+} from "./deletions";
 import { dayOffset, todayKey } from "./text";
 import { applyImport, inspectImport, type ImportMode, type ImportResult } from "./importProgress";
 import type { Level } from "./types";
 
 /* ─────────────── Төрлүүд ─────────────── */
 
-export type { ActivityDay, CurriculumState, Doc, ExamRecord, Mistake, Profile, QuizRecord } from "./doc";
+export type {
+  ActivityDay, CurriculumState, Doc, ExamRecord, Mistake, MistakeInput, MistakeReason, MistakeSection,
+  Profile, QuizRecord,
+} from "./doc";
 
 /** Хадгалалтын ноцтой байдал — хэрэглэгчид мэдэгдэх зорилготой. */
 export interface StorageIssue {
@@ -106,8 +112,9 @@ export interface Actions {
   toggleFavorite: (id: string) => void;
   setKanaBest: (n: number) => void;
 
-  addMistakes: (list: Omit<Mistake, "at" | "count">[]) => void;
+  addMistakes: (list: MistakeInput[]) => void;
   resolveMistake: (id: string) => void;
+  setMistakeReason: (id: string, reason?: import("./doc").MistakeReason) => void;
   clearMistakes: () => void;
 
   setPlacement: (level: Level | "zero", detail: Record<string, Level>) => void;
@@ -513,6 +520,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
     /* `resolved` monotonic — хуучин snapshot count-ыг буцааж өсгөхгүй. */
     resolveMistake: (id) => patch((d) => resolveMistakeDoc(d, id)),
+    setMistakeReason: (id, reason) => patch((d) => setMistakeReasonDoc(d, id, reason)),
     clearMistakes: () => patch((d) => dropAllMistakes(d)),
 
     setPlacement: (level, detail) => patch((d) => ({

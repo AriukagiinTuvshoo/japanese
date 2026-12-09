@@ -15,7 +15,8 @@ import {
 } from "./doc";
 import { quizKindOf } from "./quizKind";
 import { normalizeExamHistory } from "./jlpt";
-import { FAVORITE_PREFIX, GRAMMAR_PREFIX, mistakeDeleted, mistakeRemaining } from "./deletions";
+import { FAVORITE_PREFIX, GRAMMAR_PREFIX, mistakeDeleted } from "./deletions";
+import { isMistakeActive, mistakePasses } from "./mistakes";
 import type { Card } from "./srs";
 import type { Level } from "./types";
 
@@ -108,6 +109,10 @@ const MIGRATIONS: Record<number, (d: Record<string, unknown>) => Record<string, 
   /* v5 → v6: `mistake.resolved` (monotonic «Ойлголоо» counter) нэмэгдсэн.
      Хуучин бичлэгт байхгүй → 0; ямар ч талбар устгахгүй. */
   5: (d) => d,
+  /* v6 → v7: алдааны 2-pass graduation, хэсэг/эх сурвалж/шалтгаан ба
+     re-test snapshot нэмэгдсэн. Хуучин `resolved` нь `passes` болж normalize-д
+     уншигдана — өгөгдөл алдагдахгүй. */
+  6: (d) => d,
 };
 
 /* ─────────────── Хэвийн болгох ─────────────── */
@@ -296,17 +301,24 @@ function mergeMistakes(a: Mistake[], b: Mistake[], deleted: Record<string, numbe
     /* count = нийт алдсан, resolved = хуримтлагдсан «Ойлголоо» — хоёулаа
        monotonic тул max авна. Ингэснээр хуучин snapshot count бууралтыг
        (resolved-ыг) буцааж чадахгүй. */
-    const resolved = Math.max(prev.resolved ?? 0, item.resolved ?? 0);
+    /* 2-pass нь «сүүлд хэзээ өөрчлөгдсөн»-өөр шийдэгдэнэ: шинэ алдалт (last
+       шинэ, passes 0) хуучин resolve-ыг дарж, буцаад 2-pass эхлүүлнэ. */
+    const lastA = prev.last ?? prev.at;
+    const lastB = item.last ?? item.at;
+    const passes = lastA === lastB
+      ? Math.max(mistakePasses(prev), mistakePasses(item))
+      : (lastA > lastB ? mistakePasses(prev) : mistakePasses(item));
     const next: Mistake = {
       ...(item.at >= prev.at ? item : prev),
       count: Math.max(prev.count, item.count),
       at: Math.max(prev.at, item.at),
+      last: Math.max(lastA, lastB) || undefined,
     };
-    if (resolved > 0) next.resolved = resolved;
-    else delete next.resolved;
+    if (passes > 0) { next.passes = passes; next.resolved = passes; }
+    else { delete next.passes; delete next.resolved; }
     map.set(item.id, next);
   }
-  return sortNewestFirst([...map.values()].filter((m) => !mistakeDeleted(m, deleted) && mistakeRemaining(m) > 0));
+  return sortNewestFirst([...map.values()].filter((m) => !mistakeDeleted(m, deleted) && isMistakeActive(m)));
 }
 
 function normalizeWriting(raw: unknown): Doc["writing"] {
@@ -362,7 +374,19 @@ function normalizeMistakes(raw: unknown): Mistake[] {
   for (const m of raw) {
     if (!isRecord(m) || typeof m.id !== "string" || !isLevel(m.level)) continue;
     const count = Math.max(1, int(m.count, 1));
-    const resolved = clamp(int(m.resolved, 0), 0, count);
+    const passes = clamp(Math.max(int(m.passes, 0), int(m.resolved, 0)), 0, 2);
+    const options = Array.isArray(m.options)
+      ? m.options.filter((x): x is string => typeof x === "string" && x.length > 0).slice(0, 4).map((x) => x.slice(0, 300))
+      : undefined;
+    const answerIndex = options && typeof m.answerIndex === "number" && m.answerIndex >= 0 && m.answerIndex < options.length
+      ? Math.floor(m.answerIndex)
+      : undefined;
+    const section = m.section === "vocab" || m.section === "kanji" || m.section === "grammar"
+      || m.section === "reading" || m.section === "listening" ? m.section : undefined;
+    const source = m.source === "quiz" || m.source === "exam" || m.source === "sprint"
+      || m.source === "reading" || m.source === "listening" || m.source === "srs" ? m.source : undefined;
+    const reason = m.reason === "vocab" || m.reason === "grammar" || m.reason === "kanji"
+      || m.reason === "time" || m.reason === "listening" ? m.reason : undefined;
     out.push({
       id: m.id.slice(0, 120),
       kind: str(m.kind, "quiz").slice(0, 40),
@@ -373,7 +397,14 @@ function normalizeMistakes(raw: unknown): Mistake[] {
       note: typeof m.note === "string" ? m.note.slice(0, 500) : undefined,
       at: num(m.at, 0),
       count,
-      ...(resolved > 0 ? { resolved } : {}),
+      ...(num(m.last, 0) > 0 ? { last: num(m.last, 0) } : {}),
+      ...(passes > 0 ? { passes, resolved: passes } : {}),
+      ...(section ? { section } : {}),
+      ...(source ? { source } : {}),
+      ...(reason ? { reason } : {}),
+      ...(options?.length ? { options } : {}),
+      ...(answerIndex !== undefined ? { answerIndex } : {}),
+      ...(typeof m.explain === "string" ? { explain: m.explain.slice(0, 800) } : {}),
     });
   }
   return out;

@@ -131,10 +131,13 @@ describe("mistake counts", () => {
   });
 
   it("does not inflate on a stale merge", () => {
-    const newer: Doc = { ...freshDoc(), mistakes: [mistake({ count: 5, resolved: 2, at: 3_000 })] };
+    /* Нэг pass хийсэн шинэ snapshot + хуучин snapshot → passes хэвээр,
+       нийт алдсан count нь буурахгүй (stale нь 3, шинэ нь 5). */
+    const newer: Doc = { ...freshDoc(), mistakes: [mistake({ count: 5, resolved: 1, at: 3_000 })] };
     const stale: Doc = { ...freshDoc(), mistakes: [mistake({ count: 3, at: 1_000 })] };
-    expect(mistakeCounts(mergeDocs(newer, stale).mistakes)).toEqual({ records: 1, remaining: 3 });
-    expect(mistakeCounts(mergeDocs(stale, newer).mistakes)).toEqual({ records: 1, remaining: 3 });
+    expect(mistakeCounts(mergeDocs(newer, stale).mistakes)).toEqual({ records: 1, remaining: 4 });
+    expect(mistakeCounts(mergeDocs(stale, newer).mistakes)).toEqual({ records: 1, remaining: 4 });
+    expect(mergeDocs(newer, stale).mistakes[0].passes).toBe(1);
   });
 });
 
@@ -318,49 +321,54 @@ describe("mistake count integrity (monotonic resolved)", () => {
     expect(remainingOf(merged, "c")).toBe(1);
   });
 
-  it("drops the record only after the last remaining count", () => {
+  it("graduates only after two separate correct re-tests", () => {
     let doc = mistakeDoc({ count: 3 });
     doc = resolveMistake(doc, "q-日", 2_000);
+    expect(doc.mistakes).toHaveLength(1);
+    expect(doc.mistakes[0].passes).toBe(1);
+    expect(remainingOf(doc, "q-日")).toBe(2);
     doc = resolveMistake(doc, "q-日", 2_100);
-    expect(remainingOf(doc, "q-日")).toBe(1);
-    doc = resolveMistake(doc, "q-日", 2_200);
     expect(doc.mistakes).toEqual([]);
-    expect(doc.deleted?.["m:q-日"]).toBe(2_200);
+    expect(doc.deleted?.["m:q-日"]).toBe(2_100);
     expect(mergeDocs(doc, mistakeDoc({ count: 3 })).mistakes).toEqual([]);
   });
 
-  it("ignores a resolve of an already gone record", () => {
+  it("ignores a resolve of a missing record and keeps the second pass meaningful", () => {
     const empty = freshDoc();
     expect(resolveMistake(empty, "missing", 1)).toBe(empty);
-    const resolved = resolveMistake(mistakeDoc(), "q-日", 2_000);
-    expect(resolveMistake(resolved, "q-日", 2_100)).toBe(resolved);
+    const first = resolveMistake(mistakeDoc(), "q-日", 2_000);
+    expect(first.mistakes).toHaveLength(1);
+    expect(resolveMistake(first, "missing", 2_050)).toBe(first);
   });
 
-  it("shows the mistake again after a new wrong answer", () => {
+  it("resets the 2-pass counter when the same mistake happens again", () => {
     let doc = mistakeDoc();
     doc = resolveMistake(doc, "q-日", 2_000);
+    expect(doc.mistakes[0].passes).toBe(1);
     const again: Doc = { ...doc, mistakes: [mistake({ at: 3_000 })] };
     const merged = mergeDocs(doc, again);
     expect(merged.mistakes).toHaveLength(1);
+    expect(merged.mistakes[0].passes ?? 0).toBe(0);
     expect(remainingOf(merged, "q-日")).toBe(1);
   });
 
-  it("keeps the resolve counter when the same mistake happens again", () => {
+  it("keeps the miss count but restarts graduation after a new wrong answer", () => {
     const entry = { id: "q-日", kind: "kanji-read", level: "N5" as const, prompt: "日", answer: "にち", given: "ひ" };
     let doc = freshDoc();
     for (let i = 1; i <= 4; i++) doc = addMistakes(doc, [entry], 1_000 * i);
     expect(remainingOf(doc, "q-日")).toBe(4);
 
-    const resolved = resolveMistake(doc, "q-日", 5_000); // 3 үлдсэн
+    const resolved = resolveMistake(doc, "q-日", 5_000);
+    expect(resolved.mistakes[0].passes).toBe(1);
     const added = addMistakes(resolved, [entry], 6_000); // дахин алдсан
     expect(added.mistakes[0].count).toBe(5);
-    expect(added.mistakes[0].resolved).toBe(1);
-    expect(remainingOf(added, "q-日")).toBe(4);
+    expect(added.mistakes[0].passes).toBe(0);
+    expect(remainingOf(added, "q-日")).toBe(5);
 
     const merged = mergeDocs(resolved, added);
     expect(merged.mistakes[0].count).toBe(5);
-    expect(merged.mistakes[0].resolved).toBe(1);
-    expect(remainingOf(merged, "q-日")).toBe(4);
+    expect(merged.mistakes[0].passes ?? 0).toBe(0);
+    expect(remainingOf(merged, "q-日")).toBe(5);
     expect(mergeDocs(added, resolved).mistakes[0]).toEqual(merged.mistakes[0]);
   });
 

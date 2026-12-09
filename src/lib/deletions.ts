@@ -13,7 +13,8 @@
  * хязгаарлагддаг тул хэмжээ бага; хугацаагаар устгавал удаан хугацааны offline
  * tab-аас сэргэх эрсдэл үүснэ.
  */
-import type { Doc, Mistake } from "./doc";
+import type { Doc, Mistake, MistakeReason } from "./doc";
+import { mistakePasses, PASS_TARGET } from "./mistakes";
 
 export const FAVORITE_PREFIX = "f:";
 export const GRAMMAR_PREFIX = "g:";
@@ -107,23 +108,26 @@ export function dropAllMistakes(doc: Doc, now = Date.now()): Doc {
  */
 export function addMistakes(
   doc: Doc,
-  list: Omit<Mistake, "at" | "count" | "resolved">[],
+  list: Omit<Mistake, "at" | "count" | "resolved" | "passes">[],
   now = Date.now(),
 ): Doc {
   const map = new Map(doc.mistakes.map((m) => [m.id, m]));
   for (const m of list) {
     const prev = map.get(m.id);
     map.set(m.id, {
+      ...prev,
       ...m,
       at: now,
+      last: now,
       count: (prev?.count ?? 0) + 1,
-      ...(prev?.resolved ? { resolved: prev.resolved } : {}),
+      /* Дахин алдсан → 2-pass эхнээсээ. */
+      passes: 0,
+      resolved: 0,
     });
   }
   return {
     ...doc,
     mistakes: [...map.values()]
-      .filter((m) => mistakeRemaining(m) > 0)
       .sort((a, b) => b.at - a.at)
       .slice(0, 400),
   };
@@ -155,10 +159,27 @@ export function mistakeCounts(
 export function resolveMistake(doc: Doc, id: string, now = Date.now()): Doc {
   const cur = doc.mistakes.find((m) => m.id === id);
   if (!cur) return doc;
-  if (mistakeRemaining(cur) <= 1) return dropMistake(doc, id, now);
+  const nextPasses = mistakePasses(cur) + 1;
+  if (nextPasses >= PASS_TARGET) return dropMistake(doc, id, now);
   return {
     ...doc,
-    mistakes: doc.mistakes.map((m) => (m.id === id ? { ...m, resolved: (m.resolved ?? 0) + 1 } : m)),
+    mistakes: doc.mistakes.map((m) => (m.id === id
+      ? { ...m, passes: nextPasses, resolved: nextPasses, last: now }
+      : m)),
+  };
+}
+
+/** Алдааны шалтгааныг 1 товчлолоор тэмдэглэнэ; `undefined` → тэмдэглэл арилна. */
+export function setMistakeReason(doc: Doc, id: string, reason?: MistakeReason): Doc {
+  const cur = doc.mistakes.find((m) => m.id === id);
+  if (!cur || cur.reason === reason) return doc;
+  return {
+    ...doc,
+    mistakes: doc.mistakes.map((m) => {
+      if (m.id !== id) return m;
+      const { reason: _drop, ...rest } = m;
+      return reason ? { ...rest, reason } : rest;
+    }),
   };
 }
 

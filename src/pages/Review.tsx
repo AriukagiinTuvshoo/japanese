@@ -3,12 +3,13 @@ import { useQuery } from "../lib/router";
 import { useStore } from "../lib/store";
 import { loadFullData, shuffle } from "../lib/data";
 import type { Kanji, Level, Vocab } from "../lib/types";
-import { dueCards, memoryStats } from "../lib/srs";
+import { dueCards, leechCards, memoryStats } from "../lib/srs";
+import { activeMistakes } from "../lib/mistakes";
 import { Empty, Spinner, Tabs } from "../components/ui";
-import { Session, vocabToItem, kanjiToItem, type SessionItem } from "../components/Session";
+import { Session, vocabToItem, kanjiToItem, grammarToItem, type SessionItem } from "../components/Session";
 import { ui } from "../lib/i18n";
 
-type Mode = "due" | "weak" | "new" | "fav" | "mistakes";
+type Mode = "due" | "weak" | "new" | "fav" | "mistakes" | "leech";
 
 export default function Review() {
   const { doc } = useStore();
@@ -17,9 +18,10 @@ export default function Review() {
   const { query, set } = useQuery();
   const mode = (query.mode as Mode) || "due";
   const [items, setItems] = useState<SessionItem[] | null>(null);
-  const [limit, setLimit] = useState(25);
+  const [limit, setLimit] = useState(mode === "leech" ? 12 : 25);
 
   const due = useMemo(() => dueCards(doc.srs), [doc.srs]);
+  const leeches = useMemo(() => leechCards(doc.srs), [doc.srs]);
   const mem = useMemo(() => memoryStats(doc.srs), [doc.srs]);
 
   useEffect(() => {
@@ -28,57 +30,51 @@ export default function Review() {
     loadFullData().then((data) => {
       if (!alive) return;
       const out: SessionItem[] = [];
+      const grammarById = new Map(data.grammar.map((g) => [g.id, g]));
       const pushVocab = (v: Vocab) => out.push(vocabToItem(v, "jp-mn", language));
       const pushKanji = (k: Kanji) => out.push(kanjiToItem(k, "jp-mn", language));
+      /* SRS түлхүүр нь үг, ханз эсвэл `g:<дүрэм>` байж болно. */
+      const pushKey = (id: string) => {
+        const g = id.startsWith("g:") ? grammarById.get(id.slice(2)) : undefined;
+        if (g) { out.push(grammarToItem(g, "jp-mn", language)); return true; }
+        const v = data.byId.get(id);
+        if (v) { pushVocab(v); return true; }
+        const k = data.kanjiByChar.get(id);
+        if (k) { pushKanji(k); return true; }
+        return false;
+      };
 
       if (mode === "due") {
-        for (const [id] of due) {
-          const v = data.byId.get(id);
-          if (v) { pushVocab(v); continue; }
-          const k = data.kanjiByChar.get(id);
-          if (k) pushKanji(k);
-        }
+        for (const [id] of due) pushKey(id);
       } else if (mode === "weak") {
         const weak = Object.entries(doc.srs)
           .filter(([, c]) => (c.st < 6 && c.n > 0) || c.l > 1)
           .sort((a, b) => a[1].st - b[1].st)
           .slice(0, 60);
-        for (const [id] of weak) {
-          const v = data.byId.get(id);
-          if (v) { pushVocab(v); continue; }
-          const k = data.kanjiByChar.get(id);
-          if (k) pushKanji(k);
-        }
+        for (const [id] of weak) pushKey(id);
+      } else if (mode === "leech") {
+        for (const [id] of leeches) pushKey(id);
       } else if (mode === "new") {
         const lvl = (query.level as Level) || (doc.profile.current === "zero" ? doc.profile.target : doc.profile.current);
         const pool = shuffle(data.vocabByLevel[lvl].filter((v) => !doc.srs[v.id])).slice(0, limit);
         pool.forEach(pushVocab);
       } else if (mode === "fav") {
-        for (const id of doc.favorites) {
-          const v = data.byId.get(id);
-          if (v) { pushVocab(v); continue; }
-          const k = data.kanjiByChar.get(id);
-          if (k) pushKanji(k);
-        }
+        for (const id of doc.favorites) pushKey(id);
       } else if (mode === "mistakes") {
-        for (const m of doc.mistakes.slice(0, 60)) {
-          const v = data.byId.get(m.id);
-          if (v) { pushVocab(v); continue; }
-          const k = data.kanjiByChar.get(m.id);
-          if (k) pushKanji(k);
-        }
+        for (const m of activeMistakes(doc.mistakes).slice(0, 60)) pushKey(m.id);
       }
       setItems(out.slice(0, limit));
     });
     return () => { alive = false; };
-  }, [mode, due, doc.srs, doc.favorites, doc.mistakes, limit, query.level, doc.profile.current, doc.profile.target, language]);
+  }, [mode, due, leeches, doc.srs, doc.favorites, doc.mistakes, limit, query.level, doc.profile.current, doc.profile.target, language]);
 
   const modes: { id: Mode; label: string; badge?: number }[] = [
     { id: "due", label: t.dueTab, badge: due.length },
     { id: "weak", label: t.weakTab },
     { id: "new", label: t.newTab },
     { id: "fav", label: t.favTab, badge: doc.favorites.length },
-    { id: "mistakes", label: t.mistakesTab, badge: doc.mistakes.length },
+    { id: "mistakes", label: t.mistakesTab, badge: activeMistakes(doc.mistakes).length },
+    { id: "leech", label: t.leechTab, badge: leeches.length },
   ];
 
   return (
@@ -116,6 +112,9 @@ export default function Review() {
           <input type="range" min={10} max={100} step={5} value={limit} onChange={(e) => setLimit(Number(e.target.value))} className="w-40" />
           <span className="font-mono tabnum">{limit}</span>
         </label>
+        {mode === "leech" && (
+          <span className="text-caption text-sumi-500">{t.leechCountLabel(leeches.length)}</span>
+        )}
       </div>
 
       {!items && <Spinner label={t.preparingCards} lang={language} />}
@@ -128,6 +127,7 @@ export default function Review() {
             ? t.emptyDueSub
             : mode === "fav" ? t.emptyFavSub
             : mode === "mistakes" ? t.emptyMistSub
+            : mode === "leech" ? t.leechCountLabel(0)
             : t.emptyOther}
         />
       )}

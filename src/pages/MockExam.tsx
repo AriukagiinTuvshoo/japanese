@@ -369,6 +369,7 @@ export default function MockExam() {
             timed: current.section.minutes,
             reveal: false,
             exam: true,
+            mistakeSource: isSprint ? "sprint" : "exam",
             title: `${language === "en" ? bp.titleEn : bp.title} · ${displayName(current.section)}`,
             sectionLabel: () => displayName(current.section),
             initialAnswers: answersBySec[secIdx],

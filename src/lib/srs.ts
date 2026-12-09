@@ -108,6 +108,16 @@ export function isMastered(c: Card | undefined): boolean {
   return !!c && c.st >= 21 && c.streak >= 3;
 }
 
+/** «Хэцүү карт» (leech) — 3+ удаа мартсан идэвхтэй карт. */
+export const LEECH_LAPSES = 3;
+
+/** Leech картууд, хамгийн их мартсанаас эхэлнэ. */
+export function leechCards(srs: Record<string, Card>, minLapses = LEECH_LAPSES): [string, Card][] {
+  return Object.entries(srs)
+    .filter(([, c]) => c.ph !== "new" && c.l >= minLapses)
+    .sort((a, b) => b[1].l - a[1].l || a[1].st - b[1].st);
+}
+
 /** Хугацаа дууссан картууд, хамгийн яаралтай нь эхэндээ. */
 export function dueCards(srs: Record<string, Card>) {
   return Object.entries(srs)

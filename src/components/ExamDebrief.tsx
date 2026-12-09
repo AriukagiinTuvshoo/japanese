@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { srsKeysToAdd } from "../lib/mistakes";
 import { cn } from "../utils/cn";
 import { useStore } from "../lib/store";
 import type { ExamReviewItem } from "../lib/doc";
@@ -31,10 +32,12 @@ export function ExamDebrief({
   onRetake: () => void;
   onExit: () => void;
 }) {
-  const { doc } = useStore();
+  const { doc, actions } = useStore();
   const language = doc.profile.language ?? "mn";
   const t = ui[language];
   const [filter, setFilter] = useState<"all" | "wrong" | "flagged" | "slow">("all");
+  const [srsNote, setSrsNote] = useState<string | null>(null);
+  const srs = useMemo(() => srsKeysToAdd(doc.mistakes, doc.srs), [doc.mistakes, doc.srs]);
 
   const verdictLabel = assessment.verdict === "pass" ? t.examVerdictPass
     : assessment.verdict === "borderline" ? t.examVerdictBorder : t.examVerdictRisk;
@@ -236,9 +239,26 @@ export function ExamDebrief({
 
       <div className="flex flex-wrap gap-2">
         <Button onClick={onRetake}>{t.retakeBtn}</Button>
-        <Button variant="outline" onClick={onExit}>{t.backToKinds}</Button>
+        {srs.added.length > 0 && (
+          <Button
+            variant="outline"
+            onClick={() => {
+              for (const e of srs.added) actions.queueSrs(e.key, e.level);
+              setSrsNote(t.srsAdded(srs.added.length, srs.skipped));
+            }}
+          >
+            {t.addAllSrs} ({srs.added.length})
+          </Button>
+        )}
+        <Button variant="outline" onClick={() => { window.location.hash = "#/mistakes"; }}>{t.debriefMistakes}</Button>
+        <Button variant="ghost" onClick={onExit}>{t.backToKinds}</Button>
         <Button variant="ghost" className="ml-auto" onClick={() => { window.location.hash = "#/progress"; }}>{t.analysisLink}</Button>
       </div>
+      {srsNote && (
+        <p className="rounded-xl border border-matcha-200 bg-matcha-50 px-4 py-2.5 text-small font-bold text-matcha-700">
+          {srsNote}
+        </p>
+      )}
     </div>
   );
 }

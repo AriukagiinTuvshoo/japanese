@@ -17,6 +17,7 @@ import { buildTodayTasks, dailyGoalProgress, missionTotals, readSkipped, reviewP
 import { Bar, Button, Card, Chip, Furigana, LevelBadge, Ring, SectionTitle, SpeakButton, Spinner, Stat } from "../components/ui";
 import { GuestBackupBanner } from "../components/GuestBackupBanner";
 import { PaceSwitch } from "../components/PaceSwitch";
+import { FocusBadge } from "../components/FocusBadge";
 import { ui, type Language } from "../lib/i18n";
 
 export default function Home() {
@@ -247,6 +248,9 @@ export default function Home() {
 
       {/* Зөвхөн бодит ахицтай зочинд — нэг мөр, саадгүй. */}
       <GuestBackupBanner />
+
+      {/* ── адаптив фокус — бодит сул тал байвал ── */}
+      <FocusBadge level={planLevel} />
 
       {/* ── өнөөдрийн эрхэм зорилго — хамгийн гол фокус ── */}
       <Card className="card-hero overflow-hidden p-0">

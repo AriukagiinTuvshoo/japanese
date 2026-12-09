@@ -30,6 +30,7 @@ import {
 } from "../lib/plan";
 import { Bar, Button, Card, Chip, LevelBadge, ProgressRow, SectionTitle, Select, Spinner } from "../components/ui";
 import { PaceSwitch } from "../components/PaceSwitch";
+import { FocusBadge } from "../components/FocusBadge";
 import { ui } from "../lib/i18n";
 import { buildTodayTasks, readSkipped, reviewProgress, skippedCount } from "../lib/today";
 import { dueCards } from "../lib/srs";
@@ -194,6 +195,7 @@ export default function Plan() {
           <p className="font-jp text-caption tracking-[0.3em] text-shu-500">学習計画</p>
           <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.planHero}</h1>
           <p className="mt-1.5 text-body-sm text-sumi-500">{t.planHeroSub}</p>
+          <FocusBadge level={level} className="mt-4" />
         </div>
       </div>
 

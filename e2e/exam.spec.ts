@@ -95,7 +95,7 @@ test("Section Sprint: ★ од дараалал илгээж, debrief 1280/390-�
   await expect(page.getByText(/босго/).first()).toBeVisible();
   await expect(page.getByText("Цагийн телеметр")).toBeVisible();
   for (const f of ["Бүгд", "Алдсан", "Тэмдэглэсэн", "Хэт удсан"]) {
-    await expect(page.getByRole("button", { name: f })).toBeVisible();
+    await expect(page.getByRole("button", { name: f, exact: true })).toBeVisible();
   }
 
   /* ★-ийн задлан шинжилгээ харагдана. */
