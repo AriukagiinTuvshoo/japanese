@@ -12,7 +12,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 2 : undefined,
+  /* 16 цөмт машин дээр Playwright-ийн default (цөм/2 = 8) worker нь нэг
+     `vite preview` процесс дээр бөөгнөрч, 30с timeout-ууд гаргадаг байв.
+     3 worker тогтвортой (26 тест ~1.1м). CI дээр 2. */
+  workers: process.env.CI ? 2 : 3,
   reporter: process.env.CI ? [["github"], ["list"]] : [["list"]],
   use: {
     baseURL: "http://127.0.0.1:4174",
