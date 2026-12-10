@@ -278,7 +278,8 @@ export default function Shell({ children }: { children: ReactNode }) {
 
         <div className="relative mx-1 mt-6 flex shrink-0 items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.04] p-3">
           <Ring value={goal.pct} size={46} stroke={5} tone="shu" track="rgba(255,255,255,0.08)">
-            <span className="font-mono text-caption font-bold text-washi-50 tabnum">{Math.min(99, Math.round(goal.pct * 100))}%</span>
+            {/* Home-ийн цагирагтай ижил тоо — зорилго биелэхэд 100%, 99% биш. */}
+            <span className="font-mono text-caption font-bold text-washi-50 tabnum">{Math.round(goal.pct * 100)}%</span>
           </Ring>
           <div className="min-w-0 flex-1">
             <p className="truncate text-caption font-bold text-washi-100 tabnum">{t.today} {goal.minutes}/{goal.goal} {t.minutes}</p>

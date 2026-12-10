@@ -1,6 +1,7 @@
 /** Япон хэлний текст, кана, фуриганатай ажиллах туслах функцууд. */
 
-import type { Level } from "./types";
+import { LEVELS, type Level } from "./types";
+import { LEVEL_META } from "../data/levels";
 import type { Language } from "./i18n";
 
 export const HIRA_START = 0x3041;
@@ -244,21 +245,18 @@ export function fmtDate(ts: number, language: Language = "mn") {
   return new Date(ts).toLocaleDateString(language === "en" ? "en-US" : "mn-MN", { year: "numeric", month: "long", day: "numeric" });
 }
 
+/**
+ * Түвшний нэр — `LEVEL_META`-ийн ЦОРЫН НЭГ эх сурвалж.
+ * Өмнө нь энд «Дунд-суурь / Дунд-дээд / Дээд» гэж бичиж, MockExam/Plan
+ * нь `LEVEL_META`-ийн «Анхан / Дунд-ахисан / Ахисан»-ыг харуулдаг байв —
+ * ижил түвшин хоёр нэртэй харагддаг. Одоо бүх хуудас ижил нэрийг авна.
+ */
+const levelNames = (key: "name" | "nameEn"): Record<Level, string> =>
+  Object.fromEntries(LEVELS.map((l) => [l, LEVEL_META[l][key]])) as Record<Level, string>;
+
 export const LEVEL_LABEL: Record<Language, Record<Level, string>> = {
-  mn: {
-    N5: "Суурь",
-    N4: "Дунд-суурь",
-    N3: "Дунд",
-    N2: "Дунд-дээд",
-    N1: "Дээд",
-  },
-  en: {
-    N5: "Beginner",
-    N4: "Elementary",
-    N3: "Intermediate",
-    N2: "Upper intermediate",
-    N1: "Advanced",
-  },
+  mn: levelNames("name"),
+  en: levelNames("nameEn"),
 };
 
 /** JLPT-ийн стандарт япон шошго — `src/data/levels.ts`-той ижил (N2 = 中上級, N1 = 上級). */

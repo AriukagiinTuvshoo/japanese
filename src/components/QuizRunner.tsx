@@ -14,6 +14,15 @@ import { analysisAllowed } from "../lib/examPack";
 import { AnalysisPanel } from "./AnalysisPanel";
 import { ui } from "../lib/i18n";
 
+/**
+ * Алдааны дэвтэрийн түлхүүр — `mistakeId` байвал тэр, эс бөгөөс
+ * `refId` → `refKanji` → `id`. Багц асуулт нь өөрийн `mistakeId`-тэй тул
+ * нэг үгийн олон асуулт давхцахгүй.
+ */
+function mistakeKey(q: Question): string {
+  return q.mistakeId ?? q.refId ?? q.refKanji ?? q.id;
+}
+
 /** Сонголт/од дарааллын хариултыг хүн уншихаар. */
 export function answerText(q: Question, code: number | null): string {
   if (q.star) return starOrderText(q.options, code);
@@ -179,7 +188,7 @@ export function QuizRunner({
       .map((qq) => {
         const i = questions.indexOf(qq);
         return {
-          id: qq.refId ?? qq.refKanji ?? qq.id,
+          id: mistakeKey(qq),
           kind: qq.kind,
           level: qq.level,
           prompt: qq.prompt,
@@ -198,7 +207,7 @@ export function QuizRunner({
     if (mistakes.length) actions.addMistakes(mistakes);
     // Зөв хариулсан алдаануудыг хасах
     questions.forEach((qq, i) => {
-      if (finalAnswers[i] === qq.answer) actions.resolveMistake(qq.refId ?? qq.refKanji ?? qq.id);
+      if (finalAnswers[i] === qq.answer) actions.resolveMistake(mistakeKey(qq));
     });
 
     setDone(true);

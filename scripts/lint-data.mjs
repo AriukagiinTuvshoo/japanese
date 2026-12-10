@@ -9,7 +9,8 @@
  *   · U+FFFD (mojibake), хоосон утга, давхардсан id
  *   · уншлагын пассаж/дүрмийн жишээ хоосон, сонсголын бичлэг гэмтсэн
  *
- * Анхааруулга (exit 0): давхардсан өгүүлбэр, хоосон сонсголын сан.
+ * Анхааруулга (exit 0): давхардсан өгүүлбэр, жишээ үггүй ханз,
+ *   сонсголын түвшин бүрийн хичээлийн тоо.
  *
  *   node scripts/lint-data.mjs [--strict]
  */
@@ -121,18 +122,25 @@ for (const lv of LEVELS) {
 
 /* ── Ханз ── */
 let kanjiCount = 0;
-/** Жишээ үггүй ханз — контентын цоорхой, алдаа биш. */
+/** Жишээ үггүй ханз — контентын цоорхой, алдаа биш. Түвшин тус бүрээр тоолно. */
 let kanjiNoWords = 0;
+const kanjiTotalByLevel = {};
+const kanjiNoWordsByLevel = {};
 for (const lv of LEVELS) {
   const file = `public/data/kanji/${lv.toLowerCase()}.json`;
   if (!existsSync(file)) { err(`${file}: файл байхгүй`); continue; }
   const list = read(file);
   kanjiCount += list.length;
+  kanjiTotalByLevel[lv] = list.length;
+  kanjiNoWordsByLevel[lv] = 0;
   for (const k of list) {
     const where = `${lv}/漢${k.k ?? "?"}`;
     if (!k.k) err(`${where}: k хоосон`);
     const words = k.w ?? [];
-    if (!Array.isArray(words) || words.length === 0) kanjiNoWords += 1;
+    if (!Array.isArray(words) || words.length === 0) {
+      kanjiNoWords += 1;
+      kanjiNoWordsByLevel[lv] += 1;
+    }
     for (const w of words) {
       if (!w.w || !w.r) err(`${where}: w.w/w.r хоосон`);
       if (!w.mn || !String(w.mn).trim()) err(`${where}: «${w.w}» mn хоосон`);
@@ -184,23 +192,57 @@ if (existsSync("content/reading.json")) {
   }
 }
 
-/* ── Сонсгол ── */
+/* ── Сонсгол — апп-ын БОДИТ эх сурвалж: TTS хичээлийн сан ──
+   `content/listening.json` нь хоосон хуучин файл тул түүнийг шалгах нь
+   «сан хоосон» гэсэн хуурамч анхааруулга өгдөг байв. Апп нь
+   `public/data/listening/lessons.json`-ийг уншдаг (`loadListeningLibrary`). */
 let listeningCount = 0;
-if (existsSync("content/listening.json")) {
-  const list = read("content/listening.json");
-  listeningCount = list.length;
-  for (const l of list) {
-    const where = `listening/${l.id}`;
-    if (!Array.isArray(l.transcript) || l.transcript.length === 0) err(`${where}: transcript хоосон`);
-    for (const [i, t] of (l.transcript ?? []).entries()) {
-      if (!t.ja || !String(t.ja).trim()) err(`${where}.transcript[${i}]: ja хоосон`);
-      checkFurigana(t.ja, `${where}.transcript[${i}].ja`);
+const listenByLevel = {};
+const LISTEN_LIB = "public/data/listening/lessons.json";
+if (!existsSync(LISTEN_LIB)) {
+  warn(`${LISTEN_LIB}: файл байхгүй — npm run listening:build`);
+} else {
+  const lib = read(LISTEN_LIB);
+  const lessons = Array.isArray(lib.lessons) ? lib.lessons : [];
+  listeningCount = lessons.length;
+  const listenIds = new Set();
+  for (const [i, l] of lessons.entries()) {
+    const where = `listen[${i}]/${l?.id ?? "?"}`;
+    if (!l?.id || !/^listen-[a-z0-9-]+$/.test(String(l.id))) err(`${where}: id буруу`);
+    else if (listenIds.has(l.id)) err(`${where}: id давхардсан`);
+    else listenIds.add(l.id);
+    if (!LEVELS.includes(l?.level)) err(`${where}: level N5–N1 биш (${l?.level})`);
+    else listenByLevel[l.level] = (listenByLevel[l.level] ?? 0) + 1;
+    if (!Array.isArray(l?.lines) || l.lines.length < 2) err(`${where}: lines 2-оос цөөн`);
+    for (const [j, line] of (l?.lines ?? []).entries()) {
+      if (!line?.jp || !String(line.jp).trim()) err(`${where}.lines[${j}]: jp хоосон`);
+      checkFurigana(line?.jp, `${where}.lines[${j}].jp`);
+      if (!line?.mn || !String(line.mn).trim()) err(`${where}.lines[${j}]: mn хоосон`);
     }
+    const qs = Array.isArray(l?.questions) ? l.questions : [];
+    if (qs.length < 2 || qs.length > 3) err(`${where}: questions 2–3 биш`);
+    for (const [j, q] of qs.entries()) {
+      if (!q?.q || !String(q.q).trim()) err(`${where}.questions[${j}]: q хоосон`);
+      const opts = Array.isArray(q?.opts) ? q.opts : [];
+      if (opts.length !== 3) err(`${where}.questions[${j}]: сонголт 3 биш`);
+      if (opts.some((o) => !String(o).trim())) err(`${where}.questions[${j}]: хоосон сонголт`);
+      if (!Number.isInteger(q?.a) || q.a < 0 || q.a >= opts.length) err(`${where}.questions[${j}]: a буруу`);
+    }
+    if (!Array.isArray(l?.vocab) || l.vocab.length === 0) err(`${where}: vocab хоосон`);
   }
-  if (list.length === 0) warn("сонсголын сан хоосон (0 хичээл) — контентын цоорхой");
+  if (listeningCount === 0) warn("сонсголын сан хоосон (0 хичээл) — контентын цоорхой");
+  for (const lv of LEVELS) {
+    if ((listenByLevel[lv] ?? 0) === 0) warn(`${lv}: сонсголын хичээл байхгүй — контентын цоорхой`);
+  }
 }
 
-if (kanjiNoWords) warn(`${kanjiNoWords}/${kanjiCount} ханз жишээ үггүй (контентын цоорхой)`);
+if (kanjiNoWords) {
+  /* Шалтгаан: эдгээр ханз нь ямар ч үгийн санд (vocab) тохирох үггүй —
+     ихэвчлэн N1-ийн нэр, газар, ховор ханз. Кодоор нөхөх эх сурвалж байхгүй. */
+  const split = LEVELS.filter((lv) => kanjiNoWordsByLevel[lv]).map((lv) =>
+    `${lv} ${kanjiNoWordsByLevel[lv]}/${kanjiTotalByLevel[lv]}`);
+  warn(`${kanjiNoWords}/${kanjiCount} ханз жишээ үггүй — ${split.join(", ")} (эх сурвалжид жишээ үг байхгүй)`);
+}
 
 /* ── N2 таамаг багц — схем, давхардсан сонголт, raw HTML, «N番» зөрчил ── */
 const N2_WEIGHT = { 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.2, 5: 1.2, 6: 1.5, 7: 1.2, 8: 1.5, 9: 1.4, 10: 2.0, 11: 2.8, 12: 3.5, 13: 4.0, 14: 3.5, 15: 1.2 };

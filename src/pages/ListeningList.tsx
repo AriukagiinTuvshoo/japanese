@@ -3,7 +3,7 @@ import { href, useQuery } from "../lib/router";
 import { useStore } from "../lib/store";
 import { ui } from "../lib/i18n";
 import { loadListeningLibrary } from "../lib/data";
-import type { Level } from "../lib/types";
+import { LEVELS, type Level } from "../lib/types";
 import {
   effectiveStatus, visibleLessons, type LessonStatus, type ListeningLibrary,
 } from "../lib/ttsLesson";
@@ -36,7 +36,11 @@ export default function ListeningList() {
   const { doc } = useStore();
   const language = doc.profile.language ?? "mn";
   const t = ui[language];
-  const level = (query.level as Level) || "N5";
+  /* Профайлын түвшинг дагана — бусад жагсаалттай ижил.
+     Өмнө нь `#/listening` үргэлж N5 болж, толгойн сонгогч N3 байхад
+     N5 хичээл харагддаг байв. */
+  const level = (query.level as Level)
+    || (doc.profile.current === "zero" ? doc.profile.target : doc.profile.current);
   const [q, setQ] = useState("");
   const [lib, setLib] = useState<ListeningLibrary | null>(null);
   const [failed, setFailed] = useState(false);
@@ -67,6 +71,31 @@ export default function ListeningList() {
 
       <Card className="p-4">
         <Input value={q} onChange={setQ} placeholder="Гарчиг, сэдэв…" icon="🔎" className="max-w-md" />
+        {/* Түвшин бүрийн хичээлийн тоо — хоосон түвшинг урьдчилж харуулна. */}
+        {lib && (
+          <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label={t.allLevelsBtn}>
+            {LEVELS.map((l) => {
+              const n = lib.lessons.filter((x) => x.level === l).length;
+              const on = query.all !== "1" && level === l;
+              return (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => set({ level: l, all: "" })}
+                  aria-pressed={on}
+                  className={cn(
+                    "min-h-11 rounded-lg px-3 text-caption font-bold tabnum transition",
+                    on ? "bg-sumi-900 text-washi-50"
+                      : n === 0 ? "bg-sumi-900/5 text-sumi-400"
+                        : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900",
+                  )}
+                >
+                  {l} · {n}
+                </button>
+              );
+            })}
+          </div>
+        )}
         {lib && (
           <div className="mt-3 space-y-2 rounded-xl bg-matcha-50/60 px-3.5 py-2.5">
             <Chip tone={lib.gate.readyForTts ? "matcha" : "kin"}>
@@ -94,7 +123,9 @@ export default function ListeningList() {
           return (
             <a
               key={l.id}
-              href={href("listening", l.id)}
+              /* Түвшинг query-д хамт өгнө — detail дээр толгойн сонгогч
+                 тухайн хичээлийн түвшинг идэвхтэй харуулна. */
+              href={href(`listening?level=${l.level}`, l.id)}
               className="card group flex min-w-0 flex-col overflow-hidden p-0 transition hover:-translate-y-1 hover:border-shu-300"
             >
               <div className="relative grid aspect-[16/7] place-items-center overflow-hidden bg-sumi-900">

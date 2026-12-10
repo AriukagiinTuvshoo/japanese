@@ -62,7 +62,7 @@ test("шалгалтын 3 асуултад хариулж урагшилна", 
   await expect(page.getByText(/Асуулт 4 \//)).toBeVisible();
 });
 
-test("төлөвлөгөө үүсгэхэд Today 4 даалгавар гарна", async ({ page }) => {
+test("төлөвлөгөө үүсгэхэд Today 5 даалгавар гарна (сонсголтой)", async ({ page }) => {
   await open(page, "#/plan");
 
   const start = page.getByRole("button", { name: /Төлөвлөгөө эхлүүлэх/ });
@@ -70,7 +70,8 @@ test("төлөвлөгөө үүсгэхэд Today 4 даалгавар гарн�
   await start.click();
 
   await page.goto("/#/today");
-  await expect(page.getByText(/^\d+\/4 даалгавар$/)).toBeVisible({ timeout: 15_000 });
+  /* Үг, ханз, дүрэм, уншлага, сонсгол — сонсгол нь TTS сангаас ирдэг. */
+  await expect(page.getByText(/^\d+\/5 даалгавар$/)).toBeVisible({ timeout: 15_000 });
 });
 
 test("толь бичгээс «水» хайхад илэрц олдоно", async ({ page }) => {

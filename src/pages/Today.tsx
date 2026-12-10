@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { cn } from "../utils/cn";
 import { href, navigate, useQuery } from "../lib/router";
 import { useStore } from "../lib/store";
-import { LISTENING, READING, loadFullData } from "../lib/data";
+import { READING, loadFullData, loadListeningLibrary } from "../lib/data";
 import type { Level } from "../lib/types";
 import { todayKey } from "../lib/text";
 import {
@@ -25,7 +25,10 @@ export default function Today() {
   /* Home-той ижил өдрийн хэмжээ — квот, давталтын хязгаар ижил байх ёстой. */
   const pace = paceOf(doc.profile.dailyGoal);
   const cur = doc.curriculum;
-  const level: Level = cur?.level ?? doc.profile.target;
+  /* Home/Shell-тэй ижил түвшин — `target` биш, одоогийн түвшин.
+     `current` нь «zero» (туршилт хийгээгүй) бол зорилтот түвшинг авна. */
+  const baseLevel: Level = doc.profile.current === "zero" ? doc.profile.target : doc.profile.current;
+  const level: Level = cur?.level ?? baseLevel;
   const [data, setData] = useState<{ content: PlanContent; ids: PlanIds } | null>(null);
   const [started, setStarted] = useState<string[]>(() => readStarted(localStorage, todayKey(), uid));
   const [skipped, setSkipped] = useState<string[]>(() => readSkipped(localStorage, todayKey(), uid));
@@ -40,10 +43,14 @@ export default function Today() {
   useEffect(() => {
     if (!cur) { setData(null); return; }
     let alive = true;
-    loadFullData().then((d) => {
+    /* Сонсгол нь TTS сангаас (`public/data/listening/lessons.json`) — Home-той
+       ижил эх сурвалж. Хуучин `content/listening.json` хоосон байсан тул
+       төлөвлөгөөнд сонсголын даалгавар огт гардаггүй байв. */
+    loadFullData().then(async (d) => {
+      const lib = await loadListeningLibrary().catch(() => null);
       if (!alive) return;
       const passages = READING.filter((r) => r.level === cur.level);
-      const lessons = LISTENING.filter((l) => l.level === cur.level && (!l.status || l.status === "approved"));
+      const lessons = (lib?.lessons ?? []).filter((l) => l.level === cur.level);
       setData({
         content: {
           vocab: d.vocabByLevel[cur.level].length,

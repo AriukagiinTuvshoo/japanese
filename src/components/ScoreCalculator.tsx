@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { cn } from "../utils/cn";
 import { useStore } from "../lib/store";
 import { Button, Card, Chip } from "./ui";
@@ -59,8 +59,13 @@ export function ScoreCalculator() {
   const [correct, setCorrect] = useState<Record<string, number>>({});
   const [copied, setCopied] = useState(false);
   const result = useMemo(() => calcScores(correct), [correct]);
+  /** Enter — дараагийн талбар. 19 талбарыг гараар бөглөхөд хулгана
+      шаардлагагүй; утга нь focus дээр бүтнээр сонгогдоно. */
+  const inputs = useRef<(HTMLInputElement | null)[]>([]);
 
   const groupTitle = (b: PackBucket) => (b === "lang" ? t.n2Lang : b === "reading" ? t.n2Reading : t.n2Listening);
+  const groupScore = (b: PackBucket) => result.sections.find((s) => s.key === b)?.score ?? 0;
+  const filled = CALC_ROWS.filter((r) => (correct[r.key] ?? 0) > 0).length;
 
   const copy = async () => {
     const lines = [
@@ -89,7 +94,10 @@ export function ScoreCalculator() {
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         {GROUPS.map((g) => (
           <div key={g.bucket} className="min-w-0 rounded-xl border border-sumi-900/8 bg-white/60 p-3">
-            <p className="text-small font-extrabold text-sumi-800">{groupTitle(g.bucket)}</p>
+            <p className="flex items-baseline justify-between gap-2 text-small font-extrabold text-sumi-800">
+                {groupTitle(g.bucket)}
+                <span className="font-mono text-caption font-bold tabnum text-sumi-500">{groupScore(g.bucket)}/60</span>
+              </p>
             <ul className="mt-2 space-y-1.5">
               {CALC_ROWS.filter((r) => r.bucket === g.bucket).map((r) => (
                 <li key={r.key} className="flex min-w-0 items-center gap-2">
@@ -99,9 +107,19 @@ export function ScoreCalculator() {
                     type="number"
                     min={0}
                     max={r.count}
+                    step={1}
                     inputMode="numeric"
                     aria-label={`${r.label} зөв`}
                     value={correct[r.key] ?? 0}
+                    ref={(el) => { inputs.current[CALC_ROWS.indexOf(r)] = el; }}
+                    onFocus={(e) => e.currentTarget.select()}
+                    onKeyDown={(e) => {
+                      if (e.key !== "Enter") return;
+                      e.preventDefault();
+                      const i = CALC_ROWS.indexOf(r);
+                      const next = inputs.current[i + 1];
+                      if (next) { next.focus(); next.select(); }
+                    }}
                     onChange={(e) => {
                       const v = Math.max(0, Math.min(r.count, Math.floor(Number(e.target.value) || 0)));
                       setCorrect((s) => ({ ...s, [r.key]: v }));
@@ -142,6 +160,12 @@ export function ScoreCalculator() {
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Button size="sm" variant="outline" onClick={() => void copy()}>{copied ? t.n2Copied : t.n2Copy}</Button>
         <Button size="sm" variant="ghost" onClick={() => setCorrect({})}>{language === "en" ? "Reset" : "Цэвэрлэх"}</Button>
+        <span className="font-mono text-caption tabnum text-sumi-400">
+          {filled}/{CALC_ROWS.length} {language === "en" ? "filled" : "талбар бөглөсөн"}
+        </span>
+        <span className="w-full text-caption text-sumi-400 sm:ml-auto sm:w-auto">
+          {language === "en" ? "Enter moves to the next field." : "Enter — дараагийн талбар"}
+        </span>
       </div>
       <p className="mt-2 text-caption leading-relaxed text-sumi-400">{t.n2CalcNote}</p>
     </Card>

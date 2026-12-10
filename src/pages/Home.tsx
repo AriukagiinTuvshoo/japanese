@@ -268,6 +268,13 @@ export default function Home() {
                   {plan && (
                     <a href={href("today")} className="text-caption font-bold text-ai-600 underline underline-offset-4">{t.todayOpenFlow}</a>
                   )}
+                  {/* Даалгавар нь планы түвшнээс бодогддог — толгойн түвшингээс
+                      ялгаатай бол мөргөлдөхгүйн тулд шошгож харуулна. */}
+                  {plan && planLevel !== level && (
+                    <a href={href("plan")}>
+                      <Chip tone="sumi">{t.planLevelChip(planLevel)}</Chip>
+                    </a>
+                  )}
                   {plan && skippedToday > 0 && (
                     <a href={href("today")}>
                       <Chip tone="shu">{t.todaySkippedCount(skippedToday)}</Chip>

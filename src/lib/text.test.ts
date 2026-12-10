@@ -43,4 +43,13 @@ describe("JLPT level labels", () => {
       expect(LEVEL_LABEL.en[l]?.length).toBeGreaterThan(0);
     }
   });
+
+  /* Нүүр, MockExam, Plan бүгд нэг нэрийг харуулах ёстой — өмнө нь
+     «Дунд-дээд» ба «Дунд-ахисан» гэж хоёр өөр нэр зэрэг харагддаг байв. */
+  it("uses the same name as the level data on every screen", () => {
+    for (const l of LEVELS) {
+      expect(LEVEL_LABEL.mn[l]).toBe(LEVEL_META[l].name);
+      expect(LEVEL_LABEL.en[l]).toBe(LEVEL_META[l].nameEn);
+    }
+  });
 });

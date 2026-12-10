@@ -248,7 +248,11 @@ export function analysisAllowed(mode: "exam" | "practice", submitted: boolean): 
 export function toExamQuestion(p: PackQuestion): Question {
   return {
     id: p.id,
-    kind: `n2-m${p.mondai}`,
+    /* Хэсгийг kind дотор авч явна — Алдааны дэвтэр `sectionOfKind`-ээр
+       ангилдаг тул уншлагын асуулт «үг» болж бичигдэхгүй. */
+    kind: `n2-${p.section}-m${p.mondai}`,
+    /* Алдааны түлхүүр нь асуултын өөрийн id — эхний үгийн id биш. */
+    mistakeId: p.id,
     level: "N2",
     prompt: p.question,
     promptSub: p.mondaiLabel,

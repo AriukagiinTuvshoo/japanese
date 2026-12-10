@@ -26,6 +26,8 @@ export function isMistakeActive(m: Pick<Mistake, "passes" | "resolved">): boolea
 
 /** `kind` (vocab-jp-mn, kanji-read, grammar-use, reading, vocab-listen…) → хэсэг. */
 export function sectionOfKind(kind: string): MistakeSection {
+  /* N2 багц: `n2-reading-m13` / `n2-lang-m5`. */
+  if (kind.startsWith("n2-reading")) return "reading";
   if (kind === "reading") return "reading";
   if (kind === "vocab-listen" || kind === "listening") return "listening";
   if (kind.startsWith("grammar")) return "grammar";
@@ -35,6 +37,8 @@ export function sectionOfKind(kind: string): MistakeSection {
 
 /** SRS-д хийх түлхүүр — reading/listening-ийн асуулт нь карт болохгүй. */
 export function srsKeyOfMistake(m: Pick<Mistake, "id" | "section" | "kind">): string | null {
+  /* Багц асуултын id нь SRS карт биш — толь/ханзны бичлэг рүү заадаггүй. */
+  if (m.kind.startsWith("n2-")) return null;
   const section = m.section ?? sectionOfKind(m.kind);
   if (section === "vocab") return m.id;
   if (section === "kanji") return m.id;

@@ -116,6 +116,19 @@ describe("SRS push from the mistake bank", () => {
     expect(second.skipped).toBe(2);
   });
 
+  it("N2 багцын асуултыг өөрийн id-аар, уншлагыг нь уншлага болгож бүртгэнэ", () => {
+    expect(sectionOfKind("n2-reading-m13")).toBe("reading");
+    expect(sectionOfKind("n2-lang-m5")).toBe("vocab");
+    /* Багц асуулт нь SRS карт биш — толь/ханзны бичлэг рүү заадаггүй. */
+    expect(srsKeyOfMistake({ id: "N2_D4_Q49", kind: "n2-lang-m5", section: "vocab" })).toBeNull();
+    /* Нэг банкны хоёр асуулт нэг бичлэгт нийлэхгүй. */
+    const doc = addMistakes(freshDoc(), [
+      entry({ id: "N2_A", kind: "n2-lang-m5", level: "N2" }),
+      entry({ id: "N2_B", kind: "n2-lang-m5", level: "N2" }),
+    ], 1_000);
+    expect(doc.mistakes.map((m) => m.id).sort()).toEqual(["N2_A", "N2_B"]);
+  });
+
   it("filters the active queue by level, section and reason", () => {
     const doc = addMistakes(freshDoc(), [
       entry(),

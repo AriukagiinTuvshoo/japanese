@@ -148,4 +148,10 @@ describe("бодит N2 банк", () => {
     expect(q.analysis?.weight).toBe(bank[0].weight);
     expect(q.options.length).toBe(4);
   });
+
+  it("алдааны дэвтэрийн түлхүүр нь асуултын өөрийн id", () => {
+    const q = toExamQuestion(bank[0] as PackQuestion);
+    expect(q.mistakeId).toBe(bank[0].id);
+    expect(q.kind).toContain(bank[0].section === "reading" ? "n2-reading" : "n2-lang");
+  });
 });
