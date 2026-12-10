@@ -5,6 +5,7 @@ import { useStore } from "../lib/store";
 import type { ExamReviewItem } from "../lib/doc";
 import type { ExamAssessment } from "../lib/jlpt";
 import { clock, type PacingReport } from "../lib/jlpt";
+import { estimateBand, type WeightedResult } from "../lib/examPack";
 import { Button, Card, Chip, LevelBadge, Ring, SectionTitle } from "./ui";
 import type { Level } from "../lib/types";
 import { ui } from "../lib/i18n";
@@ -20,13 +21,15 @@ export interface DebriefPacing {
  * pacing телеметр, шүүж болох асуултын задлан шинжилгээ.
  */
 export function ExamDebrief({
-  level, title, assessment, review, pacing, minutes, raw, onRetake, onExit,
+  level, title, assessment, review, pacing, minutes, raw, weighted, onRetake, onExit,
 }: {
   level: Level;
   title: string;
   assessment: ExamAssessment;
   review: ExamReviewItem[];
   pacing: DebriefPacing[];
+  /** N2 багцын Mondai-жинтэй тооцоо — байхгүй бол харуулахгүй. */
+  weighted?: WeightedResult | null;
   minutes: number;
   raw: { correct: number; total: number };
   onRetake: () => void;
@@ -153,6 +156,32 @@ export function ExamDebrief({
           </p>
         </div>
       </Card>
+
+      {/* ── жинтэй оноо (N2 багц) ── */}
+      {weighted && weighted.max > 0 && (
+        <Card>
+          <SectionTitle jp="得点" title={t.n2Weighted} sub={t.n2Band} />
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+            {weighted.sections.filter((s) => s.weightedTotal > 0).map((s) => {
+              const band = estimateBand(s.score);
+              const name = s.key === "reading" ? t.n2Reading : s.key === "listening" ? t.n2Listening : t.n2Lang;
+              return (
+                <div key={s.key} className={cn("min-w-0 rounded-xl border p-3",
+                  s.passed ? "border-matcha-300 bg-matcha-50/70" : "border-shu-200 bg-shu-50/60")}>
+                  <p className="truncate text-caption font-bold text-sumi-500">{name}</p>
+                  <p className="mt-0.5 font-mono text-lead font-extrabold tabnum">{s.score}<span className="text-caption text-sumi-400"> / 60</span></p>
+                  <p className="text-caption tabnum text-sumi-400">{band.low}–{band.high} · {t.n2Cutoff(19)}</p>
+                  <p className="text-caption text-sumi-400">{t.n2CorrectModel(s.correct, s.total)}</p>
+                </div>
+              );
+            })}
+          </div>
+          <p className={cn("mt-3 text-small font-extrabold", weighted.passed ? "text-matcha-700" : "text-shu-700")}>
+            {t.n2CalcTotal(weighted.total, weighted.max)} · {weighted.passed ? t.n2CalcPass : t.n2CalcFail}
+          </p>
+          <p className="mt-1 text-caption leading-relaxed text-sumi-400">{t.n2WeightedNote}</p>
+        </Card>
+      )}
 
       {/* ── pacing ── */}
       <Card>

@@ -202,6 +202,53 @@ if (existsSync("content/listening.json")) {
 
 if (kanjiNoWords) warn(`${kanjiNoWords}/${kanjiCount} ханз жишээ үггүй (контентын цоорхой)`);
 
+/* ── N2 таамаг багц — схем, давхардсан сонголт, raw HTML, «N番» зөрчил ── */
+const N2_WEIGHT = { 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.2, 5: 1.2, 6: 1.5, 7: 1.2, 8: 1.5, 9: 1.4, 10: 2.0, 11: 2.8, 12: 3.5, 13: 4.0, 14: 3.5, 15: 1.2 };
+const RAW_HTML = /<\/?(?:u|b|i|br|table|thead|tbody|tr|td|th|span|div|p|strong|em)\b[^>]*>/i;
+let n2Count = 0;
+const N2_BANK = "src/data/exams/n2/questions.json";
+if (existsSync(N2_BANK)) {
+  const bank = read(N2_BANK);
+  n2Count = bank.length;
+  const ids = new Set();
+  for (const [i, q] of bank.entries()) {
+    const at = `n2[${i}]/${q.id ?? "?"}`;
+    if (!q.id) err(`${at}: id хоосон`);
+    else if (ids.has(q.id)) err(`${at}: id давхардсан`);
+    else ids.add(q.id);
+    if (q.jlptLevel !== "N2") err(`${at}: jlptLevel N2 биш`);
+    if (q.section !== "lang" && q.section !== "reading") err(`${at}: section буруу`);
+    if (!Number.isInteger(q.mondai) || !N2_WEIGHT[q.mondai]) err(`${at}: mondai буруу`);
+    else if (q.weight !== N2_WEIGHT[q.mondai]) err(`${at}: жин mondai-тай таарахгүй`);
+    if (!q.question || !String(q.question).trim()) err(`${at}: асуулт хоосон`);
+    if (!Array.isArray(q.options) || q.options.length !== 4) err(`${at}: сонголт 4 биш`);
+    else {
+      const norm = q.options.map((o) => String(o).replace(/\s+/g, ""));
+      if (new Set(norm).size !== norm.length) err(`${at}: давхардсан сонголт`);
+      if (norm.some((o) => !o)) err(`${at}: хоосон сонголт`);
+    }
+    if (!Number.isInteger(q.correct) || q.correct < 1 || q.correct > 4) err(`${at}: correct 1..4 биш`);
+    if (!q.explanation?.core || !String(q.explanation.core).trim()) err(`${at}: тайлбар хоосон`);
+    if (RAW_HTML.test(JSON.stringify(q))) err(`${at}: raw HTML үлдсэн`);
+    const bad = [...String(q.explanation?.core ?? "").matchAll(/([1-4])\s*番/g)].filter((m) => Number(m[1]) !== q.correct);
+    if (bad.length) err(`${at}: тайлбарын «N番» хариулттай зөрчилдөж байна`);
+    if (q.source !== "original-n2-pack") err(`${at}: эх сурвалжийн шошго буруу`);
+    if (q.reviewStatus !== "pending_mn_review") err(`${at}: reviewStatus буруу`);
+  }
+  const manifestFile = "src/data/exams/n2/manifest.json";
+  if (!existsSync(manifestFile)) err(`${manifestFile}: файл байхгүй`);
+  else {
+    const manifest = read(manifestFile);
+    for (const p of manifest.packs ?? []) {
+      if (!p.id || !Array.isArray(p.questionIds) || p.questionIds.length === 0) err(`n2 багц ${p.id ?? "?"}: асуултгүй`);
+      for (const id of p.questionIds ?? []) if (!ids.has(id)) err(`n2 багц ${p.id}: банкид байхгүй id (${id})`);
+    }
+    for (const d of manifest.bootcamp ?? []) {
+      for (const id of d.questionIds ?? []) if (!ids.has(id)) err(`n2 өдөр ${d.day}: банкид байхгүй id (${id})`);
+    }
+  }
+}
+
 /* ── Дүгнэлт ── */
 const tally = (list) => {
   const map = new Map();
@@ -212,7 +259,7 @@ const tally = (list) => {
   return [...map].sort((a, b) => b[1] - a[1]);
 };
 
-console.log(`vocab ${vocabCount} · kanji ${kanjiCount} · grammar ${grammarCount} · reading ${readingCount} · listening ${listeningCount}`);
+console.log(`vocab ${vocabCount} · kanji ${kanjiCount} · grammar ${grammarCount} · reading ${readingCount} · listening ${listeningCount} · n2 ${n2Count}`);
 for (const [kind, n] of tally(warnings)) console.log(`⚠ ${n}× ${kind}`);
 for (const [kind, n] of tally(errors)) console.log(`✗ ${n}× ${kind}`);
 for (const w of warnings.slice(0, 5)) console.log(`   ⚠ ${w}`);

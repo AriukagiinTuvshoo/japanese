@@ -72,7 +72,7 @@ test("алдаа → SRS → re-test → readiness цикл хаалттай а�
 
   for (let i = 0; i < 8; i++) {
     await expect(page.getByText(new RegExp(`^Асуулт ${i + 1} / 8`))).toBeVisible();
-    const options = page.locator('main .card-hero > div.mt-6.space-y-2\\.5 > button');
+    const options = page.locator('main .card-hero div.mt-6.space-y-2\\.5 > button');
     const shown = await options.allInnerTexts();
     const texts = shown.map((s) => s.replace(/^\d+\s*/s, "").trim());
     const match = bank.find((m) => {

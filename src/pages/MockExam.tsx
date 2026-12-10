@@ -20,6 +20,11 @@ import { Button, Card, Chip, LevelBadge, SectionTitle, Spinner } from "../compon
 import { QuizRunner, answerText, type QuizResult } from "../components/QuizRunner";
 import { ExamDebrief, type DebriefPacing } from "../components/ExamDebrief";
 import { AiExamPanel } from "../components/AiExamPanel";
+import { N2Packs } from "../components/N2Packs";
+import { ScoreCalculator } from "../components/ScoreCalculator";
+import { loadN2Day, loadN2Pack, n2DayMeta, n2PackMeta } from "../lib/n2packs";
+import { scoreWeighted, type WeightedResult } from "../lib/examPack";
+import { saveRun } from "../lib/bootcamp";
 import { ui } from "../lib/i18n";
 
 type Stage = "pick" | "running" | "sectionResult" | "final" | "ai";
@@ -53,6 +58,11 @@ export default function MockExam() {
   const [startedAt, setStartedAt] = useState(() => Date.now());
   /** AI-аар үүсгэсэн дасгалын асуултууд (шалгалтын түүхэнд орохгүй). */
   const [aiQuestions, setAiQuestions] = useState<Question[]>([]);
+  /** N2 таамаг багц / хөтөлбөрийн өдөр идэвхтэй эсэх. */
+  const [packId, setPackId] = useState<string | null>(null);
+  const [packMode, setPackMode] = useState<"exam" | "practice">("exam");
+  const [bootDay, setBootDay] = useState<number | null>(null);
+  const [weighted, setWeighted] = useState<WeightedResult | null>(null);
   /** Өмнө үүсгэсэн асуултууд — дараагийн AI дасгал эдгээрийг давтахгүй. */
   const aiSeenRef = useRef<string[]>([]);
   const mountedRef = useRef(false);
@@ -167,6 +177,67 @@ export default function MockExam() {
     resetAttempt([built]);
   };
 
+  /* ── N2 таамаг багц / 7 хоногийн хөтөлбөр ── */
+  const startPack = async (id: string, how: "exam" | "practice") => {
+    const meta = n2PackMeta(id);
+    if (!meta) return;
+    setLoading(true);
+    try {
+      const qs = await loadN2Pack(id);
+      setMode("sprint");
+      setSprintId(null);
+      setPackId(id);
+      setPackMode(how);
+      setBootDay(null);
+      setWeighted(null);
+      resetAttempt([{
+        section: {
+          id: `n2-${id}`,
+          name: language === "en" ? meta.titleEn : meta.title,
+          nameEn: meta.titleEn,
+          jp: "予想",
+          minutes: meta.minutes,
+          max: 120,
+          count: qs.length,
+          modes: [],
+        },
+        questions: qs,
+      }]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const startDay = async (day: number) => {
+    const meta = n2DayMeta(day);
+    if (!meta) return;
+    setLoading(true);
+    try {
+      const qs = await loadN2Day(day);
+      setMode("sprint");
+      setSprintId(null);
+      setPackId(null);
+      setPackMode("practice");
+      setBootDay(day);
+      setWeighted(null);
+      resetAttempt([{
+        section: {
+          id: `n2-day-${day}`,
+          name: meta.shortTitle,
+          nameEn: meta.shortTitle,
+          jp: `DAY ${day}`,
+          minutes: meta.timeMin,
+          max: 60,
+          count: qs.length,
+          modes: [],
+        },
+        questions: qs,
+      }]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const current = sections[secIdx];
 
   const finalize = (
@@ -175,16 +246,39 @@ export default function MockExam() {
     spent: number[][],
     flags: number[][],
     quizMinutes: number,
+    weightedOverride?: WeightedResult | null,
   ) => {
+    const w = weightedOverride ?? null;
     /* Таймер ба товч зэрэг дуудсан ч давхар бүртгэхгүй. */
     if (recordedRef.current) return;
     recordedRef.current = true;
 
     const minutes = Math.max(1, quizMinutes || Math.round((Date.now() - startedAt) / 60000));
     const scored = scoreExam(bp, allResults, minutes);
-    const judged = mode === "sprint" && scored.sections[0]
+    let judged = mode === "sprint" && scored.sections[0]
       ? assessSprint(level, scored.sections[0])
       : assessJlpt(level, scored.sections, scored.total);
+    /* N2 багцын шалгалт — жинтэй оноог хэсэг тус бүрээр (0–60) харуулна. */
+    if (packId && w) {
+      const rows = w.sections.filter((s) => s.weightedTotal > 0).map((s) => {
+        const name = s.key === "reading" ? "読解" : s.key === "listening" ? "聴解" : "言語知識";
+        return { name, correct: s.correct, total: s.total, score: s.score, max: 60 };
+      });
+      const total = w.total;
+      judged = {
+        scale: "jlpt",
+        level: "N2",
+        total,
+        max: w.max,
+        passTotal: 0,
+        sections: rows.map((r) => ({ ...r, mark: 19, below: r.score < 19, failBy: Math.max(0, 19 - r.score) })),
+        failed: [],
+        passed: w.passed,
+        totalPassedSectionFailed: false,
+        verdict: w.passed ? "pass" : total >= w.max * 0.85 ? "borderline" : "at-risk",
+      };
+      judged.failed = judged.sections.filter((s) => s.below);
+    }
 
     const items: ExamReviewItem[] = sections.flatMap((s, si) =>
       s.questions.map((q, qi) => {
@@ -211,7 +305,7 @@ export default function MockExam() {
 
     actions.recordExam({
       id: `ex-${Date.now()}`,
-      level,
+      level: packId ? "N2" : level,
       at: Date.now(),
       sections: scored.sections,
       total: judged.total,
@@ -220,13 +314,14 @@ export default function MockExam() {
       minutes,
       mock: mode === "full",
       mode,
-      sprint: sprintId ?? undefined,
+      sprint: sprintId ?? packId ?? (bootDay ? `day-${bootDay}` : undefined),
       verdict: judged.verdict,
       review: items,
     });
 
     setFinishedMinutes(minutes);
     setAssessment(judged);
+    setWeighted(w);
     setReview(items);
     setPacing(pace);
     setRaw(scored.raw);
@@ -249,30 +344,53 @@ export default function MockExam() {
     setSpentBySec(nextSpent);
     setFlagsBySec(nextFlags);
 
+    /* 7 хоногийн хөтөлбөр ба дасгалын горим — QuizRunner-ийн үр дүн хэвээр.
+       Алдаа нь QuizRunner-ээс Алдааны дэвтэрт автоматаар орсон. */
+    if (bootDay) {
+      saveRun({ day: bootDay, correct: r.correct, total: r.total, at: Date.now() });
+      return;
+    }
+    if (packId && packMode === "practice") return;
+
+    const w = packId && packMode === "exam"
+      ? scoreWeighted("N2", current.questions.map((qq, i) => ({
+        weight: qq.analysis?.weight ?? 1,
+        bucket: (qq.analysis?.bucket ?? "lang") as "lang" | "reading",
+        correct: r.answers?.[i] === qq.answer,
+      })))
+      : null;
+
     if (!isSprint && next.length < sections.length) {
       setStage("sectionResult");
       return;
     }
-    finalize(next, nextAnswers, nextSpent, nextFlags, r.minutes);
+    finalize(next, nextAnswers, nextSpent, nextFlags, r.minutes, w);
   };
 
   /* ── эцсийн дүгнэлт ── */
   if (stage === "final" && assessment) {
     const sprintDef = SPRINTS.find((s) => s.id === sprintId);
-    const title = isSprint && sprintDef
-      ? `${level} · ${sprintDef.name}`
-      : `${level} · ${language === "en" ? bp.titleEn : bp.title}`;
+    const packMeta = packId ? n2PackMeta(packId) : undefined;
+    const title = packMeta
+      ? `N2 · ${language === "en" ? packMeta.titleEn : packMeta.title}`
+      : isSprint && sprintDef
+        ? `${level} · ${sprintDef.name}`
+        : `${level} · ${language === "en" ? bp.titleEn : bp.title}`;
     return (
       <ExamDebrief
-        level={level}
+        level={packMeta ? "N2" : level}
         title={title}
         assessment={assessment}
         review={review}
         pacing={pacing}
+        weighted={weighted}
         minutes={finishedMinutes ?? 0}
         raw={raw}
-        onRetake={() => { setStage("pick"); setResults([]); setSecIdx(0); setResumed(false); }}
-        onExit={() => setStage("pick")}
+        onRetake={() => {
+          if (packId) { void startPack(packId, "exam"); return; }
+          setStage("pick"); setResults([]); setSecIdx(0); setResumed(false);
+        }}
+        onExit={() => { setStage("pick"); setPackId(null); setBootDay(null); setWeighted(null); }}
       />
     );
   }
@@ -363,14 +481,19 @@ export default function MockExam() {
           </span>
         </div>
         <QuizRunner
-          key={`${secIdx}-${mode}`}
+          key={`${secIdx}-${mode}-${packId ?? ""}-${bootDay ?? ""}`}
           questions={current.questions}
           options={{
-            timed: current.section.minutes,
-            reveal: false,
-            exam: true,
+            timed: packId || bootDay ? (packMode === "exam" ? current.section.minutes : undefined) : current.section.minutes,
+            reveal: packId || bootDay ? packMode === "practice" : false,
+            exam: packId || bootDay ? packMode === "exam" : true,
+            splitView: true,
+            navigator: !!(packId || bootDay),
+            analysis: packId || bootDay ? (packMode === "practice" ? "allow" : "lock") : "allow",
             mistakeSource: isSprint ? "sprint" : "exam",
-            title: `${language === "en" ? bp.titleEn : bp.title} · ${displayName(current.section)}`,
+            title: packId || bootDay
+              ? displayName(current.section)
+              : `${language === "en" ? bp.titleEn : bp.title} · ${displayName(current.section)}`,
             sectionLabel: () => displayName(current.section),
             initialAnswers: answersBySec[secIdx],
             initialIndex: idxBySec[secIdx],
@@ -386,6 +509,9 @@ export default function MockExam() {
             setResults([]);
             setSecIdx(0);
             setResumed(false);
+            setPackId(null);
+            setBootDay(null);
+            setWeighted(null);
           }}
         />
       </div>
@@ -505,6 +631,14 @@ export default function MockExam() {
           )}
         </Card>
       </div>
+
+      <N2Packs
+        busy={loading}
+        onStartPack={(id, how) => void startPack(id, how)}
+        onStartDay={(day) => void startDay(day)}
+      />
+
+      <ScoreCalculator />
 
       <AiExamPanel
         level={level}

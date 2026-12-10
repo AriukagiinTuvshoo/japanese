@@ -10,6 +10,8 @@ import { speak } from "./ui";
 import { relTime } from "../lib/text";
 import { decodeStarOrder, encodeStarOrder, starOrderText } from "../lib/jlpt";
 import { sectionOfKind } from "../lib/mistakes";
+import { analysisAllowed } from "../lib/examPack";
+import { AnalysisPanel } from "./AnalysisPanel";
 import { ui } from "../lib/i18n";
 
 /** Сонголт/од дарааллын хариултыг хүн уншихаар. */
@@ -60,8 +62,14 @@ export interface RunnerOptions {
   onProgress?: (p: { index: number; answers: (number | null)[] }) => void;
   /** Шалгалтын горим: асуултын навигатор, 🚩 тэмдэглэх, асуулт тус бүрийн цаг. */
   exam?: boolean;
+  /** Дасгалын горимд ч 75 асуултын навигатор харуулна. */
+  navigator?: boolean;
   /** Алдааны дэвтэрт бичих эх сурвалж (анхдагч: quiz). */
   mistakeSource?: "quiz" | "exam" | "sprint" | "reading" | "listening";
+  /** Пассажтай асуултыг ≥1024px дээр хоёр баганад харуулна. */
+  splitView?: boolean;
+  /** «🔍 Яагаад гэдгийг харах» — `lock` бол илгээх хүртэл нуугдана. */
+  analysis?: "allow" | "lock";
 }
 
 export function QuizRunner({
@@ -85,6 +93,10 @@ export function QuizRunner({
   /** «Тэмдэглэсэн» асуултууд — дараа нь эргэж үзэхэд. */
   const [flags, setFlags] = useState<number[]>([]);
   const [nav, setNav] = useState(false);
+  /** Навигаторын хэсгийн шүүлтүүр. */
+  const [navFilter, setNavFilter] = useState<string>("all");
+  /** Багц асуултын дүн шинжилгээ нээлттэй эсэх. */
+  const [showAnalysis, setShowAnalysis] = useState(false);
   /** Асуулт тус бүрийн цаг — commitTime() түүнийг хуримтлуулна. */
   const spentRef = useRef<number[]>(questions.map(() => 0));
   const shownAt = useRef(Date.now());
@@ -133,6 +145,9 @@ export function QuizRunner({
       return next;
     });
   };
+
+  /* Асуулт солигдоход дүн шинжилгээг хаана. */
+  useEffect(() => { setShowAnalysis(false); }, [idx]);
 
   /* Асуулт солигдоход од дарааллыг хадгалагдсан хариултаас сэргээнэ. */
   useEffect(() => {
@@ -300,6 +315,16 @@ export function QuizRunner({
   const showReveal = options.reveal !== false && picked !== null && !q.star;
   /* Од дарааллалт бүрэн байрласан эсэх — дараагийн асуулт руу гарах нөхцөл. */
   const canAdvance = q.star ? starPick.length === q.options.length : picked !== null;
+  /* Пассажтай асуултыг өргөн дэлгэцэд хоёр баганад — пассаж тусдаа гүйнэ. */
+  const split = !!(options.splitView && q.passage && q.passage.length > 0);
+  /* Шалгалтын горимд `analysis: "lock"` — илгээх хүртэл товч нуугдана. */
+  const canAnalyse = !!q.analysis && (options.analysis !== "lock" || analysisAllowed("exam", done));
+  const navSections = [...new Set(questions.map((qq) => qq.section))];
+  const navList = questions.map((qq, i) => ({ qq, i })).filter(({ qq, i }) => {
+    if (navFilter === "flagged") return flags.includes(i);
+    if (navFilter === "all") return true;
+    return qq.section === navFilter;
+  });
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -319,7 +344,7 @@ export function QuizRunner({
         </div>
         {left !== null && <Timer seconds={left} />}
         <div className="flex items-center gap-2">
-          {options.exam && (
+          {(options.exam || options.navigator) && (
             <>
               <Button
                 size="sm"
@@ -349,7 +374,7 @@ export function QuizRunner({
       <Bar value={(idx + (picked !== null || answers[idx] !== null ? 1 : 0)) / total} tone="ai" height={5} />
 
       {/* ── асуултын навигатор (шалгалт) ── */}
-      {options.exam && nav && (
+      {(options.exam || options.navigator) && nav && (
         <div className="card-quiet mt-3 p-3">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-caption font-bold text-sumi-600">{t.navigatorTitle}</p>
@@ -357,10 +382,25 @@ export function QuizRunner({
               {t.answeredN(answers.filter((a) => a !== null).length, total)}
             </span>
           </div>
+          <div className="no-scrollbar mt-2 flex gap-1.5 overflow-x-auto pb-1">
+            {[{ id: "all", label: t.navFilterAll }, ...navSections.map((s) => ({ id: s, label: s })), { id: "flagged", label: t.navFilterFlagged }].map((f) => (
+              <button
+                key={f.id}
+                onClick={() => setNavFilter(f.id)}
+                aria-pressed={navFilter === f.id}
+                className={cn("min-h-11 shrink-0 rounded-lg px-3 text-caption font-bold transition",
+                  navFilter === f.id ? "bg-sumi-900 text-washi-50" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
           <div className="mt-2 grid grid-cols-5 gap-1.5 sm:grid-cols-8 md:grid-cols-10">
-            {questions.map((qq, i) => {
+            {navList.map(({ qq, i }) => {
               const answered = answers[i] !== null;
               const flagged = flags.includes(i);
+              const graded = options.reveal === true && answered && !qq.star;
+              const ok = graded && answers[i] === qq.answer;
               return (
                 <button
                   key={qq.id}
@@ -370,8 +410,9 @@ export function QuizRunner({
                   className={cn(
                     "relative grid min-h-11 place-items-center rounded-lg border text-small font-bold tabnum transition",
                     i === idx ? "border-shu-500 bg-shu-50 text-shu-700 ring-2 ring-shu-500/30"
-                      : answered ? "border-sumi-900/10 bg-sumi-900 text-washi-50"
-                        : "border-sumi-900/10 bg-white/70 text-sumi-500 hover:border-sumi-400",
+                      : graded ? ok ? "border-matcha-400 bg-matcha-50 text-matcha-700" : "border-shu-300 bg-shu-50 text-shu-700"
+                        : answered ? "border-sumi-900/10 bg-sumi-900 text-washi-50"
+                          : "border-sumi-900/10 bg-white/70 text-sumi-500 hover:border-sumi-400",
                   )}
                 >
                   {i + 1}
@@ -380,13 +421,15 @@ export function QuizRunner({
               );
             })}
           </div>
+          {navList.length === 0 && <p className="mt-3 text-caption text-sumi-400">{t.debriefNone}</p>}
         </div>
       )}
 
       {/* ── асуулт ── */}
       <div key={q.id} className="card card-hero mt-5 animate-rise p-6 sm:p-7">
+        <div className={cn(split && "lg:grid lg:grid-cols-2 lg:items-start lg:gap-6")}>
         {q.passage && q.passage.length > 0 && (
-          <div className="mb-5 rounded-xl border border-sumi-900/8 bg-sumi-900/[0.03] p-4">
+          <div data-testid="passage-pane" className={cn("mb-5 rounded-xl border border-sumi-900/8 bg-sumi-900/[0.03] p-4", split && "lg:mb-0 lg:max-h-[68vh] lg:overflow-y-auto")}>
             <p className="mb-2 text-caption font-bold uppercase tracking-wide text-sumi-400">{q.kind === "ai-listening" ? t.scriptLabel : t.readingPassageLabel}</p>
             {q.passage.map((line, li) => (
               <p key={li} className="mt-2 first:mt-0">
@@ -395,6 +438,7 @@ export function QuizRunner({
             ))}
           </div>
         )}
+        <div className="min-w-0" data-testid="question-pane">
         <div className="flex items-start gap-4">
           {q.audio ? (
             <button
@@ -556,6 +600,17 @@ export function QuizRunner({
             <Button variant="ghost" size="sm" className="ml-auto" onClick={() => finish(answers.slice())}>{t.finishShort}</Button>
           )}
         </div>
+
+        {canAnalyse && (
+          <div className="mt-4">
+            <Button variant="outline" size="sm" onClick={() => setShowAnalysis((v) => !v)} aria-expanded={showAnalysis}>
+              {showAnalysis ? t.analysisHide : t.analysisShow}
+            </Button>
+            {showAnalysis && <AnalysisPanel q={q} />}
+          </div>
+        )}
+        </div>
+        </div>
       </div>
     </div>
   );
@@ -679,6 +734,12 @@ export function ResultView({
                         {answers[i] !== null && <> · {t.yourAnswerLabel} <span className="font-bold text-shu-600">{answerText(q, answers[i])}</span></>}
                         {answers[i] === null && <> · {t.unanswered}</>}
                       </p>
+                      {q.analysis && (
+                        <details className="mt-2">
+                          <summary className="min-h-11 cursor-pointer py-2 text-caption font-bold text-ai-600">{t.analysisShow}</summary>
+                          <AnalysisPanel q={q} />
+                        </details>
+                      )}
                     </div>
                     <span className="shrink-0 text-caption text-sumi-400">{relTime(Date.now(), language)}</span>
                   </div>

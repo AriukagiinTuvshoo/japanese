@@ -37,6 +37,19 @@ export interface Question {
   example?: { ja: string; mn?: string; en?: string };
   audio?: string;
   section: string;
+  /** Багц асуултын дүн шинжилгээ — «🔍 Яагаад гэдгийг харах» панельд. */
+  analysis?: {
+    core?: string;
+    rationale?: string;
+    keyPoint?: string;
+    distractors?: string[];
+    vocab?: { id: string; w: string; r: string; mn: string }[];
+    kanji?: { c: string; on?: string; kun?: string; mn: string }[];
+    weight?: number;
+    bucket?: "lang" | "reading";
+    mondai?: number;
+    targetWord?: string;
+  };
 }
 
 export type QuizMode =

@@ -28,3 +28,7 @@ design-*.png
 # --- Playwright ---
 test-results/
 playwright-report/
+
+# --- түр импортын эх материалууд (normalize хийсний дараа хадгалахгүй) ---
+imports/
+.cloud-attachments/
