@@ -32,7 +32,7 @@ export default function Account() {
           />
         </div>
         <div className="px-5 py-6 sm:px-7">
-          {tab === "profile" && <Profile />}
+          {tab === "profile" && <Profile onOpenBackup={() => setTab("backup")} />}
           {tab === "settings" && <Settings />}
           {tab === "backup" && <BackupPanel />}
         </div>

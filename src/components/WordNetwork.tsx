@@ -65,13 +65,13 @@ export function WordNetwork({ level }: { level: Level }) {
 
   return (
     <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
-      <Card className="p-0">
+      <Card className="min-w-0 p-0">
         <div className="border-b border-sumi-900/8 px-5 py-4">
           <SectionTitle jp="単語ネットワーク" title="Үгийн сүлжээ" sub="Ханз → үг → өөр ханз. Холбоосоор явж сур." />
         </div>
         {model && (
           <div className="grid-paper relative overflow-hidden p-4">
-            <svg viewBox="0 0 720 380" className="w-full">
+            <svg viewBox="0 0 720 380" className="h-auto w-full max-w-full">
               {/* холбоос */}
               {model.ring.map((ch, i) => {
                 const a = (i / model.ring.length) * Math.PI * 2 - Math.PI / 2;
@@ -135,8 +135,8 @@ export function WordNetwork({ level }: { level: Level }) {
             </p>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {model.words.map((w) => (
-                <a key={w.id} href={href("vocab", w.id)} className="card-flat flex items-center gap-3 px-3 py-2.5 transition hover:border-shu-300">
-                  <span className="font-jp text-body font-bold">{w.w}</span>
+                <a key={w.id} href={href("vocab", w.id)} className="card-flat flex min-w-0 items-center gap-3 px-3 py-2.5 transition hover:border-shu-300">
+                  <span className="shrink-0 font-jp text-body font-bold">{w.w}</span>
                   <span className="min-w-0 flex-1 truncate text-small text-sumi-600">{w.mn?.join(", ") ?? w.en.join("; ")}</span>
                   <LevelBadge level={w.lvl} size="sm" />
                 </a>
@@ -146,7 +146,7 @@ export function WordNetwork({ level }: { level: Level }) {
         )}
       </Card>
 
-      <Card>
+      <Card className="min-w-0">
         <p className="text-small font-extrabold">{t.kanjiPickTitle}</p>
         <input
           value={query}

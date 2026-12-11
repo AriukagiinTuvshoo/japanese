@@ -170,7 +170,7 @@ export function ExamDebrief({
                   s.passed ? "border-matcha-300 bg-matcha-50/70" : "border-shu-200 bg-shu-50/60")}>
                   <p className="truncate text-caption font-bold text-sumi-500">{name}</p>
                   <p className="mt-0.5 font-mono text-lead font-extrabold tabnum">{s.score}<span className="text-caption text-sumi-400"> / 60</span></p>
-                  <p className="text-caption tabnum text-sumi-400">{band.low}–{band.high} · {t.n2Cutoff(19)}</p>
+                  <p className="text-caption tabnum text-sumi-400">{band.low}–{band.high} · {t.n2CutoffSection(19)}</p>
                   <p className="text-caption text-sumi-400">{t.n2CorrectModel(s.correct, s.total)}</p>
                 </div>
               );

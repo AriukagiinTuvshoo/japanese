@@ -69,7 +69,7 @@ export default function Quiz() {
           <Button variant="ghost" size="sm" onClick={() => { setSet(null); set({ mode: "" }); }}>{t.backToKinds}</Button>
           <Chip tone="ai">{quizModeLabel(set_.mode, language)}</Chip>
           <LevelBadge level={set_.level} size="sm" />
-          <span className="text-caption text-sumi-400">{t.questionsN(set_.questions.length)}</span>
+          <span className="text-small font-semibold text-sumi-600">{t.questionsN(set_.questions.length)}</span>
         </div>
         <QuizRunner
           questions={set_.questions}
@@ -91,7 +91,7 @@ export default function Quiz() {
         <div>
           <p className="font-jp text-caption tracking-[0.3em] text-shu-500">練習問題</p>
           <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.quizHero}</h1>
-          <p className="mt-1.5 text-body-sm text-sumi-500">
+          <p className="mt-1.5 text-body-sm text-sumi-600">
             {t.quizHeroSub}
           </p>
         </div>
@@ -144,7 +144,7 @@ export default function Quiz() {
             </span>
             <span className="min-w-0">
               <span className="block text-body-sm font-extrabold text-sumi-900">{language === "en" ? q.labelEn : q.label}</span>
-              <span className="mt-0.5 block text-caption leading-snug text-sumi-500">{language === "en" ? q.descEn : q.desc}</span>
+              <span className="mt-0.5 block text-small leading-snug text-sumi-600">{language === "en" ? q.descEn : q.desc}</span>
             </span>
           </button>
         ))}
@@ -157,7 +157,7 @@ export default function Quiz() {
       )}
       {loading && <Spinner label={t.genQ2} lang={language} />}
 
-      <Card className="bg-sumi-900 text-washi-50">
+      <Card className="!border-sumi-900 !bg-sumi-900 text-washi-50">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="font-jp text-caption tracking-[0.28em] text-washi-400">模擬試験</p>

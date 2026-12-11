@@ -39,18 +39,18 @@ export default function ReadingList() {
         <div>
           <p className="font-jp text-caption tracking-[0.3em] text-shu-500">読解</p>
           <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.readingStudio}</h1>
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-sumi-500">
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-sumi-600">
             <span>{allLevels ? t.allLevelsBtn : `${LEVEL_LABEL[language][level]} (${level})`}</span>
-            <span className="h-1 w-1 rounded-full bg-sumi-300" />
+            <span aria-hidden className="h-1 w-1 rounded-full bg-sumi-400" />
             <span className="tabnum">{list.length} {t.lessonsUnit}</span>
-            <span className="h-1 w-1 rounded-full bg-sumi-300" />
+            <span aria-hidden className="h-1 w-1 rounded-full bg-sumi-400" />
             <span className="tabnum">{doneCount} {t.doneUnit}</span>
           </p>
         </div>
       </div>
 
       <Card className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-        <div className="no-scrollbar flex shrink-0 gap-1.5 overflow-x-auto" role="group" aria-label={t.allLevelsBtn}>
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label={t.allLevelsBtn}>
           <button
             type="button"
             onClick={() => set({ all: "1", level: undefined })}
@@ -93,20 +93,21 @@ export default function ReadingList() {
           const isDone = done.includes(r.id);
           return (
             <a key={r.id} href={href("reading", r.id)}
-              className="card flex flex-col p-5 transition hover:-translate-y-1 hover:border-shu-300">
+              className={cn("card flex flex-col p-5 transition hover:-translate-y-1 hover:border-shu-300",
+                isDone && "border-matcha-200 bg-matcha-50/40")}>
               <div className="flex items-start justify-between gap-2">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ai-50 font-mincho text-subhead font-bold text-ai-600">読</span>
                 <div className="flex flex-col items-end gap-1.5">
                   <LevelBadge level={r.level} size="sm" />
-                  {isDone && <Chip tone="matcha">✓</Chip>}
+                  {isDone && <Chip tone="matcha">{t.readDoneChip}</Chip>}
                 </div>
               </div>
               <h3 className="mt-3.5 font-jp text-reading font-bold leading-snug text-sumi-900">{r.titleJp}</h3>
               <p className="mt-1 text-small font-semibold text-sumi-600">{r.title}</p>
-              <p className="mt-2.5 line-clamp-3 flex-1 text-small leading-relaxed text-sumi-500">
+              <p className="mt-2.5 line-clamp-3 flex-1 text-small leading-relaxed text-sumi-600">
                 {r.body[0]?.replace(/\{([^|{}]+)\|([^}]+)\}/g, "$1").slice(0, 110)}…
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-sumi-900/8 pt-3 text-caption text-sumi-500">
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-sumi-900/8 pt-3 text-caption text-sumi-600">
                 <Chip tone="sumi">{r.topic}</Chip>
                 <span>{r.minutes} {t.minutes}</span>
                 <span className="ml-auto">{t.questionsN(r.questions.length)}</span>

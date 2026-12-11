@@ -3,8 +3,9 @@ import { cn } from "../utils/cn";
 import { href, useQuery } from "../lib/router";
 import { useStore } from "../lib/store";
 import { loadSearchIndex, loadGrammar } from "../lib/data";
+import { searchDictionary } from "../lib/dictSearch";
 import type { Grammar, Level, SearchIndex } from "../lib/types";
-import { romajiToKana, toHiragana, toRomaji, TYPE_LABEL } from "../lib/text";
+import { TYPE_LABEL } from "../lib/text";
 import { Button, Card, Chip, Empty, Furigana, Input, LevelBadge, SpeakButton, Spinner, Tabs } from "../components/ui";
 import { MN_PENDING, ui } from "../lib/i18n";
 
@@ -29,55 +30,22 @@ export default function Dictionary({ q: initial }: { q?: string }) {
 
   useEffect(() => { if (query.q !== undefined && query.q !== q) setQ(query.q); }, [query.q]);
 
-  const results = useMemo(() => {
-    if (!index) return null;
+  const results = useMemo(() => searchDictionary(index, grammar, q, dir), [index, grammar, q, dir]);
+
+  /** Хайсан хэсгийг тодруулах. */
+  const mark = (text: string) => {
     const raw = q.trim();
-    if (!raw) return null;
-    const lower = raw.toLowerCase();
-    const needles = new Set<string>([raw, lower, romajiToKana(lower), toHiragana(raw), toHiragana(romajiToKana(lower))]);
-    const match = (text: string, mn: string, en: string, weight: number) => {
-      let best = 0;
-      for (const n of needles) {
-        if (!n) continue;
-        if (text === n) best = Math.max(best, 100);
-        else if (text.startsWith(n)) best = Math.max(best, 72);
-        else if (text.includes(n)) best = Math.max(best, 46);
-        else if (mn.includes(n)) best = Math.max(best, 30);
-        else if (en.toLowerCase().includes(n)) best = Math.max(best, 18);
-      }
-      return best * weight;
-    };
-
-    const v: { w: string; r: string; mn: string; lvl: string; id: string; s: number }[] = [];
-    const k: { w: string; r: string; mn: string; lvl: string; id: string; s: number }[] = [];
-    const g: { w: string; r: string; mn: string; en: string; hasMn: boolean; lvl: string; id: string; s: number }[] = [];
-
-    for (const [w, r, mn, lvl, tier, id] of index.v) {
-      const s = Math.max(
-        match(w, mn, w, 1),
-        match(r, mn, w, 0.88),
-        match(toRomaji(r), mn, w, 0.8),
-      ) + (tier === 0 ? 5 : 0);
-      if (s > 0) v.push({ w, r, mn, lvl, id, s });
-    }
-    for (const [ch, on, mn, lvl] of index.k) {
-      const s = match(ch, mn, ch, 1) + 6;
-      if (s > 6) k.push({ w: ch, r: on, mn, lvl, id: ch, s });
-    }
-    for (const gr of grammar) {
-      const en = Array.isArray(gr.en) ? gr.en.join("; ") : String(gr.en ?? "");
-      const mn = gr.mn ?? en;
-      const s2 = match(gr.p.replace(/[〜~]/g, ""), mn, gr.p, 1) + 4;
-      if (s2 > 4) g.push({ w: gr.p, r: gr.lvl, mn: gr.mn ?? "", en, hasMn: !!gr.mn, lvl: gr.lvl, id: gr.id, s: s2 });
-    }
-
-    const sort = (a: { s: number }, b: { s: number }) => b.s - a.s;
-    return {
-      vocab: v.sort(sort).slice(0, 60),
-      kanji: k.sort(sort).slice(0, 40),
-      grammar: g.sort(sort).slice(0, 30),
-    };
-  }, [index, q, grammar]);
+    if (!raw || !text) return text;
+    const idx = text.toLowerCase().indexOf(raw.toLowerCase());
+    if (idx < 0) return text;
+    return (
+      <>
+        {text.slice(0, idx)}
+        <mark className="rounded bg-kin-200 px-0.5 font-bold text-kin-800">{text.slice(idx, idx + raw.length)}</mark>
+        {text.slice(idx + raw.length)}
+      </>
+    );
+  };
 
   const total = results ? results.vocab.length + results.kanji.length + results.grammar.length : 0;
 
@@ -98,31 +66,46 @@ export default function Dictionary({ q: initial }: { q?: string }) {
           { id: "romaji", label: t.dirRomajiTab, icon: "Aa" },
         ]} />
 
-        <Input
-          value={q}
-          onChange={(v) => { setQ(v); set({ q: v || undefined }); }}
-          autoFocus
-          placeholder={
-            dir === "jp-mn" ? t.phJp
-              : dir === "mn-jp" ? t.phMn
-                : "taberu · densha · kanji…"
-          }
-          icon="🔎"
-          className="mt-4"
-        />
+        <div className="relative mt-4">
+          <Input
+            value={q}
+            onChange={(v) => { setQ(v); set({ q: v || undefined }); }}
+            autoFocus
+            placeholder={
+              dir === "jp-mn" ? t.phJp
+                : dir === "mn-jp" ? t.phMn
+                  : "taberu · densha · kanji…"
+            }
+            icon="🔎"
+            className="pr-10"
+          />
+          {q && (
+            <button
+              type="button"
+              onClick={() => { setQ(""); set({ q: undefined }); }}
+              aria-label="Цэвэрлэх"
+              className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-lg text-sumi-500 transition hover:bg-sumi-900/8 hover:text-sumi-900"
+            >
+              ×
+            </button>
+          )}
+        </div>
 
         <div className="mt-3 flex flex-wrap gap-1.5">
-          {([["all", t.allF], ["v", t.wordSg], ["k", t.kanji], ["g", t.grammar]] as const).map(([id, label]) => (
+          {([["all", t.allF, results.vocab.length + results.kanji.length + results.grammar.length],
+            ["v", t.wordSg, results.vocab.length],
+            ["k", t.kanji, results.kanji.length],
+            ["g", t.grammar, results.grammar.length]] as const).map(([id, label, n]) => (
             <button key={id} onClick={() => { setKind(id); set({ kind: id }); }}
               className={cn("rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
                 kind === id ? "bg-sumi-900 text-washi-50" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}>
-              {label}
+              {label}{q.trim() ? ` ${n}` : ""}
             </button>
           ))}
           {total > 0 && <Chip tone="ai" className="ml-auto">{t.hitsN(total)}</Chip>}
         </div>
 
-        <p className="mt-3 text-caption text-sumi-400">
+                  <p className="mt-3 text-caption font-medium leading-relaxed text-sumi-600">
           {t.romajiHint}
         </p>
       </Card>
@@ -142,18 +125,18 @@ export default function Dictionary({ q: initial }: { q?: string }) {
                   return (
                     <li key={v.id} className="flex flex-wrap items-center gap-3 py-3">
                       <a href={href("vocab", v.id)} className="flex min-w-0 flex-1 items-center gap-3">
-                        <span className="font-jp text-reading font-bold text-sumi-900">{v.w}</span>
-                        <span className="shrink-0 font-jp text-small text-sumi-500">{v.r}</span>
+                        <span className="font-jp text-reading font-bold text-sumi-900">{mark(v.w)}</span>
+                        <span className="shrink-0 font-jp text-small font-medium text-sumi-600">{mark(v.r)}</span>
                         <span className="min-w-0 flex-1 truncate text-small text-sumi-700"
                           style={{ color: v.mn ? undefined : "#6f6a61" }}>
-                          {language === "en" ? (v.mn || MN_PENDING) : (v.mn || MN_PENDING)}
+                          {v.mn ? mark(v.mn) : MN_PENDING}
                         </span>
                       </a>
                       <LevelBadge level={v.lvl as never} size="sm" />
-                      <SpeakButton text={v.w} className="!h-7 !w-7" />
+                      <SpeakButton text={v.w} className="!h-8 !w-8" />
                       <button onClick={() => actions.grade(v.id, 2, { isNew: !has, level: v.lvl as Level })}
-                        className={cn("grid h-7 w-7 place-items-center rounded-lg border text-small transition",
-                          has ? "border-matcha-200 bg-matcha-50 text-matcha-600" : "border-sumi-900/10 bg-white/70 text-sumi-400 hover:border-matcha-400")}
+                        className={cn("grid h-8 w-8 place-items-center rounded-lg border text-small font-bold transition",
+                          has ? "border-matcha-300 bg-matcha-50 text-matcha-700" : "border-sumi-900/15 bg-white/80 text-sumi-600 hover:border-matcha-400 hover:text-matcha-700")}
                         title={has ? t.srsHas : t.srsAdd}>
                         {has ? "✓" : "+"}
                       </button>
@@ -172,8 +155,8 @@ export default function Dictionary({ q: initial }: { q?: string }) {
                   <a key={kk.id} href={href("kanji", kk.id)} className="card-flat flex items-center gap-3 p-3.5 transition hover:-translate-y-0.5 hover:border-shu-300">
                     <span className="font-mincho text-display font-bold leading-none">{kk.w}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-small font-bold text-sumi-800">{kk.mn || "—"}</span>
-                      <span className="block truncate font-jp text-caption text-sumi-400">{kk.r}</span>
+                      <span className="block truncate text-small font-bold text-sumi-800">{mark(kk.mn || "—")}</span>
+                      <span className="block truncate font-jp text-caption font-medium text-sumi-600">{mark(kk.r)}</span>
                     </span>
                     <LevelBadge level={kk.lvl as never} size="sm" />
                   </a>
@@ -189,7 +172,7 @@ export default function Dictionary({ q: initial }: { q?: string }) {
                 {results.grammar.map((gr) => (
                   <li key={gr.id}>
                     <a href={href(`grammar?level=${gr.lvl}`, gr.id)} className="flex flex-wrap items-center gap-3 py-3">
-                      <span className="font-jp text-reading font-bold">{gr.w}</span>
+                      <span className="font-jp text-reading font-bold text-sumi-900">{mark(gr.w)}</span>
                       <span className="min-w-0 flex-1 truncate text-small text-sumi-700">
                         {language === "en"
                           ? (gr.en || <span className="text-sumi-400">{MN_PENDING}</span>)

@@ -5,7 +5,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "../utils/cn";
-import { navigate } from "../lib/router";
+import { href, navigate } from "../lib/router";
 import { useStore } from "../lib/store";
 import { loadFullData, loadStrokes } from "../lib/data";
 import { LEVEL_LABEL } from "../lib/text";
@@ -224,7 +224,9 @@ export default function Course() {
   const [showAllDays, setShowAllDays] = useState(false);
   const [toast, setToast] = useState<{ kind: "done" | "undo"; day: number } | null>(null);
 
-  const level: Level = cur?.level ?? pickLevel;
+  /* Төлөвлөгөө байгаа үед толгойн түвшний сонгогч хичээлийн өдрүүдийг удирдана. */
+  const baseLevel: Level = doc.profile.current === "zero" ? doc.profile.target : doc.profile.current;
+  const level: Level = cur ? baseLevel : pickLevel;
 
   useEffect(() => {
     let alive = true;
@@ -323,7 +325,13 @@ export default function Course() {
           sub={t.courseHeroSub}
           actions={cur ? (
             <>
-              <LevelBadge level={cur.level} />
+              <LevelBadge level={level} />
+              {/* Төлөвлөгөө өөр түвшинд байвал түүнийг шошгож харуулна. */}
+              {cur.level !== level && (
+                <a href={href("plan")} title={t.planLevelChip(cur.level)}>
+                  <Chip tone="sumi">{t.planLevelChip(cur.level)}</Chip>
+                </a>
+              )}
               <Chip tone="sumi">{t.courseDayChip(day, cur.days)}</Chip>
               <Chip tone="matcha">{t.courseDoneDays(doneDays, cur.days)}</Chip>
               {doneAt && <Chip tone="matcha">✓ {t.courseDoneChip}</Chip>}
@@ -347,13 +355,13 @@ export default function Course() {
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-caption text-sumi-500">{LEVEL_LABEL[language][pickLevel]}</p>
+              <p className="mt-2 text-caption text-sumi-600">{LEVEL_LABEL[language][pickLevel]}</p>
             </div>
             <label className="block">
               <span className="text-small font-bold text-sumi-700">{t.courseDays(pickDays)}</span>
               <input type="range" min={COURSE_MIN_DAYS} max={COURSE_MAX_DAYS} step={1} value={pickDays}
                 onChange={(e) => setPickDays(clampCourseDays(Number(e.target.value)))} className="mt-2 w-full" />
-              <span className="mt-1 block text-caption text-sumi-500">{t.courseDaysHint}</span>
+              <span className="mt-1 block text-caption text-sumi-600">{t.courseDaysHint}</span>
               <span className="mt-1 block text-caption font-semibold text-sumi-600">
                 {t.courseDates(courseDate(Date.now(), 1), courseDate(Date.now(), pickDays))}
               </span>
@@ -384,9 +392,9 @@ export default function Course() {
           <Card className="no-print">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.courseTodayLesson}</p>
+                <p className="text-caption font-bold uppercase tracking-wide text-sumi-600">{t.courseTodayLesson}</p>
                 <p className="mt-1 text-heading font-extrabold text-sumi-900">
-                  {t.courseDayChip(day, cur.days)} · <span className="font-mono text-body-sm font-bold text-sumi-500">{course[day - 1]?.date}</span>
+                  {t.courseDayChip(day, cur.days)} · <span className="font-mono text-body-sm font-bold text-sumi-600">{course[day - 1]?.date}</span>
                 </p>
                 {today && <p className="mt-1 text-small text-sumi-600">{t.courseCounts(courseDayCounts(today).kanji, courseDayCounts(today).vocab, courseDayCounts(today).grammar)} · {t.courseReviewN(courseDayCounts(today).review)}</p>}
               </div>
@@ -402,18 +410,24 @@ export default function Course() {
             <div className="mt-4 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
               <Button onClick={() => printSheets(1)} disabled={!today} className="min-h-11 w-full sm:min-h-0 sm:w-auto">{t.coursePrintDay}</Button>
               <Button variant="outline" onClick={() => printSheets(7)} disabled={!today} className="min-h-11 w-full sm:min-h-0 sm:w-auto">{t.coursePrintWeek}</Button>
-              {!doneAt && (
+              {/* Дууссан төлөв нь товч алга болохгүй — эсрэг үйлдэлтэйгээр байнга харагдана. */}
+              {doneAt ? (
+                <span className="flex min-h-11 items-center gap-2 sm:min-h-0">
+                  <Chip tone="matcha">✓ {t.courseDoneChip}</Chip>
+                  <Button variant="ghost" size="sm" onClick={() => undoDone(day)}>{t.courseUndo}</Button>
+                </span>
+              ) : (
                 <Button variant="outline" onClick={markDone} className="min-h-11 w-full sm:min-h-0 sm:w-auto">{t.courseMarkDone}</Button>
               )}
-              <span className="text-caption text-sumi-500">{t.coursePrintHint}</span>
+              <span className="text-caption text-sumi-600">{t.coursePrintHint}</span>
             </div>
-            <p className="mt-2 text-caption text-sumi-400">{t.coursePaperHint}</p>
+            <p className="mt-2 text-caption text-sumi-600">{t.coursePaperHint}</p>
 
             {weekDays.length > 0 && (
               <div className="mt-5 border-t border-sumi-900/8 pt-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.courseWeekStrip}</p>
-                  <p className="text-caption text-sumi-400">{t.courseWeekStripHint}</p>
+                  <p className="text-caption font-bold uppercase tracking-wide text-sumi-600">{t.courseWeekStrip}</p>
+                  <p className="text-caption text-sumi-600">{t.courseWeekStripHint}</p>
                 </div>
                 <div className="mt-2 flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1">
                   {weekDays.map((d) => {
@@ -431,11 +445,11 @@ export default function Course() {
                           active ? "border-shu-400 bg-shu-50/70 ring-2 ring-shu-500/15" : "border-sumi-900/10 bg-white/70 hover:border-sumi-900/25",
                         )}
                       >
-                        <span className="block font-mono text-caption font-bold tabnum text-sumi-500">{d.date.slice(5)}</span>
+                        <span className="block font-mono text-caption font-bold tabnum text-sumi-600">{d.date.slice(5)}</span>
                         <span className="mt-0.5 flex items-baseline gap-1 text-small font-extrabold text-sumi-800">
-                          {d.day}<span className="text-caption font-semibold text-sumi-400">{t.days}</span>{done && <span className="text-matcha-600" aria-label={t.courseDoneChip}>✓</span>}
+                          {d.day}<span className="text-caption font-semibold text-sumi-600">{t.days}</span>{done && <span className="text-matcha-600" aria-label={t.courseDoneChip}>✓</span>}
                         </span>
-                        <span className="mt-0.5 block text-caption text-sumi-500">{t.courseItems(items)}</span>
+                        <span className="mt-0.5 block text-caption text-sumi-600">{t.courseItems(items)}</span>
                       </button>
                     );
                   })}
@@ -487,7 +501,7 @@ export default function Course() {
 
           {!data && !error && <div className="no-print"><Spinner label={t.courseLoading} lang={language} /></div>}
           {error && <p className="no-print text-small font-bold text-shu-600">{t.courseLoadError}</p>}
-          {!today && data && <p className="no-print text-small text-sumi-500">{t.courseEmptyDay}</p>}
+          {!today && data && <p className="no-print text-small text-sumi-600">{t.courseEmptyDay}</p>}
 
           {sheets.map((s) => (
             <Sheet key={s.day} day={s} level={level} total={cur.days} strokes={data?.strokes ?? {}} t={t} language={language} />

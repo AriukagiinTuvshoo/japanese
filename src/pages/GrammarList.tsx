@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "../utils/cn";
-import { href, useQuery } from "../lib/router";
+import { href, navigate, useQuery } from "../lib/router";
 import { useStore } from "../lib/store";
 import { loadGrammar } from "../lib/data";
 import type { Grammar, Level } from "../lib/types";
@@ -51,7 +51,7 @@ export default function GrammarList() {
         <div>
           <p className="font-jp text-caption tracking-[0.3em] text-shu-500">文法</p>
           <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.grammar}</h1>
-          <p className="mt-1.5 text-body-sm text-sumi-500">
+          <p className="mt-1.5 text-body-sm text-sumi-600">
             {LEVEL_LABEL[language][level]} ({level}) · {items ? t.grammarCountN(items.length) : "…"} · {doneCount} {t.seenUnit}
           </p>
         </div>
@@ -98,35 +98,43 @@ function GrammarCard({ g, done, onToggle }: { g: Grammar; done: boolean; onToggl
   const t = ui[language];
   const en = Array.isArray(g.en) ? g.en.join("; ") : String(g.en ?? "");
   return (
-    <div className={cn("card-flat p-4 transition hover:-translate-y-0.5 hover:border-shu-300", done && "border-matcha-200 bg-matcha-50/40")}>
-      <div className="flex items-start gap-3">
-        <a href={href(`grammar?level=${g.lvl}`, g.id)} className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-jp text-subhead font-bold text-sumi-900">{grammarLabel(g.p, language)}</span>
-            <LevelBadge level={g.lvl} size="sm" />
-            {done && <Chip tone="matcha">{t.seenChip}</Chip>}
-          </div>
-          <p className="mt-2 line-clamp-2 text-small font-semibold leading-relaxed text-sumi-800">
-            {language === "en"
-              ? (en || <span className="text-sumi-400">{MN_PENDING}</span>)
-              : (g.mn ?? <span className="italic text-sumi-400">{MN_PENDING}</span>)}
+    <div
+      className={cn("card-flat relative cursor-pointer p-4 transition hover:-translate-y-0.5 hover:border-shu-300", done && "border-matcha-200 bg-matcha-50/40")}
+      onClick={(event) => {
+        const target = event.target as HTMLElement;
+        if (target.closest("button") || target.closest("a")) return;
+        navigate(href(`grammar?level=${g.lvl}`, g.id));
+      }}
+    >
+      {/* Бүтэн карт дарагдана — ✓ товч холбоосын гадна, баруун дээд буланд. */}
+      <a href={href(`grammar?level=${g.lvl}`, g.id)} className="block min-w-0 pr-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shu-400 focus-visible:ring-offset-2 focus-visible:ring-offset-washi-50 rounded-lg">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-jp text-subhead font-bold text-sumi-900">{grammarLabel(g.p, language)}</span>
+          <LevelBadge level={g.lvl} size="sm" />
+          {done && <Chip tone="matcha">{t.seenChip}</Chip>}
+        </div>
+        <p className="mt-2 line-clamp-2 text-small font-semibold leading-relaxed text-sumi-900">
+          {language === "en"
+            ? (en || <span className="text-sumi-600">{MN_PENDING}</span>)
+            : (g.mn ?? <span className="italic text-sumi-600">{MN_PENDING}</span>)}
+        </p>
+        {language === "mn" && grammarMnMissing(g) && en && (
+          <p className="mt-1 line-clamp-1 text-caption text-sumi-600">
+            {t.enLabel} {en}
           </p>
-          {language === "mn" && grammarMnMissing(g) && en && (
-            <p className="mt-1 line-clamp-1 text-caption text-sumi-400">
-              {t.enLabel} {en}
-            </p>
-          )}
-          {g.ex[0]?.ja && (
-            <p className="mt-2 line-clamp-1 font-jp text-small text-sumi-500">{g.ex[0].ja}</p>
-          )}
-        </a>
-        <button onClick={onToggle}
-          className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-lg border text-small transition",
-            done ? "border-matcha-300 bg-matcha-500 text-white" : "border-sumi-900/12 bg-white/70 text-sumi-400 hover:border-matcha-400")}
-          title={done ? t.unmarkSeen : t.markSeen}>
-          ✓
-        </button>
-      </div>
+        )}
+        {g.ex[0]?.ja && (
+          <p className="mt-2 line-clamp-1 font-jp text-small text-sumi-700">{g.ex[0].ja}</p>
+        )}
+      </a>
+      <button type="button" onClick={onToggle}
+        aria-pressed={done}
+        aria-label={done ? t.unmarkSeen : t.markSeen}
+        className={cn("absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-lg border text-small transition",
+          done ? "border-matcha-300 bg-matcha-500 text-white" : "border-sumi-900/12 bg-white/70 text-sumi-600 hover:border-matcha-400 hover:text-matcha-600")}
+        title={done ? t.unmarkSeen : t.markSeen}>
+        ✓
+      </button>
     </div>
   );
 }

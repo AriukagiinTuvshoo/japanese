@@ -4,6 +4,9 @@ import { grammarEn } from "./i18n";
 import type { Grammar, Kanji, Level, Vocab } from "./types";
 import { LEVELS } from "./types";
 
+/** Тестийн асуултын дээд тоо — intro болон progress-д нэг эх сурвалж. */
+export const PLACEMENT_TOTAL = 45;
+
 export interface PlacementQuestion {
   id: string;
   level: Level;
@@ -149,5 +152,5 @@ export function buildPlacementQuestions(
     }
   }
 
-  return shuffle(out, rand).slice(0, 45);
+  return shuffle(out, rand).slice(0, PLACEMENT_TOTAL);
 }

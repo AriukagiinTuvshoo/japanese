@@ -63,6 +63,8 @@ export default function MockExam() {
   const [packMode, setPackMode] = useState<"exam" | "practice">("exam");
   const [bootDay, setBootDay] = useState<number | null>(null);
   const [weighted, setWeighted] = useState<WeightedResult | null>(null);
+  /** Хуудасны 4 хэсэг — урт жагсаалтын оронд таб. */
+  const [tab, setTab] = useState<"exam" | "packs" | "calc" | "ai">("exam");
   /** Өмнө үүсгэсэн асуултууд — дараагийн AI дасгал эдгээрийг давтахгүй. */
   const aiSeenRef = useRef<string[]>([]);
   const mountedRef = useRef(false);
@@ -417,7 +419,7 @@ export default function MockExam() {
               </span>
             </p>
           )}
-          <p className="mt-4 rounded-xl bg-sumi-900/[0.045] px-4 py-3 text-small leading-relaxed text-sumi-500">
+          <p className="mt-4 rounded-xl bg-sumi-900/[0.045] px-4 py-3 text-small leading-relaxed text-sumi-600">
             {t.afterExamNote}
           </p>
           {last?.timedOut && (
@@ -476,7 +478,7 @@ export default function MockExam() {
           <span className="text-small text-sumi-500">
             {t.sectionN(secIdx + 1, sections.length, displayName(current.section), current.section.jp)}
           </span>
-          <span className="ml-auto text-caption text-sumi-400">
+          <span className="ml-auto text-caption text-sumi-600">
             {t.spentN(Math.round((Date.now() - startedAt) / 60000))}
           </span>
         </div>
@@ -524,14 +526,17 @@ export default function MockExam() {
       <div>
         <p className="font-jp text-caption tracking-[0.3em] text-shu-500">模擬試験</p>
         <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.mockHero}</h1>
-        <p className="mt-1.5 max-w-3xl text-body-sm leading-relaxed text-sumi-500">
+        <p className="mt-1.5 max-w-3xl text-body-sm leading-relaxed text-sumi-600">
           {t.mockHeroSub}
         </p>
         <p className="mt-3 rounded-xl bg-kin-50 px-4 py-3 text-small leading-relaxed text-kin-700">
           {t.mockWarn}
         </p>
-        <p className="mt-2 text-caption leading-relaxed text-sumi-500">{t.examListeningTts}</p>
-        <p className="mt-1 text-caption leading-relaxed text-sumi-400">{t.sprintListeningGate}</p>
+        <details className="mt-2 rounded-xl border border-sumi-900/10 bg-white/60 px-3.5 py-2">
+          <summary className="min-h-11 cursor-pointer py-2 text-caption font-bold text-sumi-600">{t.mockTechNote}</summary>
+          <p className="text-caption leading-relaxed text-sumi-600">{t.examListeningTts}</p>
+          <p className="mt-1 text-caption leading-relaxed text-sumi-600">{t.sprintListeningGate}</p>
+        </details>
         {resumed && (
           <p className="mt-3 rounded-xl border border-ai-200 bg-ai-50 px-4 py-3 text-small font-bold text-ai-700">
             {t.examResumed}
@@ -539,7 +544,7 @@ export default function MockExam() {
         )}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         {LEVELS.map((l) => {
           const m = LEVEL_META[l];
           const on = l === level;
@@ -552,12 +557,37 @@ export default function MockExam() {
                 {on && <Chip tone="shu">{t.selected}</Chip>}
               </div>
               <p className="mt-1 text-caption font-bold text-sumi-600">{LEVEL_LABEL[language][l]}</p>
-              <p className="mt-2 text-caption text-sumi-400">{t.kanjiNWords(m.kanji, m.vocab)}</p>
+              <p className="mt-2 text-caption text-sumi-600">{t.kanjiNWords(m.kanji, m.vocab)}</p>
             </button>
           );
         })}
       </div>
 
+      <div role="tablist" aria-label={t.mockTabsLabel} className="flex flex-wrap gap-1.5">
+        {([
+          { id: "exam", label: t.mockTabExam },
+          { id: "packs", label: t.mockTabPacks },
+          { id: "calc", label: t.mockTabCalc },
+          { id: "ai", label: t.mockTabAi },
+        ] as const).map((tb) => (
+          <button
+            key={tb.id}
+            role="tab"
+            type="button"
+            aria-selected={tab === tb.id}
+            onClick={() => setTab(tb.id)}
+            className={cn(
+              "min-h-11 rounded-xl px-4 text-small font-bold transition",
+              tab === tb.id ? "bg-sumi-900 text-washi-50" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900",
+            )}
+          >
+            {tb.label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "exam" && (
+      <>
       <SectionTitle jp="モード" title={t.examModeTitle} />
 
       <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
@@ -570,7 +600,7 @@ export default function MockExam() {
             </span>
           </div>
           <h3 className="mt-2 text-heading font-extrabold">{t.examModeFull}</h3>
-          <p className="mt-1 text-small leading-relaxed text-sumi-500">{t.examModeFullSub}</p>
+          <p className="mt-1 text-small leading-relaxed text-sumi-600">{t.examModeFullSub}</p>
 
           <div className="mt-4 space-y-2.5">
             {bp.sections.map((s, i) => (
@@ -586,7 +616,7 @@ export default function MockExam() {
             ))}
           </div>
           <p className="mt-3 text-small text-sumi-500">{language === "en" ? bp.noteEn : bp.note}</p>
-          <p className="mt-1 text-caption text-sumi-400">
+          <p className="mt-1 text-caption text-sumi-600">
             {t.examScaleLine(bp.sections.reduce((a, s2) => a + s2.max, 0), bp.passTotal)}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -599,7 +629,7 @@ export default function MockExam() {
         <Card>
           <Chip tone="kin">{t.examModeChipSprint}</Chip>
           <h3 className="mt-2 text-heading font-extrabold">{t.examModeSprint}</h3>
-          <p className="mt-1 text-small leading-relaxed text-sumi-500">{t.examModeSprintSub}</p>
+          <p className="mt-1 text-small leading-relaxed text-sumi-600">{t.examModeSprintSub}</p>
           <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
             {SPRINTS.map((sp) => (
               <button
@@ -616,7 +646,7 @@ export default function MockExam() {
                     <span className="text-small font-extrabold text-sumi-900">{language === "en" ? sp.nameEn : sp.name}</span>
                     <span className="font-mono text-caption tabnum text-sumi-400">{t.sprintMinutes(sp.minutes)}</span>
                   </span>
-                  <span className="mt-0.5 block text-caption leading-snug text-sumi-500">
+                  <span className="mt-0.5 block text-caption leading-snug text-sumi-600">
                     {language === "en" ? sp.descEn : sp.desc}
                   </span>
                 </span>
@@ -631,27 +661,36 @@ export default function MockExam() {
           )}
         </Card>
       </div>
+      </>
+      )}
 
-      <N2Packs
-        busy={loading}
-        onStartPack={(id, how) => void startPack(id, how)}
-        onStartDay={(day) => void startDay(day)}
-      />
+      {tab === "packs" && (
+        <N2Packs
+          level={level}
+          busy={loading}
+          onStartPack={(id, how) => void startPack(id, how)}
+          onStartDay={(day) => void startDay(day)}
+        />
+      )}
 
-      <ScoreCalculator />
+      {tab === "calc" && <ScoreCalculator level={level} />}
 
-      <AiExamPanel
-        level={level}
-        language={language}
-        mistakes={doc.mistakes.slice(0, 10).map((m) => m.prompt)}
-        avoid={aiSeenRef.current}
-        onStart={(qs) => {
-          aiSeenRef.current = [...aiSeenRef.current, ...qs.map((q) => q.prompt)].slice(-40);
-          setAiQuestions(qs);
-          setStage("ai");
-        }}
-      />
+      {tab === "ai" && (
+        <AiExamPanel
+          level={level}
+          language={language}
+          mistakes={doc.mistakes.slice(0, 10).map((m) => m.prompt)}
+          avoid={aiSeenRef.current}
+          onStart={(qs) => {
+            aiSeenRef.current = [...aiSeenRef.current, ...qs.map((q) => q.prompt)].slice(-40);
+            setAiQuestions(qs);
+            setStage("ai");
+          }}
+        />
+      )}
 
+      {tab === "exam" && (
+        <>
       {doc.exams.length > 0 && (
         <Card>
           <SectionTitle jp="受験履歴" title={t.pastExams} />
@@ -664,10 +703,10 @@ export default function MockExam() {
                   {e.verdict === "pass" || (e.passed && !e.verdict) ? t.passedC : e.verdict === "borderline" ? t.examVerdictBorder : t.failedC}
                 </Chip>
                 <Chip tone="sumi">{e.mode === "sprint" ? t.examHistorySprint : t.examHistoryFull}</Chip>
-                <span className="text-caption text-sumi-400">
+                <span className="text-caption text-sumi-600">
                   {new Date(e.at).toLocaleDateString(language === "en" ? "en-US" : "mn-MN")} · {e.minutes} {t.minutes}
                 </span>
-                <span className="ml-auto text-caption text-sumi-400">
+                <span className="ml-auto text-caption text-sumi-600">
                   {e.sections.map((s) => `${s.name.slice(0, 6)} ${Math.round((s.score / Math.max(1, s.max)) * 100)}%`).join(" · ")}
                 </span>
               </li>
@@ -684,12 +723,14 @@ export default function MockExam() {
               <div key={i} className="flex flex-wrap items-center gap-3">
                 <span className="w-32 shrink-0 font-bold text-sumi-600">{language === "en" ? (meta.minuteLabelsEn?.[i] ?? meta.minuteLabels[i]) : meta.minuteLabels[i]}</span>
                 <span className="font-mono font-bold tabnum">{m} {t.minutes}</span>
-                <span className="text-caption text-sumi-400">{t.officialNote}</span>
+                <span className="text-caption text-sumi-600">{t.officialNote}</span>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-caption leading-relaxed text-sumi-400">{t.timingFoot}</p>
+          <p className="mt-3 text-caption leading-relaxed text-sumi-600">{t.timingFoot}</p>
         </Card>
+      )}
+        </>
       )}
 
       {loading && <Spinner label={t.genQ} lang={language} />}

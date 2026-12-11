@@ -36,6 +36,8 @@ export default function KanjiList() {
   const [items, setItems] = useState<Kanji[] | null>(null);
   const [strokes, setStrokes] = useState<StrokeMap | null>(null);
   const [gridAll, setGridAll] = useState(false);
+  /* Радикал чипүүд баруун зах руу халихгүй — илүүг товчоор дэлгэнэ. */
+  const [showAllRadicals, setShowAllRadicals] = useState(false);
 
   useEffect(() => {
     setItems(null);
@@ -69,6 +71,14 @@ export default function KanjiList() {
     () => sortKanji(filterKanji(items ?? [], { q, rad, state }, doc.srs, doc.favorites), sort),
     [items, q, rad, state, sort, doc.srs, doc.favorites],
   );
+
+  const RADICAL_LIMIT = 10;
+  const visibleRadicals = useMemo(() => {
+    if (showAllRadicals) return radicals;
+    const head = radicals.slice(0, RADICAL_LIMIT);
+    const active = radicals.find(([r]) => r === rad);
+    return active && !head.includes(active) ? [...head, active] : head;
+  }, [radicals, showAllRadicals, rad]);
 
   // A new level/filter/sort starts from the first chunk again.
   useEffect(() => {
@@ -109,7 +119,7 @@ export default function KanjiList() {
         <div>
           <p className="font-jp text-caption tracking-[0.3em] text-shu-500">漢字帳</p>
           <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.kanji}</h1>
-          <p className="mt-1.5 text-body-sm text-sumi-500">
+          <p className="mt-1.5 text-body-sm text-sumi-600">
             {LEVEL_LABEL[language][level]} ({level}) · {items ? t.kanjiCountN(items.length) : "…"} · {learned} {t.studiedUnit}
           </p>
         </div>
@@ -130,7 +140,7 @@ export default function KanjiList() {
       {tab === "write" && (
         <Card>
           <p className="text-body-sm font-extrabold">{t.writeTab}</p>
-          <p className="mt-1.5 text-small leading-relaxed text-sumi-500">
+          <p className="mt-1.5 text-small leading-relaxed text-sumi-600">
             {t.writePitchBody}
           </p>
           <div className="mt-4 grid grid-cols-6 gap-1.5 sm:grid-cols-12">
@@ -170,38 +180,46 @@ export default function KanjiList() {
                 {(["grid", "cards"] as const).map((mode) => (
                   <button key={mode} type="button" onClick={() => setView(mode)} aria-pressed={view === mode}
                     className={cn("rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
-                      view === mode ? "bg-white text-sumi-900 shadow-sm" : "text-sumi-500 hover:text-sumi-900")}>
+                      view === mode ? "bg-white text-sumi-900 shadow-sm" : "text-sumi-600 hover:text-sumi-900")}>
                     {mode === "grid" ? `一 ${t.gridView}` : `▦ ${t.cardView}`}
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-caption text-sumi-500">
-              <span className="font-bold text-sumi-700">{t.kanjiCountN(filtered.length)}</span>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-caption text-sumi-600">
+              <span className="font-bold text-sumi-800">{t.kanjiCountN(filtered.length)}</span>
               {hasFilters && (
                 <button type="button" onClick={clearFilters} className="rounded-lg bg-sumi-900/5 px-2 py-1 font-bold text-sumi-600 hover:text-sumi-900">
                   × {t.clearFilters}
                 </button>
               )}
-              <span className="ml-auto font-mono text-caption text-sumi-400">{view === "grid" ? "GRID" : `PAGE ${currentPage}/${Math.max(1, pages)}`}</span>
+              <span className="ml-auto font-mono text-caption text-sumi-600">{view === "grid" ? "GRID" : `PAGE ${currentPage}/${Math.max(1, pages)}`}</span>
             </div>
 
             {radicals.length > 0 && (
-              <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto">
+              <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label={t.radicalLabel}>
                 <button type="button" onClick={() => set({ rad: undefined, page: undefined })}
-                  className={cn("shrink-0 rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
+                  aria-pressed={rad === "all"}
+                  className={cn("rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
                     rad === "all" ? "bg-sumi-900 text-washi-50" : "bg-sumi-900/5 text-sumi-600")}>
                   {t.allRadicals}
                 </button>
-                {radicals.map(([r, count]) => (
+                {visibleRadicals.map(([r, count]) => (
                   <button key={r} type="button" onClick={() => set({ rad: r, page: undefined })}
-                    className={cn("flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
+                    aria-pressed={rad === r}
+                    className={cn("flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
                       rad === r ? "bg-sumi-900 text-washi-50" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}>
                     <span className="font-mincho text-body-sm">{r}</span>
-                    <span className="tabnum opacity-60">{count}</span>
+                    <span className="tabnum font-semibold">{count}</span>
                   </button>
                 ))}
+                {radicals.length > RADICAL_LIMIT && (
+                  <button type="button" onClick={() => setShowAllRadicals((v) => !v)} aria-expanded={showAllRadicals}
+                    className="rounded-lg border border-sumi-900/15 px-2.5 py-1.5 text-caption font-bold text-sumi-600 transition hover:border-sumi-900/30 hover:text-sumi-900">
+                    {showAllRadicals ? t.fewerFilters : t.moreFilters(radicals.length - RADICAL_LIMIT)}
+                  </button>
+                )}
               </div>
             )}
           </Card>
@@ -228,7 +246,7 @@ export default function KanjiList() {
                   </div>
                 )}
                 {view === "grid" && (
-                  <p className="mt-3 text-center text-caption text-sumi-400">
+                  <p className="mt-3 text-center text-caption text-sumi-600">
                     {gridLimit < filtered.length
                       ? t.chunkedKanjiHint(gridLimit, filtered.length)
                       : t.kanjiCountN(filtered.length)} · {t.selectKanjiHint}
@@ -250,7 +268,7 @@ export default function KanjiList() {
                   <Card className="p-5">
                     <p className="font-jp text-caption tracking-[0.2em] text-shu-500">漢字</p>
                     <p className="mt-1.5 text-body-sm font-extrabold text-sumi-800">{t.selectKanjiPrompt}</p>
-                    <p className="mt-2 text-small leading-relaxed text-sumi-500">{t.selectKanjiHint}</p>
+                    <p className="mt-2 text-small leading-relaxed text-sumi-600">{t.selectKanjiHint}</p>
                   </Card>
                 )}
               </aside>
@@ -274,18 +292,18 @@ function KanjiTile({ k }: { k: Kanji }) {
         <span className="font-mincho text-[2.6rem] font-bold leading-none text-sumi-900">{k.k}</span>
         <div className="flex flex-col items-end gap-1">
           <LevelBadge level={k.lvl} size="sm" />
-          <span className="font-mono text-caption text-sumi-400">{k.s}画</span>
+          <span className="font-mono text-caption text-sumi-600">{k.s}画</span>
         </div>
       </div>
       <p className="mt-2.5 line-clamp-1 text-small font-bold text-sumi-800">{language === "en" ? (k.en.join(", ") || k.mn.join(", ")) : (k.mn.join(", ") || k.en.join(", "))}</p>
-      <p className="mt-1 line-clamp-1 font-jp text-caption text-sumi-400">
+      <p className="mt-1 line-clamp-1 font-jp text-caption text-sumi-600">
         {k.on.slice(0, 2).join("・")}{k.kun.length ? ` / ${k.kun.slice(0, 2).join("・")}` : ""}
       </p>
       <div className="mt-2.5 flex items-center gap-1.5">
         <span className={cn("h-1.5 w-1.5 rounded-full",
           stage.tone === "matcha" ? "bg-matcha-500" : stage.tone === "ai" ? "bg-ai-500" : stage.tone === "kin" ? "bg-kin-400" : "bg-sumi-300")} />
-        <span className="text-caption font-bold text-sumi-500">{language === "en" ? stage.en : stage.mn}</span>
-        {mq.tone !== "matcha" && <span className="ml-auto text-caption text-sumi-300" title={mq.text}>◐</span>}
+        <span className="text-caption font-bold text-sumi-600">{language === "en" ? stage.en : stage.mn}</span>
+        {mq.tone !== "matcha" && <span className="ml-auto text-caption text-sumi-500" title={mq.text}>◐</span>}
       </div>
     </a>
   );

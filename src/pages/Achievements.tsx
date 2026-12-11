@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { cn } from "../utils/cn";
 import { useStore } from "../lib/store";
 import { ACHIEVEMENTS, rankOf, RANKS } from "../lib/gamification";
@@ -5,21 +6,51 @@ import { dayOffset, todayKey } from "../lib/text";
 import { Bar, Card, Chip, Ring, SectionTitle } from "../components/ui";
 import { ui } from "../lib/i18n";
 
+type BadgeFilter = "all" | "unlocked" | "progress" | "locked";
+
 export default function Achievements() {
   const { doc, inputs, streak, levelInfo, unlocked } = useStore();
   const language = doc.profile.language ?? "mn";
   const t = ui[language];
   const rank = rankOf(levelInfo.level);
   const unlockedIds = new Set(unlocked.map((u) => u.id));
+  const [filter, setFilter] = useState<BadgeFilter>("all");
 
   const days = Object.entries(doc.activity).filter(([, d]) => d.xp > 0).map(([k]) => k).sort();
+
+  const isUnlocked = (a: (typeof ACHIEVEMENTS)[number]) => {
+    const p = a.progress(inputs);
+    return unlockedIds.has(a.id) || p >= 1;
+  };
+
+  const filteredBadges = ACHIEVEMENTS.filter((a) => {
+    const p = a.progress(inputs);
+    const got = isUnlocked(a);
+    if (filter === "unlocked") return got;
+    if (filter === "progress") return !got && p > 0;
+    if (filter === "locked") return !got && p === 0;
+    return true;
+  });
+
+  const badgeCounts = {
+    all: ACHIEVEMENTS.length,
+    unlocked: ACHIEVEMENTS.filter((a) => isUnlocked(a)).length,
+    progress: ACHIEVEMENTS.filter((a) => { const p = a.progress(inputs); return !isUnlocked(a) && p > 0; }).length,
+    locked: ACHIEVEMENTS.filter((a) => { const p = a.progress(inputs); return !isUnlocked(a) && p === 0; }).length,
+  };
+
+  // 12 долоо хоногийн дулааны зураг: 7 мөр × 12 багана.
+  const weekStarts = Array.from({ length: 12 }, (_, w) => dayOffset(todayKey(), -(83 - w * 7)));
+  const weekdayLabels = language === "en"
+    ? ["Sun", "", "Tue", "", "Thu", "", "Sat"]
+    : ["Ня", "", "Мя", "", "Пү", "", "Бя"];
 
   return (
     <div className="space-y-6">
       <div>
         <p className="font-jp text-caption tracking-[0.3em] text-shu-500">実績</p>
         <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.achievementsTitle}</h1>
-        <p className="mt-1.5 text-body-sm text-sumi-500">
+        <p className="mt-1.5 text-body-sm text-sumi-600">
           {unlocked.length} / {ACHIEVEMENTS.length} {t.unlockedUnit} · {t.level} {levelInfo.level} · {rank.jp} ({language === "en" ? rank.en : rank.mn})
         </p>
       </div>
@@ -73,7 +104,7 @@ export default function Achievements() {
                   reached ? "bg-kin-500 text-white" : "bg-sumi-900/6 text-sumi-400")}>{r}</span>
                 <div>
                   <p className="text-small font-bold">{t.rankN(i + 1)}</p>
-                  <p className="font-mono text-caption text-sumi-500">{t.levelNPlus(lvl)}</p>
+                  <p className="font-mono text-caption text-sumi-600">{t.levelNPlus(lvl)}</p>
                 </div>
               </div>
             );
@@ -81,35 +112,69 @@ export default function Achievements() {
         </div>
       </Card>
 
-      <SectionTitle jp="バッジ" title={t.badgesTitle} sub={t.badgesSub(ACHIEVEMENTS.length)} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <SectionTitle jp="バッジ" title={t.badgesTitle} sub={t.badgesSub(ACHIEVEMENTS.length)} />
+        <div className="flex flex-wrap gap-1.5">
+          {([
+            ["all", t.badgeFilterAll, badgeCounts.all],
+            ["unlocked", t.badgeFilterUnlocked, badgeCounts.unlocked],
+            ["progress", t.badgeFilterProgress, badgeCounts.progress],
+            ["locked", t.badgeFilterLocked, badgeCounts.locked],
+          ] as const).map(([id, label, n]) => (
+            <button
+              key={id}
+              onClick={() => setFilter(id)}
+              className={cn("rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
+                filter === id ? "bg-sumi-900 text-white" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}
+            >
+              {label} {n}
+            </button>
+          ))}
+        </div>
+      </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {ACHIEVEMENTS.map((a) => {
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {filteredBadges.map((a) => {
           const p = a.progress(inputs);
-          const got = unlockedIds.has(a.id) || p >= 1;
+          const got = isUnlocked(a);
           const at = doc.achievements[a.id];
+          const targetStr = a.target ? a.target(inputs, language) : "";
+          const targetNum = parseInt(targetStr.replace(/[^\d]/g, ""), 10) || 0;
+          const currentNum = targetNum > 0 ? Math.min(targetNum, Math.round(p * targetNum)) : 0;
           return (
             <div key={a.id} className={cn("card flex items-start gap-3.5 p-4 transition",
-              got ? "border-kin-200 bg-kin-50/40" : "opacity-80")}>
-              <span className={cn("grid h-12 w-12 shrink-0 place-items-center rounded-xl font-mincho text-subhead font-bold",
-                got ? "bg-kin-500 text-white" : "bg-sumi-900/6 text-sumi-400")}>
-                {got ? a.icon : "?"}
+              got ? "border-kin-200 bg-kin-50/40" : "opacity-90")}>
+              <span className={cn("relative grid h-12 w-12 shrink-0 place-items-center rounded-xl font-mincho text-subhead font-bold",
+                got ? "bg-kin-500 text-white" : "bg-sumi-900/6 text-sumi-400 grayscale")}>
+                {a.icon}
+                {!got && (
+                  <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-sumi-900 text-[10px] text-white">
+                    🔒
+                  </span>
+                )}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <p className="truncate text-body-sm font-extrabold">{language === "en" ? a.titleEn : a.title}</p>
                   {got && <Chip tone="matcha">✓</Chip>}
                 </div>
-                <p className="mt-0.5 text-caption leading-snug text-sumi-500">{language === "en" ? a.descEn : a.desc}</p>
+                <p className="mt-0.5 text-caption leading-snug text-sumi-600">{language === "en" ? a.descEn : a.desc}</p>
                 {!got && (
                   <div className="mt-2">
                     <Bar value={p} tone="kin" height={5} />
-                    <p className="mt-1 font-mono text-caption text-sumi-400">{Math.round(p * 100)}%</p>
+                    <p className="mt-1 font-mono text-caption text-sumi-600">
+                      {targetNum > 0 ? `${currentNum}/${targetNum} · ` : ""}{Math.round(p * 100)}%
+                    </p>
                   </div>
                 )}
                 {got && at && (
                   <p className="mt-1.5 text-caption text-kin-600">
                     {t.unlockedAt(new Date(at).toLocaleDateString(language === "en" ? "en-US" : "mn-MN"))}
+                  </p>
+                )}
+                {got && !at && (
+                  <p className="mt-1.5 font-mono text-caption text-sumi-600">
+                    {targetNum > 0 ? `${targetNum}/${targetNum} · 100%` : "100%"}
                   </p>
                 )}
               </div>
@@ -120,19 +185,45 @@ export default function Achievements() {
 
       <Card>
         <SectionTitle jp="連続記録" title={t.streakRecordTitle} sub={t.streakRecordSub} />
-        <div className="flex flex-wrap gap-1.5">
-          {Array.from({ length: 84 }, (_, i) => {
-            const k = dayOffset(todayKey(), -(83 - i));
-            const d = doc.activity[k];
-            const xp = d?.xp ?? 0;
-            return (
-              <span key={k} title={`${k} · ${xp} ${t.pointsUnit2}`}
-                className={cn("h-4 w-4 rounded-[3px]",
-                  xp === 0 ? "bg-sumi-900/8" : xp < 40 ? "bg-matcha-200" : xp < 120 ? "bg-matcha-400" : "bg-matcha-600")} />
-            );
-          })}
+        <div className="overflow-x-auto">
+          <div className="inline-grid grid-cols-[auto_repeat(12,minmax(0,1fr))] gap-1">
+            <div />
+            {weekStarts.map((w, i) => {
+              const d = new Date(w);
+              const label = d.toLocaleString(language === "en" ? "en-US" : "mn-MN", { month: "short" });
+              return <span key={i} className="text-center text-caption text-sumi-600">{label}</span>;
+            })}
+            {weekdayLabels.map((lab, row) => (
+              <>
+                <span key={`l-${row}`} className="pr-1 text-right text-caption leading-4 text-sumi-600">{lab}</span>
+                {Array.from({ length: 12 }, (_, col) => {
+                  const i = col * 7 + row;
+                  const k = dayOffset(todayKey(), -(83 - i));
+                  const d = doc.activity[k];
+                  const minutes = d?.min ?? 0;
+                  const level = minutes > 0 ? minutes : (d?.xp ?? 0) > 0 ? 10 : 0;
+                  return (
+                    <span
+                      key={k}
+                      title={`${k} · ${minutes} ${t.minutes ?? "мин"}`}
+                      className={cn("aspect-square w-4 rounded-[3px]",
+                        level === 0 ? "bg-sumi-900/10" : level < 10 ? "bg-matcha-200" : level < 30 ? "bg-matcha-400" : "bg-matcha-600")}
+                    />
+                  );
+                })}
+              </>
+            ))}
+          </div>
         </div>
-        <p className="mt-3 text-caption text-sumi-500">
+        <div className="mt-3 flex items-center justify-end gap-1.5 text-caption text-sumi-600">
+          <span>{language === "en" ? "Less" : "Бага"}</span>
+          <span className="h-3 w-3 rounded-[3px] bg-sumi-900/10" />
+          <span className="h-3 w-3 rounded-[3px] bg-matcha-200" />
+          <span className="h-3 w-3 rounded-[3px] bg-matcha-400" />
+          <span className="h-3 w-3 rounded-[3px] bg-matcha-600" />
+          <span>{language === "en" ? "More" : "Их"}</span>
+        </div>
+        <p className="mt-3 text-caption text-sumi-600">
           {t.recentWeeks(days.length)}
         </p>
       </Card>

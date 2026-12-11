@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { cn } from "../utils/cn";
 import { navigate } from "../lib/router";
 import { useStore } from "../lib/store";
@@ -6,7 +6,7 @@ import { loadFullData } from "../lib/data";
 import type { Level } from "../lib/types";
 import { LEVELS } from "../lib/types";
 import { LEVEL_LABEL, TYPE_LABEL } from "../lib/text";
-import { buildPlacementQuestions, type PlacementQuestion } from "../lib/placement";
+import { PLACEMENT_TOTAL, buildPlacementQuestions, type PlacementQuestion } from "../lib/placement";
 import { Bar, Button, Card, Chip, LevelBadge, Ring, SectionTitle, Spinner } from "../components/ui";
 import { ui } from "../lib/i18n";
 
@@ -34,20 +34,23 @@ export default function Placement() {
     setIdx(0); setPicked(null); setStage("run"); setLoading(false);
   };
 
-  const byKind = useMemo(() => {
+  /** Хариултын хураангуй — сүүлийн хариултыг ч оруулж тооцно. */
+  const tally = (list: (number | null)[]) => {
     const m: Record<string, { perLevel: Record<string, { c: number; t: number }> }> = {};
     qs.forEach((q, i) => {
       m[q.kind] ??= { perLevel: {} };
       m[q.kind].perLevel[q.level] ??= { c: 0, t: 0 };
       m[q.kind].perLevel[q.level].t++;
-      if (answers[i] === q.answer) m[q.kind].perLevel[q.level].c++;
+      if (list[i] === q.answer) m[q.kind].perLevel[q.level].c++;
     });
     return m;
-  }, [qs, answers]);
+  };
+  const byKind = useMemo(() => tally(answers), [qs, answers]);
 
-  const finish = () => {
+  const finish = (finalAnswers: (number | null)[] = answers) => {
+    const summary = tally(finalAnswers);
     const detail: Record<string, Level> = {};
-    for (const [kind, v] of Object.entries(byKind)) {
+    for (const [kind, v] of Object.entries(summary)) {
       let best: Level = "N5";
       for (const l of LEVELS) {
         const r = v.perLevel[l];
@@ -55,7 +58,7 @@ export default function Placement() {
       }
       detail[kind] = best;
     }
-    const scores = Object.values(byKind).map((v) => {
+    const scores = Object.values(summary).map((v) => {
       let best = 0;
       for (const l of LEVELS) {
         const r = v.perLevel[l];
@@ -68,6 +71,27 @@ export default function Placement() {
     actions.setPlacement(overall, detail);
     setStage("result");
   };
+
+  /** Хариулт (эсвэл «Мэдэхгүй») дараа дараагийн асуулт руу. */
+  const advance = (value: number | null) => {
+    const next = answers.slice();
+    next[idx] = value;
+    setAnswers(next);
+    setPicked(null);
+    if (idx + 1 >= qs.length) finish(next);
+    else setIdx(idx + 1);
+  };
+
+  /* Гарын 1–4 ба Enter — хулганагүй бөглөхөд. */
+  useEffect(() => {
+    if (stage !== "run") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (picked === null && /^[1-4]$/.test(e.key)) setPicked(Number(e.key) - 1);
+      else if (picked !== null && e.key === "Enter") advance(picked);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   if (stage === "result") {
     const correct = qs.reduce((a, q, i) => a + (answers[i] === q.answer ? 1 : 0), 0);
@@ -182,20 +206,32 @@ export default function Placement() {
   if (stage === "run") {
     const q = qs[idx];
     const isCorrect = picked !== null && picked === q.answer;
+    const kindLabel = q.kind === "vocab" ? t.vocab : q.kind === "kanji" ? t.kanji : t.grammar;
+    const hint = q.kind === "vocab" ? t.placementHintVocab
+      : q.kind === "kanji" ? t.placementHintKanji : t.placementHintGrammar;
     return (
       <div className="mx-auto max-w-2xl">
         <div className="mb-4 flex items-center gap-3">
-          <span className="font-mono text-caption font-bold tabnum text-sumi-500">{idx + 1} / {qs.length}</span>
-          <Bar value={idx / qs.length} tone="shu" height={5} />
-          <Chip tone="sumi">{TYPE_LABEL[language][q.kind === "vocab" ? "n" : q.kind === "kanji" ? "other" : "exp"]}</Chip>
+          <span className="shrink-0 whitespace-nowrap font-mono text-caption font-bold tabnum text-sumi-700">{idx + 1} / {qs.length}</span>
+          <div className="min-w-0 flex-1">
+            <Bar value={(idx + (picked !== null ? 1 : 0)) / qs.length} tone="shu" height={5} />
+          </div>
+          <Button variant="ghost" size="sm" className="shrink-0"
+            onClick={() => { setStage("intro"); setQs([]); setAnswers([]); setIdx(0); setPicked(null); }}>
+            {t.placementExit}
+          </Button>
         </div>
 
         <Card className="p-6">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <LevelBadge level={q.level} size="sm" />
-            <Chip tone="ai">{q.kind === "vocab" ? t.vocab : q.kind === "kanji" ? t.kanji : t.grammar}</Chip>
+            <Chip tone="ai">{kindLabel}</Chip>
+            {q.kind !== "kanji" && (
+              <Chip tone="sumi">{TYPE_LABEL[language][q.kind === "vocab" ? "n" : "exp"]}</Chip>
+            )}
           </div>
-          <p className={cn("mt-5 font-jp font-bold", q.prompt.length <= 3 ? "text-[3rem]" : q.prompt.length <= 12 ? "text-title" : "text-subhead")}>
+          <p className="mt-4 text-small font-semibold text-sumi-700">{hint}</p>
+          <p className={cn("mt-3 font-jp font-bold text-sumi-900", q.prompt.length <= 3 ? "text-[3rem]" : q.prompt.length <= 12 ? "text-title" : "text-subhead")}>
             {q.prompt}
           </p>
           <div className="mt-6 space-y-2.5">
@@ -207,13 +243,17 @@ export default function Placement() {
                     : picked === i ? "border-shu-400 bg-shu-50"
                       : "border-sumi-900/10 bg-white/70 hover:border-ai-400")}>
                 <span className={cn("grid h-7 w-7 shrink-0 place-items-center rounded-lg font-mono text-caption font-bold",
-                  picked !== null && i === q.answer ? "bg-matcha-500 text-white" : picked === i ? "bg-shu-500 text-white" : "bg-sumi-900/6 text-sumi-500")}>
+                  picked !== null && i === q.answer ? "bg-matcha-500 text-white" : picked === i ? "bg-shu-500 text-white" : "bg-sumi-900/6 text-sumi-700")}>
                   {String.fromCharCode(65 + i)}
                 </span>
                 {o}
               </button>
             ))}
           </div>
+
+          {picked === null && (
+            <p className="mt-3 text-caption font-semibold text-sumi-600">{t.chooseAnswer2} · A/B/C/D</p>
+          )}
 
           {picked !== null && (
             <p className={cn("mt-4 rounded-xl px-3.5 py-2.5 text-small font-bold",
@@ -222,26 +262,22 @@ export default function Placement() {
             </p>
           )}
 
-          <div className="mt-5 flex items-center gap-3">
-            {picked !== null && (
-              <Button size="lg" onClick={() => {
-                const next = answers.slice();
-                next[idx] = picked;
-                setAnswers(next);
-                setPicked(null);
-                if (idx + 1 >= qs.length) finish();
-                else setIdx(idx + 1);
-              }}>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            {picked !== null ? (
+              <Button size="lg" onClick={() => advance(picked)}>
                 {idx + 1 >= qs.length ? t.showResult : t.nextBtn}
               </Button>
+            ) : (
+              <Button size="lg" variant="outline" onClick={() => advance(null)}>{t.placementDontKnow}</Button>
             )}
-            {picked === null && <p className="text-small text-sumi-400">{t.chooseAnswer2}</p>}
             {picked !== null && idx + 1 < qs.length && (
-              <Button variant="ghost" size="sm" className="ml-auto" onClick={() => { const n = answers.slice(); n[idx] = picked; setAnswers(n); setPicked(null); finish(); }}>
+              <Button variant="ghost" size="sm" className="ml-auto"
+                onClick={() => { const n = answers.slice(); n[idx] = picked; finish(n); }}>
                 {t.finishShort}
               </Button>
             )}
           </div>
+          <p className="mt-3 text-caption text-sumi-600">{t.placementKeys}</p>
         </Card>
       </div>
     );
@@ -250,21 +286,26 @@ export default function Placement() {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div>
-        <p className="font-jp text-caption tracking-[0.3em] text-shu-500">レベル判定</p>
+        <p className="font-jp text-caption tracking-[0.3em] text-shu-600">レベル判定</p>
         <h1 className="mt-1 text-title font-extrabold">{t.placementHero}</h1>
       </div>
-      <Card>
-        <p className="text-body-sm leading-relaxed text-sumi-700">
+      <Card className="sm:p-7">
+        <div className="flex flex-wrap gap-1.5">
+          <Chip tone="sumi">{t.questionsN(PLACEMENT_TOTAL)}</Chip>
+          <Chip tone="ai">N5–N1</Chip>
+          <Chip tone="kin">{t.vocab} · {t.kanji} · {t.grammar}</Chip>
+        </div>
+        <p className="mt-4 text-body-sm leading-relaxed text-sumi-700">
           {t.placementIntro}
         </p>
-        <ul className="mt-4 space-y-2 text-small text-sumi-600">
+        <ul className="mt-4 space-y-2 text-small text-sumi-700">
           <li>{t.placementB1}</li>
           <li>{t.placementB2}</li>
           <li>{t.placementB3}</li>
         </ul>
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap items-center gap-2">
           <Button size="lg" onClick={start} disabled={loading}>{loading ? t.preparing : t.startTest}</Button>
-          <Button variant="ghost" size="lg" onClick={() => {
+          <Button variant="outline" size="lg" onClick={() => {
             actions.setPlacement("zero", {});
             navigate("kana");
           }}>

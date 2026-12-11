@@ -6,6 +6,7 @@ import {
 } from "../lib/stroke";
 import { Bar, Button, Chip } from "./ui";
 import { useStore } from "../lib/store";
+import { ui } from "../lib/i18n";
 
 type Tool = "pen" | "erase";
 
@@ -15,14 +16,18 @@ type Tool = "pen" | "erase";
  * зурлагын тоо, дараалал, хэлбэрээр үнэлнэ.
  */
 export function StrokePad({
-  kanji, paths, size = 320, onResult, trace: initialTrace = true,
+  kanji, paths, size = 320, onResult, trace: initialTrace = true, onToggleTrace,
 }: {
   kanji: string;
   paths: string[];
   size?: number;
   onResult?: (r: CompareResult) => void;
   trace?: boolean;
+  /** Гадаад төлөвтэй болгох — хуудасны «Хөтөч шугам» унтраалгатай синхрон. */
+  onToggleTrace?: () => void;
 }) {
+  const { doc } = useStore();
+  const tr = ui[doc.profile.language ?? "mn"];
   const target: Stroke[] = useMemo(() => parseKanji(paths), [paths]);
   /* Талбарын хэмжээ контейнерээс хамаарна: 320px дэлгэц дээр тогтмол 320px
      талбар нь картаас халин гардаг байсан. */
@@ -32,7 +37,9 @@ export function StrokePad({
   const [live, setLive] = useState<[number, number][]>([]);
   const [result, setResult] = useState<CompareResult | null>(null);
   const [tool, setTool] = useState<Tool>("pen");
-  const [trace, setTrace] = useState(initialTrace);
+  const [localTrace, setLocalTrace] = useState(initialTrace);
+  const trace = onToggleTrace ? initialTrace : localTrace;
+  const toggleTrace = () => (onToggleTrace ? onToggleTrace() : setLocalTrace((v) => !v));
   const [hint, setHint] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
@@ -216,25 +223,25 @@ export function StrokePad({
               </span>
             )}
           </div>
-          <span className="pointer-events-none absolute bottom-3 left-4 font-mono text-caption font-bold text-sumi-300">
-            {kanji} · {target.length} зурлага
+          <span className="pointer-events-none absolute bottom-3 left-4 font-mono text-caption font-bold text-sumi-500">
+            {kanji} · {tr.strokesN(target.length)}
           </span>
         </div>
 
-        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-          <Button size="sm" variant={tool === "pen" ? "dark" : "outline"} onClick={() => setTool("pen")}>✏️ Үзэг</Button>
-          <Button size="sm" variant={tool === "erase" ? "dark" : "outline"} onClick={() => { setTool("erase"); setUserStrokes((s) => s.slice(0, -1)); setResult(null); }}>⌫ Буцаах</Button>
-          <Button size="sm" variant="outline" onClick={() => setTrace((v) => !v)}>{trace ? "🙈 Хөтөч нуух" : "👁 Хөтөч харуулах"}</Button>
-          <Button size="sm" variant="ghost" onClick={resetPad}>↺ Арилгах</Button>
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          <Button size="sm" variant={tool === "pen" ? "dark" : "outline"} className="w-full sm:w-auto" onClick={() => setTool("pen")}>{tr.writePen}</Button>
+          <Button size="sm" variant={tool === "erase" ? "dark" : "outline"} className="w-full sm:w-auto" onClick={() => { setTool("erase"); setUserStrokes((s) => s.slice(0, -1)); setResult(null); }}>{tr.writeUndo}</Button>
+          <Button size="sm" variant="outline" className="w-full sm:w-auto" onClick={toggleTrace}>{trace ? tr.writeTraceOff : tr.writeTraceOn}</Button>
+          <Button size="sm" variant="ghost" className="w-full sm:w-auto" onClick={resetPad}>{tr.writeClear}</Button>
         </div>
       </div>
 
       <div className="w-full min-w-0 flex-1 space-y-3">
         <div className="card-flat p-4">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-small font-bold text-sumi-700">Бичих явц</p>
+            <p className="text-small font-bold text-sumi-800">{tr.writeProgressTitle}</p>
             <Chip tone={userStrokes.length >= target.length ? "matcha" : "kin"}>
-              {userStrokes.length} / {target.length} зурлага
+              {tr.writeStrokesOf(userStrokes.length, target.length)}
             </Chip>
           </div>
           <Bar
@@ -243,17 +250,16 @@ export function StrokePad({
             className="mt-2.5"
           />
           <div className="mt-3 flex flex-wrap gap-2">
-            <Button size="sm" onClick={check} disabled={userStrokes.length === 0 || !hasTarget}>✓ Шалгах</Button>
+            <Button size="sm" onClick={check} disabled={userStrokes.length === 0 || !hasTarget}>{tr.writeCheckBtn}</Button>
             <Button size="sm" variant="outline" onClick={() => setHint((h) => Math.min(target.length, h + 1))} disabled={hint >= target.length}>
-              💡 Дараагийн зурлага
+              {tr.writeNextStrokeBtn}
             </Button>
           </div>
         </div>
 
         {!hasTarget && (
           <p className="rounded-xl border border-kin-200 bg-kin-50 px-3.5 py-2.5 text-caption font-bold leading-relaxed text-kin-700">
-            Энэ ханзны зурлагын өгөгдөл олдсонгүй — бичих дасгал одоогоор боломжгүй.
-            Доорх жагсаалтаас өөр ханз сонгоно уу.
+            {tr.writeNoStrokeData}
           </p>
         )}
 
@@ -265,34 +271,32 @@ export function StrokePad({
             </div>
             <div className="mt-3 grid grid-cols-3 gap-2">
               {[
-                { l: "Зурлага", v: `${result.strokeCount.user}/${result.strokeCount.expected}` },
-                { l: "Дараалал", v: `${result.orderScore}%` },
-                { l: "Хэлбэр", v: `${result.shapeScore}%` },
+                { l: tr.scoreStrokes, v: `${result.strokeCount.user}/${result.strokeCount.expected}` },
+                { l: tr.scoreOrder, v: `${result.orderScore}%` },
+                { l: tr.scoreShape, v: `${result.shapeScore}%` },
               ].map((x) => (
                 <div key={x.l} className="rounded-xl bg-white/80 px-3 py-2">
-                  <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
+                  <p className="text-caption font-bold uppercase tracking-wide text-sumi-600">{x.l}</p>
                   <p className="mt-0.5 font-mono text-body-sm font-extrabold tabnum">{x.v}</p>
                 </div>
               ))}
             </div>
             {(result.missing.length > 0 || result.extra.length > 0) && (
               <p className="mt-3 text-caption font-bold text-sumi-600">
-                {result.missing.length > 0 && <>Дутуу {result.missing.length} зурлага. </>}
-                {result.extra.length > 0 && <>Илүү/буруу {result.extra.length}. </>}
-                {result.matches.length > 0 && <>Зөв таарсан {result.matches.length}.</>}
+                {result.missing.length > 0 && <>{tr.writeMissing(result.missing.length)} </>}
+                {result.extra.length > 0 && <>{tr.writeExtra(result.extra.length)} </>}
+                {result.matches.length > 0 && <>{tr.writeMatched(result.matches.length)}</>}
               </p>
             )}
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button size="sm" variant="outline" onClick={resetPad}>↺ Дахин бичих</Button>
-              {!trace && <Button size="sm" variant="ghost" onClick={() => setTrace(true)}>👁 Хариуг харуулах</Button>}
+              <Button size="sm" variant="outline" onClick={resetPad}>{tr.writeRetry}</Button>
+              {!trace && <Button size="sm" variant="ghost" onClick={toggleTrace}>{tr.writeShowAnswer}</Button>}
             </div>
           </div>
         )}
 
-        <p className="rounded-xl bg-white/50 px-3.5 py-2.5 text-caption leading-relaxed text-sumi-500">
-          Хөтөч шугам нь <strong>KanjiVG</strong> (CC-BY-SA 3.0) сангаас — Японы сургуулийн
-          стандарт бичих дарааллаар. Хэрэглэгчийн бичсэн шугамыг зурлагын байрлал,
-          чиглэл, урт, дарааллаар харьцуулж оноолно.
+        <p className="rounded-xl bg-white/60 px-3.5 py-2.5 text-caption leading-relaxed text-sumi-600">
+          {tr.writeSourceNote}
         </p>
       </div>
     </div>

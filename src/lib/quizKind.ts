@@ -59,6 +59,7 @@ const LEGACY_LABELS: Record<string, QuizKindId> = {
   "Дүрмийн утга": "grammar-mn",
   "Grammar meaning": "grammar-mn",
   "Дүрэм хэрэглээ": "grammar-use",
+  "Дүрмийн хэрэглээ": "grammar-use",
   "Grammar usage": "grammar-use",
   "Уншиж ойлголт": "reading",
   "Reading comprehension": "reading",

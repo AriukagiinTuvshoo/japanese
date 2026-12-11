@@ -32,17 +32,18 @@ export function FocusBadge({ level, className }: { level: Level; className?: str
     : t.focusLineNoDrills(pillar, focus.pct);
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-3 rounded-2xl border border-kin-200 bg-kin-50/70 px-4 py-3.5", className)}>
+    <div className={cn("flex flex-wrap items-start gap-x-3 gap-y-2 rounded-2xl border border-kin-200 bg-kin-50/70 px-4 py-3.5", className)}>
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-kin-500 font-mincho text-reading font-bold text-white">弱</span>
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="text-small font-extrabold text-kin-700">{t.focusTitle}</p>
-          <Chip tone="kin">{t.focusBudget(focus.minutes, pace.minutes)}</Chip>
-        </div>
+      <div className="min-w-0 flex-1 basis-[12rem]">
+        <p className="text-small font-extrabold text-kin-700">{t.focusTitle}</p>
         <p className="mt-0.5 text-small leading-relaxed text-sumi-700">{line}</p>
       </div>
+      {/* Чип нь бие даасан мөр болж чадна — 320px дээр текстийн багана дотор
+          шахагдвал хэвтээ халилт үүсдэг байв. */}
+      <Chip tone="kin" className="sm:mt-0.5">{t.focusBudget(focus.minutes, pace.minutes)}</Chip>
       <Button
         size="sm"
+        className="w-full sm:ml-auto sm:w-auto"
         onClick={() => navigate(focus.to)}
       >
         {t.focusCta}

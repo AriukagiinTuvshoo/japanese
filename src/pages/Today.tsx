@@ -28,16 +28,23 @@ export default function Today() {
   /* Home/Shell-тэй ижил түвшин — `target` биш, одоогийн түвшин.
      `current` нь «zero» (туршилт хийгээгүй) бол зорилтот түвшинг авна. */
   const baseLevel: Level = doc.profile.current === "zero" ? doc.profile.target : doc.profile.current;
-  const level: Level = cur?.level ?? baseLevel;
+  /* Даалгавар нь толгойн түвшний сонгогчийг дагана — сонгогч N2 бол
+     өнөөдрийн жагсаалт ч N2 контентоос бодогдоно. */
+  const level: Level = baseLevel;
   const [data, setData] = useState<{ content: PlanContent; ids: PlanIds } | null>(null);
   const [started, setStarted] = useState<string[]>(() => readStarted(localStorage, todayKey(), uid));
   const [skipped, setSkipped] = useState<string[]>(() => readSkipped(localStorage, todayKey(), uid));
+  /* «Хойшлуулах» дарсны шууд үр дүн — мөр доош шилжсэнийг мэдэгдэнэ. */
+  const [skipNotice, setSkipNotice] = useState<string | null>(null);
 
   /* Нэвтрэлт солигдоход өдрийн UI төлөв ч өөр хэрэглэгчийн түлхүүрээс уншина. */
   useEffect(() => {
     setStarted(readStarted(localStorage, todayKey(), uid));
     setSkipped(readSkipped(localStorage, todayKey(), uid));
   }, [uid]);
+
+  /* Түвшин солигдоход хуучин мөрд зориулсан мэдэгдэл үлдэхгүй. */
+  useEffect(() => setSkipNotice(null), [level]);
 
   /* Контентын хэмжээ/ID — зөвхөн идэвхтэй планы түвшнээс. */
   useEffect(() => {
@@ -49,20 +56,20 @@ export default function Today() {
     loadFullData().then(async (d) => {
       const lib = await loadListeningLibrary().catch(() => null);
       if (!alive) return;
-      const passages = READING.filter((r) => r.level === cur.level);
-      const lessons = (lib?.lessons ?? []).filter((l) => l.level === cur.level);
+      const passages = READING.filter((r) => r.level === level);
+      const lessons = (lib?.lessons ?? []).filter((l) => l.level === level);
       setData({
         content: {
-          vocab: d.vocabByLevel[cur.level].length,
-          kanji: d.kanjiByLevel[cur.level].length,
-          grammar: d.grammarByLevel[cur.level].length,
+          vocab: d.vocabByLevel[level].length,
+          kanji: d.kanjiByLevel[level].length,
+          grammar: d.grammarByLevel[level].length,
           reading: passages.length,
           listening: lessons.length,
         },
         ids: {
-          vocab: d.vocabByLevel[cur.level].map((v) => v.id),
-          kanji: d.kanjiByLevel[cur.level].map((k) => k.k),
-          grammar: d.grammarByLevel[cur.level].map((g) => g.id),
+          vocab: d.vocabByLevel[level].map((v) => v.id),
+          kanji: d.kanjiByLevel[level].map((k) => k.k),
+          grammar: d.grammarByLevel[level].map((g) => g.id),
           reading: passages.map((p) => p.id),
           listening: lessons.map((l) => l.id),
         },
@@ -71,22 +78,22 @@ export default function Today() {
     return () => { alive = false; };
     // Түвшин солигдоход л дахин ачаална.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cur?.level]);
+  }, [level, cur?.level, cur?.days]);
 
   const writingToday = useMemo(
     () => Object.values(doc.writing).filter((w) => todayKey(new Date(w.at)) === todayKey()).length,
     [doc.writing],
   );
   /* Зөвхөн идэвхтэй планы түвшний шинэ карт — бусад түвшний карт өнөөдрийн явцад орохгүй. */
-  const done = useMemo(() => todayFromActivity(today, writingToday, cur?.level), [today, writingToday, cur?.level]);
+  const done = useMemo(() => todayFromActivity(today, writingToday, level), [today, writingToday, level]);
   const dueCount = useMemo(() => dueCards(doc.srs).length, [doc.srs]);
   const quota = useMemo(() => (data && cur ? dailyQuota(data.content, cur.days) : null), [data, cur]);
   const coverage = useMemo(() => (data ? planCoverage(doc, data.ids) : null), [doc, data]);
   const mission = useMemo(
     () => (cur && data && quota && coverage
-      ? planMission({ quota, content: data.content, coverage, done, level: cur.level, scale: pace.scale })
+      ? planMission({ quota, content: data.content, coverage, done, level, scale: pace.scale })
       : []),
-    [cur, data, quota, coverage, done, pace.scale],
+    [cur, data, quota, coverage, done, level, pace.scale],
   );
   const tasks = useMemo(
     () => buildTodayTasks({
@@ -127,14 +134,18 @@ export default function Today() {
   const skip = (task: TodayTask) => {
     if (!canSkip(task)) return;
     setSkipped(addSkipped(localStorage, todayKey(), task.id, uid));
+    setSkipNotice(task.id);
   };
-  const resume = (task: TodayTask) => setSkipped(removeSkipped(localStorage, todayKey(), task.id, uid));
+  const resume = (task: TodayTask) => {
+    setSkipped(removeSkipped(localStorage, todayKey(), task.id, uid));
+    setSkipNotice(null);
+  };
 
   const statusChip = (task: TodayTask) => {
     if (task.status === "done") return <Chip tone="matcha">✓ {t.todayStatusDone}</Chip>;
-    if (task.skipped) return <Chip tone="sumi">↷ {t.todaySkippedChip}</Chip>;
-    if (task.status === "active") return <Chip tone="kin">▶ {t.todayStatusActive}</Chip>;
-    return <Chip tone="sumi">○ {t.todayStatusTodo}</Chip>;
+    if (task.skipped) return <Chip tone="sumi">{t.todaySkippedChip}</Chip>;
+    if (task.status === "active") return <Chip tone="kin">{t.todayStatusActive}</Chip>;
+    return <Chip tone="sumi">{t.todayStatusTodo}</Chip>;
   };
 
   const actionLabel = (task: TodayTask) =>
@@ -164,7 +175,13 @@ export default function Today() {
         sub={t.todayHeroSub}
         actions={
           <>
-            <LevelBadge level={cur.level} />
+            <LevelBadge level={level} />
+            {/* Төлөвлөгөө өөр түвшинд байвал түүнийг тодорхой хэлнэ. */}
+            {cur.level !== level && (
+              <a href={href("plan")} title={t.planLevelChip(cur.level)}>
+                <Chip tone="sumi">{t.planLevelChip(cur.level)}</Chip>
+              </a>
+            )}
             <Chip tone="sumi">{t.todayDay(day, cur.days)}</Chip>
             <Chip tone={summary.remaining === 0 ? "matcha" : "kin"}>{t.todayTasks(summary.completed, summary.total)}</Chip>
           </>
@@ -174,8 +191,8 @@ export default function Today() {
       <Card className="card-hero">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.todayProgressLabel}</p>
-            <p className="mt-1 text-small leading-relaxed text-sumi-500">{t.planMinutes(minutes)} · {t.todayAutoNote}</p>
+            <p className="text-caption font-bold uppercase tracking-wide text-sumi-600">{t.todayProgressLabel}</p>
+            <p className="mt-1 text-small leading-relaxed text-sumi-600">{t.planMinutes(minutes)} · {t.todayAutoNote}</p>
           </div>
           <p className="font-mono text-heading font-extrabold tabnum text-sumi-900">{Math.round(summary.pct * 100)}%</p>
         </div>
@@ -200,7 +217,7 @@ export default function Today() {
                 <Button size="sm" variant="outline" onClick={() => resume(next)}>{t.todayResume}</Button>
               )}
               <Button onClick={() => open(next)}>
-                {next.skipped ? t.todayReturnTask : actionLabel(next)} →
+                {next.skipped ? t.todayReturnTask : actionLabel(next)}
               </Button>
             </div>
           </div>
@@ -221,6 +238,29 @@ export default function Today() {
           <p className="mt-5 rounded-xl bg-sumi-900/4 px-4 py-3 text-small font-bold text-sumi-600">
             {t.todayAllSkipped}
           </p>
+        )}
+
+        {data && skipNotice && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-kin-300 bg-kin-50 px-3.5 py-2.5"
+          >
+            <p className="min-w-0 flex-1 text-small font-semibold leading-relaxed text-sumi-800">
+              {t.todaySkipDone(labels[skipNotice] ?? "")}
+            </p>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                const task = skippedTasks.find((x) => x.id === skipNotice);
+                if (task) resume(task);
+                setSkipNotice(null);
+              }}
+            >
+              {t.todayResume}
+            </Button>
+          </div>
         )}
 
         {data && mainTasks.length > 0 && (
@@ -254,12 +294,12 @@ export default function Today() {
                         {statusChip(task)}
                         {focused && <Chip tone="shu">{t.todayFocusChip}</Chip>}
                       </p>
-                      <p className="mt-0.5 text-caption text-sumi-500">
+                      <p className="mt-0.5 text-caption text-sumi-600">
                         {task.id === "review" ? t.todayReviewSub(dueCount) : t.planRemaining(Math.max(0, task.target - task.done))}
                       </p>
                       <div className="mt-2 flex items-center gap-3">
                         <Bar value={pct} tone={task.status === "done" ? "matcha" : "shu"} className="flex-1" height={5} />
-                        <span className="shrink-0 font-mono text-caption font-bold tabnum text-sumi-500">{task.done}/{task.target}</span>
+                        <span className="shrink-0 font-mono text-caption font-bold tabnum text-sumi-600">{task.done}/{task.target}</span>
                       </div>
                     </div>
 
@@ -297,8 +337,8 @@ export default function Today() {
           <div className="mt-5 rounded-xl border border-dashed border-sumi-900/15 bg-sumi-900/2 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.todaySkippedTitle}</p>
-                <p className="mt-0.5 text-caption text-sumi-500">{t.todaySkippedSub}</p>
+                <p className="text-caption font-bold uppercase tracking-wide text-sumi-600">{t.todaySkippedTitle}</p>
+                <p className="mt-0.5 text-caption text-sumi-600">{t.todaySkippedSub}</p>
               </div>
               <Chip tone="sumi">{skippedTasks.length}</Chip>
             </div>
@@ -316,7 +356,7 @@ export default function Today() {
                       {labels[task.id]}
                       {statusChip(task)}
                     </p>
-                    <p className="mt-0.5 text-caption text-sumi-500">
+                    <p className="mt-0.5 text-caption text-sumi-600">
                       {task.id === "review" ? t.todayReviewSub(dueCount) : t.planRemaining(Math.max(0, task.target - task.done))}
                     </p>
                   </div>
@@ -331,7 +371,7 @@ export default function Today() {
         )}
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-sumi-900/8 pt-3">
-          <p className="text-caption text-sumi-400">{t.planDerived}</p>
+          <p className="text-caption text-sumi-600">{t.planDerived}</p>
           <a href={href("plan")} className="text-caption font-bold text-ai-600 underline underline-offset-4">{t.planLink}</a>
         </div>
       </Card>

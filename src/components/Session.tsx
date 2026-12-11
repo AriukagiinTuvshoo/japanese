@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { href, navigate } from "../lib/router";
 import { useStore } from "../lib/store";
@@ -399,8 +399,12 @@ export function Session({
             {item.word && "t" in item.word && <Chip tone="sumi">{TYPE_LABEL[language][(item.word as Vocab).t]}</Chip>}
           </div>
           {card && (
-            <Chip tone={retrievability(card) > 0.8 ? "matcha" : retrievability(card) > 0.5 ? "kin" : "shu"}>
-              {t.recallChip} {Math.round(retrievability(card) * 100)}%
+            <Chip
+              tone={retrievability(card) > 0.8 ? "matcha" : retrievability(card) > 0.5 ? "kin" : "shu"}
+              className="text-small"
+              title={t.recallTitle}
+            >
+              {t.recallChip}: {Math.round(retrievability(card) * 100)}%
             </Chip>
           )}
         </div>
@@ -466,7 +470,7 @@ export function Session({
             {item.extra && <p className="mt-2 text-center text-small text-sumi-500">{item.extra}</p>}
             {mq && mq.tone !== "matcha" && (
               <p className="mt-2 text-center text-caption font-bold text-kin-600">
-                {mq.text} — <span className="text-sumi-400">{t.srcEnNote}</span>
+                {mq.text} — <span className="text-sumi-600">{t.srcEnNote}</span>
               </p>
             )}
 
@@ -526,7 +530,7 @@ export function Session({
                       {language === "en" ? g.en : g.mn}
                     </span>
                     <span className="mt-0.5 block font-mono text-caption text-sumi-500">{previews[i]?.label}</span>
-                    <span className="mt-0.5 block font-mono text-caption text-sumi-300">{i + 1}</span>
+                    <span className="mt-0.5 block font-mono text-caption text-sumi-500">{i + 1}</span>
                   </button>
                 ))}
               </div>
@@ -535,14 +539,14 @@ export function Session({
         )}
       </Card>
 
-      <p className="mt-3 text-center text-caption text-sumi-400">
+      <p className="mt-3 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center text-caption text-sumi-600">
         {mode === "binary" ? (
           <>
-            <kbd className="font-mono">Space</kbd> {t.kbReveal} · <kbd className="font-mono">Z</kbd>/<kbd className="font-mono">X</kbd> {t.kbBinary} · <kbd className="font-mono">H</kbd> {t.kbHint} · <kbd className="font-mono">R</kbd> {t.kbReplay} · <kbd className="font-mono">Esc</kbd> {t.kbExit}
+            <Kbd>Space</Kbd> {t.kbReveal} · <Kbd>Z</Kbd>/<Kbd>X</Kbd> {t.kbBinary} · <Kbd>H</Kbd> {t.kbHint} · <Kbd>R</Kbd> {t.kbReplay} · <Kbd>Esc</Kbd> {t.kbExit}
           </>
         ) : (
           <>
-            <kbd className="font-mono">Space</kbd> {t.kbReveal} · <kbd className="font-mono">1–4</kbd> {t.kbRate} · <kbd className="font-mono">H</kbd> {t.kbHint} · <kbd className="font-mono">R</kbd> {t.kbReplay} · <kbd className="font-mono">Esc</kbd> {t.kbExit}
+            <Kbd>Space</Kbd> {t.kbReveal} · <Kbd>1–4</Kbd> {t.kbRate} · <Kbd>H</Kbd> {t.kbHint} · <Kbd>R</Kbd> {t.kbReplay} · <Kbd>Esc</Kbd> {t.kbExit}
           </>
         )}
       </p>
@@ -558,6 +562,15 @@ function isEditable(target: EventTarget | null): boolean {
 }
 
 const frontIsJapanese = (d: Direction) => d === "jp-mn" || d === "listen";
+
+/** Гарын товчлолын тэмдэг — «товчлуур» хэлбэртэй, цайвар дэвсгэр дээр тод. */
+function Kbd({ children }: { children: ReactNode }) {
+  return (
+    <kbd className="rounded border border-sumi-900/20 bg-white px-1 py-px font-mono text-caption font-bold text-sumi-700">
+      {children}
+    </kbd>
+  );
+}
 const flip = (it: SessionItem, d: Direction): Partial<SessionItem> => {
   if (d === "mn-jp") return { front: it.back[0], back: [it.front], reading: it.reading };
   return {};

@@ -49,7 +49,7 @@ export const MOBILE_TABS: { id: string; to: string; k: string; key: "mobileHome"
 
 export default function Shell({ children }: { children: ReactNode }) {
   const route = useRoute();
-  const { doc, today, streak, levelInfo, actions } = useStore();
+  const { doc, today, streak, actions } = useStore();
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
@@ -121,7 +121,6 @@ export default function Shell({ children }: { children: ReactNode }) {
     { id: "mistakes", to: "mistakes", k: "誤", label: t.mistakesTitle, group: "tools" },
     { id: "achievements", to: "achievements", k: "賞", label: t.achievements, group: "tools" },
     { id: "book", to: "book", k: "冊", label: t.book, group: "tools" },
-    { id: "account", to: "account", k: "人", label: t.profileNav, group: "tools" },
     { id: "about", to: "about", k: "元", label: t.sources, group: "tools" },
     { id: "admin", to: "admin", k: "管", label: t.admin, group: "tools" },
   ];
@@ -152,25 +151,25 @@ export default function Shell({ children }: { children: ReactNode }) {
   const paceLabel = { light: t.paceLight, steady: t.paceSteady, intense: t.paceIntense }[pace.id];
 
   const SideNav = (
-    <nav aria-label={t.menu} className="flex flex-col gap-0.5">
-      {NAV_GROUPS.map((g) => {
+    <nav aria-label={t.menu} className="flex flex-col gap-2.5">
+      {NAV_GROUPS.map((g, gi) => {
         const items = nav.filter((n) => n.group === g);
         if (!items.length) return null;
         const open = !collapsed.includes(g);
         return (
-          <div key={g} className="min-w-0">
+          <div key={g} className={cn("min-w-0", gi > 0 && "border-t border-white/[0.07] pt-2.5")}>
             <button
               type="button"
               onClick={() => toggleGroup(g)}
               aria-expanded={open}
-              className="flex min-h-[44px] w-full items-center gap-2 rounded-lg px-3 text-left transition-colors hover:bg-white/[0.05]"
+              className="mb-1 flex min-h-[44px] w-full items-center gap-2 rounded-lg px-3 text-left transition-colors hover:bg-white/[0.05]"
             >
-              {/* Бүлгийн шошго нь харанхуй дэвсгэр дээр AA хангахын тулд washi-300. */}
-              <span className="flex-1 truncate font-mono text-caption font-semibold uppercase tracking-[0.18em] text-washi-300">{groupLabel[g]}</span>
-              <span aria-hidden className="shrink-0 text-caption text-washi-300">{open ? "▾" : "▸"}</span>
+              {/* Бүлгийн шошго нь харанхуй дэвсгэр дээр AA хангахын тулд washi-400. */}
+              <span className="flex-1 truncate font-mono text-caption font-semibold uppercase tracking-[0.14em] text-washi-400">{groupLabel[g]}</span>
+              <span aria-hidden className="shrink-0 text-caption text-washi-500">{open ? "▾" : "▸"}</span>
             </button>
             {open && (
-              <ul className="mb-1 space-y-0.5">
+              <ul className="space-y-1">
                 {items.map((n) => {
                   const on = route.name === n.id;
                   return (
@@ -190,7 +189,7 @@ export default function Shell({ children }: { children: ReactNode }) {
                         )}>
                           {n.k}
                         </span>
-                        <span className="flex-1 truncate text-body-sm font-bold">{n.label}</span>
+                                                  <span className="flex-1 truncate text-body-sm font-semibold tracking-tight">{n.label}</span>
                         {!!n.badge && (
                           <span className={cn("rounded-full px-1.5 py-0.5 font-mono text-caption font-bold tabnum", on ? "bg-shu-500 text-white" : "bg-white/10 text-washi-200")}>
                             {n.badge}
@@ -206,6 +205,29 @@ export default function Shell({ children }: { children: ReactNode }) {
         );
       })}
     </nav>
+  );
+
+  /* Доод хэсэг — профайл ба тохиргоо нь бусад цэсээс тусдаа, нэг товчоор. */
+  const ProfileLink = (
+    <div className="border-t border-white/[0.08] pt-3">
+      <button
+        type="button"
+        onClick={() => setAccountOpen(true)}
+        title={`${doc.profile.name || t.myProfile} · ${t.settings}`}
+        className="group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-white/[0.06]"
+      >
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/[0.06] font-mincho text-reading text-washi-300 transition-colors group-hover:bg-white/10 group-hover:text-washi-50">
+          {(doc.profile.name.trim() || t.defaultProfileName).slice(0, 1).toUpperCase()}
+        </span>
+        <span className="min-w-0 flex-1 leading-tight">
+          <span className="block truncate text-small font-bold text-washi-100 transition-colors group-hover:text-washi-50">
+            {doc.profile.name || t.guest}
+          </span>
+          <span className="mt-0.5 block truncate text-caption text-washi-400 transition-colors group-hover:text-washi-300">{t.profileNav}</span>
+        </span>
+        <span aria-hidden className="shrink-0 text-small text-washi-500 transition-transform group-hover:translate-x-0.5 group-hover:text-washi-300">›</span>
+      </button>
+    </div>
   );
 
   const Brand = (
@@ -248,7 +270,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           key={l}
           onClick={() => {
             actions.patchProfile({ current: l });
-            const base = ["vocab", "kanji", "grammar", "reading", "listening", "quiz", "write", "mock"].includes(route.name) ? route.name : "vocab";
+            const base = ["today", "course", "vocab", "kanji", "grammar", "reading", "listening", "quiz", "write", "mock"].includes(route.name) ? route.name : "vocab";
             navigate(`${base}?level=${l}`, { keepScroll: true });
           }}
           title={`${l} — ${LEVEL_LABEL[language][l]}`}
@@ -260,7 +282,7 @@ export default function Shell({ children }: { children: ReactNode }) {
               ? onDark
                 ? "bg-washi-50 text-sumi-900 shadow-card ring-2 ring-shu-500"
                 : "bg-sumi-900 text-washi-50 shadow-card ring-2 ring-shu-500"
-              : onDark ? "text-washi-300 hover:text-washi-50" : "text-sumi-500 hover:text-sumi-900",
+              : onDark ? "text-washi-300 hover:text-washi-50" : "text-sumi-600 hover:text-sumi-900",
           )}
         >
           {l}
@@ -295,21 +317,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           <div className="pointer-events-none sticky bottom-0 -mt-8 h-8 bg-gradient-to-t from-sumi-900 to-transparent" />
         </div>
 
-        <div className="relative mt-3 shrink-0 border-t border-white/[0.07] pt-2">
-          <button
-            onClick={() => setAccountOpen(true)}
-            title={`${doc.profile.name || t.defaultProfileName} · ${t.settings}`}
-            className="group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-white/[0.06]"
-          >
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/[0.06] font-mincho text-reading text-washi-300 transition-colors group-hover:bg-white/10 group-hover:text-washi-50">設</span>
-            <span className="min-w-0 flex-1 leading-tight">
-              <span className="block truncate text-small font-bold text-washi-200 transition-colors group-hover:text-washi-50">
-                {doc.profile.name || t.defaultProfileName}
-              </span>
-              <span className="mt-0.5 block truncate text-caption text-washi-500 transition-colors group-hover:text-washi-400">{t.settings}</span>
-            </span>
-          </button>
-        </div>
+        <div className="relative mt-3 shrink-0">{ProfileLink}</div>
       </aside>
 
       {/* ── Mobile top bar ── */}
@@ -349,6 +357,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           </div>
           <div className="mb-5 flex flex-wrap items-center gap-3 px-2">{levelSwitcher(true)}{languageSwitcher(true)}</div>
           {SideNav}
+          <div className="mt-5">{ProfileLink}</div>
         </div>
       </div>
 
@@ -376,8 +385,8 @@ export default function Shell({ children }: { children: ReactNode }) {
               onClick={() => setAccountOpen(true)}
               className="flex items-center gap-2 rounded-xl border border-sumi-900/10 bg-white/70 py-1.5 pl-1.5 pr-3 transition hover:bg-white"
             >
-              <span className="grid h-7 w-7 place-items-center rounded-lg bg-sumi-900 font-mono text-caption font-bold text-washi-50 tabnum">
-                {levelInfo.level}
+              <span className="grid h-8 w-8 place-items-center rounded-lg bg-sumi-900 font-mincho text-small font-bold text-washi-50">
+                {(doc.profile.name.trim() || t.defaultProfileName).slice(0, 1).toUpperCase()}
               </span>
               <span className="max-w-[120px] truncate text-small font-bold">{doc.profile.name || t.defaultProfileName}</span>
             </button>

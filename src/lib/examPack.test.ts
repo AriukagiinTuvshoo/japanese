@@ -60,10 +60,11 @@ describe("жинтэй JLPT оноо", () => {
     expect(r.failedSections).toEqual(["lang"]);
   });
 
-  it("N5/N4-ийн босго 38/120 ба 80 нийт", () => {
+  it("N5/N4-ийн хэсгийн босго 38/120, нийт босго түвшин бүрд албан ёсны", () => {
     expect(sectionCutoff("N5")).toBe(38);
     expect(sectionCutoff("N1")).toBe(19);
-    expect(totalCutoff("N4")).toBe(80);
+    expect([totalCutoff("N1"), totalCutoff("N2"), totalCutoff("N3"), totalCutoff("N4"), totalCutoff("N5")])
+      .toEqual([100, 90, 95, 90, 80]);
   });
 
   it("±4 IRT интервал 0-ээс доош гарахгүй", () => {

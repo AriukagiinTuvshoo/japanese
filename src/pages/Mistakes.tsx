@@ -107,7 +107,19 @@ export default function Mistakes() {
       )}
 
       {all.length === 0 ? (
-        <Empty icon="誤" title={t.emptyMistakes} sub={t.emptyMistakesSub} action={<Button onClick={() => navigate("quiz")}>{t.startDrill}</Button>} />
+        <Empty icon="誤" title={t.emptyMistakes} sub={t.emptyMistakesSub} action={
+          <div className="flex flex-col items-center gap-3">
+            <div className="flex flex-wrap justify-center gap-2">
+              <Button onClick={() => navigate("quiz")}>{t.startDrill}</Button>
+              <Button variant="outline" onClick={() => navigate("mock")}>{t.mockHero}</Button>
+            </div>
+            <ol className="mt-1 max-w-sm space-y-1 text-left text-small text-sumi-600">
+              <li>1. {t.mistakeStep1}</li>
+              <li>2. {t.mistakeStep2}</li>
+              <li>3. {t.mistakeStep3}</li>
+            </ol>
+          </div>
+        } />
       ) : (
         <>
           <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -147,7 +159,7 @@ export default function Mistakes() {
               onChange={setKind}
               options={[{ id: "all", label: t.allKinds }, ...kinds.map((k) => ({ id: k, label: k }))]}
             />
-            <span className="ml-auto text-small text-sumi-500 tabnum">{t.mistakeCountsLabel(counts.records, counts.remaining)}</span>
+            <span className="ml-auto text-small text-sumi-600 tabnum">{t.mistakeCountsLabel(counts.records, counts.remaining)}</span>
           </div>
 
           {leeches.length > 0 && (
@@ -164,7 +176,7 @@ export default function Mistakes() {
           )}
 
           {list.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-sumi-900/15 bg-sumi-900/[0.02] px-4 py-6 text-center text-small text-sumi-500">
+            <p className="rounded-xl border border-dashed border-sumi-900/15 bg-sumi-900/[0.02] px-4 py-6 text-center text-small text-sumi-600">
               {t.debriefNone}
             </p>
           ) : (
@@ -181,13 +193,13 @@ export default function Mistakes() {
                       <Chip tone="sumi">{m.kind}</Chip>
                       {m.source && <Chip tone="ai">{(t as unknown as Record<string, string>)[SOURCE_KEY[m.source]]}</Chip>}
                       {m.count > 1 && <Chip tone="shu">×{m.count}</Chip>}
-                      <span className="ml-auto font-mono text-caption text-sumi-400 tabnum">
+                      <span className="ml-auto font-mono text-caption text-sumi-600 tabnum">
                         {new Date(m.at).toLocaleDateString(language === "en" ? "en-US" : "mn-MN")}
                       </span>
                     </div>
 
                     <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                      <span className="text-caption font-bold text-sumi-500">{t.passesN(passes)}</span>
+                      <span className="text-caption font-bold text-sumi-600">{t.passesN(passes)}</span>
                       {Array.from({ length: PASS_TARGET }, (_, i) => (
                         <span key={i} className={`h-2 w-4 rounded-full ${i < passes ? "bg-matcha-500" : "bg-sumi-900/12"}`} aria-hidden />
                       ))}
@@ -206,14 +218,14 @@ export default function Mistakes() {
                     ) : (
                       <button
                         onClick={() => setReveal((r) => ({ ...r, [m.id]: true }))}
-                        className="mt-3 min-h-11 rounded-xl border border-dashed border-sumi-900/20 px-4 py-2.5 text-small font-bold text-sumi-500 hover:border-shu-300 hover:text-shu-700"
+                        className="mt-3 min-h-11 rounded-xl border border-dashed border-sumi-900/20 px-4 py-2.5 text-small font-bold text-sumi-600 hover:border-shu-300 hover:text-shu-700"
                       >
                         {t.showAnswer}
                       </button>
                     )}
 
                     <div className="mt-3">
-                      <p className="text-caption font-bold text-sumi-400">{t.reasonPrompt}</p>
+                      <p className="text-caption font-bold text-sumi-600">{t.reasonPrompt}</p>
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
                         {(Object.keys(REASON_KEY) as MistakeReason[]).map((r) => (
                           <button
@@ -223,7 +235,7 @@ export default function Mistakes() {
                             className={`min-h-11 rounded-lg border px-2.5 text-caption font-bold transition ${
                               m.reason === r
                                 ? "border-kin-400 bg-kin-50 text-kin-700"
-                                : "border-sumi-900/10 bg-white/70 text-sumi-500 hover:border-kin-300"
+                                : "border-sumi-900/10 bg-white/70 text-sumi-600 hover:border-kin-300"
                             }`}
                           >
                             {t[REASON_KEY[r]]}

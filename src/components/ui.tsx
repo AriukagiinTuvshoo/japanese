@@ -12,7 +12,7 @@ type Variant = "primary" | "ghost" | "outline" | "soft" | "danger" | "dark" | "m
 type Size = "sm" | "md" | "lg" | "icon";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-shu-500 text-washi-50 hover:bg-shu-600 active:bg-shu-700 shadow-sm",
+  primary: "bg-shu-500 text-white hover:bg-shu-600 active:bg-shu-700 shadow-sm",
   dark: "bg-sumi-900 text-washi-50 hover:bg-sumi-800",
   ghost: "text-sumi-700 hover:bg-sumi-900/6",
   outline: "border border-sumi-900/15 bg-white/70 text-sumi-800 hover:border-sumi-900/30 hover:bg-white",
@@ -40,7 +40,7 @@ export function Button({
       className={cn(
         "inline-flex select-none items-center justify-center font-bold transition-all duration-150",
         "disabled:cursor-not-allowed disabled:opacity-40",
-        VARIANTS[variant], SIZES[size], className,
+        SIZES[size], VARIANTS[variant], className,
       )}
     >
       {children}
@@ -52,7 +52,7 @@ export function LinkButton({
   to, variant = "ghost", size = "md", className, children,
 }: { to: string; variant?: Variant; size?: Size; className?: string; children: ReactNode }) {
   return (
-    <a href={href(to)} className={cn("inline-flex select-none items-center justify-center font-bold transition-all", VARIANTS[variant], SIZES[size], className)}>
+    <a href={href(to)} className={cn("inline-flex select-none items-center justify-center font-bold transition-all", SIZES[size], VARIANTS[variant], className)}>
       {children}
     </a>
   );
@@ -70,8 +70,8 @@ export function SectionTitle({
     <div className="mb-5 flex min-w-0 flex-wrap items-end justify-between gap-x-4 gap-y-1">
       <div className="min-w-0 flex-1">
         {jp && <p className="font-jp text-caption font-medium tracking-[0.3em] text-sumi-500">{jp}</p>}
-        <h2 className="mt-1 truncate text-heading font-extrabold tracking-tight text-sumi-900">{title}</h2>
-        {sub && <p className="mt-1.5 text-small leading-relaxed text-sumi-500">{sub}</p>}
+        <h2 className="mt-1 break-words text-heading font-extrabold tracking-tight text-sumi-900">{title}</h2>
+        {sub && <p className="mt-1.5 text-small leading-relaxed text-sumi-600">{sub}</p>}
       </div>
       {right}
     </div>
@@ -87,7 +87,7 @@ export function PageHeader({
         <div className="min-w-0">
           {jp && <p className="font-jp text-caption font-medium tracking-[0.3em] text-shu-500">{jp}</p>}
           <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight text-sumi-900 sm:text-display">{title}</h1>
-          {sub && <p className="mt-2 max-w-2xl text-body-sm leading-relaxed text-sumi-500">{sub}</p>}
+          {sub && <p className="mt-2 max-w-2xl text-body-sm leading-relaxed text-sumi-600">{sub}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>
@@ -259,7 +259,7 @@ export function Modal({
 /* ─────────────── Таб ─────────────── */
 export function Tabs<T extends string>({
   value, onChange, items, className, size = "md",
-}: { value: T; onChange: (v: T) => void; items: { id: T; label: string; badge?: number | string; icon?: string }[]; className?: string; size?: "sm" | "md" }) {
+}: { value: T; onChange: (v: T) => void; items: { id: T; label: string; badge?: number | string; badgeTone?: "shu" | "sumi"; icon?: string }[]; className?: string; size?: "sm" | "md" }) {
   return (
     /* Утсан дээр бүх tab харагдана (2 багана), desktop дээр гүйлгэх эгнээ. */
     <div className={cn("no-scrollbar grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-1 rounded-xl bg-sumi-900/5 p-1 sm:flex sm:overflow-x-auto", className)}>
@@ -270,13 +270,16 @@ export function Tabs<T extends string>({
           className={cn(
             "relative flex items-center justify-center gap-1.5 rounded-lg font-bold transition-all sm:shrink-0 sm:justify-start",
             size === "sm" ? "min-h-11 px-2.5 py-1.5 text-caption sm:min-h-0" : "min-h-11 px-3.5 py-2 text-small sm:min-h-0",
-            value === it.id ? "bg-white text-sumi-900 shadow-sm" : "text-sumi-500 hover:text-sumi-800",
+            value === it.id ? "bg-white text-sumi-900 shadow-sm" : "text-sumi-600 hover:text-sumi-800",
           )}
         >
           {it.icon && <span className="font-jp text-small">{it.icon}</span>}
           {it.label}
           {it.badge !== undefined && it.badge !== 0 && (
-            <span className="rounded-full bg-shu-500 px-1.5 py-px font-mono text-caption font-bold text-white tabnum">{it.badge}</span>
+            <span className={cn(
+              "rounded-full px-1.5 py-px font-mono text-caption font-bold tabnum",
+              it.badgeTone === "sumi" ? "bg-sumi-900/10 text-sumi-700" : "bg-shu-500 text-white",
+            )}>{it.badge}</span>
           )}
         </button>
       ))}
@@ -288,9 +291,9 @@ export function Tabs<T extends string>({
 export function Empty({ icon = "空", title, sub, action }: { icon?: string; title: string; sub?: string; action?: ReactNode }) {
   return (
     <div className="grid place-items-center rounded-2xl border border-dashed border-sumi-900/15 bg-white/40 px-6 py-14 text-center">
-      <span className="font-mincho text-[2.6rem] font-bold text-sumi-900/15">{icon}</span>
-      <p className="mt-3 text-body font-extrabold text-sumi-800">{title}</p>
-      {sub && <p className="mt-1.5 max-w-sm text-small leading-relaxed text-sumi-500">{sub}</p>}
+      <span className="font-mincho text-[2.6rem] font-bold text-sumi-900/30">{icon}</span>
+      <p className="mt-3 text-body font-extrabold text-sumi-900">{title}</p>
+      {sub && <p className="mt-1.5 max-w-sm text-small leading-relaxed text-sumi-600">{sub}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -323,10 +326,10 @@ export function Stat({
     <div className="card-flat px-4 py-3.5">
       <div className="flex items-center gap-2">
         {icon && <span className={cn("font-jp text-small font-bold", `text-${tone}-600`)}>{icon}</span>}
-        <p className="text-caption font-bold uppercase tracking-wider text-sumi-500">{label}</p>
+        <p className="text-caption font-bold uppercase tracking-wider text-sumi-600">{label}</p>
       </div>
       <p className="mt-1.5 text-heading font-extrabold tabnum leading-none text-sumi-900">{value}</p>
-      {sub && <p className="mt-1 text-caption text-sumi-500">{sub}</p>}
+      {sub && <p className="mt-1 text-caption text-sumi-600">{sub}</p>}
     </div>
   );
 }
@@ -390,7 +393,7 @@ export function Pager({
       <Button size="sm" variant="outline" disabled={page <= 1} onClick={() => onPage(page - 1)}>←</Button>
       {list.map((it, i) =>
         it === "…" ? (
-          <span key={`e${i}`} className="px-1 text-sumi-400">…</span>
+          <span key={`e${i}`} className="px-1 text-sumi-600">…</span>
         ) : (
           <button
             key={it}

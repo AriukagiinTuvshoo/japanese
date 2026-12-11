@@ -86,7 +86,7 @@ export default function ListeningList() {
                   className={cn(
                     "min-h-11 rounded-lg px-3 text-caption font-bold tabnum transition",
                     on ? "bg-sumi-900 text-washi-50"
-                      : n === 0 ? "bg-sumi-900/5 text-sumi-400"
+                      : n === 0 ? "bg-sumi-900/5 text-sumi-500"
                         : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900",
                   )}
                 >
@@ -140,7 +140,7 @@ export default function ListeningList() {
               </div>
               <div className="flex min-w-0 flex-1 flex-col p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="min-w-0 font-jp text-body font-bold leading-snug">{l.titleJp}</h3>
+                  <h3 className="min-w-0 font-jp text-body font-bold leading-snug text-sumi-900">{l.titleJp}</h3>
                   <LevelBadge level={l.level} size="sm" />
                 </div>
                 <p className="mt-1 text-small font-semibold text-sumi-600">{l.titleMn}</p>

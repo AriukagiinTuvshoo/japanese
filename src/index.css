@@ -14,8 +14,7 @@
 
   /* Type scale — 10 шат (DR1). Зөвхөн font-size; line-height-г `leading-*` удирдана.
      caption → badge/meta/eyebrow, small → туслах, reading → уншлагын текст. */
-  --text-caption: 0.6875rem;   /* 11px — зөвхөн badge, eyebrow */
-  --text-caption: 0.75rem;   /* 12px — meta, chip */
+  --text-caption: 0.75rem;   /* 12px — meta, chip, badge */
   --text-small: 0.8125rem;   /* 13px — туслах текст */
   --text-body-sm: 0.875rem;  /* 14px — нягт жагсаалт */
   --text-body: 0.9375rem;    /* 15px — үндсэн текст */

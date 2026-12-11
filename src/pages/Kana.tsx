@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ALL_KANA, KANA_ROWS, type KanaItem } from "../data/kana";
 import { useStore } from "../lib/store";
-import { Button, Card, Chip, PageHeader, Ring, SectionTitle, SpeakButton, Tabs } from "../components/ui";
+import { Button, Card, Chip, PageHeader, Ring, SectionTitle, SpeakButton, Tabs, speak } from "../components/ui";
 import { ui } from "../lib/i18n";
 
 type View = "chart" | "quiz";
@@ -74,15 +74,19 @@ function Chart() {
                     {row.cells.map((cell, i) => (
                       <td key={i} className="p-0">
                         {cell ? (
-                          <div className="group relative flex min-h-[76px] flex-col items-center justify-center rounded-xl border border-sumi-900/8 bg-white/70 px-1 py-2 transition hover:border-shu-200 sm:h-[76px] sm:px-0 sm:py-0">
+                          <button
+                            type="button"
+                            onClick={() => speak(cell[0])}
+                            aria-label={`${script === "h" ? cell[0] : toKata(cell[0])}, ${cell[1]} — ${t.kanaTap}`}
+                            title={`${cell[0]} / ${toKata(cell[0])} · ${cell[1]}`}
+                            className="group relative flex min-h-[76px] w-full flex-col items-center justify-center rounded-xl border border-sumi-900/8 bg-white/70 px-1 py-2 transition hover:border-shu-300 hover:bg-shu-50/60 active:scale-[0.98] sm:h-[76px] sm:px-0 sm:py-0"
+                          >
                             <span className="font-jp text-title font-semibold leading-none text-sumi-900">
                               {script === "h" ? cell[0] : toKata(cell[0])}
                             </span>
-                            <span className="mt-1.5 font-mono text-caption text-sumi-500">{cell[1]}</span>
-                            {/* Утас дээр 44px товч нь үсгийг дардаг байсан — доор нь
-                                байрлуулна; desktop дээр хуучин буланд, hover-оор. */}
-                            <SpeakButton text={cell[0]} className="mt-1.5 sm:absolute sm:right-1 sm:top-1 sm:mt-0 sm:!h-8 sm:!w-8 sm:opacity-0 sm:transition sm:group-hover:opacity-100" />
-                          </div>
+                            <span className="mt-1.5 font-mono text-caption font-medium text-sumi-700">{cell[1]}</span>
+                            <span aria-hidden className="absolute right-1 top-0.5 text-caption leading-none text-sumi-500 transition sm:opacity-0 sm:group-hover:opacity-100">🔊</span>
+                          </button>
                         ) : (
                           <div className="min-h-[76px] sm:h-[76px]" />
                         )}
@@ -133,7 +137,7 @@ function KanaQuiz() {
   const chooseScript = (mode: typeof script) => setKata(mode === "k" || (mode === "both" && Math.random() < 0.5));
   useEffect(() => { chooseScript(script); }, [idx, script]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!cur) return <Card><p className="py-8 text-center text-sumi-500">{t.noKana}</p></Card>;
+  if (!cur) return <Card><p className="py-8 text-center text-sumi-600">{t.noKana}</p></Card>;
 
   const glyph = kata ? cur.k : cur.h;
 
@@ -171,13 +175,13 @@ function KanaQuiz() {
               { id: "k", label: t.katakanaRow },
             ]}
           />
-          <span className="ml-auto font-mono text-caption text-sumi-500 tabnum">{idx + 1} / {queue.length}</span>
+          <span className="ml-auto font-mono text-caption text-sumi-600 tabnum">{idx + 1} / {queue.length}</span>
         </div>
         <div className="grid place-items-center py-6">
           <span className="font-jp text-[6rem] font-semibold leading-none text-sumi-900 sm:text-[7rem]">{glyph}</span>
           <SpeakButton text={cur.h} className="mt-4" />
         </div>
-        <p className="mb-3 text-center text-small text-sumi-500">{t.pickKanaReading}</p>
+        <p className="mb-3 text-center text-small text-sumi-600">{t.pickKanaReading}</p>
         <div className="grid grid-cols-2 gap-3">
           {options.map((o) => {
             const isAns = choice !== null && o.r === cur.r;
@@ -202,7 +206,7 @@ function KanaQuiz() {
         {choice && (
           <div className="mt-5 flex items-center justify-between gap-3">
             <p className="text-body-sm font-semibold text-sumi-700">
-              {choice === cur.r ? `${t.correct2}.` : `${t.correctLabel} ${cur.r}`} · {cur.h} / {cur.k}
+              {choice === cur.r ? t.correct2 : `${t.correctLabel} ${cur.r}`} · {cur.h} / {cur.k}
             </p>
             <Button onClick={next}>{t.nextBtn}</Button>
           </div>
@@ -213,8 +217,8 @@ function KanaQuiz() {
           <span className="font-mono text-body font-bold tabnum">{score.ok}/{score.total}</span>
         </Ring>
         <div className="space-y-1.5">
-          <p className="text-small text-sumi-500">{t.currentStreak} <b className="tabnum text-sumi-900">{streak}</b></p>
-          <p className="text-small text-sumi-500">{t.bestScore}: <b className="tabnum text-sumi-900">{best}</b></p>
+          <p className="text-small text-sumi-600">{t.currentStreak} <b className="tabnum text-sumi-900">{streak}</b></p>
+          <p className="text-small text-sumi-600">{t.bestScore} <b className="tabnum text-sumi-900">{best}</b></p>
         </div>
         <Chip tone="sumi">{t.charsN(pool.length)}</Chip>
         <button onClick={restart} className="text-small font-bold text-ai-700 underline underline-offset-4">{t.retakeBtn}</button>

@@ -261,38 +261,39 @@ export default function Home() {
               <div className="min-w-0">
                 <p className="font-jp text-caption tracking-[0.28em] text-sumi-500">今日のミッション</p>
                 <h2 className="mt-0.5 text-subhead font-extrabold">{t.missionTitle}</h2>
-                <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                  <Chip tone={missionDone >= missionTotal ? "matcha" : "kin"}>
-                    {missionDone >= missionTotal ? t.missionDone : t.missionLeft(estimated)}
-                  </Chip>
-                  {plan && (
-                    <a href={href("today")} className="text-caption font-bold text-ai-600 underline underline-offset-4">{t.todayOpenFlow}</a>
-                  )}
-                  {/* Даалгавар нь планы түвшнээс бодогддог — толгойн түвшингээс
-                      ялгаатай бол мөргөлдөхгүйн тулд шошгож харуулна. */}
-                  {plan && planLevel !== level && (
-                    <a href={href("plan")}>
-                      <Chip tone="sumi">{t.planLevelChip(planLevel)}</Chip>
-                    </a>
-                  )}
-                  {plan && skippedToday > 0 && (
-                    <a href={href("today")}>
-                      <Chip tone="shu">{t.todaySkippedCount(skippedToday)}</Chip>
-                    </a>
-                  )}
-                </div>
               </div>
               <PaceSwitch value={pace.id} onChange={(minutes) => actions.patchProfile({ dailyGoal: minutes })} />
             </div>
 
-            {/* Нэг л үндсэн үйлдэл — толгойн навчийг бөглөхгүйгээр. */}
+            {/* Нэг мөр: төлөв, шошго зүүн талд — нэг үндсэн үйлдэл баруун талд. */}
             <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Chip tone={missionDone >= missionTotal ? "matcha" : "kin"}>
+                  {missionDone >= missionTotal ? t.missionDone : t.missionLeft(estimated)}
+                </Chip>
+                {/* Даалгавар нь планы түвшнээс бодогддог — толгойн түвшингээс
+                    ялгаатай бол мөргөлдөхгүйн тулд шошгож харуулна. */}
+                {plan && planLevel !== level && (
+                  <a href={href("plan")}>
+                    <Chip tone="sumi">{t.planLevelChip(planLevel)}</Chip>
+                  </a>
+                )}
+                {plan && skippedToday > 0 && (
+                  <a href={href("today")}>
+                    <Chip tone="shu">{t.todaySkippedCount(skippedToday)}</Chip>
+                  </a>
+                )}
+                {plan && (
+                  <a href={href("today")} className="text-caption font-bold text-ai-600 underline underline-offset-4">{t.todayOpenFlow}</a>
+                )}
+              </div>
+              {/* Нэг л үндсэн үйлдэл — толгойн навчийг бөглөхгүйгээр. */}
               <Button
                 size="md"
-                className="w-full whitespace-nowrap sm:w-auto"
+                className="w-full whitespace-nowrap sm:ml-auto sm:w-auto"
                 onClick={() => navigate(primaryTo)}
               >
-                {due.length ? t.reviewNBtn(due.length) : `▶ ${t.nextStepBtn}`}
+                {due.length ? t.reviewNBtn(due.length) : t.nextStepBtn}
               </Button>
             </div>
 
@@ -311,14 +312,14 @@ export default function Home() {
                       {pct >= 1 ? "✓" : m.icon}
                     </span>
                     <span className="flex min-w-0 flex-wrap items-baseline gap-2">
-                      <span className="text-body-sm font-bold text-sumi-800">{m.label}</span>
+                      <span className="text-body-sm font-semibold tracking-tight text-sumi-800">{m.label}</span>
                       {m.urgent ? <Chip tone="shu">{t.overdueChip(m.urgent)}</Chip> : null}
                     </span>
                     <span className="flex shrink-0 items-center gap-1.5">
                       <span className="font-mono text-small font-bold tabnum text-sumi-500">
                         {Math.min(m.done, m.target)}/{m.target}
                       </span>
-                      <span aria-hidden className="text-body-sm text-sumi-300 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-shu-500">→</span>
+                      <span aria-hidden className="text-small text-sumi-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-shu-500">›</span>
                     </span>
                     <Bar value={pct} tone={pct >= 1 ? "matcha" : "shu"} className="col-span-2 col-start-2" height={5} />
                   </a>

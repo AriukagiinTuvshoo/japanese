@@ -91,20 +91,20 @@ export const PROMPT_SUB: Record<Language, Record<string, string>> = {
 };
 
 export const QUIZ_MODES: { id: QuizMode; label: string; desc: string; labelEn: string; descEn: string; icon: string; tone: "shu" | "ai" | "matcha" | "kin" | "murasaki" }[] = [
-  { id: "vocab-jp-mn", label: "Япон → Монгол", desc: "Үгийн утгыг таа", labelEn: "Japanese → English", descEn: "Pick the word meaning", icon: "語", tone: "shu" },
+  { id: "vocab-jp-mn", label: "Япон → Монгол", desc: "Үгийн утгыг сонго", labelEn: "Japanese → English", descEn: "Pick the word meaning", icon: "語", tone: "shu" },
   { id: "vocab-mn-jp", label: "Монгол → Япон", desc: "Утгаас үгийг сана", labelEn: "English → Japanese", descEn: "Recall the word from its meaning", icon: "蒙", tone: "ai" },
   { id: "vocab-read", label: "Уншлага", desc: "Ханзны уншлагыг сонго", labelEn: "Reading", descEn: "Choose the correct reading", icon: "音", tone: "kin" },
-  { id: "vocab-listen", label: "Сонсгол", desc: "Дуудлагыг сонсоод таа", labelEn: "Listening", descEn: "Listen and pick the meaning", icon: "聴", tone: "murasaki" },
-  { id: "vocab-fill", label: "Өгүүлбэр бөглөх", desc: "Жишээн дэх дутуу үг", labelEn: "Fill the blank", descEn: "Complete the example sentence", icon: "文", tone: "matcha" },
-  { id: "kanji-mn", label: "Ханзны утга", desc: "Ханзны утгыг таа", labelEn: "Kanji meaning", descEn: "Pick the kanji meaning", icon: "漢", tone: "shu" },
-  { id: "kanji-read", label: "Ханзны уншлага", desc: "Он/кун уншлага", labelEn: "Kanji reading", descEn: "On/kun reading", icon: "読", tone: "ai" },
-  { id: "kanji-stroke", label: "Зурлагын тоо", desc: "Хэдэн зурлагатай вэ", labelEn: "Stroke count", descEn: "How many strokes", icon: "筆", tone: "kin" },
-  { id: "grammar-mn", label: "Дүрмийн утга", desc: "Дүрмийн утгыг таа", labelEn: "Grammar meaning", descEn: "Pick the pattern meaning", icon: "文", tone: "murasaki" },
-  { id: "grammar-use", label: "Дүрэм хэрэглээ", desc: "Зөв өгүүлбэрийг сонго", labelEn: "Grammar usage", descEn: "Pick the correct sentence", icon: "用", tone: "matcha" },
-  { id: "reading", label: "Уншиж ойлголт", desc: "Эх уншиж асуултад хариул", labelEn: "Reading comprehension", descEn: "Read a passage and answer", icon: "読", tone: "ai" },
-  { id: "mixed", label: "Холимог", desc: "Бүх төрлөөс хольж", labelEn: "Mixed", descEn: "All kinds combined", icon: "混", tone: "shu" },
-  { id: "weak", label: "Сул тал", desc: "Алдаж буй зүйлсээ давт", labelEn: "Weak points", descEn: "Drill what you miss", icon: "弱", tone: "shu" },
-  { id: "mistakes", label: "Алдааны дэвтэр", desc: "Алдсан асуултуудаа", labelEn: "Mistake log", descEn: "The ones you got wrong", icon: "誤", tone: "kin" },
+  { id: "vocab-listen", label: "Сонсгол", desc: "Сонсоод утгыг сонго", labelEn: "Listening", descEn: "Listen and pick the meaning", icon: "聴", tone: "murasaki" },
+  { id: "vocab-fill", label: "Өгүүлбэр бөглөх", desc: "Дутуу үгийг нөхө", labelEn: "Fill the blank", descEn: "Complete the example sentence", icon: "文", tone: "matcha" },
+  { id: "kanji-mn", label: "Ханзны утга", desc: "Ханзны утгыг сонго", labelEn: "Kanji meaning", descEn: "Pick the kanji meaning", icon: "漢", tone: "shu" },
+  { id: "kanji-read", label: "Ханзны уншлага", desc: "Он, кун уншлагыг сонго", labelEn: "Kanji reading", descEn: "On/kun reading", icon: "読", tone: "ai" },
+  { id: "kanji-stroke", label: "Зурлагын тоо", desc: "Ханз хэдэн зурлагатай вэ", labelEn: "Stroke count", descEn: "How many strokes", icon: "筆", tone: "kin" },
+  { id: "grammar-mn", label: "Дүрмийн утга", desc: "Дүрмийн утгыг сонго", labelEn: "Grammar meaning", descEn: "Pick the pattern meaning", icon: "文", tone: "murasaki" },
+  { id: "grammar-use", label: "Дүрмийн хэрэглээ", desc: "Зөв өгүүлбэрийг сонго", labelEn: "Grammar usage", descEn: "Pick the correct sentence", icon: "用", tone: "matcha" },
+  { id: "reading", label: "Уншиж ойлголт", desc: "Эх уншаад асуултад хариул", labelEn: "Reading comprehension", descEn: "Read a passage and answer", icon: "読", tone: "ai" },
+  { id: "mixed", label: "Холимог", desc: "Бүх төрлөөс хольсон", labelEn: "Mixed", descEn: "All kinds combined", icon: "混", tone: "shu" },
+  { id: "weak", label: "Сул тал", desc: "Алддаг зүйлээ давт", labelEn: "Weak points", descEn: "Drill what you miss", icon: "弱", tone: "shu" },
+  { id: "mistakes", label: "Алдааны дэвтэр", desc: "Алдсан асуултаа давт", labelEn: "Mistake log", descEn: "The ones you got wrong", icon: "誤", tone: "kin" },
 ];
 
 /** Тогтвортой төрлийн id-аас тухайн хэлний харуулах шошго. */

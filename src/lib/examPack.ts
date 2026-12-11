@@ -122,9 +122,14 @@ export interface WeightedResult {
 export function sectionCutoff(level: Level): number {
   return level === "N5" || level === "N4" ? 38 : 19;
 }
-/** Нийт тэнцэх оноо. */
+/** Албан ёсны нийт тэнцэх оноо (180-аас). */
+export const OFFICIAL_PASS_TOTAL: Record<Level, number> = {
+  N1: 100, N2: 90, N3: 95, N4: 90, N5: 80,
+};
+
+/** Нийт тэнцэх оноо — түвшин бүрийн албан ёсны босго. */
 export function totalCutoff(level: Level): number {
-  return level === "N5" || level === "N4" ? 80 : 90;
+  return OFFICIAL_PASS_TOTAL[level];
 }
 /** Хэсгийн дээд оноо — N5/N4-ийн нэгдсэн хэсэг 120. */
 export function sectionMax(level: Level, bucket: PackBucket): number {

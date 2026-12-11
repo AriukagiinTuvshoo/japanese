@@ -49,6 +49,8 @@ export interface KanjiWord {
   w: string;
   r: string;
   mn: string;
+  /** Монгол орчуулга байхгүй үед харагдах англи эх сурвалж. */
+  en?: string;
   lvl: Level;
 }
 

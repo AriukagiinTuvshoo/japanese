@@ -34,6 +34,9 @@ export default function Vocabulary() {
   const [state, setState] = useState<ExplorerState>("all");
   const [sort, setSort] = useState<"level" | "freq" | "kana" | "random">("level");
   const [page, setPage] = useState(1);
+  /* Чипүүд баруун зах руу халихгүй — илүүг товчоор дэлгэнэ. */
+  const [showAllTypes, setShowAllTypes] = useState(false);
+  const [showAllTopics, setShowAllTopics] = useState(false);
   /* Суралцах сесс идэвхтэй эсэх — идэвхтэй үед хуудасны толгой/табуудыг нууна. */
   const [studying, setStudying] = useState(false);
 
@@ -86,6 +89,28 @@ export default function Vocabulary() {
     return m;
   }, [words]);
 
+  const TYPE_LIMIT = 5;
+  const TOPIC_LIMIT = 6;
+  const typeChips = useMemo(() => (Object.keys(TYPE_LABEL[language]) as PosType[])
+    .filter((k) => typeCounts[k])
+    .map((k) => ({ id: k, label: TYPE_LABEL[language][k], count: typeCounts[k] ?? 0 })), [language, typeCounts]);
+  const topicChips = useMemo(() => (Object.keys(topicLabel[language]) as VocabTopic[])
+    .filter((key) => topicCounts[key])
+    .map((key) => ({ id: key, label: topicLabel[language][key], count: topicCounts[key] ?? 0 })), [language, topicCounts]);
+  /* Сонгосон чип дэлгэгдээгүй ч нуугдаж болохгүй. */
+  const visibleTypes = useMemo(() => {
+    if (showAllTypes) return typeChips;
+    const head = typeChips.slice(0, TYPE_LIMIT);
+    const active = typeChips.find((c) => c.id === type);
+    return active && !head.includes(active) ? [...head, active] : head;
+  }, [typeChips, showAllTypes, type]);
+  const visibleTopics = useMemo(() => {
+    if (showAllTopics) return topicChips;
+    const head = topicChips.slice(0, TOPIC_LIMIT);
+    const active = topicChips.find((c) => c.id === topic);
+    return active && !head.includes(active) ? [...head, active] : head;
+  }, [topicChips, showAllTopics, topic]);
+
   return (
     <div className="space-y-6">
       {/* Сесс идэвхтэй үед зөвхөн карт, прогресс, гарах товч үлдэнэ —
@@ -96,7 +121,7 @@ export default function Vocabulary() {
             <div>
               <p className="font-jp text-caption tracking-[0.3em] text-shu-500">単語帳</p>
               <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.vocab}</h1>
-              <p className="mt-1.5 text-body-sm text-sumi-500">
+              <p className="mt-1.5 text-body-sm text-sumi-600">
                 {LEVEL_LABEL[language][level]} ({level}) · {words ? `${words.length.toLocaleString()} ${t.wordsUnit}` : "…"}
                 {levelDue > 0 && <> · <span className="font-bold text-shu-600">{levelDue} {t.toReview}</span></>}
               </p>
@@ -111,7 +136,7 @@ export default function Vocabulary() {
             value={tab}
             onChange={(v) => set({ tab: v })}
             items={[
-              { id: "browse", label: t.listTab, icon: "一", badge: filtered.length || undefined },
+              { id: "browse", label: t.listTab, icon: "一", badge: filtered.length || undefined, badgeTone: "sumi" },
               { id: "learn", label: t.learnTab, icon: "学" },
               { id: "network", label: t.networkTab, icon: "網" },
               { id: "stats", label: t.statsTab, icon: "統" },
@@ -161,36 +186,60 @@ export default function Vocabulary() {
               />
             </div>
 
-            <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto">
+            <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label={t.filterByType}>
               <button
                 onClick={() => { setType("all"); setPage(1); }}
-                className={cn("shrink-0 rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
+                aria-pressed={type === "all"}
+                className={cn("rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
                   type === "all" ? "bg-sumi-900 text-washi-50" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}
               >
-                {t.all} {words?.length ?? 0}
+                {t.all} <span className="tabnum font-semibold">{words?.length ?? 0}</span>
               </button>
-              {(Object.keys(TYPE_LABEL[language]) as PosType[]).filter((k) => typeCounts[k]).map((k) => (
+              {visibleTypes.map((c) => (
                 <button
-                  key={k}
-                  onClick={() => { setType(k); setPage(1); }}
-                  className={cn("shrink-0 rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
-                    type === k ? "bg-sumi-900 text-washi-50" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}
+                  key={c.id}
+                  onClick={() => { setType(c.id); setPage(1); }}
+                  aria-pressed={type === c.id}
+                  className={cn("rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
+                    type === c.id ? "bg-sumi-900 text-washi-50" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}
                 >
-                  {TYPE_LABEL[language][k]} <span className="tabnum opacity-60">{typeCounts[k]}</span>
+                  {c.label} <span className="tabnum font-semibold">{c.count}</span>
                 </button>
               ))}
+              {typeChips.length > TYPE_LIMIT && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllTypes((v) => !v)}
+                  aria-expanded={showAllTypes}
+                  className="rounded-lg border border-sumi-900/15 px-2.5 py-1.5 text-caption font-bold text-sumi-600 transition hover:border-sumi-900/30 hover:text-sumi-900"
+                >
+                  {showAllTypes ? t.fewerFilters : t.moreFilters(typeChips.length - TYPE_LIMIT)}
+                </button>
+              )}
             </div>
-            <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto border-t border-sumi-900/8 pt-3" aria-label={t.filterByTopic}>
+            <div className="mt-3 flex flex-wrap gap-1.5 border-t border-sumi-900/8 pt-3" role="group" aria-label={t.filterByTopic}>
               <button onClick={() => { setTopic("all"); setPage(1); }}
-                className={cn("shrink-0 rounded-lg px-2.5 py-1.5 text-caption font-bold transition", topic === "all" ? "bg-shu-500 text-white" : "bg-shu-50 text-shu-700")}>
+                aria-pressed={topic === "all"}
+                className={cn("rounded-lg px-2.5 py-1.5 text-caption font-bold transition", topic === "all" ? "bg-shu-500 text-white" : "bg-shu-50 text-shu-700")}>
                 {t.allTopics}
               </button>
-              {(Object.keys(topicLabel[language]) as VocabTopic[]).filter((key) => topicCounts[key]).map((key) => (
-                <button key={key} onClick={() => { setTopic(key); setPage(1); }}
-                  className={cn("shrink-0 rounded-lg px-2.5 py-1.5 text-caption font-bold transition", topic === key ? "bg-shu-500 text-white" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}>
-                  {topicLabel[language][key]} <span className="tabnum opacity-60">{topicCounts[key]}</span>
+              {visibleTopics.map((c) => (
+                <button key={c.id} onClick={() => { setTopic(c.id); setPage(1); }}
+                  aria-pressed={topic === c.id}
+                  className={cn("rounded-lg px-2.5 py-1.5 text-caption font-bold transition", topic === c.id ? "bg-shu-500 text-white" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}>
+                  {c.label} <span className="tabnum font-semibold">{c.count}</span>
                 </button>
               ))}
+              {topicChips.length > TOPIC_LIMIT && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllTopics((v) => !v)}
+                  aria-expanded={showAllTopics}
+                  className="rounded-lg border border-sumi-900/15 px-2.5 py-1.5 text-caption font-bold text-sumi-600 transition hover:border-sumi-900/30 hover:text-sumi-900"
+                >
+                  {showAllTopics ? t.fewerFilters : t.moreFilters(topicChips.length - TOPIC_LIMIT)}
+                </button>
+              )}
             </div>
           </Card>
 
@@ -207,7 +256,7 @@ export default function Vocabulary() {
           )}
 
           <Pager page={page} pages={pages} onPage={setPage} />
-          {pages > 1 && <p className="text-center text-caption text-sumi-400">{t.totalWords(filtered.length.toLocaleString())}</p>}
+          {pages > 1 && <p className="text-center text-caption text-sumi-600">{t.totalWords(filtered.length.toLocaleString())}</p>}
         </>
       )}
     </div>
@@ -228,7 +277,7 @@ export function WordRow({ v }: { v: Vocab }) {
       <a href={href("vocab", v.id)} className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
           <span className="font-jp text-subhead font-bold leading-tight text-sumi-900">{v.w}</span>
-          <span className="truncate font-jp text-caption text-sumi-500">{v.r !== v.w ? v.r : ""}</span>
+          <span className="truncate font-jp text-caption text-sumi-600">{v.r !== v.w ? v.r : ""}</span>
         </div>
         <p className="mt-1 line-clamp-2 text-small leading-snug text-sumi-700">
           <span className={!v.mn?.length && language === "mn" ? "text-kin-600" : undefined}>{vocabMeaning(v, language)}</span>
@@ -238,7 +287,7 @@ export function WordRow({ v }: { v: Vocab }) {
           <span className={cn("inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-caption font-bold",
             stage.tone === "matcha" ? "bg-matcha-50 text-matcha-600"
               : stage.tone === "ai" ? "bg-ai-50 text-ai-600"
-                : stage.tone === "kin" ? "bg-kin-50 text-kin-600" : "bg-sumi-900/5 text-sumi-500")}>
+                : stage.tone === "kin" ? "bg-kin-50 text-kin-600" : "bg-sumi-900/5 text-sumi-600")}>
             {language === "en" ? stage.en : stage.mn}
           </span>
           {v.tier !== "jlpt" && <Chip tone="kin" className="!px-1.5 !py-0.5 !text-caption" title={t.extendedTip}>{t.extended}</Chip>}
@@ -315,7 +364,7 @@ function LevelStats({ words }: { words: Vocab[] }) {
             <div key={r.l}>
               <div className="flex items-baseline justify-between">
                 <span className="text-small font-bold text-sumi-700">{r.l}</span>
-                <span className="font-mono text-small font-bold tabnum text-sumi-500">{r.v.toLocaleString()} · {Math.round((r.v / total) * 100)}%</span>
+                <span className="font-mono text-small font-bold tabnum text-sumi-600">{r.v.toLocaleString()} · {Math.round((r.v / total) * 100)}%</span>
               </div>
               <Bar value={r.v / total} tone={r.tone} className="mt-1.5" height={7} />
             </div>
@@ -328,7 +377,7 @@ function LevelStats({ words }: { words: Vocab[] }) {
 
       <Card>
         <p className="text-body-sm font-extrabold">{t.mnStatusTitle}</p>
-        <p className="mt-1 text-small leading-relaxed text-sumi-500">
+        <p className="mt-1 text-small leading-relaxed text-sumi-600">
           {t.mnPolicy}
         </p>
         <div className="mt-4 space-y-3">
@@ -340,7 +389,7 @@ function LevelStats({ words }: { words: Vocab[] }) {
             <div key={r.l}>
               <div className="flex items-baseline justify-between">
                 <span className="text-small font-bold text-sumi-700">{r.l}</span>
-                <span className="font-mono text-small font-bold tabnum text-sumi-500">{r.v.toLocaleString()}</span>
+                <span className="font-mono text-small font-bold tabnum text-sumi-600">{r.v.toLocaleString()}</span>
               </div>
               <Bar value={r.v / total} tone={r.tone} className="mt-1.5" height={7} />
             </div>

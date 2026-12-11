@@ -63,7 +63,7 @@ export default function Writing({ char }: { char?: string }) {
         <div>
           <p className="font-jp text-caption tracking-[0.3em] text-shu-500">書き取り</p>
           <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.writeHero}</h1>
-          <p className="mt-1.5 text-body-sm text-sumi-500">
+          <p className="mt-1.5 text-body-sm text-sumi-600">
             {t.writeHeroSub(done, Math.round(avg))}
           </p>
         </div>
@@ -90,7 +90,7 @@ export default function Writing({ char }: { char?: string }) {
                   <span className="font-mincho text-[3rem] font-bold leading-none">{current.k}</span>
                   <div className="min-w-0">
                     <p className="text-body-sm font-bold">{language === "en" ? (current.en.join(", ") || current.mn.join(", ")) : (current.mn.join(", ") || current.en.join(", "))}</p>
-                    <p className="mt-0.5 font-jp text-caption text-sumi-500">
+                    <p className="mt-0.5 font-jp text-caption text-sumi-600">
                       音 {current.on.slice(0, 3).join("・") || "—"} / 訓 {current.kun.slice(0, 3).join("・") || "—"}
                     </p>
                   </div>
@@ -105,6 +105,7 @@ export default function Writing({ char }: { char?: string }) {
                     kanji={current.k}
                     paths={strokes[current.k] ?? []}
                     trace={trace}
+                    onToggleTrace={() => setTrace((v) => !v)}
                     onResult={(r) => actions.recordWriting(current.k, r.score)}
                   />
                 </div>
@@ -121,13 +122,13 @@ export default function Writing({ char }: { char?: string }) {
                   trace ? "border-shu-300 bg-shu-50" : "border-sumi-900/10 bg-white/70")}>
                 <span>
                   <span className="block text-small font-bold">{t.guideLine}</span>
-                  <span className="block text-caption text-sumi-500">{t.guideLineSub}</span>
+                  <span className="block text-caption text-sumi-600">{t.guideLineSub}</span>
                 </span>
                 <span className={cn("relative h-6 w-10 shrink-0 rounded-full transition", trace ? "bg-shu-500" : "bg-sumi-900/20")}>
                   <span className={cn("absolute top-1 h-4 w-4 rounded-full bg-white transition-all", trace ? "left-5" : "left-1")} />
                 </span>
               </button>
-              <p className="mt-4 text-caption leading-relaxed text-sumi-500">
+              <p className="mt-4 text-caption leading-relaxed text-sumi-600">
                 {t.scoringNote}
               </p>
             </Card>
@@ -150,7 +151,7 @@ export default function Writing({ char }: { char?: string }) {
                   <Bar value={avg / 100} tone="matcha" className="mt-1.5" />
                 </div>
               </div>
-              <div className="mt-4 rounded-xl bg-sumi-900/[0.045] px-3.5 py-3 text-caption leading-relaxed text-sumi-500">
+              <div className="mt-4 rounded-xl bg-sumi-900/[0.045] px-3.5 py-3 text-caption leading-relaxed text-sumi-600">
                 {t.masteredNote}
               </div>
             </Card>
@@ -160,7 +161,7 @@ export default function Writing({ char }: { char?: string }) {
 
       {mode === "browse" && (
         <Card>
-          <SectionTitle jp="漢字を選ぶ" title={t.kanjiPickTitle} sub={`${LEVEL_LABEL[language][level]} (${level}) — ${items?.length ?? 0} ${t.kanji.toLowerCase()}`} />
+          <SectionTitle jp="漢字を選ぶ" title={t.kanjiPickTitle} sub={`${LEVEL_LABEL[language][level]} (${level}) · ${t.kanjiCountN(items?.length ?? 0)}`} />
           <Input value={q} onChange={setQ} placeholder={t.kanjiOrMeaningPh} icon="🔎" className="max-w-sm" />
           <div className="mt-4 grid grid-cols-6 gap-1.5 sm:grid-cols-10 lg:grid-cols-14">
             {filtered.slice(0, 280).map((k) => {

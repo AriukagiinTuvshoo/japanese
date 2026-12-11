@@ -6,6 +6,7 @@ import { LEVELS, type Level } from "../lib/types";
 import { LEVEL_LABEL } from "../lib/text";
 import { ui } from "../lib/i18n";
 import { mistakeCounts } from "../lib/deletions";
+import { dueCards } from "../lib/srs";
 import { backupFilename, downloadJson } from "../lib/download";
 import { inspectImport, type ImportMode, type ImportSummary } from "../lib/importProgress";
 
@@ -30,11 +31,11 @@ export function AccountModal({ onClose }: { onClose: () => void }) {
         />
       </div>
       <div className="px-6 py-6">
-        {tab === "profile" && <Profile />}
+        {tab === "profile" && <Profile onOpenBackup={() => setTab("backup")} />}
         {tab === "settings" && <Settings />}
         {tab === "backup" && <BackupPanel />}
       </div>
-      <div className="flex flex-wrap items-center gap-3 border-t border-sumi-900/10 bg-white/50 px-6 py-3 text-caption text-sumi-500">
+      <div className="flex flex-wrap items-center gap-3 border-t border-sumi-900/10 bg-white/50 px-6 py-3 text-caption text-sumi-600">
         <span className="tabnum">{t.level} {levelInfo.level}</span>
         <span>·</span>
         <span className="tabnum">{doc.xp.toLocaleString()} {t.pointsUnit2}</span>
@@ -48,7 +49,7 @@ export function AccountModal({ onClose }: { onClose: () => void }) {
   );
 }
 
-export function Profile() {
+export function Profile({ onOpenBackup }: { onOpenBackup?: () => void }) {
   const { doc, actions, streak, levelInfo, today } = useStore();
   const language = doc.profile.language ?? "mn";
   const t = ui[language];
@@ -56,7 +57,9 @@ export function Profile() {
   const [name, setName] = useState(p.name);
   const [saved, setSaved] = useState(false);
   const mistakeTally = mistakeCounts(doc.mistakes);
+  const due = dueCards(doc.srs).length;
   const displayName = p.name.trim() || t.defaultProfileName;
+  const canSaveName = name.trim().length > 0 && name.trim() !== p.name.trim();
 
   useEffect(() => {
     if (!saved) return;
@@ -65,6 +68,7 @@ export function Profile() {
   }, [saved]);
 
   const saveName = () => {
+    if (!canSaveName) return;
     actions.patchProfile({ name: name.trim() });
     setSaved(true);
   };
@@ -77,10 +81,10 @@ export function Profile() {
         </span>
         <div className="min-w-0">
           <p className="truncate text-body font-extrabold">{displayName}</p>
-          <p className="truncate text-small text-sumi-500">
+          <p className="truncate text-small text-sumi-600">
             {t.level} {levelInfo.level} · {doc.xp.toLocaleString()} {t.pointsUnit2}
           </p>
-          <p className="mt-0.5 text-caption text-sumi-400">
+          <p className="mt-0.5 text-caption text-sumi-600">
             {streak} {t.days} · {t.dailyGoalRow}: {p.dailyGoal} {t.minutes}
           </p>
         </div>
@@ -97,9 +101,9 @@ export function Profile() {
             placeholder={t.namePlaceholder}
             className="h-11 min-w-0 flex-1 rounded-xl border border-sumi-900/15 bg-white px-4 text-body-sm font-semibold outline-none focus:border-shu-500"
           />
-          <Button onClick={saveName}>{t.save}</Button>
+          <Button onClick={saveName} disabled={!canSaveName}>{t.save}</Button>
         </div>
-        <p className="mt-1.5 text-caption text-sumi-400">
+        <p className={cn("mt-1.5 text-caption", saved ? "font-bold text-matcha-700" : "text-sumi-600")}>
           {saved ? t.profileNameSaved : t.profileNameHint}
         </p>
       </label>
@@ -111,7 +115,7 @@ export function Profile() {
             <button key={lang} onClick={() => actions.patchProfile({ language: lang })}
               aria-pressed={language === lang}
               className={cn("h-9 flex-1 rounded-lg font-mono text-caption font-extrabold transition",
-                language === lang ? "bg-shu-500 text-white" : "text-sumi-500 hover:text-sumi-900")}>
+                language === lang ? "bg-shu-500 text-white" : "text-sumi-600 hover:text-sumi-900")}>
               {lang === "mn" ? "Монгол" : "English"}
             </button>
           ))}
@@ -123,23 +127,33 @@ export function Profile() {
         <div className="grid gap-3 sm:grid-cols-2">
           {[
             { l: t.targetLevelLabel, v: p.target },
-            { l: t.currentLevelRow, v: p.current === "zero" ? t.beginner : p.current },
+            { l: t.selectedLevelRow, v: p.current === "zero" ? t.beginner : p.current },
             { l: t.today, v: `${today.min}/${p.dailyGoal} ${t.minutes}` },
             { l: t.srsCardsRow, v: Object.keys(doc.srs).length.toLocaleString() },
             { l: t.reviewsRow, v: Object.values(doc.srs).reduce((a, c) => a + c.n, 0).toLocaleString() },
-            { l: t.mistakesRow, v: t.mistakeCountsLabel(mistakeTally.records, mistakeTally.remaining) },
+            { l: t.srsDueRow, v: due.toLocaleString() },
+            { l: t.mistakesRow, v: mistakeTally.records.toLocaleString() },
           ].map((x) => (
             <div key={x.l} className="card-flat px-4 py-3">
-              <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{x.l}</p>
+              <p className="text-caption font-bold uppercase tracking-wide text-sumi-600">{x.l}</p>
               <p className="mt-1 font-mono text-reading font-extrabold">{x.v}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <p className="rounded-2xl border border-kin-100 bg-kin-50/60 p-4 text-small leading-relaxed text-kin-700">
-        {t.localOnlyBody}
-      </p>
+      <div className="rounded-2xl border border-kin-100 bg-kin-50/60 p-4 text-small leading-relaxed text-kin-700">
+        <p>{t.localOnlyBody}</p>
+        {onOpenBackup && (
+          <button
+            type="button"
+            onClick={onOpenBackup}
+            className="mt-2 min-h-11 rounded-lg border border-kin-300 bg-white/70 px-3 py-1.5 text-caption font-bold text-kin-800 transition hover:bg-white"
+          >
+            {t.backupTab} →
+          </button>
+        )}
+      </div>
     </div>
   );
 }
@@ -194,7 +208,7 @@ export function Settings() {
 
       <div className="rounded-2xl border border-sumi-900/10 bg-white/60 p-4">
         <p className="text-body-sm font-bold">{t.examDateTitle}</p>
-        <p className="mt-1 text-caption text-sumi-500">{t.examDateSub}</p>
+        <p className="mt-1 text-caption text-sumi-600">{t.examDateSub}</p>
         <input type="date" value={p.examDate} onChange={(e) => actions.patchProfile({ examDate: e.target.value })}
           className="mt-2.5 h-10 rounded-xl border border-sumi-900/15 bg-white px-3 text-small font-semibold outline-none focus:border-shu-500" />
       </div>
@@ -207,7 +221,7 @@ function Toggle({ label, sub, on, onChange }: { label: string; sub?: string; on:
     <div className="flex items-center justify-between rounded-xl border border-sumi-900/10 bg-white/60 px-4 py-3">
       <div>
         <p className="text-body-sm font-bold">{label}</p>
-        {sub && <p className="text-caption text-sumi-500">{sub}</p>}
+        {sub && <p className="text-caption text-sumi-600">{sub}</p>}
       </div>
       <button
         onClick={() => onChange(!on)}
@@ -279,7 +293,7 @@ export function BackupPanel() {
 
       <div className="rounded-2xl border border-sumi-900/10 bg-white/60 p-4">
         <p className="text-body-sm font-bold">{t.fileBackup}</p>
-        <p className="mt-1 text-caption text-sumi-500">{t.fileBackupBody}</p>
+        <p className="mt-1 text-caption text-sumi-600">{t.fileBackupBody}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button size="sm" variant="dark" onClick={exportData}>{t.downloadBtn}</Button>
           <Button size="sm" variant="outline" onClick={() => fileRef.current?.click()}>{t.restoreBtn}</Button>
@@ -298,7 +312,7 @@ export function BackupPanel() {
             {t.resetBtn}
           </Button>
         </div>
-        <div className="mt-3 flex flex-wrap gap-3 text-caption text-sumi-400">
+        <div className="mt-3 flex flex-wrap gap-3 text-caption text-sumi-600">
           <span className="tabnum">{t.srsCardsRow} {Object.keys(doc.srs).length.toLocaleString()}</span>
           <span className="tabnum">{t.reviewsRow} {Object.values(doc.srs).reduce((a, c) => a + c.n, 0).toLocaleString()}</span>
           <span className="tabnum">{t.mistakesRow} {t.mistakeCountsLabel(mistakeTally.records, mistakeTally.remaining)}</span>
@@ -310,10 +324,10 @@ export function BackupPanel() {
           <p className="text-body-sm font-extrabold text-ai-700">{copy.importTitle}</p>
           <p className="mt-1 text-caption leading-relaxed text-sumi-600">{copy.importBody}</p>
           <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-caption tabnum text-sumi-700">
-            <dt className="text-sumi-500">{t.srsCardsRow}</dt><dd className="font-bold">{pending.summary.srsCards.toLocaleString()}</dd>
-            <dt className="text-sumi-500">XP</dt><dd className="font-bold">{pending.summary.xp.toLocaleString()}</dd>
-            <dt className="text-sumi-500">{en ? "Profile" : "Профайл"}</dt><dd className="truncate font-bold">{pending.summary.name || "—"}</dd>
-            <dt className="text-sumi-500">{en ? "Exported" : "Нөөцлөсөн"}</dt>
+            <dt className="text-sumi-600">{t.srsCardsRow}</dt><dd className="font-bold">{pending.summary.srsCards.toLocaleString()}</dd>
+            <dt className="text-sumi-600">XP</dt><dd className="font-bold">{pending.summary.xp.toLocaleString()}</dd>
+            <dt className="text-sumi-600">{en ? "Profile" : "Профайл"}</dt><dd className="truncate font-bold">{pending.summary.name || "—"}</dd>
+            <dt className="text-sumi-600">{en ? "Exported" : "Нөөцлөсөн"}</dt>
             <dd className="font-bold">{pending.summary.updatedAt ? new Date(pending.summary.updatedAt).toLocaleDateString() : "—"}</dd>
           </dl>
           <div className="mt-3 flex flex-wrap gap-2">

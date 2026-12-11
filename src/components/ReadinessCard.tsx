@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { cn } from "../utils/cn";
 import { useStore } from "../lib/store";
 import { navigate } from "../lib/router";
@@ -25,6 +25,8 @@ export function ReadinessCard({ initialLevel }: { initialLevel?: Level }) {
   const t = ui[language];
   const current: Level = doc.profile.current === "zero" ? doc.profile.target : doc.profile.current;
   const [level, setLevel] = useState<Level>(initialLevel ?? current);
+  /* Дээд глобал түвшин солигдоход дотоод dropdown хамт шинэчлэгдэнэ. */
+  useEffect(() => { setLevel(initialLevel ?? current); }, [current, initialLevel]);
   const r = useMemo(() => readiness(doc, level), [doc, level]);
 
   const tone = r.score >= 70 ? "matcha" : r.score >= 45 ? "kin" : "shu";
@@ -49,7 +51,7 @@ export function ReadinessCard({ initialLevel }: { initialLevel?: Level }) {
         <div className="rounded-2xl border border-dashed border-sumi-900/15 bg-sumi-900/[0.02] p-4">
           <p className="text-small leading-relaxed text-sumi-600">{t.readinessNoData}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Button size="sm" onClick={() => navigate(`quiz?level=${level}`)}>{t.quizHero}</Button>
+            <Button size="sm" className="text-white" onClick={() => navigate(`quiz?level=${level}`)}>{t.quizHero}</Button>
             <Button size="sm" variant="outline" onClick={() => navigate(`mock?level=${level}`)}>{t.mockHero}</Button>
           </div>
         </div>
@@ -59,7 +61,7 @@ export function ReadinessCard({ initialLevel }: { initialLevel?: Level }) {
             <Ring value={r.score / 100} size={110} stroke={9} tone={tone}>
               <div className="text-center">
                 <p className="font-mono text-title font-extrabold leading-none tabnum">{r.score}%</p>
-                <p className="mt-1 text-caption font-bold text-sumi-400">/ 100</p>
+                <p className="mt-1 text-caption font-bold text-sumi-600">/ 100</p>
               </div>
             </Ring>
             <div className="min-w-0 flex-1 space-y-3">
@@ -69,14 +71,14 @@ export function ReadinessCard({ initialLevel }: { initialLevel?: Level }) {
                   <div key={p.id}>
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                       <span className="text-small font-bold text-sumi-700">{label}</span>
-                      <span className="font-mono text-caption tabnum text-sumi-500">
+                      <span className="font-mono text-caption tabnum text-sumi-600">
                         {p.hasData ? t.readinessPillarMeta(p.correct, p.total, Math.round((p.accuracy ?? 0) * 100)) : "—"}
                       </span>
                     </div>
                     <Bar value={p.hasData ? p.score / 100 : 0} tone={p.score >= 70 ? "matcha" : p.score >= 45 ? "kin" : "shu"} className="mt-1.5" height={6} />
                     <div className="mt-1 flex flex-wrap gap-1.5">
                       {p.mistakes > 0 && <Chip tone="shu" className="max-w-full whitespace-normal text-left leading-snug">{t.readinessMistakePenalty(p.mistakes)}</Chip>}
-                      {!p.hasData && <span className="text-caption text-sumi-400">{t.readinessNoData}</span>}
+                      {!p.hasData && <span className="text-caption text-sumi-600">{t.readinessNoData}</span>}
                     </div>
                   </div>
                 );
@@ -87,11 +89,11 @@ export function ReadinessCard({ initialLevel }: { initialLevel?: Level }) {
           <div className="mt-5 border-t border-sumi-900/8 pt-4">
             <p className="text-body-sm font-extrabold">{t.readinessTrend}</p>
             {r.trend.length === 0 ? (
-              <p className="mt-1.5 text-small text-sumi-500">{t.readinessTrendEmpty}</p>
+              <p className="mt-1.5 text-small text-sumi-600">{t.readinessTrendEmpty}</p>
             ) : (
               <div className="mt-3 flex h-20 items-end gap-1.5" aria-hidden>
                 {r.trend.map((p) => (
-                  <div key={`${p.at}-${p.pct}`} className="flex-1" title={`${p.pct}% · ${p.total}/${p.max}`}>
+                  <div key={`${p.at}-${p.pct}`} className="flex h-full flex-1 items-end" title={`${p.pct}% · ${p.total}/${p.max}`}>
                     <div
                       className={cn("w-full rounded-t", p.pct >= 70 ? "bg-matcha-500" : p.pct >= 50 ? "bg-kin-500" : "bg-shu-500")}
                       style={{ height: `${Math.max(4, (p.pct / trendMax) * 100)}%` }}
@@ -111,7 +113,7 @@ export function ReadinessCard({ initialLevel }: { initialLevel?: Level }) {
                   <li key={w.id} className="flex flex-wrap items-center gap-2 py-2.5">
                     <LevelBadge level={level} size="sm" />
                     <span className="text-small font-bold text-sumi-800">{pillarLabel(t, w.id)}</span>
-                    <span className="font-mono text-caption tabnum text-sumi-500">{w.score}%</span>
+                    <span className="font-mono text-caption tabnum text-sumi-600">{w.score}%</span>
                     {p && p.mistakes > 0 && <Chip tone="shu" className="max-w-full whitespace-normal text-left leading-snug">{t.readinessMistakePenalty(p.mistakes)}</Chip>}
                     <button
                       onClick={() => navigate(w.to)}
@@ -124,7 +126,7 @@ export function ReadinessCard({ initialLevel }: { initialLevel?: Level }) {
               })}
             </ul>
           </div>
-          <p className="mt-3 text-caption leading-relaxed text-sumi-400">{t.readinessNote}</p>
+          <p className="mt-3 text-caption leading-relaxed text-sumi-600">{t.readinessNote}</p>
         </>
       )}
     </Card>

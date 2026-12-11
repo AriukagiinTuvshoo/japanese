@@ -346,7 +346,7 @@ export function QuizRunner({
             {q.kind === "grammar" && <Chip tone="murasaki">{t.grammarChip}</Chip>}
             {q.star && <Chip tone="kin">★ {t.starChip}</Chip>}
           </div>
-          <p className="mt-1.5 font-mono text-caption font-bold tabnum text-sumi-500">
+          <p className="mt-1.5 font-mono text-caption font-bold tabnum text-sumi-600">
             {t.questionN} {idx + 1} / {total}
             {!options.exam && stats.answered > 0 && <> · {t.correctShort} {stats.correct}</>}
           </p>
@@ -593,7 +593,7 @@ export function QuizRunner({
               {idx + 1 >= total ? t.finishBtn2 : t.nextBtn}
             </Button>
           ) : (
-            <p className="text-small text-sumi-400">{q.star ? t.starPickHint : t.chooseAnswer}</p>
+            <p className="text-small text-sumi-600">{q.star ? t.starPickHint : t.chooseAnswer}</p>
           )}
           {!canAdvance && (
             <Button
@@ -680,7 +680,7 @@ export function ResultView({
           <Ring value={pct} size={110} stroke={9} tone={pct >= 0.6 ? "matcha" : pct >= 0.4 ? "kin" : "shu"}>
             <div className="text-center">
               <p className="font-mono text-title font-extrabold leading-none tabnum text-sumi-900">{Math.round(pct * 100)}%</p>
-              <p className="mt-0.5 text-caption font-bold text-sumi-400">{t.pointsUnit}</p>
+              <p className="mt-0.5 text-caption font-bold text-sumi-600">{t.pointsUnit}</p>
             </div>
           </Ring>
           <div className="min-w-0 flex-1">
@@ -689,7 +689,7 @@ export function ResultView({
             <p className="mt-2 text-body-sm text-sumi-600">
               {t.resultOf(correct, total, minutes)}
             </p>
-            <p className="mt-1 text-caption text-sumi-400">{t.practiceScoreNote}</p>
+            <p className="mt-1 text-caption text-sumi-600">{t.practiceScoreNote}</p>
           </div>
         </div>
 

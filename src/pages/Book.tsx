@@ -40,11 +40,14 @@ export default function Book() {
   const [sections, setSections] = useState<Record<SectionId, boolean>>({ kanji: true, vocab: true, grammar: true });
   const [opts, setOpts] = useState({ readings: true, meanings: true, words: false, examples: false, noteLines: false, strokes: false, blanks: false });
   const [editing, setEditing] = useState<string | null>(null);
+  const [volume, setVolume] = useState(1);
+  const [srsOnly, setSrsOnly] = useState(false);
   const [draftNote, setDraftNote] = useState("");
   const [data, setData] = useState<BookData | null>(null);
   const [strokes, setStrokes] = useState<StrokeMap | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
+  useEffect(() => { setVolume(1); }, [data]);
   const [estPages, setEstPages] = useState(0);
   const sheetRef = useRef<HTMLElement | null>(null);
 
@@ -53,6 +56,31 @@ export default function Book() {
 
   const rows = data
     ? (sections.kanji ? data.kanji.length : 0) + (sections.vocab ? data.vocab.length : 0) + (sections.grammar ? data.grammar.length : 0)
+    : 0;
+  const VOLUME_SIZE = 500;
+  const volumeCount = rows > 0 ? Math.ceil(rows / VOLUME_SIZE) : 0;
+
+  /** Сонгосон ботийн мөрүүд (том номыг хэсэглэж хэвлэх). */
+  const viewData = useMemo<BookData | null>(() => {
+    if (!data) return null;
+    if (rows <= VOLUME_SIZE) return data;
+    const start = (volume - 1) * VOLUME_SIZE;
+    const end = volume * VOLUME_SIZE;
+    let offset = 0;
+    const slice = (arr: any[]) => {
+      const s = Math.max(0, start - offset);
+      const e = Math.max(0, end - offset);
+      offset += arr.length;
+      return arr.slice(s, e);
+    };
+    return {
+      kanji: sections.kanji ? slice(data.kanji) : [],
+      vocab: sections.vocab ? slice(data.vocab) : [],
+      grammar: sections.grammar ? slice(data.grammar) : [],
+    };
+  }, [data, volume, sections, rows]);
+  const viewRows = viewData
+    ? (sections.kanji ? viewData.kanji.length : 0) + (sections.vocab ? viewData.vocab.length : 0) + (sections.grammar ? viewData.grammar.length : 0)
     : 0;
 
   /** Харагдаж буй мөрүүдийн түлхүүр — тэмдэглэл/суралцсан нь эдгээрт хадгалагдана. */
@@ -118,7 +146,9 @@ export default function Book() {
         Promise.all(levels.map((l) => loadStrokes(l))),
       ]);
       const inLevels = <T extends { lvl: Level }>(arr: T[]) => arr.filter((x) => levels.includes(x.lvl));
-      setData({ kanji: inLevels(kanji), vocab: inLevels(vocab), grammar: inLevels(grammar) });
+      let vocabFiltered = inLevels(vocab);
+      if (srsOnly) vocabFiltered = vocabFiltered.filter((v) => !!doc.srs[v.id]);
+      setData({ kanji: inLevels(kanji), vocab: vocabFiltered, grammar: inLevels(grammar) });
       setStrokes(Object.assign({}, ...strokeMaps));
     } catch (e) {
       setError(e);
@@ -161,7 +191,7 @@ export default function Book() {
           onClick={() => actions.toggleBookDone(key)}
           className={cn(
             "grid h-8 w-8 place-items-center rounded-full border text-caption font-bold transition",
-            done ? "border-shu-500 bg-shu-500 text-white" : "border-sumi-900/20 text-sumi-400 hover:border-sumi-900/40",
+            done ? "border-shu-500 bg-shu-500 text-white" : "border-sumi-900/20 text-sumi-600 hover:border-sumi-900/40",
           )}
         >
           {done ? "✓" : "○"}
@@ -173,7 +203,7 @@ export default function Book() {
           onClick={() => startNote(key, doc.bookNotes?.[key] ?? "")}
           className={cn(
             "grid h-8 w-8 place-items-center rounded-full border text-caption transition",
-            hasNote ? "border-kin-600 bg-kin-50 text-kin-600" : "border-sumi-900/20 text-sumi-500 hover:border-sumi-900/40",
+            hasNote ? "border-kin-600 bg-kin-50 text-kin-600" : "border-sumi-900/20 text-sumi-600 hover:border-sumi-900/40",
           )}
         >
           ✎
@@ -264,7 +294,7 @@ export default function Book() {
         on ? "border-shu-500 bg-shu-500 text-white" : "border-sumi-900/15 bg-white/70 text-sumi-600 hover:border-sumi-900/30",
       )}
     >
-      <span aria-hidden className={cn("font-mono", on ? "text-white" : "text-sumi-400")}>{on ? "✓" : "＋"}</span>
+      <span aria-hidden className={cn("font-mono", on ? "text-white" : "text-sumi-600")}>{on ? "✓" : "＋"}</span>
       {children}
     </button>
   );
@@ -274,28 +304,35 @@ export default function Book() {
       <div className="no-print">
         <p className="font-jp text-caption font-medium tracking-[0.3em] text-shu-500">製本 · BOOK</p>
         <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight text-sumi-900">{t.bookTitle}</h1>
-        <p className="mt-2 max-w-2xl text-small leading-relaxed text-sumi-500">{t.bookSub}</p>
+        <p className="mt-2 max-w-2xl text-small leading-relaxed text-sumi-600">{t.bookSub}</p>
       </div>
 
       <div className="no-print card space-y-5 p-5">
         <div>
-          <p className="text-caption font-bold uppercase tracking-wider text-sumi-500">{t.bookLevels}</p>
+          <p className="text-caption font-bold uppercase tracking-wider text-sumi-600">{t.bookLevels}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {LEVELS.map((l) => <Toggle key={l} on={levels.includes(l)} onClick={() => toggleLevel(l)}>{l}</Toggle>)}
           </div>
         </div>
 
         <div>
-          <p className="text-caption font-bold uppercase tracking-wider text-sumi-500">{t.bookSections}</p>
+          <p className="text-caption font-bold uppercase tracking-wider text-sumi-600">{t.bookSections}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <Toggle on={sections.kanji} onClick={() => setSections((s) => ({ ...s, kanji: !s.kanji }))}>{t.bookKanji}</Toggle>
             <Toggle on={sections.vocab} onClick={() => setSections((s) => ({ ...s, vocab: !s.vocab }))}>{t.bookVocab}</Toggle>
             <Toggle on={sections.grammar} onClick={() => setSections((s) => ({ ...s, grammar: !s.grammar }))}>{t.bookGrammar}</Toggle>
           </div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            <button type="button" onClick={() => setSections({ kanji: true, vocab: true, grammar: true })} className="rounded-lg bg-sumi-900/5 px-2.5 py-1.5 text-caption font-bold text-sumi-600 hover:text-sumi-900">Бүгд</button>
+            <button type="button" onClick={() => setSections({ kanji: true, vocab: false, grammar: false })} className="rounded-lg bg-sumi-900/5 px-2.5 py-1.5 text-caption font-bold text-sumi-600 hover:text-sumi-900">Ханз</button>
+            <button type="button" onClick={() => setSections({ kanji: false, vocab: true, grammar: false })} className="rounded-lg bg-sumi-900/5 px-2.5 py-1.5 text-caption font-bold text-sumi-600 hover:text-sumi-900">Үг</button>
+            <button type="button" onClick={() => setSections({ kanji: false, vocab: false, grammar: true })} className="rounded-lg bg-sumi-900/5 px-2.5 py-1.5 text-caption font-bold text-sumi-600 hover:text-sumi-900">Дүрэм</button>
+            <Toggle on={srsOnly} onClick={() => setSrsOnly((v) => !v)}>Зөвхөн SRS-д байгаа</Toggle>
+          </div>
         </div>
 
         <div>
-          <p className="text-caption font-bold uppercase tracking-wider text-sumi-500">{t.bookOptions}</p>
+          <p className="text-caption font-bold uppercase tracking-wider text-sumi-600">{t.bookOptions}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <Toggle on={opts.readings} onClick={() => setOpts((o) => ({ ...o, readings: !o.readings }))}>{t.bookOptReadings}</Toggle>
             <Toggle on={opts.meanings} onClick={() => setOpts((o) => ({ ...o, meanings: !o.meanings }))}>{t.bookOptMeanings}</Toggle>
@@ -305,21 +342,41 @@ export default function Book() {
             <Toggle on={opts.blanks} onClick={() => setOpts((o) => ({ ...o, blanks: !o.blanks }))}>{t.bookOptBlank}</Toggle>
             <Toggle on={opts.noteLines} onClick={() => setOpts((o) => ({ ...o, noteLines: !o.noteLines }))}>{t.bookNoteLines}</Toggle>
           </div>
-          <p className="mt-2 text-caption leading-relaxed text-sumi-500">{t.bookNoteHint}</p>
+          <p className="mt-2 text-caption leading-relaxed text-sumi-600">{t.bookNoteHint}</p>
         </div>
+
+        {data && rows > VOLUME_SIZE && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-caption font-bold text-sumi-600">Боть:</span>
+            {Array.from({ length: volumeCount }, (_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setVolume(i + 1)}
+                className={cn("rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
+                  volume === i + 1 ? "bg-sumi-900 text-white" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}
+              >
+                {`Боть ${i + 1} (${i * VOLUME_SIZE + 1}–${Math.min((i + 1) * VOLUME_SIZE, rows)})`}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-3 border-t border-sumi-900/8 pt-4">
           <Button onClick={build} disabled={!canBuild}>{data ? t.bookBuildAgain : t.bookBuild}</Button>
-          <Button variant="outline" onClick={printBook} disabled={!data || rows === 0 || !levels.length || !activeSections.length}>{t.bookPrint}</Button>
-          {data && <span className="text-caption font-semibold tabnum text-sumi-500">{t.bookPages(estPages)}</span>}
-          {busy && <span className="text-small font-bold text-sumi-500">{t.bookPreparing}</span>}
+          <Button variant="outline" onClick={printBook} disabled={!viewData || viewRows === 0 || !levels.length || !activeSections.length}>{t.bookPrint}</Button>
+          {data && <span className="text-caption font-semibold tabnum text-sumi-600">{t.bookPages(estPages)}</span>}
+          {busy && <span className="text-small font-bold text-sumi-600">{t.bookPreparing}</span>}
           {data && <Chip tone={rows > 4000 ? "kin" : "matcha"}>{t.bookRows(rows)}</Chip>}
-          {data && <span className="text-caption font-semibold text-sumi-500">{t.bookProgress(doneCount, rowKeys.length, noteCount)}</span>}
-          <span className="text-caption text-sumi-500">{t.bookPrintHint}</span>
+          {data && <span className="text-caption font-semibold text-sumi-600">{t.bookProgress(doneCount, rowKeys.length, noteCount)}</span>}
+          <span className="text-caption text-sumi-600">{t.bookPrintHint}</span>
         </div>
         {!levels.length && <p className="text-small font-bold text-shu-600">{t.bookEmpty}</p>}
-        {rows > 4000 && <p className="text-small font-bold text-kin-600">{t.bookTooBig}</p>}
-        {data && estPages > 250 && <p className="text-small font-bold text-kin-600">{t.bookPagesWarn}</p>}
+        {data && (rows > VOLUME_SIZE || estPages > 250) && (
+          <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-small font-bold text-amber-800">
+            {rows > VOLUME_SIZE ? t.bookTooBig : t.bookPagesWarn}
+          </div>
+        )}
         {error != null && <p className="text-small font-bold text-shu-600">{String((error as Error)?.message ?? error)}</p>}
       </div>
 
@@ -331,7 +388,7 @@ export default function Book() {
                 <div>
                   <p className="book-kicker">NIHONGO DŌJŌ · 日本語道場</p>
                   <h1 className="book-title mt-3 font-mincho">{t.bookCoverTitleShort}</h1>
-                  <p className="mt-2 text-small font-semibold tracking-[0.14em] text-sumi-500">{levels.join(" · ")} · 漢字 · 単語 · 文法</p>
+                  <p className="mt-2 text-small font-semibold tracking-[0.14em] text-sumi-600">{levels.join(" · ")} · 漢字 · 単語 · 文法</p>
                 </div>
                 <span className="book-seal font-mincho" aria-hidden>道</span>
               </div>
@@ -357,17 +414,17 @@ export default function Book() {
                 </div>
               </dl>
 
-              <p className="mt-8 max-w-xl text-caption leading-relaxed text-sumi-500">{t.bookProvenance}</p>
-              <p className="mt-1 text-caption text-sumi-500">{t.bookMqNote(mqCounts.draft, mqCounts.auto)}</p>
+              <p className="mt-8 max-w-xl text-caption leading-relaxed text-sumi-600">{t.bookProvenance}</p>
+              <p className="mt-1 text-caption text-sumi-600">{t.bookMqNote(mqCounts.draft, mqCounts.auto)}</p>
             </div>
           </header>
 
           <section className="book-toc py-8">
             <h2 className="book-kicker">{t.bookToc}</h2>
             <ul className="mt-4 space-y-3 text-body text-sumi-800">
-              {sections.kanji && <li className="book-toc-row"><span className="book-toc-num tabnum">01</span><span className="font-bold">{t.bookKanji}</span><span className="book-leader" aria-hidden /><span className="tabnum font-semibold text-sumi-500">{data.kanji.length}</span></li>}
-              {sections.vocab && <li className="book-toc-row"><span className="book-toc-num tabnum">02</span><span className="font-bold">{t.bookVocab}</span><span className="book-leader" aria-hidden /><span className="tabnum font-semibold text-sumi-500">{data.vocab.length}</span></li>}
-              {sections.grammar && <li className="book-toc-row"><span className="book-toc-num tabnum">03</span><span className="font-bold">{t.bookGrammar}</span><span className="book-leader" aria-hidden /><span className="tabnum font-semibold text-sumi-500">{data.grammar.length}</span></li>}
+              {sections.kanji && <li className="book-toc-row"><span className="book-toc-num tabnum">01</span><span className="font-bold">{t.bookKanji}</span><span className="book-leader" aria-hidden /><span className="tabnum font-semibold text-sumi-600">{viewData?.kanji.length ?? 0}</span></li>}
+              {sections.vocab && <li className="book-toc-row"><span className="book-toc-num tabnum">02</span><span className="font-bold">{t.bookVocab}</span><span className="book-leader" aria-hidden /><span className="tabnum font-semibold text-sumi-600">{viewData?.vocab.length ?? 0}</span></li>}
+              {sections.grammar && <li className="book-toc-row"><span className="book-toc-num tabnum">03</span><span className="font-bold">{t.bookGrammar}</span><span className="book-leader" aria-hidden /><span className="tabnum font-semibold text-sumi-600">{viewData?.grammar.length ?? 0}</span></li>}
             </ul>
             <div className="book-howto mt-8 border-t border-sumi-900/10 pt-4">
               <p className="book-kicker">{t.bookHowTo}</p>
@@ -379,18 +436,18 @@ export default function Book() {
             </div>
           </section>
 
-          {sections.kanji && data.kanji.length > 0 && (
+          {sections.kanji && (viewData?.kanji.length ?? 0) > 0 && (
             <section className="book-section">
               <header className="book-section-head">
                 <span className="book-section-num tabnum">01</span>
                 <div>
                   <h2 className="book-section-title">{t.bookKanji}</h2>
-                  <p className="book-section-sub">{data.kanji.length} · {levels.join(" · ")}</p>
+                  <p className="book-section-sub">{viewData?.kanji.length ?? 0} · {levels.join(" · ")}</p>
                 </div>
                 <span className="book-section-mark font-mincho" aria-hidden>漢</span>
               </header>
               <div className="mt-5 space-y-6">
-                {data.kanji.map((k) => (
+                {(viewData?.kanji ?? []).map((k) => (
                   <div key={k.k} className="book-row border-b border-sumi-900/10 pb-4">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                       <span className="font-mincho text-display font-bold leading-none text-sumi-900">{k.k}</span>
@@ -427,22 +484,22 @@ export default function Book() {
             </section>
           )}
 
-          {sections.vocab && data.vocab.length > 0 && (
+          {sections.vocab && (viewData?.vocab.length ?? 0) > 0 && (
             <section className="book-section">
               <header className="book-section-head">
                 <span className="book-section-num tabnum">02</span>
                 <div>
                   <h2 className="book-section-title">{t.bookVocab}</h2>
-                  <p className="book-section-sub">{data.vocab.length} · {levels.join(" · ")}</p>
+                  <p className="book-section-sub">{viewData?.vocab.length ?? 0} · {levels.join(" · ")}</p>
                 </div>
                 <span className="book-section-mark font-mincho" aria-hidden>単</span>
               </header>
               <div className="mt-5 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
-                {data.vocab.map((v) => (
+                {(viewData?.vocab ?? []).map((v) => (
                   <div key={v.id} className="book-row border-b border-sumi-900/6 pb-1.5">
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                       <span className="font-jp text-body font-bold text-sumi-900">{v.w}</span>
-                      {opts.readings && v.r !== v.w && <span className="font-jp text-caption text-sumi-500">{v.r}</span>}
+                      {opts.readings && v.r !== v.w && <span className="font-jp text-caption text-sumi-600">{v.r}</span>}
                       {opts.meanings && (
                         opts.blanks ? (
                           <span className="book-blank book-blank-inline" aria-hidden />
@@ -465,18 +522,18 @@ export default function Book() {
             </section>
           )}
 
-          {sections.grammar && data.grammar.length > 0 && (
+          {sections.grammar && (viewData?.grammar.length ?? 0) > 0 && (
             <section className="book-section">
               <header className="book-section-head">
                 <span className="book-section-num tabnum">03</span>
                 <div>
                   <h2 className="book-section-title">{t.bookGrammar}</h2>
-                  <p className="book-section-sub">{data.grammar.length} · {levels.join(" · ")}</p>
+                  <p className="book-section-sub">{viewData?.grammar.length ?? 0} · {levels.join(" · ")}</p>
                 </div>
                 <span className="book-section-mark font-mincho" aria-hidden>文</span>
               </header>
               <div className="mt-5 space-y-6">
-                {data.grammar.map((g) => (
+                {(viewData?.grammar ?? []).map((g) => (
                   <div key={g.id} className="book-row border-b border-sumi-900/10 pb-4">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                       <span className="font-jp text-subhead font-extrabold text-sumi-900">{grammarLabel(g.p, language)}</span>
@@ -495,7 +552,7 @@ export default function Book() {
             </section>
           )}
 
-          <footer className="mt-8 border-t border-sumi-900/10 pt-3 text-caption text-sumi-500">{t.bookSource}</footer>
+          <footer className="mt-8 border-t border-sumi-900/10 pt-3 text-caption text-sumi-600">{t.bookSource}</footer>
         </article>
       )}
     </div>

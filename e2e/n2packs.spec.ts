@@ -17,6 +17,7 @@ test("N2 дасгал: split-screen уншлага, анализ панель, +
   await page.setViewportSize({ width: 1280, height: 900 });
   await openMock(page);
 
+  await page.getByRole("tab", { name: /Таамаг/ }).click();
   await page.getByRole("button", { name: "Дасгалын горим" }).first().click();
   await expect(page.getByText(/^Асуулт 1 \/ 75/)).toBeVisible({ timeout: 25_000 });
 
@@ -64,6 +65,7 @@ test("N2 шалгалтын горимд анализ хаалттай, оноо
   await page.setViewportSize({ width: 1280, height: 900 });
   await openMock(page);
 
+  await page.getByRole("tab", { name: /Таамаг/ }).click();
   await page.getByRole("button", { name: "Шалгалтын горим" }).first().click();
   await expect(page.getByText(/^Асуулт 1 \/ 75/)).toBeVisible({ timeout: 25_000 });
   /* Илгээх хүртэл тайлбар товч огт байхгүй. */
@@ -72,9 +74,12 @@ test("N2 шалгалтын горимд анализ хаалттай, оноо
   /* Тооцогч руу буцна — горим солиход mock-ийн эхлэл дэлгэц. */
   await page.goto("/#/mock?level=N2");
   await page.reload();
+  await page.getByRole("tab", { name: "Оноо тооцогч" }).click();
   await expect(page.getByRole("heading", { name: "Оноо тооцогч" })).toBeVisible({ timeout: 25_000 });
+  /* Нийт босго нь 180-аас, N2-д 90. */
+  await expect(page.getByText("Босго ≥90/180")).toBeVisible();
 
-  const inputs = page.locator('input[aria-label$="зөв"]');
+  const inputs = page.locator('input[aria-label*="зөв хариултын тоо"]');
   await expect(inputs).toHaveCount(19);
   const values = [5, 5, 3, 7, 5, 5, 12, 5, 5, 5, 9, 2, 3, 4, 5, 6, 5, 11, 4];
   for (let i = 0; i < values.length; i++) {
@@ -90,4 +95,24 @@ test("N2 шалгалтын горимд анализ хаалттай, оноо
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `${width}px хэвтээ халилтгүй`).toBeLessThanOrEqual(1);
   }
+});
+
+test("mock табууд: N1-д N2 материал тайлбартай нуугдана, Day 7 бүтэн харагдана", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openMock(page, "N1");
+
+  /* Дөрвөн таб нэг дор. */
+  await expect(page.getByRole("tab")).toHaveCount(4);
+  await page.getByRole("tab", { name: /Таамаг/ }).click();
+  await expect(page.getByText(/зөвхөн N2-д зориулагдсан/)).toBeVisible();
+
+  await page.getByRole("button", { name: "N2 материал харах" }).click();
+  const day7 = page.getByRole("button", { name: /Өдөр 7/ });
+  await expect(day7).toBeVisible();
+  const box = (await day7.boundingBox())!;
+  expect(box.x + box.width).toBeLessThanOrEqual(1440);
+  const overflow = await page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow, "1440px хэвтээ халилтгүй").toBeLessThanOrEqual(1);
 });

@@ -194,7 +194,7 @@ export default function Plan() {
         <div>
           <p className="font-jp text-caption tracking-[0.3em] text-shu-500">学習計画</p>
           <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.planHero}</h1>
-          <p className="mt-1.5 text-body-sm text-sumi-500">{t.planHeroSub}</p>
+          <p className="mt-1.5 text-body-sm text-sumi-600">{t.planHeroSub}</p>
           <FocusBadge level={level} className="mt-4" />
         </div>
       </div>
@@ -205,10 +205,10 @@ export default function Plan() {
             <div className="min-w-0">
               <Chip tone="shu">{t.activePlan}</Chip>
               <h2 className="mt-2.5 text-heading font-extrabold">{t.planDaysN(cur.level, activeDays)}</h2>
-              <p className="mt-1 text-small text-sumi-500">
-                {t.startedAt} {new Date(cur.startedAt).toLocaleDateString(language === "en" ? "en-US" : "mn-MN")} · {t.daysDone(doneDays, activeDays)}
+              <p className="mt-1 text-small text-sumi-600">
+                {t.startedAt} {todayKey(new Date(cur.startedAt))} · {t.daysDone(doneDays, activeDays)}
               </p>
-              {planMeta?.summary && <p className="mt-1.5 max-w-2xl text-small text-sumi-500">{planMeta.summary}</p>}
+              {planMeta?.summary && <p className="mt-1.5 max-w-2xl text-small text-sumi-600">{planMeta.summary}</p>}
             </div>
             {/* Үндсэн хоёр үйлдэл тод; устгах/дахин эхлүүлэх нь салангид «⋯» цэсэнд. */}
             <div className="flex flex-wrap items-center gap-2">
@@ -223,7 +223,7 @@ export default function Plan() {
                 <summary
                   aria-label={t.planMore}
                   title={t.planMore}
-                  className="inline-flex min-h-11 cursor-pointer list-none items-center justify-center rounded-xl border border-sumi-900/10 bg-white/60 px-3 text-small font-bold leading-none text-sumi-500 transition hover:border-sumi-900/25 hover:text-sumi-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shu-500/40 sm:min-h-0 sm:py-2 [&::-webkit-details-marker]:hidden"
+                  className="inline-flex min-h-11 cursor-pointer list-none items-center justify-center rounded-xl border border-sumi-900/10 bg-white/60 px-3 text-small font-bold leading-none text-sumi-600 transition hover:border-sumi-900/25 hover:text-sumi-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shu-500/40 sm:min-h-0 sm:py-2 [&::-webkit-details-marker]:hidden"
                 >
                   ⋯
                 </summary>
@@ -255,25 +255,25 @@ export default function Plan() {
 
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
             <div className="card-flat px-4 py-3">
-              <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.currentDayRow}</p>
+              <p className="text-caption font-bold uppercase tracking-wide text-sumi-600">{t.currentDayRow}</p>
               <p className="mt-1 font-mono text-lead font-extrabold tabnum leading-none">{day}</p>
             </div>
             <div className="card-flat px-4 py-3">
-              <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.lagRow}</p>
+              <p className="text-caption font-bold uppercase tracking-wide text-sumi-600">{t.lagRow}</p>
               <p className={cn("mt-1 font-mono text-lead font-extrabold tabnum leading-none", (verdict?.lag ?? 0) > 0 && "text-shu-600")}>
                 {(verdict?.lag ?? 0) > 0 ? `${verdict?.lag} ${t.days}` : "—"}
               </p>
             </div>
             <div className="card-flat col-span-2 px-4 py-3 sm:col-span-1">
-              <p className="text-caption font-bold uppercase tracking-wide text-sumi-400">{t.adjustedTime}</p>
+              <p className="text-caption font-bold uppercase tracking-wide text-sumi-600">{t.adjustedTime}</p>
               <p className="mt-1 font-mono text-lead font-extrabold tabnum leading-none">{pace.minutes} {t.minutes}</p>
-              <p className="mt-1 text-caption text-sumi-400">{t.paceSub(pace.minutes)}</p>
+              <p className="mt-1 text-caption text-sumi-600">{t.paceSub(pace.minutes)}</p>
             </div>
           </div>
 
           {/* Хэмжээ солих нь Home/Sidebar/Plan-ийг нэгэн зэрэг шинэчилнэ. */}
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="text-caption font-bold text-sumi-500">{t.paceTitle}</span>
+            <span className="text-caption font-bold text-sumi-600">{t.paceTitle}</span>
             <PaceSwitch value={pace.id} onChange={(m) => actions.patchProfile({ dailyGoal: m })} />
           </div>
 
@@ -291,17 +291,24 @@ export default function Plan() {
             </div>
           )}
 
-          {verdict?.status === "rebaseline" && (
-            <div className="mt-6 rounded-xl border border-shu-200 bg-shu-50 px-4 py-3">
-              <p className="text-small font-extrabold text-shu-700">
+          {/* Сүүлийн өдөр / хугацаа дуусах анхааруулга — НЭГ баннер, хоёр үйлдэлтэй. */}
+          {(finalDay || verdict?.status === "rebaseline") && (
+            <div className={cn("mt-6 rounded-2xl border px-4 py-4",
+              finalDay ? "border-matcha-200 bg-matcha-50/60" : "border-shu-200 bg-shu-50")}>
+              <p className={cn("text-small font-extrabold", finalDay ? "text-matcha-700" : "text-shu-700")}>
                 {finalDay ? t.planFinalTitle : t.planRebaselineTitle}
               </p>
-              <p className="mt-1 text-small leading-relaxed text-sumi-600">
-                {verdict.lag > 0 ? t.planRebaselineBody(verdict.lag) : t.planFinalBody}
+              <p className="mt-1 text-small leading-relaxed text-sumi-700">
+                {verdict?.lag ? t.planRebaselineBody(verdict.lag) : t.planFinalBody}
               </p>
-              <Button size="sm" className="mt-3" onClick={() => actions.rebaselineCurriculum(rebaselineDays)}>
-                {t.planRebaselineBtn}
-              </Button>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button size="sm" onClick={() => actions.rebaselineCurriculum(rebaselineDays)}>
+                  {t.planRebaselineBtn}
+                </Button>
+                <Button size="sm" variant="outline" onClick={() => navigate(`mock?level=${cur.level}`)}>
+                  {t.mockExamBtn}
+                </Button>
+              </div>
             </div>
           )}
 
@@ -323,11 +330,11 @@ export default function Plan() {
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
                         <span className="block truncate text-small font-bold text-sumi-800">{row.label}</span>
-                        {row.demo && <Chip tone="sumi">TTS · demo</Chip>}
+                        {row.demo && <Chip tone="sumi">{t.planDemoChip}</Chip>}
                       </span>
                       <Bar value={pct} tone={pct >= 1 ? "matcha" : "shu"} className="mt-1.5" height={4} />
                     </span>
-                    <span className="shrink-0 font-mono text-small font-bold tabnum text-sumi-500">
+                    <span className="shrink-0 font-mono text-small font-bold tabnum text-sumi-600">
                       {row.done}/{row.target}
                     </span>
                     <span aria-hidden className="shrink-0 text-body-sm text-sumi-300 transition group-hover:translate-x-0.5 group-hover:text-shu-600">→</span>
@@ -338,10 +345,10 @@ export default function Plan() {
                 <p className="rounded-xl bg-matcha-50 px-4 py-3 text-small font-bold text-matcha-700">{t.planDoneForNow}</p>
               )}
               {data && data.listen.total === 0 && (
-                <p className="px-1 text-caption text-sumi-400">{t.planNoListening}</p>
+                <p className="px-1 text-caption text-sumi-600">{t.planNoListening}</p>
               )}
               {data && data.listen.total > 0 && (
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-caption text-sumi-500">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-caption text-sumi-600">
                   <span>
                     {data.listen.verified > 0
                       ? t.planVerifiedListening(data.listen.verified)
@@ -355,16 +362,7 @@ export default function Plan() {
             </div>
           </div>
 
-          {finalDay ? (
-            <div className="mt-6 rounded-2xl border border-matcha-200 bg-matcha-50/60 px-4 py-4">
-              <p className="text-small font-extrabold text-matcha-700">{t.planFinalTitle}</p>
-              <p className="mt-1 text-small leading-relaxed text-sumi-600">{t.planFinalBody}</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Button size="sm" variant="outline" onClick={() => navigate(`mock?level=${cur.level}`)}>{t.mockExamBtn}</Button>
-                <Button size="sm" onClick={() => actions.rebaselineCurriculum(rebaselineDays)}>{t.planRebaselineBtn}</Button>
-              </div>
-            </div>
-          ) : (
+          {!finalDay && (
             <div className="mt-6">
               <SectionTitle jp="今週の予定" title={t.upcomingDays} />
               <div className="space-y-2">
@@ -408,7 +406,7 @@ export default function Plan() {
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-caption text-sumi-500">{LEVEL_LABEL[language][level]} · {(language === "en" ? meta.descEn : meta.desc).slice(0, 60)}…</p>
+              <p className="mt-2 text-caption text-sumi-600">{LEVEL_LABEL[language][level]} · {(language === "en" ? meta.descEn : meta.desc).slice(0, 60)}…</p>
             </div>
 
             <div className="space-y-4">
@@ -429,7 +427,7 @@ export default function Plan() {
             <div className="mt-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="text-small font-extrabold">{t.dailyPlanTitle}</p>
-                <p className="font-mono text-caption font-bold text-sumi-500">{t.planMinutes(previewMinutes)}</p>
+                <p className="font-mono text-caption font-bold text-sumi-600">{t.planMinutes(previewMinutes)}</p>
               </div>
               <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {contentByType.filter((c) => data.content[c.id] > 0).map((c) => (
@@ -438,10 +436,10 @@ export default function Plan() {
                   </div>
                 ))}
               </div>
-              <p className="mt-3 text-caption text-sumi-400">{t.planDerived}</p>
-              {data.listen.total === 0 && <p className="mt-1 text-caption text-sumi-400">{t.planNoListening}</p>}
+              <p className="mt-3 text-caption text-sumi-600">{t.planDerived}</p>
+              {data.listen.total === 0 && <p className="mt-1 text-caption text-sumi-600">{t.planNoListening}</p>}
               {data.listen.total > 0 && (
-                <p className="mt-1 text-caption text-sumi-400">
+                <p className="mt-1 text-caption text-sumi-600">
                   {data.listen.verified > 0 ? t.planVerifiedListening(data.listen.verified) : t.planDemoListening(data.listen.demo)}
                 </p>
               )}
@@ -473,32 +471,34 @@ export default function Plan() {
         <div className="grid gap-3 sm:grid-cols-5">
           {LEVELS.map((l) => {
             const m = LEVEL_META[l];
-            const on = l === level;
+            /* Идэвхтэй төлөвлөгөөний түвшин — шинээр сонгосон түвшин биш. */
+            const active = !!cur && l === cur.level;
             return (
-              <div key={l} className={cn("card-flat p-4", on && "border-shu-300 bg-shu-50/40")}>
-                <div className="flex items-center justify-between">
+              <div key={l} className={cn("card-flat p-4", active && "border-shu-500 ring-2 ring-shu-500/20 bg-shu-50/40")}>
+                <div className="flex items-center justify-between gap-1">
                   <LevelBadge level={l} size="sm" />
-                  <span className="text-caption text-sumi-400">{t.hoursN(m.hours[0])}</span>
+                  <span className="text-caption text-sumi-600">{t.hoursN(m.hours[0])}</span>
                 </div>
                 <p className="mt-2.5 text-caption font-bold text-sumi-700">{t.kanjiN(m.kanji)}</p>
                 <p className="text-caption font-bold text-sumi-700">{t.wordsN(m.vocab.toLocaleString())}</p>
-                <p className="mt-2 text-caption leading-snug text-sumi-400">{language === "en" ? m.nameEn : m.name}</p>
+                <p className="mt-2 text-caption leading-snug text-sumi-600">{language === "en" ? m.nameEn : m.name}</p>
+                {active && <Chip tone="shu" className="mt-2">{t.activeChip}</Chip>}
               </div>
             );
           })}
         </div>
-        <p className="mt-4 rounded-xl bg-sumi-900/[0.04] px-3.5 py-3 text-caption leading-relaxed text-sumi-500">
+        <p className="mt-4 rounded-xl bg-sumi-900/[0.04] px-3.5 py-3 text-caption leading-relaxed text-sumi-600">
           {t.reqFoot}
         </p>
       </Card>
 
       <Card>
         <SectionTitle jp="試験日" title={t.examDateRow}
-          sub={doc.profile.examDate ? t.untilDays(doc.profile.examDate, Math.max(0, Math.ceil((new Date(doc.profile.examDate).getTime() - Date.now()) / 86400000))) : t.noDate} />
+          sub={doc.profile.examDate ? t.untilDays(todayKey(new Date(doc.profile.examDate)), Math.max(0, Math.ceil((new Date(doc.profile.examDate).getTime() - Date.now()) / 86400000))) : t.noDate} />
         <Select value={doc.profile.target} onChange={(v) => actions.patchProfile({ target: v })}
           options={LEVELS.map((l) => ({ id: l, label: `${l} — ${LEVEL_LABEL[language][l]}` }))} />
-        <p className="mt-3 text-caption text-sumi-500">
-          {t.setDateIn}<a href={href("account")} className="font-bold text-ai-600 underline underline-offset-4">{t.accountSettingsLink}</a>{t.setDateInPost}
+        <p className="mt-3 text-caption text-sumi-600">
+          {t.setDateIn}{" "}<a href={href("account")} className="font-bold text-ai-600 underline underline-offset-4">{t.accountSettingsLink}</a>{t.setDateInPost}
           {" "}{t.todayLabel} {todayKey()}
         </p>
       </Card>

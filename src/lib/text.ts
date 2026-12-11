@@ -273,7 +273,7 @@ export const TYPE_LABEL: Record<Language, Record<string, string>> = {
     pn: "Төлөөний үг",
     ctr: "Тоолуур",
     n: "Нэр үг",
-    other: "—",
+    other: "Бусад",
   },
   en: {
     v: "Verb",
@@ -285,7 +285,7 @@ export const TYPE_LABEL: Record<Language, Record<string, string>> = {
     pn: "Pronoun",
     ctr: "Counter",
     n: "Noun",
-    other: "—",
+    other: "Other",
   },
 };
 

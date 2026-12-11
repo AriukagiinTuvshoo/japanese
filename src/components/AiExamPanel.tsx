@@ -13,8 +13,8 @@ const TEXT = {
     sub: "Gemini асуулт зохиож, сервер дээр схем/хариулт/тайлбарын шалгалтад оруулна.",
     section: "Хэсэг",
     count: "Асуултын тоо",
-    focus: "Миний алдаануудад төвлөрөх",
-    focusOff: "Алдааны дэвтэр хоосон байна",
+    focus: "Алдааны дэвтрийн үгсээс үүсгэх",
+    focusOff: "Алдааны дэвтрийн үгсээс үүсгэх (одоогоор хоосон)",
     generate: "AI дасгал эхлүүлэх",
     loading: "AI асуулт үүсгэж байна…",
     done: (n: number, model: string, rejected: number) =>
@@ -27,8 +27,8 @@ const TEXT = {
     sub: "Gemini writes the questions; the server validates schema, answer and explanation before they reach you.",
     section: "Section",
     count: "Questions",
-    focus: "Focus on my mistakes",
-    focusOff: "Your mistake log is empty",
+    focus: "Generate from mistake-log words",
+    focusOff: "Generate from mistake-log words (empty for now)",
     generate: "Start AI practice",
     loading: "Generating questions…",
     done: (n: number, model: string, rejected: number) =>
@@ -146,7 +146,7 @@ export function AiExamPanel({
           </button>
         ))}
         <label className={cn("ml-1 flex items-center gap-2 text-caption font-bold",
-          mistakes.length ? "text-sumi-600" : "text-sumi-300")}>
+          mistakes.length ? "text-sumi-700" : "text-sumi-600")}>
           <input type="checkbox" checked={focus} disabled={busy || !mistakes.length} onChange={(e) => setFocus(e.target.checked)} className="h-4 w-4 accent-shu-500" />
           {mistakes.length ? t.focus : t.focusOff}
         </label>
@@ -169,7 +169,7 @@ export function AiExamPanel({
         </div>
       )}
 
-      <p className="mt-3 text-caption leading-relaxed text-sumi-400">{t.disclaimer}</p>
+      <p className="mt-3 text-caption leading-relaxed text-sumi-600">{t.disclaimer}</p>
     </Card>
   );
 }

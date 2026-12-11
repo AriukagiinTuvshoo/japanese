@@ -6,6 +6,16 @@
 import type { Language } from "./i18n";
 
 const STRUCTURE_LABELS: Record<string, string> = {
+  "short form": "богино хэлбэр",
+  "group 1: final u → e": "1-р бүлэг: эцсийн u → e",
+  "group 1: final u → o": "1-р бүлэг: эцсийн u → o",
+  "potential of the same verb": "мөн үйл үгийн боломжийн хэлбэр",
+  "number + counter": "тоо + тоолуур",
+  "ichidan verbs": "ичидан үйл үг",
+  "group 1": "1-р бүлэг",
+  "group 2": "2-р бүлэг",
+  "一 + counter": "一 + тоолуур",
+  counter: "тоолуур",
   "verb-nai stem": "үйл үг-ийн ない үндэс",
   "verb-volitional": "үйл үг (хүсэлтийн хэлбэр)",
   "verb-plain": "үйл үг (энгийн хэлбэр)",
