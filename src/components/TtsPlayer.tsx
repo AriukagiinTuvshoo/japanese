@@ -62,7 +62,8 @@ export function useLessonPlayer(lesson: TtsLesson | null, onFinish?: () => void)
       },
       onError: () => setPlaying(false),
     };
-    handle.current = playAudio(line.audioSrc, opts) ?? speak(ttsText(line.jp), opts);
+    // MP3 байвал түүнийг, байхгүй үед л хөтчийн ja-JP TTS-ийг ашиглана.
+    handle.current = playAudio(line.audioSrc, opts) ?? speak(line.ttsText ?? ttsText(line.jp), opts);
   };
 
   const playFrom = useCallback((i: number) => playRef.current(i), []);

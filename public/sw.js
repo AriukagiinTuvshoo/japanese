@@ -3,7 +3,7 @@
    - бусад GET: stale-while-revalidate
    - навигаци: сүлжээ байхгүй үед кэшлэгдсэн index.html
    - /api/**: кэшлэхгүй (апп өөрөө офлайн синк хийдэг) */
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = `nd-shell-${VERSION}`;
 const DATA = `nd-data-${VERSION}`;
 const BASE = new URL("./", self.location).pathname;

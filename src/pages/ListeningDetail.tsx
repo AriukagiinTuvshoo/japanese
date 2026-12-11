@@ -289,7 +289,11 @@ export default function ListeningDetail({ id }: { id: string }) {
               <a href={href("review")} className="block text-small font-bold text-ai-600 underline underline-offset-4">{t.reviewBtn} →</a>
             </div>
             <p className="mt-3 text-caption text-sumi-400">
-              Дуу хоолой: {typeof window !== "undefined" && "speechSynthesis" in window ? "хөтчийн ja-JP TTS" : "дэмжигдэхгүй"}
+              Дуу хоолой: {lesson.lines.some((l) => l.audioSrc)
+                ? "студийн MP3 (Nanami · Keita)"
+                : typeof window !== "undefined" && "speechSynthesis" in window
+                  ? "хөтчийн ja-JP TTS"
+                  : "дэмжигдэхгүй"}
             </p>
           </Card>
         </div>

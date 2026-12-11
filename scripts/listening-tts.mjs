@@ -22,14 +22,13 @@ import { fileURLToPath } from "node:url";
 import {
   loadDecisions, loadLiveVocab, readGolden, reviewStatus, reviewSummary,
 } from "./lib/golden-review.mjs";
+import { ttsPlainText } from "./lib/listening-tts-text.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = "content/tts/listening-lessons.json";
 const OUT = "public/data/listening/lessons.json";
 const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 const checkOnly = process.argv.includes("--check");
-
-const ttsText = (jp) => jp.replace(/\{([^|{}]+)\|[^}]+\}/g, "$1");
 
 function fail(message) {
   console.error(`✗ ${message}`);
@@ -83,7 +82,7 @@ function validate(raw, index) {
 }
 
 function estimateDuration(lines) {
-  const seconds = lines.reduce((a, line) => a + Math.max(3, ttsText(line.jp).length / 5.5) + 1.2, 0);
+  const seconds = lines.reduce((a, line) => a + Math.max(3, ttsPlainText(line.jp).length / 5.5) + 1.2, 0);
   return Math.max(10, Math.round(seconds));
 }
 
@@ -140,6 +139,8 @@ const lessons = raw.map((lesson) => {
       jp: line.jp,
       mn: line.mn,
       furigana: line.jp,
+      /** Урьдчилан үүсгэсэн MP3 болон хөтчийн TTS-д өгөх цэвэр текст. */
+      ttsText: ttsPlainText(line.jp),
       audioSrc: audioSrcFor(lesson.id, i),
     })),
     questions: lesson.questions.map((q) => ({

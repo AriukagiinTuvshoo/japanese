@@ -29,6 +29,8 @@ export interface TtsLine {
   mn: string;
   /** `{漢字|かんじ}` хэлбэрийн фуригана — UI нь задалж харуулна. */
   furigana?: string | null;
+  /** Build-ийн цэвэрлэсэн TTS текст (ruby, илүү зайгүй). Байхгүй бол `jp`-ээс задална. */
+  ttsText?: string | null;
   /** Урьдчилан үүсгэсэн статик аудио (байвал Web Speech-ийн оронд). */
   audioSrc?: string | null;
 }

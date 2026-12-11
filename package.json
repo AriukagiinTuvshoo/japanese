@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc -b --noEmit && vite build",
     "preview": "vite preview",
+    "listening:audio": "python scripts/generate-listening-audio.py",
     "typecheck": "tsc -b --noEmit",
     "data:fetch": "node scripts/fetch-sources.mjs",
     "data:build": "node scripts/build-data.mjs && node scripts/fix-examples.mjs",
