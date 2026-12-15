@@ -35,7 +35,7 @@ test("TTS хичээл: горим солих, асуултад хариулах
 
   // Ойлголтын асуултад шууд тайлбартай хариулна (товчны нэр «A …»/«B …»).
   await page.getByRole("button", { name: /^A 友達を 待ちます$/ }).click();
-  await expect(page.getByText(/Зөв\./)).toBeVisible();
+  await expect(page.getByText(/Зөв/).first()).toBeVisible();
   await page.getByRole("button", { name: /^B 二枚$/ }).click();
   await expect(page.getByText("2/2 зөв")).toBeVisible();
   await expect(page.getByText("✓ Өнөөдрийн зорилгод бүртгэгдсэн")).toBeVisible();
@@ -66,7 +66,7 @@ test("Уншлагын үгийг 1 дарлтаар SRS-д нэмнэ", async (
   const chip = page.locator("main button.w-full").first();
   await chip.click();
   await page.getByRole("button", { name: "+ SRS-д нэмэх" }).last().click();
-  await expect(page.getByRole("button", { name: "✓ SRS-д орсон" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "✓ SRS-д бий" })).toBeVisible();
   await expect.poll(async () => Object.keys((await readDoc(page))?.srs ?? {}).length, { timeout: 10_000 }).toBe(1);
 
   /* Phase 1 × Phase 2: уншлагын минут нэгдсэн өдрийн зорилгод орсон эсэх. */
@@ -91,10 +91,10 @@ test("Сонсголын үгийг 1 дарлтаар SRS-д нэмнэ (дав
   const add = page.getByRole("button", { name: "+ SRS-д нэмэх" }).last();
   await expect(add).toBeVisible();
   await add.click();
-  await expect(page.getByRole("button", { name: "✓ SRS-д орсон" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "✓ SRS-д бий" })).toBeVisible();
 
   await expect.poll(async () => Object.keys((await readDoc(page))?.srs ?? {}).length, { timeout: 10_000 }).toBe(1);
   // Дахин нэмэх товч идэвхгүй — хоёр дахь карт үүсэхгүй.
-  await expect(page.getByRole("button", { name: "✓ SRS-д орсон" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "✓ SRS-д бий" })).toBeDisabled();
   expect(Object.keys((await readDoc(page))?.srs ?? {})).toHaveLength(1);
 });

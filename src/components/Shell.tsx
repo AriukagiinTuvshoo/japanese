@@ -121,7 +121,7 @@ export default function Shell({ children }: { children: ReactNode }) {
     { id: "mistakes", to: "mistakes", k: "誤", label: t.mistakesTitle, group: "tools" },
     { id: "achievements", to: "achievements", k: "賞", label: t.achievements, group: "tools" },
     { id: "book", to: "book", k: "冊", label: t.book, group: "tools" },
-    { id: "about", to: "about", k: "元", label: t.sources, group: "tools" },
+    { id: "about", to: "about", k: "元", label: t.aboutTitle, group: "tools" },
     { id: "admin", to: "admin", k: "管", label: t.admin, group: "tools" },
   ];
 

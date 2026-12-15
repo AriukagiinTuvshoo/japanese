@@ -61,18 +61,18 @@ export function useGo() {
 export const titleFor = (r: Route, language: "mn" | "en" = "mn"): { title: string; sub?: string } => {
   const map: Record<"mn" | "en", Record<string, string>> = {
     mn: {
-      home: "Нүүр", vocab: "Үгийн сан", review: "Давталт", kanji: "Ханз", write: "Бичих дасгал",
+      home: "Нүүр", today: "Өнөөдөр", vocab: "Үгийн сан", review: "Давталт", kanji: "Ханз", write: "Бичих дасгал",
       grammar: "Дүрэм", reading: "Уншлага", listening: "Сонсгол", quiz: "Дасгал", mock: "Жишиг шалгалт",
       exam: "Шалгалтын үр дүн", dict: "Толь бичиг", plan: "Төлөвлөгөө", course: "Өдрийн хичээл", placement: "Түвшин тогтоох",
       progress: "Ахиц", achievements: "Амжилт", account: "Аккаунт", admin: "Удирдлага", kana: "Кана",
-      about: "Тухай",
+      book: "Япон хэлний сурах ном", mistakes: "Алдааны дэвтэр", about: "Тухай",
     },
     en: {
-      home: "Dashboard", vocab: "Vocabulary", review: "Review", kanji: "Kanji", write: "Writing practice",
+      home: "Dashboard", today: "Today", vocab: "Vocabulary", review: "Review", kanji: "Kanji", write: "Writing practice",
       grammar: "Grammar", reading: "Reading", listening: "Listening", quiz: "Practice tests", mock: "JLPT mock exam",
       exam: "Exam results", dict: "Dictionary", plan: "My plan", course: "Daily lessons", placement: "Placement test",
       progress: "Progress", achievements: "Achievements", account: "Account", admin: "Content management", kana: "Kana",
-      about: "About",
+      book: "Japanese Study Book", mistakes: "Mistake log", about: "About",
     },
   };
   return { title: map[language][r.name] ?? ui[language].appTitle };

@@ -64,8 +64,58 @@ for (const source of sources) {
 const reading = readJson(path.join(CONTENT, "reading.json"));
 const listening = readJson(path.join(CONTENT, "listening.json"));
 const terms = readJson(path.join(CONTENT, "mn/terms.json"));
-const kanji = LEVELS.flatMap((lv) => readJson(path.join(DATA, `kanji/${lv}.json`)));
-const grammar = LEVELS.flatMap((lv) => readJson(path.join(DATA, `grammar/${lv}.json`)));
+const grammarMn = readJson(path.join(CONTENT, "mn/grammar.json"));
+const vocabByLevel = Object.fromEntries(
+  LEVELS.map((lv) => [lv.toUpperCase(), readJson(path.join(DATA, `vocab/${lv}.json`))]),
+);
+const kanjiByLevel = Object.fromEntries(
+  LEVELS.map((lv) => [lv.toUpperCase(), readJson(path.join(DATA, `kanji/${lv}.json`))]),
+);
+const grammarByLevel = Object.fromEntries(
+  LEVELS.map((lv) => [lv.toUpperCase(), readJson(path.join(DATA, `grammar/${lv}.json`))]),
+);
+const vocab = Object.values(vocabByLevel).flat();
+const kanji = Object.values(kanjiByLevel).flat();
+const grammar = Object.values(grammarByLevel).flat();
+
+const countBy = (list, key) => list.reduce((acc, item) => {
+  const k = item[key] ?? "unknown";
+  acc[k] = (acc[k] ?? 0) + 1;
+  return acc;
+}, {});
+const vocabExamples = vocab.flatMap((item) => item.ex ?? []);
+const grammarExamples = grammar.flatMap((item) => item.ex ?? []);
+const translated = (list) => list.filter((e) => isText(e.mn)).length;
+const vocabularyMq = countBy(vocab, "mq");
+const kanjiMq = countBy(kanji, "mq");
+const grammarWithMn = grammar.filter((item) => isText(item.mn)).length;
+const grammarCurated = grammar.filter((item) => isText(grammarMn[item.p]?.m)).length;
+
+const counts = {
+  ...meta.counts,
+  vocab: vocab.length,
+  kanji: kanji.length,
+  grammar: grammar.length,
+  vocabMnCurated: vocabularyMq.curated ?? 0,
+  vocabDraft: vocabularyMq.draft ?? 0,
+  kanjiDraft: kanjiMq.draft ?? 0,
+  vocabAuto: vocabularyMq.auto ?? 0,
+  kanjiAuto: kanjiMq.auto ?? 0,
+  grammarCurated,
+  grammarAuto: grammarWithMn - grammarCurated,
+  vocabExampleTotal: vocabExamples.length,
+  vocabExampleMn: translated(vocabExamples),
+  grammarExampleTotal: grammarExamples.length,
+  grammarExampleMn: translated(grammarExamples),
+  byLevel: {
+    vocab: Object.fromEntries(Object.entries(vocabByLevel).map(([lv, list]) => [lv, list.length])),
+    kanji: Object.fromEntries(Object.entries(kanjiByLevel).map(([lv, list]) => [lv, list.length])),
+    grammar: Object.fromEntries(Object.entries(grammarByLevel).map(([lv, list]) => [lv, list.length])),
+    vocabMn: Object.fromEntries(
+      Object.entries(vocabByLevel).map(([lv, list]) => [lv, list.filter((item) => item.mq === "curated").length]),
+    ),
+  },
+};
 
 const content = {
   listeningLessons: Array.isArray(listening) ? listening.length : 0,
@@ -76,11 +126,14 @@ const content = {
 };
 
 const before = JSON.stringify(meta.content);
+const beforeCounts = JSON.stringify(meta.counts);
 meta.sources = sources;
 meta.content = content;
+meta.counts = counts;
 // `builtAt` нь эх сурвалжаас хамаарах детерминистик огноо — buildTimestamp-тай ижил.
 meta.builtAt = buildTimestamp(lock);
 fs.writeFileSync(META, JSON.stringify(meta), "utf8");
 
 console.log(`✓ meta.sources: ${sources.map((source) => `${source.id}@${source.sha256.slice(0, 12)}`).join(", ")}`);
+console.log(`✓ meta.counts: ${beforeCounts === JSON.stringify(counts) ? "өөрчлөлтгүй" : `${beforeCounts} → ${JSON.stringify(counts)}`}`);
 console.log(`✓ meta.content: ${before === JSON.stringify(content) ? "өөрчлөлтгүй" : `${before} → ${JSON.stringify(content)}`}`);

@@ -6,7 +6,7 @@ test("Амжилт: heatmap 7×12, тэмдэг, шүүлтүүр", async ({ pag
   const skip = page.getByRole("button", { name: "Алгасах", exact: true });
   if (await skip.isVisible().catch(() => false)) await skip.click();
 
-  await expect(page.getByRole("heading", { name: "Амжилт", exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("heading", { name: "Амжилт (実績)" })).toBeVisible({ timeout: 20_000 });
 
   const cells = page.locator(".inline-grid span.aspect-square");
   await expect(cells).toHaveCount(84);
