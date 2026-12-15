@@ -89,8 +89,7 @@ export default function Quiz() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">練習問題</p>
-          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.quizHero}</h1>
+          <h1 className="text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.termQuiz}</h1>
           <p className="mt-1.5 text-body-sm text-sumi-600">
             {t.quizHeroSub}
           </p>
@@ -160,7 +159,7 @@ export default function Quiz() {
       <Card className="!border-sumi-900 !bg-sumi-900 text-washi-50">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="font-jp text-caption tracking-[0.28em] text-washi-400">模擬試験</p>
+            <p className="text-caption font-medium tracking-[0.18em] text-washi-400">{t.termMock}</p>
             <h3 className="mt-1 text-subhead font-extrabold">{t.fullMockCta}</h3>
             <p className="mt-1.5 max-w-xl text-small text-washi-300">
               {t.fullMockBody}

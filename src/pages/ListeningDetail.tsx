@@ -18,6 +18,9 @@ export default function ListeningDetail({ id }: { id: string }) {
   const { doc, actions } = useStore();
   const language = doc.profile.language ?? "mn";
   const t = ui[language];
+  const modeLabel: Record<ListeningMode, string> = {
+    blind: t.listenModeBlind, script: t.listenModeScript, translation: t.listenModeTranslation,
+  };
   const [lib, setLib] = useState<ListeningLibrary | null>(null);
   const [missing, setMissing] = useState(false);
   const [mode, setMode] = useState<ListeningMode>("translation");
@@ -50,7 +53,7 @@ export default function ListeningDetail({ id }: { id: string }) {
   }, [lesson, allAnswered, audioFinished, doc.listeningDone, actions]);
 
   if (missing) {
-    return <Empty icon="聴" title={t.lessonNotFound} sub="npm run listening:build ажиллуулна уу." action={<Button onClick={() => navigate("listening")}>{t.backListening}</Button>} />;
+    return <Empty icon="聴" title={t.lessonNotFound} sub={t.lsLoadFailedSub} action={<Button onClick={() => navigate("listening")}>{t.backListening}</Button>} />;
   }
   if (!lib) return <Spinner />;
   if (!lesson) {
@@ -65,23 +68,23 @@ export default function ListeningDetail({ id }: { id: string }) {
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="ghost" onClick={() => navigate(`listening?level=${lesson.level}`)}>{t.backListening}</Button>
         <LevelBadge level={lesson.level} size="sm" />
-        <Chip tone="sumi">{lesson.topic}</Chip>
+        {language === "mn" && <Chip tone="sumi">{lesson.topic}</Chip>}
         <Chip tone="ai">TTS</Chip>
         <span className="text-caption text-sumi-500">~{Math.max(1, Math.ceil(lesson.durationSec / 60))} {t.minutes}</span>
         <div className="ml-auto">
-          {isDone ? <Chip tone="matcha">✓ Дуусгасан</Chip> : <span className="text-caption text-sumi-400">Асуултад хариулбал дуусна</span>}
+          {isDone ? <Chip tone="matcha">{t.lsDoneChip}</Chip> : <span className="text-caption text-sumi-400">{t.lsDoneHint}</span>}
         </div>
       </div>
 
       <div className="min-w-0">
-        <p className="font-jp text-caption tracking-[0.3em] text-shu-500">聴解 · {lesson.level}</p>
+        <p className="text-caption font-medium tracking-[0.18em] text-shu-500">{t.termListening} · {lesson.level}</p>
         <h1 className="mt-1 font-jp text-title font-extrabold leading-tight tracking-tight">{lesson.titleJp}</h1>
-        <p className="mt-1.5 text-body-sm font-semibold text-sumi-600">{lesson.titleMn}</p>
+        {language === "mn" && <p className="mt-1.5 text-body-sm font-semibold text-sumi-600">{lesson.titleMn}</p>}
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <GateBadge status={status} />
           <span className="text-caption text-sumi-500">
-            Golden Set: {lesson.gate.approved}/{lesson.gate.refs} үг хүнээр батлагдсан
-            {status !== "verified" && " — энэ хичээл батлагдсан гэж тооцогдохгүй"}
+            {t.lsApprovedLine(lesson.gate.approved, lesson.gate.refs)}
+            {status !== "verified" && t.lsNotVerified}
           </span>
         </div>
       </div>
@@ -94,7 +97,7 @@ export default function ListeningDetail({ id }: { id: string }) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 px-4 py-3">
-              <div className="flex flex-wrap gap-1 rounded-xl bg-sumi-900/5 p-1" role="tablist" aria-label="Сурах горим">
+              <div className="flex flex-wrap gap-1 rounded-xl bg-sumi-900/5 p-1" role="tablist" aria-label={t.lsStudyMode}>
                 {LISTENING_MODES.map((m) => (
                   <button
                     key={m.id}
@@ -107,17 +110,17 @@ export default function ListeningDetail({ id }: { id: string }) {
                       mode === m.id ? "bg-white text-sumi-900 shadow-sm" : "text-sumi-500 hover:text-sumi-800",
                     )}
                   >
-                    {m.label}
+                    {modeLabel[m.id]}
                   </button>
                 ))}
               </div>
               {seen.jp && (
                 <Button size="sm" variant="outline" onClick={() => setShowFurigana((v) => !v)}>
-                  {showFurigana ? "かなを隠す" : "ふりがな"}
+                  {showFurigana ? t.lsHideFurigana : t.lsShowFurigana}
                 </Button>
               )}
               {mode === "blind" && (
-                <Button size="sm" variant="soft" onClick={() => setMode("script")}>Скрипт харах</Button>
+                <Button size="sm" variant="soft" onClick={() => setMode("script")}>{t.lsShowScript}</Button>
               )}
             </div>
 
@@ -136,7 +139,7 @@ export default function ListeningDetail({ id }: { id: string }) {
                       <button
                         type="button"
                         onClick={() => player.playFrom(i)}
-                        aria-label={`${i + 1}-р мөрийг тоглуулах`}
+                        aria-label={t.lsPlayLine(i + 1)}
                         className={cn(
                           "mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg border text-caption transition",
                           active && player.playing
@@ -160,7 +163,7 @@ export default function ListeningDetail({ id }: { id: string }) {
               <div className="px-4 pb-4">
                 <div className="rounded-xl border border-dashed border-sumi-900/15 bg-white/50 px-3 py-6 text-center">
                   <p className="font-jp text-[1.8rem] tracking-[0.4em] text-sumi-300">？？？</p>
-                  <p className="mt-2 text-small text-sumi-500">Скрипт нуугдсан — сонсоод утгыг таана уу.</p>
+                  <p className="mt-2 text-small text-sumi-500">{t.lsScriptHidden}</p>
                 </div>
               </div>
             )}
@@ -170,7 +173,7 @@ export default function ListeningDetail({ id }: { id: string }) {
             <SectionTitle
               jp="質問"
               title={t.compQuestions}
-              sub="Сонссоны дараа хариулна уу — сонголт бүрийн дараа тайлбар шууд гарна."
+              sub={t.lsQuestionsSub}
               right={<Chip tone="sumi">問 {answeredCount}/{lesson.questions.length}</Chip>}
             />
             <div className="space-y-5">
@@ -239,7 +242,7 @@ export default function ListeningDetail({ id }: { id: string }) {
                     </div>
                     {answered && q.why && (
                       <p className="mt-3 rounded-xl bg-sumi-900/[0.045] px-3.5 py-2.5 text-small leading-relaxed text-sumi-600">
-                        {picked === q.a ? "✓ Зөв. " : "✗ Буруу. "}{q.why}
+                        {picked === q.a ? `${t.correct2} ` : `${t.wrong2} `}{q.why}
                       </p>
                     )}
                   </div>
@@ -250,15 +253,15 @@ export default function ListeningDetail({ id }: { id: string }) {
             <div className="mt-5 flex flex-wrap items-center gap-3">
               {allAnswered ? (
                 <>
-                  <Chip tone={score.passed ? "matcha" : "kin"}>{score.correct}/{score.total} зөв</Chip>
-                  {isDone && <Chip tone="matcha">✓ Өнөөдрийн зорилгод бүртгэгдсэн</Chip>}
+                  <Chip tone={score.passed ? "matcha" : "kin"}>{t.correctN(score.correct, score.total)}</Chip>
+                  {isDone && <Chip tone="matcha">{t.lsGoalRecorded}</Chip>}
                   <Button variant="outline" onClick={() => { setAnswers(lesson.questions.map(() => null)); }}>{t.retake}</Button>
                   <a href={href("listening")} className="text-small font-bold text-ai-600 underline underline-offset-4">
                     {t.moreListeningLink}
                   </a>
                 </>
               ) : (
-                <p className="text-caption text-sumi-500">Бүх асуултад хариулбал хичээл дуусч, өдрийн зорилгод бүртгэгдэнэ.</p>
+                <p className="text-caption text-sumi-500">{t.lsAllAnsweredHint}</p>
               )}
             </div>
           </Card>
@@ -268,7 +271,7 @@ export default function ListeningDetail({ id }: { id: string }) {
           <Card>
             <p className="text-small font-extrabold">{t.lessonWords}</p>
             <p className="mt-1 text-caption leading-relaxed text-sumi-500">
-              Дарж утгыг хараад <strong>+ SRS-д нэмэх</strong>. Ногоон цэг = Phase 2-оор хүнээр батлагдсан үг.
+              {t.lsTapHint}
             </p>
             <div className="mt-3 space-y-2">
               {lesson.vocab.map((v) => (
@@ -276,8 +279,7 @@ export default function ListeningDetail({ id }: { id: string }) {
               ))}
             </div>
             <p className="mt-3 rounded-xl bg-sumi-900/[0.04] px-3 py-2 text-caption leading-relaxed text-sumi-500">
-              {lesson.gate.approved}/{lesson.gate.refs} үг хүнээр батлагдсан. Баталгаажаагүй үгийг SRS-д нэмж болно —
-              энэ нь контентыг «батлагдсан» болгохгүй.
+              {t.lsGateFootnote(lesson.gate.approved, lesson.gate.refs)}
             </p>
           </Card>
 
@@ -289,11 +291,11 @@ export default function ListeningDetail({ id }: { id: string }) {
               <a href={href("review")} className="block text-small font-bold text-ai-600 underline underline-offset-4">{t.reviewBtn} →</a>
             </div>
             <p className="mt-3 text-caption text-sumi-400">
-              Дуу хоолой: {lesson.lines.some((l) => l.audioSrc)
-                ? "студийн MP3 (Nanami · Keita)"
+              {t.lsVoiceLabel} {lesson.lines.some((l) => l.audioSrc)
+                ? t.lsVoiceStudio
                 : typeof window !== "undefined" && "speechSynthesis" in window
-                  ? "хөтчийн ja-JP TTS"
-                  : "дэмжигдэхгүй"}
+                  ? t.lsVoiceBrowser
+                  : t.lsVoiceUnsupported}
             </p>
           </Card>
         </div>

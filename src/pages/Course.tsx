@@ -62,7 +62,7 @@ function Sheet({ day, level, total, strokes, t, language }: {
   return (
     <article className="course-sheet" aria-label={t.courseSheetTitle}>
       <header className="course-sheet-head">
-        <p className="course-kicker">NIHONGO DŌJŌ · 日本語道場</p>
+        <p className="course-kicker">Nihongo Dōjō · {t.appSubtitle}</p>
         <div className="course-sheet-top">
           <div>
             <h2 className="course-sheet-title">{t.courseSheetTitle}</h2>
@@ -93,8 +93,8 @@ function Sheet({ day, level, total, strokes, t, language }: {
                 <div className="course-kanji-head">
                   <span className="course-kanji-char font-mincho">{k.k}</span>
                   <div className="course-kanji-info">
-                    {k.on.length > 0 && <p className="course-reading">音 {k.on.join("・")}</p>}
-                    {k.kun.length > 0 && <p className="course-reading">訓 {k.kun.join("・")}</p>}
+                    {k.on.length > 0 && <p className="course-reading">{t.onShort} {k.on.join("・")}</p>}
+                    {k.kun.length > 0 && <p className="course-reading">{t.kunShort} {k.kun.join("・")}</p>}
                     <p className="course-mean">{kanjiMeaning(k)}</p>
                   </div>
                 </div>
@@ -202,7 +202,7 @@ function Sheet({ day, level, total, strokes, t, language }: {
       </section>
 
       <footer className="course-sheet-foot">
-        <span>Nihongo Dōjō · {level}</span>
+        <span>Nihongo Dōjō · {t.appSubtitle} · {level}</span>
         <span>{t.courseSheetFoot}</span>
       </footer>
     </article>
@@ -293,7 +293,8 @@ export default function Course() {
     await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
     try { await document.fonts?.ready; } catch { /* фонт API байхгүй — хэвлэнэ */ }
     const prev = document.title;
-    document.title = `Nihongo-Dojo_${level}_${course[day - 1]?.date ?? "lesson"}`;
+    document.documentElement.lang = language;
+    document.title = `Nihongo Dōjō — ${level} · ${t.courseHero}`;
     window.print();
     document.title = prev;
   }

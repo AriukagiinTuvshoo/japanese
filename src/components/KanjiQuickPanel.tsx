@@ -55,7 +55,7 @@ export function KanjiQuickPanel({ k, onClose }: { k: Kanji; onClose: () => void 
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <div>
-          <p className="text-caption font-bold uppercase tracking-[0.16em] text-sumi-600">音読み · On</p>
+          <p className="text-caption font-bold uppercase tracking-[0.16em] text-sumi-600">{t.onLabel}</p>
           <div className="mt-1.5 flex flex-wrap gap-1">
             {k.on.length ? k.on.map((r) => <Chip key={r} tone="shu" className="!text-caption">{r}</Chip>) : <span className="text-caption text-sumi-500">—</span>}
           </div>

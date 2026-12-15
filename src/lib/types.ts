@@ -181,4 +181,5 @@ export interface CurriculumPlan {
   hoursPerDay: number;
   title: string;
   summary: string;
+  summaryEn?: string;
 }

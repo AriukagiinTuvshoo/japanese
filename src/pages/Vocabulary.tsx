@@ -119,16 +119,15 @@ export default function Vocabulary() {
         <>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-jp text-caption tracking-[0.3em] text-shu-500">単語帳</p>
-              <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.vocab}</h1>
+              <h1 className="text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.termVocab}</h1>
               <p className="mt-1.5 text-body-sm text-sumi-600">
                 {LEVEL_LABEL[language][level]} ({level}) · {words ? `${words.length.toLocaleString()} ${t.wordsUnit}` : "…"}
                 {levelDue > 0 && <> · <span className="font-bold text-shu-600">{levelDue} {t.toReview}</span></>}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" onClick={() => navigate(`review?level=${level}`)}>復 {t.reviewBtn}</Button>
-              <Button onClick={() => set({ tab: "learn" })}>語 {t.learnBtn}</Button>
+              <Button variant="outline" onClick={() => navigate(`review?level=${level}`)}>{t.reviewBtn}</Button>
+              <Button onClick={() => set({ tab: "learn" })}>{t.learnBtn}</Button>
             </div>
           </div>
 

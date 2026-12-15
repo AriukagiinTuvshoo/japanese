@@ -1,6 +1,7 @@
 /** Хөнгөн hash router: `#/vocab/ada066edfd?level=N5&tab=examples` */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { parseHash, type Route } from "./routes";
+import { ui } from "./i18n";
 
 export { href, parseHash, routeArg, routeLevel } from "./routes";
 export type { Route } from "./routes";
@@ -74,7 +75,7 @@ export const titleFor = (r: Route, language: "mn" | "en" = "mn"): { title: strin
       about: "About",
     },
   };
-  return { title: map[language][r.name] ?? "Nihongo Dōjō" };
+  return { title: map[language][r.name] ?? ui[language].appTitle };
 };
 
 export function useIsActive() {

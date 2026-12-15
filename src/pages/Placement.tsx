@@ -100,7 +100,7 @@ export default function Placement() {
     return (
       <div className="mx-auto max-w-3xl space-y-5">
         <div className="text-center">
-          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">判定</p>
+          <p className="text-caption font-medium tracking-[0.18em] text-shu-500">{t.termPlacement}</p>
           <h1 className="mt-1 text-title font-extrabold">{t.yourLevel}</h1>
         </div>
 
@@ -286,7 +286,7 @@ export default function Placement() {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div>
-        <p className="font-jp text-caption tracking-[0.3em] text-shu-600">レベル判定</p>
+        <p className="text-caption font-medium tracking-[0.18em] text-shu-600">{t.termPlacement}</p>
         <h1 className="mt-1 text-title font-extrabold">{t.placementHero}</h1>
       </div>
       <Card className="sm:p-7">

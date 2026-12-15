@@ -49,8 +49,7 @@ export default function GrammarList() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">文法</p>
-          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.grammar}</h1>
+          <h1 className="text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.termGrammar}</h1>
           <p className="mt-1.5 text-body-sm text-sumi-600">
             {LEVEL_LABEL[language][level]} ({level}) · {items ? t.grammarCountN(items.length) : "…"} · {doneCount} {t.seenUnit}
           </p>

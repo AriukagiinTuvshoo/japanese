@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { cn } from "../utils/cn";
 import { useStore } from "../lib/store";
 import { ACHIEVEMENTS, rankOf, RANKS } from "../lib/gamification";
@@ -48,10 +48,9 @@ export default function Achievements() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-jp text-caption tracking-[0.3em] text-shu-500">実績</p>
-        <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.achievementsTitle}</h1>
+        <h1 className="text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.termAchievements}</h1>
         <p className="mt-1.5 text-body-sm text-sumi-600">
-          {unlocked.length} / {ACHIEVEMENTS.length} {t.unlockedUnit} · {t.level} {levelInfo.level} · {rank.jp} ({language === "en" ? rank.en : rank.mn})
+          {unlocked.length} / {ACHIEVEMENTS.length} {t.unlockedUnit} · {t.level} {levelInfo.level} · {language === "en" ? rank.en : rank.mn} ({rank.jp})
         </p>
       </div>
 
@@ -65,7 +64,7 @@ export default function Achievements() {
               </div>
             </Ring>
             <div className="min-w-0 flex-1">
-              <p className="font-mincho text-display font-bold leading-none">{rank.jp}</p>
+              <p className="font-mincho text-display font-bold leading-none" aria-hidden>{rank.jp}</p>
               <p className="mt-1.5 text-small text-washi-300">{language === "en" ? rank.en : rank.mn} · {doc.xp.toLocaleString()} {t.pointsUnit2}</p>
               <div className="mt-3 max-w-sm">
                 <Bar value={levelInfo.pct} tone="shu" />
@@ -194,8 +193,8 @@ export default function Achievements() {
               return <span key={i} className="text-center text-caption text-sumi-600">{label}</span>;
             })}
             {weekdayLabels.map((lab, row) => (
-              <>
-                <span key={`l-${row}`} className="pr-1 text-right text-caption leading-4 text-sumi-600">{lab}</span>
+              <Fragment key={`r-${row}`}>
+                <span className="pr-1 text-right text-caption leading-4 text-sumi-600">{lab}</span>
                 {Array.from({ length: 12 }, (_, col) => {
                   const i = col * 7 + row;
                   const k = dayOffset(todayKey(), -(83 - i));
@@ -211,7 +210,7 @@ export default function Achievements() {
                     />
                   );
                 })}
-              </>
+              </Fragment>
             ))}
           </div>
         </div>

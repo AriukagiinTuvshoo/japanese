@@ -52,8 +52,7 @@ export default function Dictionary({ q: initial }: { q?: string }) {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-jp text-caption tracking-[0.3em] text-shu-500">辞書</p>
-        <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.dictTitle}</h1>
+        <h1 className="text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.termDictionary}</h1>
         <p className="mt-1.5 text-body-sm text-sumi-500">
           {t.dictSubPre}{index ? t.indexCounts(index.v.length.toLocaleString(), index.k.length.toLocaleString(), grammar.length.toLocaleString()) : "…"}
         </p>
@@ -83,7 +82,7 @@ export default function Dictionary({ q: initial }: { q?: string }) {
             <button
               type="button"
               onClick={() => { setQ(""); set({ q: undefined }); }}
-              aria-label="Цэвэрлэх"
+              aria-label={t.clearSearch}
               className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-lg text-sumi-500 transition hover:bg-sumi-900/8 hover:text-sumi-900"
             >
               ×

@@ -117,15 +117,14 @@ export default function KanjiList() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">漢字帳</p>
-          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.kanji}</h1>
+          <h1 className="text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.termKanji}</h1>
           <p className="mt-1.5 text-body-sm text-sumi-600">
             {LEVEL_LABEL[language][level]} ({level}) · {items ? t.kanjiCountN(items.length) : "…"} · {learned} {t.studiedUnit}
           </p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={() => set({ tab: "write" })}>筆 {t.writeTab}</Button>
-          <Button onClick={() => set({ tab: "study" })}>学 {t.studyBtn2}</Button>
+          <Button variant="outline" onClick={() => set({ tab: "write" })}>{t.writeTab}</Button>
+          <Button onClick={() => set({ tab: "study" })}>{t.studyBtn2}</Button>
         </div>
       </div>
 
@@ -194,7 +193,7 @@ export default function KanjiList() {
                   × {t.clearFilters}
                 </button>
               )}
-              <span className="ml-auto font-mono text-caption text-sumi-600">{view === "grid" ? "GRID" : `PAGE ${currentPage}/${Math.max(1, pages)}`}</span>
+              <span className="ml-auto font-mono text-caption text-sumi-600">{view === "grid" ? t.gridView : `${t.pageShort} ${currentPage}/${Math.max(1, pages)}`}</span>
             </div>
 
             {radicals.length > 0 && (
@@ -266,7 +265,7 @@ export default function KanjiList() {
                   <KanjiQuickPanel k={selected} onClose={() => set({ sel: undefined }, { replace: true })} />
                 ) : (
                   <Card className="p-5">
-                    <p className="font-jp text-caption tracking-[0.2em] text-shu-500">漢字</p>
+                    <p className="text-caption font-bold tracking-[0.16em] text-shu-500">{t.termKanji}</p>
                     <p className="mt-1.5 text-body-sm font-extrabold text-sumi-800">{t.selectKanjiPrompt}</p>
                     <p className="mt-2 text-small leading-relaxed text-sumi-600">{t.selectKanjiHint}</p>
                   </Card>

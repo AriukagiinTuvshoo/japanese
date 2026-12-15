@@ -86,8 +86,7 @@ export default function Progress() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-jp text-caption tracking-[0.3em] text-shu-500">成績</p>
-        <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.progressHero}</h1>
+        <h1 className="text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.termProgress}</h1>
         <p className="mt-1.5 text-body-sm text-sumi-600">
           {t.progressHeroSub}
         </p>

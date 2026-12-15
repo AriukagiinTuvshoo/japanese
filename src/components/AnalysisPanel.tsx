@@ -28,9 +28,9 @@ export function AnalysisPanel({ q, className }: { q: Question; className?: strin
   return (
     <div className={cn("mt-4 space-y-3 rounded-2xl border border-ai-200/70 bg-ai-50/40 p-3.5 sm:p-4", className)}>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-jp text-caption tracking-[0.2em] text-ai-600">解説</span>
+        <span className="text-caption font-bold tracking-[0.14em] text-ai-600">{t.termExplanation}</span>
         <p className="text-small font-extrabold text-sumi-900">{t.analysisCore}</p>
-        {typeof a.mondai === "number" && <Chip tone="ai">問題{a.mondai}</Chip>}
+        {typeof a.mondai === "number" && <Chip tone="ai">{t.questionsN(a.mondai)}</Chip>}
         {typeof a.weight === "number" && <Chip tone="sumi">{t.n2WeightLabel(a.weight)}</Chip>}
       </div>
 
@@ -96,7 +96,7 @@ export function AnalysisPanel({ q, className }: { q: Question; className?: strin
               <li key={k.c} className="flex min-w-0 items-center gap-2 rounded-lg bg-white/70 px-2.5 py-1.5">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-sumi-900 font-jp text-small font-bold text-washi-50">{k.c}</span>
                 <span className="min-w-0 break-words text-caption text-sumi-600">
-                  {[k.on && `音 ${k.on}`, k.kun && `訓 ${k.kun}`, k.mn].filter(Boolean).join(" · ")}
+                  {[k.on && `${t.onShort} ${k.on}`, k.kun && `${t.kunShort} ${k.kun}`, k.mn].filter(Boolean).join(" · ")}
                 </span>
               </li>
             ))}

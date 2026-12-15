@@ -408,7 +408,7 @@ export default function MockExam() {
           <span className="font-mincho text-[2.6rem] font-bold text-ai-500">区</span>
           <h2 className="mt-2 text-heading font-extrabold">{t.sectionDone(last ? displayName(last.section) : "")}</h2>
           <p className="mt-2 text-body-sm text-sumi-600">
-            {last.correct} / {last.total} зөв · {Math.round((last.correct / Math.max(1, last.total)) * 100)}%
+            {t.correctN(last.correct, last.total)} · {Math.round((last.correct / Math.max(1, last.total)) * 100)}%
           </p>
           {pace && (
             <p className="mt-2 font-mono text-caption tabnum text-sumi-500">
@@ -524,8 +524,7 @@ export default function MockExam() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-jp text-caption tracking-[0.3em] text-shu-500">模擬試験</p>
-        <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.mockHero}</h1>
+        <h1 className="text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.termMock}</h1>
         <p className="mt-1.5 max-w-3xl text-body-sm leading-relaxed text-sumi-600">
           {t.mockHeroSub}
         </p>
@@ -607,7 +606,7 @@ export default function MockExam() {
               <div key={s.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-sumi-900/8 bg-white/60 p-3.5">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sumi-900 font-mono text-small font-bold text-washi-50">{i + 1}</span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-body-sm font-extrabold">{displayName(s)} <span className="font-jp text-sumi-400">{s.jp}</span></p>
+                  <p className="text-body-sm font-extrabold">{displayName(s)} <span lang="ja" className="font-jp text-sumi-400">({s.jp})</span></p>
                   <p className="mt-0.5 text-caption text-sumi-500">
                     {s.count} {t.qUnit} · {s.minutes} {t.minutes} · {t.maxScore} {s.max} · {t.sectionMin} {sectionPassMark(s.max)}
                   </p>
@@ -638,7 +637,7 @@ export default function MockExam() {
                 disabled={loading}
                 className="flex min-h-11 items-start gap-3 rounded-xl border border-sumi-900/10 bg-white/70 p-3.5 text-left transition hover:-translate-y-0.5 hover:border-kin-400 disabled:opacity-50"
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-kin-50 font-mincho text-body font-bold text-kin-600">
+                <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-kin-50 font-mincho text-body font-bold text-kin-600">
                   {sp.jp}
                 </span>
                 <span className="min-w-0 flex-1">

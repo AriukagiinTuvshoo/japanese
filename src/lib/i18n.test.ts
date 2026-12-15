@@ -28,4 +28,17 @@ describe("UI translations", () => {
     expect(ui.mn.restoreBtn).toContain("Сэргээх");
     expect(ui.en.restoreBtn).toContain("Restore");
   });
+
+  it("uses plain localized app titles and paired Japanese terms", () => {
+    expect(ui.mn.appTitle).toBe("Nihongo Dōjō — Япон хэлний сургалт (N5–N1)");
+    expect(ui.en.appTitle).toBe("Nihongo Dōjō — Japanese Study Platform (N5–N1)");
+    expect(ui.mn.bookCoverTitle).toBe("Япон хэлний сурах ном");
+    expect(ui.en.bookCoverTitle).toBe("Japanese Study Book");
+    expect(ui.mn.termKanji).toBe("Ханз (漢字)");
+    expect(ui.en.termKanji).toBe("Kanji (漢字)");
+    expect(ui.mn.bookGrammar).toBe("Дүрэм (文法)");
+    expect(ui.en.bookGrammar).toBe("Grammar (文法)");
+    expect(ui.mn.n2Listening).toBe("Сонсгол (聴解)");
+    expect(ui.en.n2Listening).toBe("Listening (聴解)");
+  });
 });

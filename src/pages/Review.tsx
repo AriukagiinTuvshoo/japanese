@@ -90,8 +90,7 @@ export default function Review() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">間隔反復</p>
-          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.reviewShort} (SRS)</h1>
+          <h1 className="text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.termReview}</h1>
           <p className="mt-1.5 text-body-sm text-sumi-600">
             {t.reviewSub(due.length, Object.keys(doc.srs).length.toLocaleString())}
           </p>

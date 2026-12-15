@@ -61,13 +61,15 @@ export function WordNetwork({ level }: { level: Level }) {
     return [...data.kanjiByChar.keys()].filter((c) => c === needle || (data.kanjiByChar.get(c)?.mn ?? []).some((m) => m.includes(needle)) || (data.kanjiByChar.get(c)?.en ?? []).some((m) => m.toLowerCase().includes(needle.toLowerCase()))).slice(0, 24);
   }, [data, query, level]);
 
-  if (!data) return <Spinner label="Сүлжээ бүрдүүлж байна…" />;
+  if (!data) return <Spinner label={t.networkLoading} lang={language} />;
+  const meaning = (arr: { mn: string[]; en: string[] } | undefined) =>
+    language === "en" ? (arr?.en?.[0] ?? arr?.mn?.[0] ?? "") : (arr?.mn?.[0] ?? arr?.en?.[0] ?? "");
 
   return (
     <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
       <Card className="min-w-0 p-0">
         <div className="border-b border-sumi-900/8 px-5 py-4">
-          <SectionTitle jp="単語ネットワーク" title="Үгийн сүлжээ" sub="Ханз → үг → өөр ханз. Холбоосоор явж сур." />
+          <SectionTitle jp="単語ネットワーク" title={t.networkTitle} sub={t.networkSub} />
         </div>
         {model && (
           <div className="grid-paper relative overflow-hidden p-4">
@@ -92,7 +94,7 @@ export function WordNetwork({ level }: { level: Level }) {
                 {center}
               </text>
               <text x={360} y={256} textAnchor="middle" fill="#6f6a61" fontSize={12} fontWeight={700}>
-                {model.kanji?.mn?.[0] ?? model.kanji?.en?.[0] ?? ""}
+                {meaning(model.kanji)}
               </text>
 
               {/* холбогдох ханзнууд */}
@@ -106,7 +108,7 @@ export function WordNetwork({ level }: { level: Level }) {
                     <circle cx={x} cy={y} r={30} fill="#fff" stroke="rgba(28,27,24,0.14)" />
                     <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fill="#1c1b18" fontSize={24} fontWeight={700}>{ch}</text>
                     <text x={x} y={y + 44} textAnchor="middle" fill="#6f6a61" fontSize={10.5} fontWeight={700}>
-                      {(k?.mn?.[0] ?? k?.en?.[0] ?? "").slice(0, 14)}
+                      {meaning(k).slice(0, 14)}
                     </text>
                   </a>
                 );
@@ -137,7 +139,7 @@ export function WordNetwork({ level }: { level: Level }) {
               {model.words.map((w) => (
                 <a key={w.id} href={href("vocab", w.id)} className="card-flat flex min-w-0 items-center gap-3 px-3 py-2.5 transition hover:border-shu-300">
                   <span className="shrink-0 font-jp text-body font-bold">{w.w}</span>
-                  <span className="min-w-0 flex-1 truncate text-small text-sumi-600">{w.mn?.join(", ") ?? w.en.join("; ")}</span>
+                  <span className="min-w-0 flex-1 truncate text-small text-sumi-600">{language === "en" ? (w.en.join("; ") || (w.mn?.join(", ") ?? "")) : (w.mn?.join(", ") || w.en.join("; "))}</span>
                   <LevelBadge level={w.lvl} size="sm" />
                 </a>
               ))}
@@ -171,14 +173,14 @@ export function WordNetwork({ level }: { level: Level }) {
             <div className="flex items-center gap-3">
               <span className="font-mincho text-[2.4rem] font-bold leading-none">{center}</span>
               <div className="min-w-0">
-                <p className="text-small font-bold">{model.kanji.mn.join(", ") || model.kanji.en.join(", ")}</p>
+                <p className="text-small font-bold">{language === "en" ? (model.kanji.en.join(", ") || model.kanji.mn.join(", ")) : (model.kanji.mn.join(", ") || model.kanji.en.join(", "))}</p>
                 <p className="mt-0.5 text-caption text-sumi-500">{t.strokesSub2(model.kanji.s ?? 0, "")} · {model.kanji.lvl}</p>
               </div>
-              <SpeakButton text={center ?? ""} className="ml-auto" />
+              <SpeakButton text={center ?? ""} lang={language} className="ml-auto" />
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
-              {model.kanji.on.slice(0, 3).map((r) => <Chip key={`on${r}`} tone="shu">音 {r}</Chip>)}
-              {model.kanji.kun.slice(0, 3).map((r) => <Chip key={`kun${r}`} tone="ai">訓 {r}</Chip>)}
+              {model.kanji.on.slice(0, 3).map((r) => <Chip key={`on${r}`} tone="shu">{t.onShort} {r}</Chip>)}
+              {model.kanji.kun.slice(0, 3).map((r) => <Chip key={`kun${r}`} tone="ai">{t.kunShort} {r}</Chip>)}
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
               <a href={href("kanji", center)} className="text-small font-bold text-ai-600 underline underline-offset-4">{t.kanjiDetailLink}</a>

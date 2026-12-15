@@ -6,6 +6,7 @@ import { isDue, isMastered } from "../lib/srs";
 import { selectKanjiSession } from "../lib/kanjiSession";
 import { Session, kanjiToItem, type SessionItem } from "./Session";
 import { Button, Card, SectionTitle } from "./ui";
+import { ui } from "../lib/i18n";
 
 /**
  * Ханзны SRS сесс.
@@ -15,6 +16,8 @@ import { Button, Card, SectionTitle } from "./ui";
  */
 export function KanjiStudy({ level, items, strokes }: { level: Level; items: Kanji[]; strokes: StrokeMap }) {
   const { doc } = useStore();
+  const language = doc.profile.language ?? "mn";
+  const t = ui[language];
   const [count, setCount] = useState(15);
   const [onlyDue, setOnlyDue] = useState(false);
   const [run, setRun] = useState<SessionItem[] | null>(null);
@@ -43,15 +46,15 @@ export function KanjiStudy({ level, items, strokes }: { level: Level; items: Kan
 
   return (
     <Card>
-      <SectionTitle jp="漢字セッション" title="Ханзны суралцах сесс"
-        sub={`${level} түвшний ${items.length} ханз — ${studied} судалсан, ${dueCount} давтах, ${withStrokes} бичих дараалалтай.`} />
+      <SectionTitle jp="漢字セッション" title={t.kanjiStudyTitle}
+        sub={t.kanjiStudySub(level, items.length, studied, dueCount, withStrokes)} />
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="text-small font-bold text-sumi-700">Ханзны тоо: <span className="font-mono tabnum">{count}</span></span>
+          <span className="text-small font-bold text-sumi-700">{t.kanjiStudyCount} <span className="font-mono tabnum">{count}</span></span>
           <input type="range" min={5} max={40} step={5} value={count} onChange={(e) => setCount(Number(e.target.value))} className="mt-2 w-full" />
         </label>
         <div className="flex items-end">
-          <Button size="lg" className="w-full" onClick={start} disabled={!canStart}>▶ Эхлэх</Button>
+          <Button size="lg" className="w-full" onClick={start} disabled={!canStart}>{t.startBtn}</Button>
         </div>
       </div>
 
@@ -62,30 +65,28 @@ export function KanjiStudy({ level, items, strokes }: { level: Level; items: Kan
           onlyDue ? "border-ai-400 bg-ai-50" : "border-sumi-900/10 bg-white/70 hover:border-sumi-900/25")}
       >
         <span>
-          <span className="block text-small font-bold text-sumi-800">Зөвхөн хугацаа болсон</span>
-          <span className="block text-caption text-sumi-500">Шинэ ханз орохгүй — зөвхөн давталт</span>
+          <span className="block text-small font-bold text-sumi-800">{t.kanjiOnlyDue}</span>
+          <span className="block text-caption text-sumi-500">{t.kanjiOnlyDueSub}</span>
         </span>
         <span className={cn("relative h-6 w-10 shrink-0 rounded-full transition", onlyDue ? "bg-ai-500" : "bg-sumi-900/20")}>
           <span className={cn("absolute top-1 h-4 w-4 rounded-full bg-white transition-all", onlyDue ? "left-5" : "left-1")} />
         </span>
       </button>
       <p className="mt-2 text-caption leading-relaxed text-sumi-500">
-        {onlyDue
-          ? "Зөвхөн хугацаа болсон ханз давтагдана. Одоо 0 байвал сесс эхлэхгүй."
-          : "Хугацаа болсон ханз эхэлж, үлдсэнийг нь шинэ ханз нөхнө. Хугацаа болоогүй ханз давтагдахгүй."}
+        {onlyDue ? t.kanjiOnlyDueNote : t.kanjiStudyNote}
       </p>
 
       <div className="mt-5 grid gap-2 text-small text-sumi-600 sm:grid-cols-3">
         <div className="rounded-xl bg-sumi-900/4 px-3.5 py-3">
-          <p className="font-bold">Суралцсан</p>
+          <p className="font-bold">{t.kanjiStudied}</p>
           <p className="mt-1 font-mono text-reading font-extrabold tabnum">{studied}</p>
         </div>
         <div className="rounded-xl bg-sumi-900/4 px-3.5 py-3">
-          <p className="font-bold">Бичиж үзсэн</p>
+          <p className="font-bold">{t.kanjiWritten}</p>
           <p className="mt-1 font-mono text-reading font-extrabold tabnum">{Object.keys(doc.writing).filter((c) => items.some((k) => k.k === c)).length}</p>
         </div>
         <div className="rounded-xl bg-sumi-900/4 px-3.5 py-3">
-          <p className="font-bold">Эзэмшсэн</p>
+          <p className="font-bold">{t.kanjiMastered}</p>
           <p className="mt-1 font-mono text-reading font-extrabold tabnum">{mastered}</p>
         </div>
       </div>

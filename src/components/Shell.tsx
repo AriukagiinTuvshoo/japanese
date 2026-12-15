@@ -231,11 +231,11 @@ export default function Shell({ children }: { children: ReactNode }) {
   );
 
   const Brand = (
-    <a href={href("home")} className="flex items-center gap-3">
+    <a href={href("home")} title={t.appTitle} className="flex items-center gap-3">
       <span className="hanko grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-shu-500 text-lead font-black text-washi-50">道</span>
       <span className="leading-none">
         <span className="block text-reading font-extrabold tracking-tight text-washi-50">Nihongo Dōjō</span>
-        <span className="mt-1.5 block font-jp text-caption font-medium tracking-[0.16em] text-washi-400">日本語道場 · N5→N1</span>
+        <span className="mt-1.5 block text-caption font-medium tracking-[0.08em] text-washi-400">{t.appSubtitle}</span>
       </span>
     </a>
   );
@@ -477,7 +477,7 @@ function Onboarding({ onDone }: { onDone: () => void }) {
       <div className="washi surface-float sheet-max-h w-full max-w-lg animate-pop overflow-y-auto">
         <div className="relative overflow-hidden bg-sumi-900 px-7 pb-7 pt-8 text-washi-50">
           <div className="seigaiha pointer-events-none absolute inset-0 text-white/[0.05]" />
-          <p className="relative font-jp text-small tracking-[0.3em] text-washi-400">ようこそ</p>
+          <p className="relative text-caption font-medium tracking-[0.12em] text-washi-400">{t.termWelcome}</p>
           <h2 className="relative mt-2 text-title font-extrabold leading-tight">{t.onboardWelcome}</h2>
           <p className="relative mt-2.5 text-body-sm leading-relaxed text-washi-300">
             {t.onboardIntro}

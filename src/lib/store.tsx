@@ -82,7 +82,7 @@ interface Ctx {
   levelInfo: ReturnType<typeof xpLevel>;
   inputs: AchievementInput;
   unlocked: { id: string; at: number }[];
-  nextAchievement: { id: string; title: string; desc: string; icon: string; pct: number } | null;
+  nextAchievement: { id: string; title: string; titleEn: string; desc: string; descEn: string; icon: string; pct: number } | null;
   /** Хадгалалтын асуудал (гэмтсэн/шинэ хувилбар/дүүрсэн) — байхгүй бол null. */
   storageIssue: StorageIssue | null;
   actions: Actions;
@@ -682,12 +682,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const levelInfo = useMemo(() => xpLevel(doc.xp), [doc.xp]);
 
   const nextAchievement = useMemo(() => {
-    let best: { id: string; title: string; desc: string; icon: string; pct: number } | null = null;
+    let best: Ctx["nextAchievement"] = null;
     for (const a of ACHIEVEMENTS) {
       if (doc.achievements[a.id]) continue;
       const p = a.progress(inputs);
       if (p <= 0 || p >= 1) continue;
-      if (!best || p > best.pct) best = { id: a.id, title: a.title, desc: a.desc, icon: a.icon, pct: p };
+      if (!best || p > best.pct) best = { id: a.id, title: a.title, titleEn: a.titleEn, desc: a.desc, descEn: a.descEn, icon: a.icon, pct: p };
     }
     return best;
   }, [inputs, doc.achievements]);

@@ -37,7 +37,7 @@ export default function ReadingList() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">読解</p>
+          <p className="text-caption font-medium tracking-[0.18em] text-shu-500">{t.termReading}</p>
           <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.readingStudio}</h1>
           <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-sumi-600">
             <span>{allLevels ? t.allLevelsBtn : `${LEVEL_LABEL[language][level]} (${level})`}</span>
@@ -103,12 +103,12 @@ export default function ReadingList() {
                 </div>
               </div>
               <h3 className="mt-3.5 font-jp text-reading font-bold leading-snug text-sumi-900">{r.titleJp}</h3>
-              <p className="mt-1 text-small font-semibold text-sumi-600">{r.title}</p>
+              {language === "mn" && <p className="mt-1 text-small font-semibold text-sumi-600">{r.title}</p>}
               <p className="mt-2.5 line-clamp-3 flex-1 text-small leading-relaxed text-sumi-600">
                 {r.body[0]?.replace(/\{([^|{}]+)\|([^}]+)\}/g, "$1").slice(0, 110)}…
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-sumi-900/8 pt-3 text-caption text-sumi-600">
-                <Chip tone="sumi">{r.topic}</Chip>
+                {language === "mn" && <Chip tone="sumi">{r.topic}</Chip>}
                 <span>{r.minutes} {t.minutes}</span>
                 <span className="ml-auto">{t.questionsN(r.questions.length)}</span>
               </div>

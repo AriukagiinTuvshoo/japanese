@@ -161,7 +161,8 @@ export default function Book() {
 
   async function printBook() {
     const prev = document.title;
-    document.title = `Nihongo-Dojo_${levels.join("-")}_${new Date().toISOString().slice(0, 10)}`;
+    document.title = t.bookPrintTitle;
+    document.documentElement.lang = language;
     try {
       // Веб фонт (Noto JP г.м.) ачаалагдсаны дараа хэвлэнэ — PDF-д fallback фонт орохгүй.
       await document.fonts?.ready;
@@ -302,7 +303,7 @@ export default function Book() {
   return (
     <div className="space-y-6">
       <div className="no-print">
-        <p className="font-jp text-caption font-medium tracking-[0.3em] text-shu-500">製本 · BOOK</p>
+        <p className="font-jp text-caption font-medium tracking-[0.3em] text-shu-500">{t.bookKicker}</p>
         <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight text-sumi-900">{t.bookTitle}</h1>
         <p className="mt-2 max-w-2xl text-small leading-relaxed text-sumi-600">{t.bookSub}</p>
       </div>
@@ -323,11 +324,11 @@ export default function Book() {
             <Toggle on={sections.grammar} onClick={() => setSections((s) => ({ ...s, grammar: !s.grammar }))}>{t.bookGrammar}</Toggle>
           </div>
           <div className="mt-2 flex flex-wrap gap-1.5">
-            <button type="button" onClick={() => setSections({ kanji: true, vocab: true, grammar: true })} className="rounded-lg bg-sumi-900/5 px-2.5 py-1.5 text-caption font-bold text-sumi-600 hover:text-sumi-900">Бүгд</button>
-            <button type="button" onClick={() => setSections({ kanji: true, vocab: false, grammar: false })} className="rounded-lg bg-sumi-900/5 px-2.5 py-1.5 text-caption font-bold text-sumi-600 hover:text-sumi-900">Ханз</button>
-            <button type="button" onClick={() => setSections({ kanji: false, vocab: true, grammar: false })} className="rounded-lg bg-sumi-900/5 px-2.5 py-1.5 text-caption font-bold text-sumi-600 hover:text-sumi-900">Үг</button>
-            <button type="button" onClick={() => setSections({ kanji: false, vocab: false, grammar: true })} className="rounded-lg bg-sumi-900/5 px-2.5 py-1.5 text-caption font-bold text-sumi-600 hover:text-sumi-900">Дүрэм</button>
-            <Toggle on={srsOnly} onClick={() => setSrsOnly((v) => !v)}>Зөвхөн SRS-д байгаа</Toggle>
+            <button type="button" onClick={() => setSections({ kanji: true, vocab: true, grammar: true })} className="rounded-lg bg-sumi-900/5 px-2.5 py-1.5 text-caption font-bold text-sumi-600 hover:text-sumi-900">{t.bookPresetAll}</button>
+            <button type="button" onClick={() => setSections({ kanji: true, vocab: false, grammar: false })} className="rounded-lg bg-sumi-900/5 px-2.5 py-1.5 text-caption font-bold text-sumi-600 hover:text-sumi-900">{t.bookKanji}</button>
+            <button type="button" onClick={() => setSections({ kanji: false, vocab: true, grammar: false })} className="rounded-lg bg-sumi-900/5 px-2.5 py-1.5 text-caption font-bold text-sumi-600 hover:text-sumi-900">{t.bookVocab}</button>
+            <button type="button" onClick={() => setSections({ kanji: false, vocab: false, grammar: true })} className="rounded-lg bg-sumi-900/5 px-2.5 py-1.5 text-caption font-bold text-sumi-600 hover:text-sumi-900">{t.bookGrammar}</button>
+            <Toggle on={srsOnly} onClick={() => setSrsOnly((v) => !v)}>{t.bookSrsOnly}</Toggle>
           </div>
         </div>
 
@@ -347,7 +348,7 @@ export default function Book() {
 
         {data && rows > VOLUME_SIZE && (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-caption font-bold text-sumi-600">Боть:</span>
+            <span className="text-caption font-bold text-sumi-600">{t.bookVolume}:</span>
             {Array.from({ length: volumeCount }, (_, i) => (
               <button
                 key={i}
@@ -356,7 +357,7 @@ export default function Book() {
                 className={cn("rounded-lg px-2.5 py-1.5 text-caption font-bold transition",
                   volume === i + 1 ? "bg-sumi-900 text-white" : "bg-sumi-900/5 text-sumi-600 hover:text-sumi-900")}
               >
-                {`Боть ${i + 1} (${i * VOLUME_SIZE + 1}–${Math.min((i + 1) * VOLUME_SIZE, rows)})`}
+                {t.bookVolumeN(i + 1, i * VOLUME_SIZE + 1, Math.min((i + 1) * VOLUME_SIZE, rows))}
               </button>
             ))}
           </div>
@@ -381,14 +382,14 @@ export default function Book() {
       </div>
 
       {data && rows > 0 && (
-        <article ref={sheetRef} className="book-root card mx-auto max-w-5xl p-6 sm:p-10">
+        <article ref={sheetRef} lang={language} className="book-root card mx-auto max-w-5xl p-6 sm:p-10">
           <header className="book-cover">
             <div className="relative">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="book-kicker">NIHONGO DŌJŌ · 日本語道場</p>
-                  <h1 className="book-title mt-3 font-mincho">{t.bookCoverTitleShort}</h1>
-                  <p className="mt-2 text-small font-semibold tracking-[0.14em] text-sumi-600">{levels.join(" · ")} · 漢字 · 単語 · 文法</p>
+                  <p className="book-kicker">Nihongo Dōjō · {t.appSubtitle}</p>
+                  <h1 className="book-title mt-3 font-mincho">{t.bookCoverTitle}</h1>
+                  <p className="mt-2 text-small font-semibold tracking-[0.14em] text-sumi-600">{levels.join(" · ")} · {t.bookKanji} · {t.bookVocab} · {t.bookGrammar}</p>
                 </div>
                 <span className="book-seal font-mincho" aria-hidden>道</span>
               </div>
@@ -402,7 +403,7 @@ export default function Book() {
                 </div>
                 <div>
                   <dt className="book-meta-label">{t.bookCoverRows}</dt>
-                  <dd className="book-meta-value tabnum">{rows.toLocaleString("en-US")}</dd>
+                  <dd className="book-meta-value tabnum">{rows.toLocaleString(language === "en" ? "en-US" : "mn-MN")}</dd>
                 </div>
                 <div>
                   <dt className="book-meta-label">{t.bookToc}</dt>
@@ -415,7 +416,9 @@ export default function Book() {
               </dl>
 
               <p className="mt-8 max-w-xl text-caption leading-relaxed text-sumi-600">{t.bookProvenance}</p>
-              <p className="mt-1 text-caption text-sumi-600">{t.bookMqNote(mqCounts.draft, mqCounts.auto)}</p>
+              {mqCounts.draft + mqCounts.auto > 0 && (
+                <p className="mt-1 text-caption text-sumi-600">{t.bookMqNote(mqCounts.draft, mqCounts.auto)}</p>
+              )}
             </div>
           </header>
 
@@ -454,7 +457,7 @@ export default function Book() {
                       <LevelBadge level={k.lvl} size="sm" />
                       {opts.readings && (
                         <span className="text-small font-semibold text-sumi-600">
-                          {k.on.length ? `音 ${k.on.join("・")}` : ""}{k.on.length && k.kun.length ? " · " : ""}{k.kun.length ? `訓 ${k.kun.join("・")}` : ""}
+                          {k.on.length ? `${t.onShort} ${k.on.join("・")}` : ""}{k.on.length && k.kun.length ? " · " : ""}{k.kun.length ? `${t.kunShort} ${k.kun.join("・")}` : ""}
                         </span>
                       )}
                       {rowTools(`k:${k.k}`)}
@@ -465,7 +468,7 @@ export default function Book() {
                     {opts.strokes && strokes?.[k.k]?.length ? <StrokeStrip paths={strokes[k.k]} /> : null}
                     {opts.words && k.w.length > 0 && (
                       <p className="mt-1 text-small text-sumi-600">
-                        {k.w.slice(0, 8).map((w) => `${w.w}（${w.r}）${w.mn}`).join(" · ")}
+                        {k.w.slice(0, 8).map((w) => `${w.w}（${w.r}）${language === "en" ? (w.en || w.mn) : w.mn}`).join(" · ")}
                       </p>
                     )}
                     {opts.examples && renderExamples(

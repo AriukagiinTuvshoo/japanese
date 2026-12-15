@@ -6,6 +6,7 @@ import { loadSearchIndex } from "../lib/data";
 import { isKana, isKanji, parseFurigana, toHiragana } from "../lib/text";
 import type { Level, SearchIndex } from "../lib/types";
 import { Button, Chip, LevelBadge, Ruby, SpeakButton } from "./ui";
+import { ui } from "../lib/i18n";
 
 interface Token {
   text: string;
@@ -25,6 +26,8 @@ export function XRayText({ text, showFurigana = true }: { text: string; showFuri
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const { doc, actions } = useStore();
+  const language = doc.profile.language ?? "mn";
+  const t = ui[language];
 
   useEffect(() => { loadSearchIndex().then(setIndex); }, []);
 
@@ -131,26 +134,26 @@ export function XRayText({ text, showFurigana = true }: { text: string; showFuri
             </div>
             <div className="flex flex-col items-end gap-1.5">
               <LevelBadge level={active.hit.lvl as never} size="sm" />
-              <SpeakButton text={active.text} className="!h-7 !w-7" />
+              <SpeakButton text={active.text} lang={language} className="!h-7 !w-7" />
             </div>
           </div>
 
           <p className="mt-2.5 text-body-sm font-bold leading-snug text-sumi-800">
-            {active.hit.mn || <span className="font-medium text-sumi-400">Орчуулга хүлээж байна</span>}
+            {active.hit.mn || <span className="font-medium text-sumi-400">{t.xrPending}</span>}
           </p>
 
           <div className="mt-3 flex flex-wrap gap-2">
             <Button size="sm" variant={added ? "soft" : "primary"} onClick={() => actions.grade(active.hit!.id, 2, { isNew: !added, level: active.hit!.lvl })}>
-              {added ? "✓ SRS-д бий" : "+ SRS-д нэмэх"}
+              {added ? t.srsIn : `+ ${t.srsAdd}`}
             </Button>
             <Button size="sm" variant="outline" onClick={() => { window.location.hash = href(active.hit!.kind === "k" ? "kanji" : "vocab", active.hit!.id).slice(1); setActive(null); }}>
-              Дэлгэрэнгүй →
+              {t.detailsLink2}
             </Button>
           </div>
 
           {active.hit.kind === "k" && (
             <p className="mt-2.5 border-t border-sumi-900/8 pt-2 text-caption text-sumi-400">
-              Ханз · KanjiVG-ээр бичих дасгал хийх боломжтой
+              {t.xrKanjiNote}
             </p>
           )}
         </div>

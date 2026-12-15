@@ -192,8 +192,7 @@ export default function Plan() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">学習計画</p>
-          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.planHero}</h1>
+          <h1 className="text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.termPlan}</h1>
           <p className="mt-1.5 text-body-sm text-sumi-600">{t.planHeroSub}</p>
           <FocusBadge level={level} className="mt-4" />
         </div>
@@ -208,7 +207,11 @@ export default function Plan() {
               <p className="mt-1 text-small text-sumi-600">
                 {t.startedAt} {todayKey(new Date(cur.startedAt))} · {t.daysDone(doneDays, activeDays)}
               </p>
-              {planMeta?.summary && <p className="mt-1.5 max-w-2xl text-small text-sumi-600">{planMeta.summary}</p>}
+              {(language === "en" ? planMeta?.summaryEn ?? planMeta?.summary : planMeta?.summary) && (
+                <p className="mt-1.5 max-w-2xl text-small text-sumi-600">
+                  {language === "en" ? planMeta?.summaryEn ?? planMeta?.summary : planMeta?.summary}
+                </p>
+              )}
             </div>
             {/* Үндсэн хоёр үйлдэл тод; устгах/дахин эхлүүлэх нь салангид «⋯» цэсэнд. */}
             <div className="flex flex-wrap items-center gap-2">

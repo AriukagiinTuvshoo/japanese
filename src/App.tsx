@@ -91,7 +91,7 @@ function Router() {
       about: t.aboutTitle,
     };
     const label = titles[route.name];
-    document.title = label ? `${label} · Nihongo Dōjō` : "Nihongo Dōjō";
+    document.title = route.name === "home" || !label ? t.appTitle : `${label} · ${t.appTitle}`;
     document.documentElement.lang = language;
   }, [route.name, language]);
 
@@ -136,7 +136,7 @@ function NotFound({ name }: { name: string }) {
   /* Хэсгийн сэргээх товч — `#/reading/typo` гэх мэтэд жагсаалт руу буцаана. */
   const section = name.split("/")[0];
   const sectionTitle = titleFor({ name: section, params: [], query: {}, hash: "" }, language).title;
-  const knownSection = !!section && sectionTitle !== "Nihongo Dōjō" && section !== "home";
+  const knownSection = !!section && sectionTitle !== t.appTitle && section !== "home";
   return (
     <div className="grid place-items-center py-24 text-center">
       <span className="font-mincho text-[4rem] font-bold text-sumi-900/10">無</span>

@@ -201,7 +201,7 @@ export default function Home() {
       {/* ── толгой ── */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-caption tracking-[0.32em] text-shu-500">おかえりなさい</p>
+          <p className="text-caption font-medium tracking-[0.18em] text-shu-500">{t.termWelcomeBack}</p>
           <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">
             {greeting}{doc.profile.name ? `, ${doc.profile.name}` : ""}
           </h1>
@@ -216,7 +216,7 @@ export default function Home() {
       {/* ── анхны зочин: нэвтрэлт, тохиргоогүйгээр шууд эхлэх ── */}
       {doc.xp === 0 && doc.activity && Object.keys(doc.activity).length === 0 && (
         <Card className="p-6">
-          <p className="font-jp text-caption tracking-[0.28em] text-sumi-400">はじめよう</p>
+          <p className="text-caption font-medium tracking-[0.18em] text-sumi-400">{t.termLetsBegin}</p>
           <h2 className="mt-0.5 text-subhead font-extrabold">{t.firstMinutes}</h2>
           <p className="mt-1.5 text-body-sm text-sumi-500">{t.noLoginNeeded}</p>
           {/* Хамгийн богино зам: тохиргоогүйгээр 3 жинхэнэ карт. */}
@@ -259,7 +259,7 @@ export default function Home() {
           <div className="p-6">
             <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
               <div className="min-w-0">
-                <p className="font-jp text-caption tracking-[0.28em] text-sumi-500">今日のミッション</p>
+                <p className="text-caption font-medium tracking-[0.18em] text-sumi-500">{t.termTodayMission}</p>
                 <h2 className="mt-0.5 text-subhead font-extrabold">{t.missionTitle}</h2>
               </div>
               <PaceSwitch value={pace.id} onChange={(minutes) => actions.patchProfile({ dailyGoal: minutes })} />
@@ -329,7 +329,7 @@ export default function Home() {
           </div>
 
           <div className="border-t border-sumi-900/8 bg-sumi-900 p-6 text-washi-50 lg:border-l lg:border-t-0">
-            <p className="font-jp text-caption tracking-[0.28em] text-washi-400">進捗</p>
+            <p className="text-caption font-medium tracking-[0.18em] text-washi-400">{t.termProgressShort}</p>
             <div className="mt-4 flex items-center gap-4">
               {/* Цагираг нь зорилгын минут — sidebar-тэй ЯГ ижил тоо (dailyGoalProgress). */}
               <Ring value={goalProgress.pct} size={88} stroke={7} tone="shu" track="rgba(255,255,255,0.1)">
@@ -375,8 +375,8 @@ export default function Home() {
                 <div className="flex items-center gap-2">
                   <span className="grid h-8 w-8 place-items-center rounded-lg bg-kin-500 font-mincho text-body font-bold text-white">{nextAchievement.icon}</span>
                   <div className="min-w-0">
-                    <p className="truncate text-small font-bold">{nextAchievement.title}</p>
-                    <p className="truncate text-caption text-washi-400">{nextAchievement.desc}</p>
+                    <p className="truncate text-small font-bold">{language === "en" ? nextAchievement.titleEn : nextAchievement.title}</p>
+                    <p className="truncate text-caption text-washi-400">{language === "en" ? nextAchievement.descEn : nextAchievement.desc}</p>
                   </div>
                 </div>
                 <Bar value={nextAchievement.pct} tone="kin" className="mt-2.5" height={4} />
@@ -412,7 +412,7 @@ export default function Home() {
                 k="読"
                 tone="ai"
                 title={nextReading.titleJp}
-                sub={`${nextReading.title} · ${nextReading.minutes} ${t.minutes}`}
+                sub={language === "en" ? `${nextReading.minutes} ${t.minutes}` : `${nextReading.title} · ${nextReading.minutes} ${t.minutes}`}
                 badge={nextReading.level}
               />
             )}
@@ -422,7 +422,7 @@ export default function Home() {
                 arg={nextLesson.id}
                 k="聴"
                 tone="murasaki"
-                title={nextLesson.titleMn}
+                title={language === "en" ? nextLesson.titleJp : nextLesson.titleMn}
                 sub={`TTS · ${Math.max(1, Math.ceil(nextLesson.durationSec / 60))} ${t.minutes}`}
                 badge={nextLesson.level}
               />
@@ -562,7 +562,7 @@ export default function Home() {
           <SectionTitle
             jp="学習計画"
             title={t.planTitle(cur.level, cur.days)}
-            sub={curPlan?.summary ?? t.planDerived}
+            sub={(language === "en" ? curPlan?.summaryEn ?? curPlan?.summary : curPlan?.summary) ?? t.planDerived}
             right={<a href={href("plan")} className="text-small font-bold text-ai-600 underline underline-offset-4">{t.planLink}</a>}
           />
           <div className="grid gap-4 sm:grid-cols-3">
@@ -582,7 +582,7 @@ export default function Home() {
         <Card className="bg-sumi-900 text-washi-50">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="font-jp text-caption tracking-[0.28em] text-washi-400">学習計画</p>
+              <p className="text-caption font-medium tracking-[0.18em] text-washi-400">{t.termStudyPlan}</p>
               <h3 className="mt-1 text-subhead font-extrabold">{t.planCta}</h3>
               <p className="mt-1.5 max-w-xl text-small leading-relaxed text-washi-300">
                 {t.planCtaBody}

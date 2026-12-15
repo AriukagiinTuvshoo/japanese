@@ -10,6 +10,8 @@ import { cn } from "../utils/cn";
 import { LISTENING_SPEEDS, clampLine, lineProgress, type ListeningSpeed, type TtsLesson } from "../lib/ttsLesson";
 import { playAudio, speak, stopSpeech, type SpeakHandle, ttsText } from "../lib/tts";
 import { Button } from "./ui";
+import { useStore } from "../lib/store";
+import { ui } from "../lib/i18n";
 
 export interface LessonPlayer {
   index: number;
@@ -107,8 +109,11 @@ export function useLessonPlayer(lesson: TtsLesson | null, onFinish?: () => void)
 export function TtsPlayer({
   lesson, player, blind = false,
 }: { lesson: TtsLesson; player: LessonPlayer; blind?: boolean }) {
+  const { doc } = useStore();
+  const t = ui[doc.profile.language ?? "mn"];
   const total = lesson.lines.length;
   const pct = Math.round(lineProgress(player.index, total) * 100);
+  const mins = Math.max(1, Math.ceil(lesson.durationSec / 60));
 
   return (
     <div className="rounded-2xl border border-sumi-900/10 bg-washi-50 p-4">
@@ -116,7 +121,7 @@ export function TtsPlayer({
         <button
           type="button"
           onClick={player.toggle}
-          aria-label={player.playing ? "Түр зогсоох" : "Тоглуулах"}
+          aria-label={player.playing ? t.ttsPause : t.ttsPlay}
           className={cn(
             "grid h-14 w-14 shrink-0 place-items-center rounded-full text-reading font-bold text-white transition",
             player.playing ? "bg-sumi-800 hover:bg-sumi-900" : "bg-shu-500 hover:bg-shu-600",
@@ -126,22 +131,22 @@ export function TtsPlayer({
         </button>
         <div className="min-w-0 flex-1">
           <p className="font-mono text-caption font-bold text-sumi-500">
-            Мөр {player.index + 1} / {total} · ~{Math.max(1, Math.ceil(lesson.durationSec / 60))} мин
+            {t.ttsLineOf(player.index + 1, total, mins)}
           </p>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-sumi-900/10" aria-hidden>
             <div className="h-full rounded-full bg-shu-500 transition-[width] duration-200" style={{ width: `${pct}%` }} />
           </div>
         </div>
         <div className="flex items-center gap-1">
-          <Button size="icon" variant="outline" onClick={player.prev} disabled={player.index === 0} aria-label="Өмнөх мөр">⏮</Button>
-          <Button size="icon" variant="outline" onClick={player.replay} aria-label="Энэ мөрийг давтах">↺</Button>
-          <Button size="icon" variant="outline" onClick={player.next} disabled={player.index >= total - 1} aria-label="Дараах мөр">⏭</Button>
+          <Button size="icon" variant="outline" onClick={player.prev} disabled={player.index === 0} aria-label={t.ttsPrev}>⏮</Button>
+          <Button size="icon" variant="outline" onClick={player.replay} aria-label={t.ttsReplay}>↺</Button>
+          <Button size="icon" variant="outline" onClick={player.next} disabled={player.index >= total - 1} aria-label={t.ttsNext}>⏭</Button>
         </div>
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-caption font-bold text-sumi-500">Хурд</span>
-        <div className="flex items-center gap-1 rounded-xl bg-sumi-900/5 p-1" role="group" aria-label="Тоглуулах хурд">
+        <span className="text-caption font-bold text-sumi-500">{t.ttsSpeed}</span>
+        <div className="flex items-center gap-1 rounded-xl bg-sumi-900/5 p-1" role="group" aria-label={t.ttsSpeedLabel}>
           {LISTENING_SPEEDS.map((s) => (
             <button
               key={s}
@@ -158,7 +163,7 @@ export function TtsPlayer({
           ))}
         </div>
         <label className="ml-auto flex min-w-[140px] flex-1 items-center gap-2 text-caption text-sumi-500">
-          <span className="sr-only">Мөр сонгох</span>
+          <span className="sr-only">{t.ttsPickLine}</span>
           <input
             type="range"
             min={0}
@@ -167,14 +172,14 @@ export function TtsPlayer({
             value={player.index}
             onChange={(e) => player.playFrom(Number(e.target.value))}
             className="h-1.5 w-full accent-[var(--color-shu-500)]"
-            aria-label="Аудио мөр"
+            aria-label={t.ttsAudioLine}
           />
         </label>
       </div>
 
       {blind ? (
         <p className="mt-3 rounded-xl bg-sumi-900/[0.04] px-3 py-2 text-small leading-relaxed text-sumi-500">
-          Скрипт хаалттай — эхлээд зөвхөн сонсоод, дараа нь «Япон скрипт» эсвэл «Орчуулгатай» болгож шалгаарай.
+          {t.ttsBlindNote}
         </p>
       ) : null}
     </div>

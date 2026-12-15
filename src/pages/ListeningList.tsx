@@ -10,13 +10,10 @@ import {
 import { Button, Card, Chip, Empty, Input, LevelBadge, PageHeader, Spinner } from "../components/ui";
 import { cn } from "../utils/cn";
 
-const STATUS_LABEL: Record<LessonStatus, string> = {
-  verified: "✓ Хүнээр баталгаажсан",
-  ready: "Үг батлагдсан · gate хүлээж байна",
-  demo: "Загвар · хяналт хүлээж байна",
-};
-
 export function GateBadge({ status }: { status: LessonStatus }) {
+  const { doc } = useStore();
+  const t = ui[doc.profile.language ?? "mn"];
+  const label = status === "verified" ? t.lsVerified : status === "ready" ? t.lsReady : t.lsDemo;
   return (
     <span
       className={cn(
@@ -26,7 +23,7 @@ export function GateBadge({ status }: { status: LessonStatus }) {
             : "border-sumi-900/10 bg-sumi-900/[0.04] text-sumi-600",
       )}
     >
-      {STATUS_LABEL[status]}
+      {label}
     </span>
   );
 }
@@ -57,11 +54,10 @@ export default function ListeningList() {
   return (
     <div className="space-y-6">
       <PageHeader
-        jp="聴解"
-        title={t.listeningLib}
+        title={t.termListening}
         sub={lib
-          ? `TTS хичээл · ${lib.counts.lessons} хичээл · ${lib.counts.verified} хүнээр баталгаажсан · ${doc.listeningDone.length} дуусгасан`
-          : "TTS сонсголын хичээлүүд ачаалж байна…"}
+          ? t.lsSub(lib.counts.lessons, lib.counts.verified, doc.listeningDone.length)
+          : t.lsLoading}
         actions={(
           <Button variant={query.all === "1" ? "primary" : "outline"} onClick={() => set({ all: query.all === "1" ? "" : "1" })}>
             {t.allLevelsShow}
@@ -70,7 +66,7 @@ export default function ListeningList() {
       />
 
       <Card className="p-4">
-        <Input value={q} onChange={setQ} placeholder="Гарчиг, сэдэв…" icon="🔎" className="max-w-md" />
+        <Input value={q} onChange={setQ} placeholder={t.lsSearchPh} icon="🔎" className="max-w-md" />
         {/* Түвшин бүрийн хичээлийн тоо — хоосон түвшинг урьдчилж харуулна. */}
         {lib && (
           <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label={t.allLevelsBtn}>
@@ -99,21 +95,19 @@ export default function ListeningList() {
         {lib && (
           <div className="mt-3 space-y-2 rounded-xl bg-matcha-50/60 px-3.5 py-2.5">
             <Chip tone={lib.gate.readyForTts ? "matcha" : "kin"}>
-              READY_FOR_TTS: {lib.gate.readyForTts ? "YES" : "NO"}
+              {lib.gate.readyForTts ? t.lsAudioReady : t.lsReviewPending}
             </Chip>
             <p className="text-caption leading-relaxed text-sumi-600 [overflow-wrap:anywhere]">
-              Golden Set-ийн <strong>{lib.gate.approved}/{lib.gate.total}</strong> үг хүнээр батлагдсан.
-              Баталгаажаагүй хичээл «Загвар» гэж тэмдэглэгдэх ба <strong>хүнээр батлагдсан гэж хэзээ ч
-              тэмдэглэгдэхгүй</strong>. Аудио нь статик файл байхгүй үед хөтчийн ja-JP дуу хоолойгоор тоглогдоно.
+              {t.lsNote(lib.gate.approved, lib.gate.total)}
             </p>
           </div>
         )}
       </Card>
 
-      {failed && <Empty icon="聴" title="Хичээл ачаалсангүй" sub="npm run listening:build ажиллуулж дахин оролдоно уу." />}
-      {!lib && !failed && <Spinner />}
+      {failed && <Empty icon="聴" title={t.lsLoadFailed} sub={t.lsLoadFailedSub} />}
+      {!lib && !failed && <Spinner label={t.lsLoading} lang={language} />}
       {lib && list.length === 0 && (
-        <Empty icon="聴" title={t.lessonNotFound} sub="Энэ түвшинд TTS хичээл байхгүй. «Бүх түвшин» сонгоно уу." />
+        <Empty icon="聴" title={t.lessonNotFound} sub={t.lsEmptySub} />
       )}
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -129,7 +123,7 @@ export default function ListeningList() {
               className="card group flex min-w-0 flex-col overflow-hidden p-0 transition hover:-translate-y-1 hover:border-shu-300"
             >
               <div className="relative grid aspect-[16/7] place-items-center overflow-hidden bg-sumi-900">
-                <span className="font-jp text-[2.2rem] font-bold tracking-[0.3em] text-washi-50/90">聴</span>
+                <span aria-hidden className="font-jp text-[2.2rem] font-bold tracking-[0.3em] text-washi-50/90">聴</span>
                 <span className="absolute inset-0 grid place-items-center">
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-shu-500/95 text-reading text-white">▶</span>
                 </span>
@@ -143,10 +137,10 @@ export default function ListeningList() {
                   <h3 className="min-w-0 font-jp text-body font-bold leading-snug text-sumi-900">{l.titleJp}</h3>
                   <LevelBadge level={l.level} size="sm" />
                 </div>
-                <p className="mt-1 text-small font-semibold text-sumi-600">{l.titleMn}</p>
+                {language === "mn" && <p className="mt-1 text-small font-semibold text-sumi-600">{l.titleMn}</p>}
                 <div className="mt-2"><GateBadge status={status} /></div>
                 <div className="mt-auto flex flex-wrap gap-1.5 border-t border-sumi-900/8 pt-3">
-                  <Chip tone="sumi">{l.topic}</Chip>
+                  {language === "mn" && <Chip tone="sumi">{l.topic}</Chip>}
                   <Chip tone="ai">語 {l.vocab.length}</Chip>
                   <Chip tone="kin">問 {l.questions.length}</Chip>
                   <Chip tone="sumi">TTS</Chip>

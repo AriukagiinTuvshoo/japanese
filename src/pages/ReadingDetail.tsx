@@ -39,16 +39,16 @@ export default function ReadingDetail({ id }: { id: string }) {
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="ghost" onClick={() => navigate(`reading?level=${passage.level}`)}>{t.backReading}</Button>
         <LevelBadge level={passage.level} size="sm" />
-        <Chip tone="sumi">{passage.topic}</Chip>
+        {language === "mn" && <Chip tone="sumi">{passage.topic}</Chip>}
         <span className="text-caption text-sumi-500">{passage.minutes} {t.minutes}</span>
       </div>
 
       {/* Гарчиг нь үйлдлээс өмнө — mobile дээр товчнууд толгой дээрээс гардаг байсныг зассан. */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">読解 · {passage.level}</p>
+          <p className="text-caption font-medium tracking-[0.18em] text-shu-500">{t.termReading} · {passage.level}</p>
           <h1 className="mt-1 font-jp text-display font-extrabold leading-tight tracking-tight">{passage.titleJp}</h1>
-          <p className="mt-1.5 text-body-sm font-semibold text-sumi-600">{passage.title}</p>
+          {language === "mn" && <p className="mt-1.5 text-body-sm font-semibold text-sumi-600">{passage.title}</p>}
         </div>
         <div className="flex gap-2">
           <Button size="sm" variant="outline" onClick={() => setShowMn((v) => !v)}>{showMn ? t.hideMnBtn : t.showMnBtn}</Button>
@@ -59,9 +59,9 @@ export default function ReadingDetail({ id }: { id: string }) {
       </div>
 
       <Tabs value={tab} onChange={setTab} items={[
-        { id: "text", label: "Текст", icon: "文" },
-        { id: "questions", label: "Асуулт", icon: "問", badge: passage.questions.length || undefined },
-        { id: "vocab", label: "Үгийн сан", icon: "語", badge: passage.glossary.length || undefined },
+        { id: "text", label: t.readingTab, icon: "文" },
+        { id: "questions", label: t.questionsTab, icon: "問", badge: passage.questions.length || undefined },
+        { id: "vocab", label: t.readingVocabTab, icon: "語", badge: passage.glossary.length || undefined },
       ]} />
 
       {tab === "text" && (
@@ -183,7 +183,7 @@ export default function ReadingDetail({ id }: { id: string }) {
 
       {tab === "vocab" && (
         <Card>
-          <SectionTitle jp="語彙" title={t.lessonVocab} sub="Дарж утгыг хараад + SRS-д нэмэх — шууд давталтын санд орно." />
+          <SectionTitle jp="語彙" title={t.lessonVocab} sub={t.readingVocabSub} />
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {passage.glossary.map((g, i) => (
               <WordChip key={i} word={{ w: g.w, r: g.r, mn: g.mn }} />

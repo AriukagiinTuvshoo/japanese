@@ -105,7 +105,7 @@ export default function KanjiDetail({ char }: { char: string }) {
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <div>
-                <p className="text-caption font-bold uppercase tracking-[0.2em] text-sumi-400">音読み · On</p>
+                <p className="text-caption font-bold uppercase tracking-[0.2em] text-sumi-400">{t.onLabel}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {k.on.length ? k.on.map((r) => <Chip key={r} tone="shu" className="!text-caption">{r}</Chip>) : <span className="text-small text-sumi-400">—</span>}
                 </div>

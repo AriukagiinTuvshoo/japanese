@@ -27,7 +27,8 @@ export function StrokePad({
   onToggleTrace?: () => void;
 }) {
   const { doc } = useStore();
-  const tr = ui[doc.profile.language ?? "mn"];
+  const language = doc.profile.language ?? "mn";
+  const tr = ui[language];
   const target: Stroke[] = useMemo(() => parseKanji(paths), [paths]);
   /* Талбарын хэмжээ контейнерээс хамаарна: 320px дэлгэц дээр тогтмол 320px
      талбар нь картаас халин гардаг байсан. */
@@ -36,6 +37,9 @@ export function StrokePad({
   const [userStrokes, setUserStrokes] = useState<UserStroke[]>([]);
   const [live, setLive] = useState<[number, number][]>([]);
   const [result, setResult] = useState<CompareResult | null>(null);
+  const verdictText = result
+    ? { perfect: tr.verdictPerfect, good: tr.verdictGood, ok: tr.verdictOk, retry: tr.verdictRetry }[result.verdict]
+    : "";
   const [tool, setTool] = useState<Tool>("pen");
   const [localTrace, setLocalTrace] = useState(initialTrace);
   const trace = onToggleTrace ? initialTrace : localTrace;
@@ -266,7 +270,7 @@ export function StrokePad({
         {result && (
           <div className={cn("animate-pop rounded-2xl border p-4", `border-${tone}-200 bg-${tone}-50`)}>
             <div className="flex items-baseline justify-between">
-              <p className={cn("text-body font-extrabold", `text-${tone}-700`)}>{VERDICT_MN[result.verdict].text}</p>
+              <p className={cn("text-body font-extrabold", `text-${tone}-700`)}>{verdictText}</p>
               <p className="font-mono text-title font-extrabold tabnum leading-none text-sumi-900">{result.score}%</p>
             </div>
             <div className="mt-3 grid grid-cols-3 gap-2">
@@ -306,10 +310,11 @@ export function StrokePad({
 /** SRS-д ханз/үг нэмэх товч. */
 export function AddToSrs({ id, asNew = true }: { id: string; asNew?: boolean }) {
   const { doc, actions } = useStore();
+  const tr = ui[doc.profile.language ?? "mn"];
   const has = !!doc.srs[id];
   return (
     <Button size="sm" variant={has ? "soft" : "outline"} onClick={() => actions.grade(id, 2, { isNew: !has && asNew })}>
-      {has ? "✓ SRS-д бий" : "+ SRS-д нэмэх"}
+      {has ? tr.srsIn : `+ ${tr.srsAdd}`}
     </Button>
   );
 }

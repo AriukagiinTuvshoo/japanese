@@ -18,6 +18,7 @@ export interface CalcRow {
   bucket: PackBucket;
   label: string;
   mn: string;
+  en: string;
   weight: number;
   count: number;
 }
@@ -26,25 +27,29 @@ const LISTENING_MN: Record<number, string> = {
   1: "Даалгавар ойлголт", 2: "Урт ярианы ойлголт", 3: "Ерөнхий агуулга",
   4: "Шууд хариулт", 5: "Нэгдсэн ойлголт",
 };
+const LISTENING_EN: Record<number, string> = {
+  1: "Task comprehension", 2: "Long dialogue comprehension", 3: "Overall comprehension",
+  4: "Quick response", 5: "Integrated comprehension",
+};
 
 export const CALC_ROWS: CalcRow[] = [
-  { key: "m1", bucket: "lang", label: "問題1 漢字読み", mn: "Ханзны уншилт", weight: 1.0, count: 5 },
-  { key: "m2", bucket: "lang", label: "問題2 表記", mn: "Зөв бичлэг", weight: 1.0, count: 5 },
-  { key: "m3", bucket: "lang", label: "問題3 語形成", mn: "Үг бүрдэл", weight: 1.0, count: 3 },
-  { key: "m4", bucket: "lang", label: "問題4 文脈規定", mn: "Өгүүлбэрт тохирох үг", weight: 1.2, count: 7 },
-  { key: "m5", bucket: "lang", label: "問題5 言い換え", mn: "Ижил утга", weight: 1.2, count: 5 },
-  { key: "m6", bucket: "lang", label: "問題6 用法", mn: "Үгийн хэрэглээ", weight: 1.5, count: 5 },
-  { key: "m7", bucket: "lang", label: "問題7 文法形式", mn: "Дүрмийн хэлбэр", weight: 1.2, count: 12 },
-  { key: "m8", bucket: "lang", label: "問題8 ★並べ替え", mn: "★ Өгүүлбэр эрэмбэлэх", weight: 1.5, count: 5 },
-  { key: "m9", bucket: "lang", label: "問題9 文章の文法", mn: "Эх дэх дүрэм", weight: 1.4, count: 5 },
-  { key: "m10", bucket: "reading", label: "問題10 短文読解", mn: "Богино эх ойлголт", weight: 2.0, count: 5 },
-  { key: "m11", bucket: "reading", label: "問題11 中文読解", mn: "Дунд эх ойлголт", weight: 2.8, count: 9 },
-  { key: "m12", bucket: "reading", label: "問題12 統合理解", mn: "Харьцуулсан ойлголт", weight: 3.5, count: 2 },
-  { key: "m13", bucket: "reading", label: "問題13 主張理解", mn: "Гол санаа ойлголт", weight: 4.0, count: 3 },
-  { key: "m14", bucket: "reading", label: "問題14 情報検索", mn: "Мэдээлэл хайлт", weight: 3.5, count: 4 },
+  { key: "m1", bucket: "lang", label: "問題1 漢字読み", mn: "Ханзны уншилт", en: "Kanji reading", weight: 1.0, count: 5 },
+  { key: "m2", bucket: "lang", label: "問題2 表記", mn: "Зөв бичлэг", en: "Orthography", weight: 1.0, count: 5 },
+  { key: "m3", bucket: "lang", label: "問題3 語形成", mn: "Үг бүрдэл", en: "Word formation", weight: 1.0, count: 3 },
+  { key: "m4", bucket: "lang", label: "問題4 文脈規定", mn: "Өгүүлбэрт тохирох үг", en: "Contextual vocabulary", weight: 1.2, count: 7 },
+  { key: "m5", bucket: "lang", label: "問題5 言い換え", mn: "Ижил утга", en: "Paraphrase", weight: 1.2, count: 5 },
+  { key: "m6", bucket: "lang", label: "問題6 用法", mn: "Үгийн хэрэглээ", en: "Word usage", weight: 1.5, count: 5 },
+  { key: "m7", bucket: "lang", label: "問題7 文法形式", mn: "Дүрмийн хэлбэр", en: "Grammar form", weight: 1.2, count: 12 },
+  { key: "m8", bucket: "lang", label: "問題8 ★並べ替え", mn: "★ Өгүүлбэр эрэмбэлэх", en: "★ Sentence ordering", weight: 1.5, count: 5 },
+  { key: "m9", bucket: "lang", label: "問題9 文章の文法", mn: "Эх дэх дүрэм", en: "Grammar in text", weight: 1.4, count: 5 },
+  { key: "m10", bucket: "reading", label: "問題10 短文読解", mn: "Богино эх ойлголт", en: "Short passage", weight: 2.0, count: 5 },
+  { key: "m11", bucket: "reading", label: "問題11 中文読解", mn: "Дунд эх ойлголт", en: "Medium passage", weight: 2.8, count: 9 },
+  { key: "m12", bucket: "reading", label: "問題12 統合理解", mn: "Харьцуулсан ойлголт", en: "Integrated reading", weight: 3.5, count: 2 },
+  { key: "m13", bucket: "reading", label: "問題13 主張理解", mn: "Гол санаа ойлголт", en: "Main idea", weight: 4.0, count: 3 },
+  { key: "m14", bucket: "reading", label: "問題14 情報検索", mn: "Мэдээлэл хайлт", en: "Information search", weight: 3.5, count: 4 },
   ...LISTENING_MONDAI.map((l) => ({
     key: `l${l.id}`, bucket: "listening" as PackBucket, label: l.label,
-    mn: LISTENING_MN[l.id] ?? "", weight: l.weight, count: l.count,
+    mn: LISTENING_MN[l.id] ?? "", en: LISTENING_EN[l.id] ?? "", weight: l.weight, count: l.count,
   })),
 ];
 
@@ -112,7 +117,7 @@ export function ScoreCalculator({ level }: { level: Level }) {
   return (
     <Card>
       <div className="flex flex-wrap items-center gap-2">
-        <Chip tone="kin">計算</Chip>
+        <Chip tone="kin">{t.termCalculation}</Chip>
         <h3 className="text-heading font-extrabold">{t.n2CalculatorTitle}</h3>
         <Chip tone="sumi">{level} · N2</Chip>
       </div>
@@ -130,11 +135,12 @@ export function ScoreCalculator({ level }: { level: Level }) {
             <ul className="mt-2 space-y-1.5">
               {CALC_ROWS.filter((r) => r.bucket === g.bucket).map((r) => {
                 const value = correct[r.key];
+                const rowLabel = language === "en" ? r.en : r.mn;
                 return (
                   <li key={r.key} className="flex min-w-0 items-center gap-2">
-                    <span className="min-w-0 flex-1" title={`${r.label} — ${r.mn}`}>
-                      <span className="block truncate text-caption font-semibold text-sumi-700">{r.label}</span>
-                      <span className="block truncate text-caption leading-tight text-sumi-600">{r.mn}</span>
+                    <span className="min-w-0 flex-1" title={`${r.label} — ${rowLabel}`}>
+                      <span className="block truncate text-caption font-semibold text-sumi-700">{rowLabel}</span>
+                      <span className="block truncate font-jp text-caption leading-tight text-sumi-600">({r.label})</span>
                     </span>
                     <span className="shrink-0 font-mono text-caption tabnum text-sumi-600">/{r.count}</span>
                     <input
@@ -144,7 +150,7 @@ export function ScoreCalculator({ level }: { level: Level }) {
                       step={1}
                       inputMode="numeric"
                       placeholder="0"
-                      aria-label={`${r.label} ${r.mn} — зөв хариултын тоо`}
+                      aria-label={`${rowLabel} (${r.label}) — ${t.n2CorrectCount}`}
                       value={value === undefined ? "" : String(value)}
                       ref={(el) => { inputs.current[CALC_ROWS.indexOf(r)] = el; }}
                       onFocus={(e) => e.currentTarget.select()}
@@ -204,12 +210,12 @@ export function ScoreCalculator({ level }: { level: Level }) {
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Button size="sm" variant="outline" onClick={() => void copy()}>{copied ? t.n2Copied : t.n2Copy}</Button>
-        <Button size="sm" variant="ghost" onClick={() => setCorrect({})}>{language === "en" ? "Reset" : "Цэвэрлэх"}</Button>
+        <Button size="sm" variant="ghost" onClick={() => setCorrect({})}>{t.n2Reset}</Button>
         <span className="font-mono text-caption tabnum text-sumi-600">
-          {filled}/{CALC_ROWS.length} {language === "en" ? "filled" : "талбар бөглөсөн"}
+          {t.n2Filled(filled, CALC_ROWS.length)}
         </span>
         <span className="w-full text-caption text-sumi-600 sm:ml-auto sm:w-auto">
-          {language === "en" ? "Enter moves to the next field." : "Enter — дараагийн талбар"}
+          {t.n2EnterNext}
         </span>
       </div>
       <p className="mt-2 text-caption leading-relaxed text-sumi-600">{t.n2CalcNote}</p>

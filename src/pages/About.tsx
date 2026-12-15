@@ -11,6 +11,12 @@ export default function About() {
   const t = ui[language];
   const [meta, setMeta] = useState<DataMeta | null>(null);
   const [error, setError] = useState<unknown>(null);
+  const sourceText: Record<string, { note: string; license?: string }> = {
+    openjlpt: { note: t.sourceNoteOpenjlpt },
+    "kanji-data": { note: t.sourceNoteKanjiData },
+    kanjivg: { note: t.sourceNoteKanjiVg },
+    jmdict: { note: t.sourceNoteJmdict, license: t.sourceLicenseJmdict },
+  };
 
   useEffect(() => {
     loadMeta().then(setMeta).catch(setError);
@@ -19,7 +25,6 @@ export default function About() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <PageHeader
-        jp="about"
         title={t.aboutTitle}
         sub={t.aboutSub}
       />
@@ -28,7 +33,7 @@ export default function About() {
         <SectionTitle jp="方針" title={t.principles} />
         <ul className="space-y-2.5 text-body-sm leading-relaxed text-sumi-700">
           <li>{t.principle1}</li>
-          <li>{t.principle2.replace("pending_review", "")}<b>pending_review</b>{t.principle2.slice(t.principle2.indexOf("pending_review") + 14)}</li>
+          <li>{t.principle2}</li>
           <li>{t.principle3}</li>
           <li>{t.principle4}</li>
         </ul>
@@ -50,8 +55,8 @@ export default function About() {
                   <a href={s.url} target="_blank" rel="noreferrer" className="text-body-sm font-bold text-ai-700 underline-offset-4 hover:underline">
                     {s.name}
                   </a>
-                  <p className="mt-0.5 text-small text-sumi-500">{t.licenseLabel} {s.license}</p>
-                  {s.note && <p className="mt-0.5 text-small text-sumi-500">{s.note}</p>}
+                  <p className="mt-0.5 text-small text-sumi-500">{t.licenseLabel} {language === "en" ? (sourceText[s.id]?.license ?? s.license) : s.license}</p>
+                  {s.note && <p className="mt-0.5 text-small text-sumi-500">{language === "en" ? (sourceText[s.id]?.note ?? s.note) : s.note}</p>}
                 </li>
               ))}
             </ul>

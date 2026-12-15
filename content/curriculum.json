@@ -4,34 +4,39 @@
     "days": 90,
     "hoursPerDay": 1.5,
     "title": "Суурь шат · хирагана, катакана, N5",
-    "summary": "Хирагана, катакана хоёрыг бүрэн эзэмшээд 1,074 үг, 84 ханз, 81 дүрэм, 3 уншлагын эхийг өдөрт 1.5 цагийн хэмнэлээр давтана. Энэ шатны зорилго — өдөр тутмын богино өгүүлбэрийг уншиж ойлгох, толь ашиглахгүйгээр N5-ийн жишиг шалгалтад 80%+ авах."
+    "summary": "Хирагана, катакана хоёрыг бүрэн эзэмшээд 1,074 үг, 84 ханз, 81 дүрэм, 3 уншлагын эхийг өдөрт 1.5 цагийн хэмнэлээр давтана. Энэ шатны зорилго — өдөр тутмын богино өгүүлбэрийг уншиж ойлгох, толь ашиглахгүйгээр N5-ийн жишиг шалгалтад 80%+ авах.",
+    "summaryEn": "Master hiragana and katakana, then review 1,074 words, 84 kanji, 81 grammar patterns and 3 reading passages at a 1.5-hour daily pace. Goal: read short everyday sentences and score 80%+ on an N5 mock exam without a dictionary."
   },
   "N4": {
     "level": "N4",
     "days": 90,
     "hoursPerDay": 1.5,
     "title": "Дунд шат · N4",
-    "summary": "1,080 үг, 169 ханз, 98 дүрэм, 3 уншлагын эх. Үйл үгийн хэлбэрүүд (て-хэлбэр, боломж, хүсэл) болон です/ます-аас энгийн яриа руу шилжихэд анхаарна. Зорилго — 200–300 ханзтай энгийн түүх, мэдээг үг хайхгүйгээр унших."
+    "summary": "1,080 үг, 169 ханз, 98 дүрэм, 3 уншлагын эх. Үйл үгийн хэлбэрүүд (て-хэлбэр, боломж, хүсэл) болон です/ます-аас энгийн яриа руу шилжихэд анхаарна. Зорилго — 200–300 ханзтай энгийн түүх, мэдээг үг хайхгүйгээр унших.",
+    "summaryEn": "1,080 words, 169 kanji, 98 grammar patterns and 3 reading passages. Focus on verb forms (te-form, potential, desire) and the shift from です/ます to casual speech. Goal: read simple stories and news with 200–300 kanji without looking up words."
   },
   "N3": {
     "level": "N3",
     "days": 120,
     "hoursPerDay": 2,
     "title": "Шилжилтийн шат · N3",
-    "summary": "2,279 үг, 387 ханз, 101 дүрэм, 4 уншлагын эх. Өдөрт 2 цаг: шинэ 20 үг, 10 ханз, 1 дүрэм, дараа нь 15 минутын уншлага. Зорилго — сонин, блогоос богино хэсэг уншиж, гол санааг монголоор дүгнэх."
+    "summary": "2,279 үг, 387 ханз, 101 дүрэм, 4 уншлагын эх. Өдөрт 2 цаг: шинэ 20 үг, 10 ханз, 1 дүрэм, дараа нь 15 минутын уншлага. Зорилго — сонин, блогоос богино хэсэг уншиж, гол санааг монголоор дүгнэх.",
+    "summaryEn": "2,279 words, 387 kanji, 101 grammar patterns and 4 reading passages. Two hours a day: 20 new words, 10 kanji, 1 grammar pattern, then 15 minutes of reading. Goal: read short newspaper and blog excerpts and summarize the main point."
   },
   "N2": {
     "level": "N2",
     "days": 150,
     "hoursPerDay": 2,
     "title": "Ахисан шат · N2",
-    "summary": "2,338 үг, 400 ханз, 123 дүрэм, 4 уншлагын эх. Хийсвэр сэдэв, албан ёсны бичгийн хэл, 敬語-ийн ялгааг эзэмшинэ. Зорилго — ажлын имэйл, нийтлэлийг тайлбар тольгүй унших."
+    "summary": "2,338 үг, 400 ханз, 123 дүрэм, 4 уншлагын эх. Хийсвэр сэдэв, албан ёсны бичгийн хэл, 敬語-ийн ялгааг эзэмшинэ. Зорилго — ажлын имэйл, нийтлэлийг тайлбар тольгүй унших.",
+    "summaryEn": "2,338 words, 400 kanji, 123 grammar patterns and 4 reading passages. Master abstract topics, formal written style and 敬語 nuances. Goal: read work emails and articles without a dictionary."
   },
   "N1": {
     "level": "N1",
     "days": 180,
     "hoursPerDay": 2.5,
     "title": "Эзэмших шат · N1",
-    "summary": "3,690 үг, 1,754 ханз, 123 дүрэм, 4 уншлагын эх. Өдөрт 2.5 цаг: 30 үг, 15 ханз, 1–2 дүрэм, 30 минутын урт эх. Зорилго — эссэ, шүүмж, техникийн бичвэрийг утга санааны нарийн ялгаатай нь ойлгох."
+    "summary": "3,690 үг, 1,754 ханз, 123 дүрэм, 4 уншлагын эх. Өдөрт 2.5 цаг: 30 үг, 15 ханз, 1–2 дүрэм, 30 минутын урт эх. Зорилго — эссэ, шүүмж, техникийн бичвэрийг утга санааны нарийн ялгаатай нь ойлгох.",
+    "summaryEn": "3,690 words, 1,754 kanji, 123 grammar patterns and 4 reading passages. 2.5 hours a day: 30 words, 15 kanji, 1–2 grammar patterns and 30 minutes of long-form reading. Goal: understand essays, reviews and technical writing with fine shades of meaning."
   }
 }

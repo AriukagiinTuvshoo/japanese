@@ -6,6 +6,7 @@ import { cn } from "../utils/cn";
 import { href } from "../lib/router";
 import type { Level } from "../lib/types";
 import { parseFurigana } from "../lib/text";
+import { useStore } from "../lib/store";
 
 /* ─────────────── Товчлуур ─────────────── */
 type Variant = "primary" | "ghost" | "outline" | "soft" | "danger" | "dark" | "matcha" | "kin";
@@ -63,14 +64,25 @@ export function Card({ className, children, as: As = "div" }: { className?: stri
   return <As className={cn("card p-5", className)}>{children}</As>;
 }
 
+/** Япон нэр томьёог тухайн хэл дээрх утгатай нь хамт `Ханз (漢字)` хэлбэрээр харуулна. */
+const HAS_JA = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/;
+function PairTitle({ title, jp }: { title: string; jp?: string }) {
+  if (!jp || !HAS_JA.test(jp) || title.includes(jp)) return <>{title}</>;
+  return (
+    <>
+      {title}{" "}
+      <span lang="ja" className="font-jp text-[0.62em] font-semibold tracking-normal text-sumi-500">({jp})</span>
+    </>
+  );
+}
+
 export function SectionTitle({
   jp, title, sub, right,
 }: { jp?: string; title: string; sub?: string; right?: ReactNode }) {
   return (
     <div className="mb-5 flex min-w-0 flex-wrap items-end justify-between gap-x-4 gap-y-1">
       <div className="min-w-0 flex-1">
-        {jp && <p className="font-jp text-caption font-medium tracking-[0.3em] text-sumi-500">{jp}</p>}
-        <h2 className="mt-1 break-words text-heading font-extrabold tracking-tight text-sumi-900">{title}</h2>
+        <h2 className="break-words text-heading font-extrabold tracking-tight text-sumi-900"><PairTitle title={title} jp={jp} /></h2>
         {sub && <p className="mt-1.5 text-small leading-relaxed text-sumi-600">{sub}</p>}
       </div>
       {right}
@@ -85,8 +97,7 @@ export function PageHeader({
     <header className="mb-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          {jp && <p className="font-jp text-caption font-medium tracking-[0.3em] text-shu-500">{jp}</p>}
-          <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight text-sumi-900 sm:text-display">{title}</h1>
+          <h1 className="text-title font-extrabold leading-tight tracking-tight text-sumi-900 sm:text-display"><PairTitle title={title} jp={jp} /></h1>
           {sub && <p className="mt-2 max-w-2xl text-body-sm leading-relaxed text-sumi-600">{sub}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -213,8 +224,10 @@ export function Furigana({
 
 /* ─────────────── Модал ─────────────── */
 export function Modal({
-  children, onClose, title, wide, footer, lang = "mn",
+  children, onClose, title, wide, footer, lang,
 }: { children: ReactNode; onClose?: () => void; title?: string; wide?: boolean; footer?: ReactNode; lang?: "mn" | "en" }) {
+  const { doc } = useStore();
+  const uiLang = lang ?? doc.profile.language ?? "mn";
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose?.(); };
     window.addEventListener("keydown", k);
@@ -245,7 +258,7 @@ export function Modal({
           <div className="flex shrink-0 items-center justify-between border-b border-sumi-900/10 px-6 py-4">
             <h2 className="text-subhead font-extrabold">{title}</h2>
             {onClose && (
-              <button onClick={onClose} aria-label={lang === "en" ? "Close" : "Хаах"} className="grid h-8 w-8 place-items-center rounded-lg bg-sumi-900/6 text-sumi-600 hover:bg-sumi-900/10">✕</button>
+              <button onClick={onClose} aria-label={uiLang === "en" ? "Close" : "Хаах"} className="grid h-8 w-8 place-items-center rounded-lg bg-sumi-900/6 text-sumi-600 hover:bg-sumi-900/10">✕</button>
             )}
           </div>
         )}
@@ -299,21 +312,25 @@ export function Empty({ icon = "空", title, sub, action }: { icon?: string; tit
   );
 }
 
-export function Spinner({ label, lang = "mn" }: { label?: string; lang?: "mn" | "en" }) {
+export function Spinner({ label, lang }: { label?: string; lang?: "mn" | "en" }) {
+  const { doc } = useStore();
+  const uiLang = lang ?? doc.profile.language ?? "mn";
   return (
     <div className="flex items-center justify-center gap-3 py-14 text-sumi-500">
       <span className="h-5 w-5 animate-spin rounded-full border-2 border-sumi-900/15 border-t-shu-500" />
-      <span className="text-small font-bold">{label ?? (lang === "en" ? "Loading…" : "Ачаалж байна…")}</span>
+      <span className="text-small font-bold">{label ?? (uiLang === "en" ? "Loading…" : "Ачаалж байна…")}</span>
     </div>
   );
 }
 
-export function ErrorBox({ error, retry, lang = "mn" }: { error: unknown; retry?: () => void; lang?: "mn" | "en" }) {
+export function ErrorBox({ error, retry, lang }: { error: unknown; retry?: () => void; lang?: "mn" | "en" }) {
+  const { doc } = useStore();
+  const uiLang = lang ?? doc.profile.language ?? "mn";
   return (
     <div className="rounded-2xl border border-shu-100 bg-shu-50/60 p-5">
-      <p className="text-body-sm font-extrabold text-shu-700">{lang === "en" ? "Failed to load" : "Ачаалахад алдаа гарлаа"}</p>
+      <p className="text-body-sm font-extrabold text-shu-700">{uiLang === "en" ? "Failed to load" : "Ачаалахад алдаа гарлаа"}</p>
       <p className="mt-1 font-mono text-caption text-shu-600">{String((error as Error)?.message ?? error)}</p>
-      {retry && <Button variant="outline" size="sm" className="mt-3" onClick={retry}>{lang === "en" ? "Try again" : "Дахин оролдох"}</Button>}
+      {retry && <Button variant="outline" size="sm" className="mt-3" onClick={retry}>{uiLang === "en" ? "Try again" : "Дахин оролдох"}</Button>}
     </div>
   );
 }
@@ -427,8 +444,10 @@ export function NuanceNote({ text, title, className }: { text?: string | null; t
 
 /* ─────────────── Аудио товч ─────────────── */
 export function SpeakButton({
-  text, rate = 1, className, label, lang = "mn",
+  text, rate = 1, className, label, lang,
 }: { text: string; rate?: number; className?: string; label?: string; lang?: "mn" | "en" }) {
+  const { doc } = useStore();
+  const uiLang = lang ?? doc.profile.language ?? "mn";
   const [on, setOn] = useState(false);
   return (
     <button
@@ -439,8 +458,8 @@ export function SpeakButton({
         e.stopPropagation();
         speak(text, rate);
       }}
-      title={lang === "en" ? "Listen" : "Сонсох"}
-      aria-label={lang === "en" ? `Listen to ${text}` : `${text} дуудлагыг сонсох`}
+      title={uiLang === "en" ? "Listen" : "Сонсох"}
+      aria-label={uiLang === "en" ? `Listen to ${text}` : `${text} дуудлагыг сонсох`}
       className={cn(
         "relative grid h-8 w-8 min-h-11 min-w-11 shrink-0 place-items-center rounded-lg border border-sumi-900/10 bg-white/80 text-body-sm transition sm:min-h-0 sm:min-w-0",
         "after:absolute after:-inset-1.5 after:content-['']",

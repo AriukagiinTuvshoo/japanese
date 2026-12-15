@@ -61,7 +61,7 @@ export default function Writing({ char }: { char?: string }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-caption tracking-[0.3em] text-shu-500">書き取り</p>
+          <p className="text-caption font-medium tracking-[0.18em] text-shu-500">{t.termWriting}</p>
           <h1 className="mt-1 text-title font-extrabold leading-tight tracking-tight sm:text-display">{t.writeHero}</h1>
           <p className="mt-1.5 text-body-sm text-sumi-600">
             {t.writeHeroSub(done, Math.round(avg))}
@@ -91,7 +91,7 @@ export default function Writing({ char }: { char?: string }) {
                   <div className="min-w-0">
                     <p className="text-body-sm font-bold">{language === "en" ? (current.en.join(", ") || current.mn.join(", ")) : (current.mn.join(", ") || current.en.join(", "))}</p>
                     <p className="mt-0.5 font-jp text-caption text-sumi-600">
-                      音 {current.on.slice(0, 3).join("・") || "—"} / 訓 {current.kun.slice(0, 3).join("・") || "—"}
+                      {t.onShort} {current.on.slice(0, 3).join("・") || "—"} / {t.kunShort} {current.kun.slice(0, 3).join("・") || "—"}
                     </p>
                   </div>
                   <div className="ml-auto flex gap-2">

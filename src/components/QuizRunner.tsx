@@ -684,7 +684,7 @@ export function ResultView({
             </div>
           </Ring>
           <div className="min-w-0 flex-1">
-            <p className="font-jp text-caption tracking-[0.3em] text-sumi-400">結果</p>
+            <p className="text-caption font-medium tracking-[0.18em] text-sumi-400">{t.termResult}</p>
             <h2 className="mt-1 text-lead font-extrabold">{title ?? t.resultTitle}</h2>
             <p className="mt-2 text-body-sm text-sumi-600">
               {t.resultOf(correct, total, minutes)}

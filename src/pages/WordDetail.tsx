@@ -65,7 +65,7 @@ export default function WordDetail({ id }: { id: string }) {
 
   const related = useMemo(() => relatedGroups.flatMap((group) => group.words), [relatedGroups]);
 
-  if (!data) return <Spinner label="Үг ачаалж байна…" />;
+  if (!data) return <Spinner label={t.loadingWord} lang={language} />;
   if (!v) {
     return (
       <Empty
@@ -165,7 +165,7 @@ export default function WordDetail({ id }: { id: string }) {
                             {language === "en" ? (k?.en.join(", ") || k?.mn?.join(", ") || "—") : (k?.mn?.join(", ") || k?.en.join(", ") || "—")}
                           </span>
                           <span className="block text-caption text-sumi-400">
-                            音 {k?.on.slice(0, 2).join("・") || "—"} · 訓 {k?.kun.slice(0, 2).join("・") || "—"}
+                            {t.onShort} {k?.on.slice(0, 2).join("・") || "—"} · {t.kunShort} {k?.kun.slice(0, 2).join("・") || "—"}
                           </span>
                         </span>
                       </a>
@@ -178,7 +178,7 @@ export default function WordDetail({ id }: { id: string }) {
 
           {/* ── SRS самбар ── */}
           <div className="border-t border-sumi-900/8 bg-sumi-900/[0.03] p-6 lg:border-l lg:border-t-0">
-            <p className="font-jp text-caption tracking-[0.28em] text-sumi-400">記憶</p>
+            <p className="text-caption font-medium tracking-[0.18em] text-sumi-400">{t.termMemory}</p>
             <h3 className="mt-1 text-reading font-extrabold">{t.memoryState}</h3>
 
             <div className="mt-4 rounded-xl border border-sumi-900/10 bg-white/70 p-4">

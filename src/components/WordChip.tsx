@@ -11,6 +11,7 @@ import { loadSearchIndex } from "../lib/data";
 import { needsReading } from "../lib/text";
 import type { Level } from "../lib/types";
 import { Button, LevelBadge, SpeakButton } from "./ui";
+import { ui } from "../lib/i18n";
 
 export interface WordRef {
   id?: string;
@@ -24,6 +25,8 @@ export interface WordRef {
 
 export function WordChip({ word, showGate = false }: { word: WordRef; showGate?: boolean }) {
   const { doc, actions } = useStore();
+  const language = doc.profile.language ?? "mn";
+  const t = ui[language];
   const [open, setOpen] = useState(false);
   const [resolvedId, setResolvedId] = useState<string | null>(word.id ?? null);
   const level = (word.lvl as Level) ?? "N5";
@@ -66,7 +69,7 @@ export function WordChip({ word, showGate = false }: { word: WordRef; showGate?:
         </span>
         {showGate && (
           <span
-            title={word.approved ? "Хүнээр баталгаажсан" : "Хяналт хүлээж байна"}
+            title={word.approved ? t.wcApproved : t.wcPending}
             className={cn("h-2 w-2 shrink-0 rounded-full", word.approved ? "bg-matcha-500" : "bg-sumi-300")}
           />
         )}
@@ -85,7 +88,7 @@ export function WordChip({ word, showGate = false }: { word: WordRef; showGate?:
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1.5">
               <LevelBadge level={level} size="sm" />
-              <SpeakButton text={word.w} className="!h-8 !w-8" />
+              <SpeakButton text={word.w} lang={language} className="!h-8 !w-8" />
             </div>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -95,13 +98,13 @@ export function WordChip({ word, showGate = false }: { word: WordRef; showGate?:
               onClick={() => actions.queueSrs(id, level)}
               disabled={inSrs || !resolvedId}
             >
-              {inSrs ? "✓ SRS-д орсон" : "+ SRS-д нэмэх"}
+              {inSrs ? t.srsIn : `+ ${t.srsAdd}`}
             </Button>
             <a
               href={href("vocab", id)}
               className="inline-flex min-h-8 items-center rounded-lg border border-sumi-900/15 px-3 text-small font-bold text-sumi-700"
             >
-              Дэлгэрэнгүй →
+              {t.detailsLink2}
             </a>
           </div>
         </div>

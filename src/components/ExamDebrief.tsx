@@ -76,7 +76,7 @@ export function ExamDebrief({
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <div className="text-center">
-        <p className="font-jp text-caption tracking-[0.3em] text-shu-500">結果発表</p>
+        <p className="text-caption font-medium tracking-[0.18em] text-shu-500">{t.termResultsAnnouncement}</p>
         <h1 className="mt-1 text-title font-extrabold leading-tight">{t.debriefTitle}</h1>
         <p className="mt-1 text-small text-sumi-500">{title}</p>
       </div>
