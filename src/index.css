@@ -317,9 +317,9 @@
   .book-toc { break-after: page; }
   .book-section { break-before: auto; }
   .book-section + .book-section { break-before: page; }
-  /* Мөр цаасаар уртсаж болно — дотоод хэсгүүд нь хуваагдахгүй. */
-  .book-row { break-inside: auto; orphans: 2; widows: 2; }
-  .book-row > div:first-child { break-after: avoid; }
+  /* Нэг мөр (ханз/үг/дүрэм) бүхэлдээ нэг хуудсанд үлдэнэ — толгой нь
+     өмнөх хуудсанд, утга/жишээ нь дараагийн хуудсанд тасрахгүй. */
+  .book-row { break-inside: avoid; }
   .book-ex { break-inside: avoid; }
   .book-ex, .book-ex * { color: #3b3833 !important; }
   .book-ex-mn { color: #4a463f !important; }
@@ -487,7 +487,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-  }", "allowMultiple
+  }
   .book-seal { border-color: #8b6320; color: #8b6320; }
   .book-section-head { break-after: avoid; }
 }

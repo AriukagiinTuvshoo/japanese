@@ -189,7 +189,10 @@ export default function Achievements() {
             <div />
             {weekStarts.map((w, i) => {
               const d = new Date(w);
-              const label = d.toLocaleString(language === "en" ? "en-US" : "mn-MN", { month: "short" });
+              // Chromium mn-MN locale нь сарын товчлолыг англиар (Sep, Oct…) буцаадаг тул MN-д гараар бичнэ.
+              const label = language === "en"
+                ? d.toLocaleString("en-US", { month: "short" })
+                : `${d.getMonth() + 1}-р`;
               return <span key={i} className="text-center text-caption text-sumi-600">{label}</span>;
             })}
             {weekdayLabels.map((lab, row) => (

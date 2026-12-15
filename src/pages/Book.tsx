@@ -403,7 +403,7 @@ export default function Book() {
                 </div>
                 <div>
                   <dt className="book-meta-label">{t.bookCoverRows}</dt>
-                  <dd className="book-meta-value tabnum">{rows.toLocaleString(language === "en" ? "en-US" : "mn-MN")}</dd>
+                  <dd className="book-meta-value tabnum">{viewRows.toLocaleString(language === "en" ? "en-US" : "mn-MN")}</dd>
                 </div>
                 <div>
                   <dt className="book-meta-label">{t.bookToc}</dt>
