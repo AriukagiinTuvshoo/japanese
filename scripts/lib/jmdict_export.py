@@ -27,10 +27,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 CACHE = os.path.join(ROOT, ".cache", "sources")
 
-DB = os.path.join(CACHE, "jamdict-data", "jamdict.db")
+# Локал экспортын скрипт: эх DB болон гаралтын замыг орчны хувьсагчаар сольж болно.
+DB = os.environ.get("JMDICT_DB") or os.path.join(CACHE, "jamdict-data", "jamdict.db")
 KANJI_DATA = os.path.join(CACHE, "kanji-data", "kanji.json")
 OPENJLPT = os.path.join(CACHE, "openjlpt", "data", "json")
-OUT = os.path.join(CACHE, "jamdict-data", "candidates.json")
+OUT = os.environ.get("JMDICT_EXPORT_OUT") or os.path.join(CACHE, "jamdict-data", "candidates.json")
 
 # Нийтлэг хэрэглээнд тохирох японы үгсийн хэсэг хэл (POS).
 # jamdict нь POS-ыг бүтэн тайлбар хэлбэрээр хадгалдаг тул товч кодыг

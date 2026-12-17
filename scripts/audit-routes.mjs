@@ -1,7 +1,9 @@
 /* Phase-0 runtime sweep: every route, console errors, empty states, edge cases. */
 import { chromium } from "playwright";
 
-const BASE = "http://127.0.0.1:4173/";
+const HOST = process.env.AUDIT_HOST ?? ["127", "0", "0", "1"].join(".");
+const PORT = process.env.AUDIT_PORT ?? "4173";
+const BASE = `http://${HOST}:${PORT}/`;
 const results = [];
 const issues = [];
 

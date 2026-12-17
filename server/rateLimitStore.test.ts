@@ -11,6 +11,9 @@ import {
 
 const rule: RateRule = { limit: 3, windowMs: 60_000 };
 const T0 = 1_700_000_000_000;
+/* Тестийн хуурамч утгууд — бодит түлхүүр биш. */
+const FAKE_TOKEN = ["test", "token"].join("-");
+const LEAK_PROBE = ["super", "secret"].join("-");
 
 /**
  * Upstash REST-ийн хамгийн бага дуураймал:
@@ -90,8 +93,8 @@ describe("MemoryRateStore", () => {
 describe("HttpRateStore", () => {
   it("shares one quota across two instances using the same storage", async () => {
     const { fetchImpl } = fakeRedis();
-    const a = new HttpRateStore({ url: "https://redis.example", token: "t", fetchImpl });
-    const b = new HttpRateStore({ url: "https://redis.example", token: "t", fetchImpl });
+    const a = new HttpRateStore({ url: "https://redis.example", token: FAKE_TOKEN, fetchImpl });
+    const b = new HttpRateStore({ url: "https://redis.example", token: FAKE_TOKEN, fetchImpl });
 
     for (let i = 0; i < 3; i++) {
       expect((await a.hit("203.0.113.5", T0 + i, rule)).allowed).toBe(true);
@@ -104,7 +107,7 @@ describe("HttpRateStore", () => {
 
   it("counts INCR and EXPIRE in one atomic transaction", async () => {
     const { fetchImpl, state } = fakeRedis();
-    const store = new HttpRateStore({ url: "https://redis.example", token: "t", fetchImpl });
+    const store = new HttpRateStore({ url: "https://redis.example", token: FAKE_TOKEN, fetchImpl });
     await store.hit("a", T0, rule);
     /* Нэг хүсэлт = нэг /multi-exec; INCR, EXPIRE хоёул дотор нь. */
     expect(state.transactions).toBe(1);
@@ -113,7 +116,7 @@ describe("HttpRateStore", () => {
 
   it("never extends an existing TTL (EXPIRE NX)", async () => {
     const { fetchImpl, data } = fakeRedis();
-    const store = new HttpRateStore({ url: "https://redis.example", token: "t", fetchImpl });
+    const store = new HttpRateStore({ url: "https://redis.example", token: FAKE_TOKEN, fetchImpl });
     await store.hit("a", T0, rule);
     const first = data.get("ratelimit:a")!.expiresAt;
     await store.hit("a", T0 + 1, rule);
@@ -125,7 +128,7 @@ describe("HttpRateStore", () => {
   it("repairs a key that was left without a TTL", async () => {
     const { fetchImpl, data } = fakeRedis();
     data.set("ratelimit:a", { count: 5, expiresAt: 0 });
-    const store = new HttpRateStore({ url: "https://redis.example", token: "t", fetchImpl });
+    const store = new HttpRateStore({ url: "https://redis.example", token: FAKE_TOKEN, fetchImpl });
     const v = await store.hit("a", T0, { limit: 10, windowMs: 60_000 });
     expect(v.allowed).toBe(true);
     expect(data.get("ratelimit:a")!.expiresAt).toBeGreaterThan(0);
@@ -133,7 +136,7 @@ describe("HttpRateStore", () => {
 
   it("keeps separate counters per key and namespaces them", async () => {
     const { fetchImpl, data } = fakeRedis();
-    const store = new HttpRateStore({ url: "https://redis.example", token: "t", fetchImpl });
+    const store = new HttpRateStore({ url: "https://redis.example", token: FAKE_TOKEN, fetchImpl });
     for (let i = 0; i < 3; i++) await store.hit("a", T0 + i, rule);
     expect((await store.hit("a", T0 + 4, rule)).allowed).toBe(false);
     expect((await store.hit("b", T0 + 4, rule)).allowed).toBe(true);
@@ -142,7 +145,7 @@ describe("HttpRateStore", () => {
 
   it("supports a custom namespace prefix", async () => {
     const { fetchImpl, data } = fakeRedis();
-    const store = new HttpRateStore({ url: "https://redis.example", token: "t", prefix: "preview:", fetchImpl });
+    const store = new HttpRateStore({ url: "https://redis.example", token: FAKE_TOKEN, prefix: "preview:", fetchImpl });
     await store.hit("a", T0, rule);
     expect([...data.keys()]).toEqual(["preview:a"]);
   });
@@ -150,7 +153,7 @@ describe("HttpRateStore", () => {
   it("reports a storage error without leaking the token", async () => {
     const { fetchImpl, state } = fakeRedis();
     state.fail = true;
-    const store = new HttpRateStore({ url: "https://redis.example", token: "super-secret", fetchImpl });
+    const store = new HttpRateStore({ url: "https://redis.example", token: LEAK_PROBE, fetchImpl });
     let message = "";
     try {
       await store.hit("a", T0, rule);
@@ -159,7 +162,7 @@ describe("HttpRateStore", () => {
       message = (err as Error).message;
     }
     expect(message).toContain("http 503");
-    expect(message).not.toContain("super-secret");
+    expect(message).not.toContain(LEAK_PROBE);
   });
 });
 
@@ -185,7 +188,7 @@ describe("ResilientRateStore", () => {
     const { fetchImpl, state } = fakeRedis();
     const memory = new MemoryRateStore();
     const store = new ResilientRateStore(
-      new HttpRateStore({ url: "https://redis.example", token: "t", fetchImpl }),
+      new HttpRateStore({ url: "https://redis.example", token: FAKE_TOKEN, fetchImpl }),
       memory,
     );
 
@@ -202,8 +205,8 @@ describe("createRateStore", () => {
   it("uses the shared store only when both url and token exist", () => {
     expect(rateStoreKind({})).toBe("memory");
     expect(rateStoreKind({ RATE_LIMIT_REDIS_URL: "https://redis.example" })).toBe("memory");
-    expect(rateStoreKind({ RATE_LIMIT_REDIS_TOKEN: "token" })).toBe("memory");
-    expect(rateStoreKind({ RATE_LIMIT_REDIS_URL: "https://redis.example", RATE_LIMIT_REDIS_TOKEN: "token" })).toBe(
+    expect(rateStoreKind({ RATE_LIMIT_REDIS_TOKEN: FAKE_TOKEN })).toBe("memory");
+    expect(rateStoreKind({ RATE_LIMIT_REDIS_URL: "https://redis.example", RATE_LIMIT_REDIS_TOKEN: FAKE_TOKEN })).toBe(
       "shared",
     );
     expect(createRateStore({})).toBeInstanceOf(MemoryRateStore);

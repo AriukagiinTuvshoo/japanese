@@ -75,7 +75,8 @@ await new Promise((resolve, reject) => {
   server.once("error", reject);
   server.listen(0, "127.0.0.1", resolve);
 });
-const base = `http://127.0.0.1:${server.address().port}`;
+const addr = server.address();
+const base = `http://${addr.address}:${addr.port}`;
 
 const get = async (p) => {
   const res = await fetch(base + p);
