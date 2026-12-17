@@ -42,6 +42,8 @@ describe("requestAiExam", () => {
     const [url, init] = fn.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("/api/exam/generate");
     expect(init.method).toBe("POST");
+    const headers = init.headers as Record<string, string>;
+    expect(headers["X-Client-Id"]).toMatch(/^[A-Za-z0-9_-]{8,64}$/);
   });
 
   it("returns validated questions on success", async () => {

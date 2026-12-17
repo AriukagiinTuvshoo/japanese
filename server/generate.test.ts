@@ -317,3 +317,76 @@ describe("classifyUpstream", () => {
     expect(c.message).not.toContain("example.test");
   });
 });
+
+describe("generateAiExam — түр ачааллын дахин оролдлого", () => {
+  it("retries once after a transient high-demand 503", async () => {
+    let calls = 0;
+    const gen = async () => {
+      calls += 1;
+      if (calls === 1) {
+        throw new Error('{"error":{"code":503,"message":"This model is currently experiencing high demand.","status":"UNAVAILABLE"}}');
+      }
+      return JSON.stringify({ questions: [q(1)] });
+    };
+    const out = await generateAiExam(req, { generate: gen, apiKey: "test", attempts: 2, retryDelayMs: 1 });
+    expect(out.ok).toBe(true);
+    if (out.ok) expect(out.attempts).toBe(2);
+  });
+
+  it("splits a large request into chunks of at most 5 and merges them", async () => {
+    let calls = 0;
+    const gen: RawGenerator = async () => {
+      calls += 1;
+      return calls === 1
+        ? JSON.stringify({ questions: [q(1), q(2), q(3), q(4), q(5)] })
+        : JSON.stringify({ questions: [q(6), q(7)] });
+    };
+    const out = await generateAiExam({ ...req, count: 7 }, { generate: gen, apiKey: "test" });
+    expect(calls).toBe(2);
+    expect(out.ok).toBe(true);
+    if (out.ok) {
+      expect(out.questions).toHaveLength(7);
+      expect(out.requested).toBe(7);
+      expect(new Set(out.questions.map((x) => x.question)).size).toBe(7);
+    }
+  });
+
+  it("retries a failed chunk and completes the full batch", async () => {
+    let calls = 0;
+    const gen: RawGenerator = async () => {
+      calls += 1;
+      if (calls === 1) return JSON.stringify({ questions: [q(1), q(2), q(3), q(4), q(5)] });
+      if (calls === 2 || calls === 3) {
+        throw new Error('{"error":{"code":503,"message":"high demand","status":"UNAVAILABLE"}}');
+      }
+      return JSON.stringify({ questions: [q(6), q(7), q(8), q(9), q(10)] });
+    };
+    const out = await generateAiExam({ ...req, count: 10 }, { generate: gen, apiKey: "test", retryDelayMs: 1 });
+    expect(out.ok).toBe(true);
+    if (out.ok) expect(out.questions).toHaveLength(10);
+    expect(calls).toBeGreaterThanOrEqual(4);
+  });
+
+  it("returns the questions already produced when a chunk keeps failing", async () => {
+    let calls = 0;
+    const gen: RawGenerator = async () => {
+      calls += 1;
+      if (calls === 1) return JSON.stringify({ questions: [q(1), q(2), q(3), q(4), q(5)] });
+      throw new Error('{"error":{"code":503,"message":"high demand","status":"UNAVAILABLE"}}');
+    };
+    const out = await generateAiExam({ ...req, count: 10 }, { generate: gen, apiKey: "test", retryDelayMs: 1 });
+    expect(out.ok).toBe(true);
+    if (out.ok) expect(out.questions).toHaveLength(5);
+  });
+
+  it("does not retry a bad key", async () => {
+    let calls = 0;
+    const gen = async () => {
+      calls += 1;
+      throw new Error("API_KEY_INVALID: API key not valid");
+    };
+    const out = await generateAiExam(req, { generate: gen, apiKey: "test", attempts: 2, retryDelayMs: 1 });
+    expect(out.ok).toBe(false);
+    expect(calls).toBe(1);
+  });
+});

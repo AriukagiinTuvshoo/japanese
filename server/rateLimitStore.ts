@@ -196,22 +196,33 @@ export interface RateStoreEnv {
   RATE_LIMIT_REDIS_URL?: string;
   RATE_LIMIT_REDIS_TOKEN?: string;
   RATE_LIMIT_REDIS_PREFIX?: string;
+  /* Vercel Marketplace (Upstash for Redis) стандарт нэрс. */
+  KV_REST_API_URL?: string;
+  KV_REST_API_TOKEN?: string;
+  UPSTASH_REDIS_REST_URL?: string;
+  UPSTASH_REDIS_REST_TOKEN?: string;
+}
+
+/** Redis холболтын тохиргоог env нэрсийн аль нэгээс уншина. */
+export function redisCreds(env: RateStoreEnv): { url: string; token: string } | null {
+  const url = (env.RATE_LIMIT_REDIS_URL ?? env.KV_REST_API_URL ?? env.UPSTASH_REDIS_REST_URL ?? "").trim();
+  const token = (env.RATE_LIMIT_REDIS_TOKEN ?? env.KV_REST_API_TOKEN ?? env.UPSTASH_REDIS_REST_TOKEN ?? "").trim();
+  return url && token ? { url, token } : null;
 }
 
 /** Орчны хувьсагчид тулгуурлан store сонгоно. */
 export function createRateStore(env: RateStoreEnv = process.env): RateStore {
-  const url = env.RATE_LIMIT_REDIS_URL?.trim();
-  const token = env.RATE_LIMIT_REDIS_TOKEN?.trim();
-  if (!url || !token) return new MemoryRateStore();
+  const cfg = redisCreds(env);
+  if (!cfg) return new MemoryRateStore();
   return new ResilientRateStore(
-    new HttpRateStore({ url, token, prefix: prefixOf(env) }),
+    new HttpRateStore({ url: cfg.url, token: cfg.token, prefix: prefixOf(env) }),
     new MemoryRateStore(),
   );
 }
 
 /** Одоогийн горим — health/оношилгоонд (нууц утга агуулахгүй). */
 export function rateStoreKind(env: RateStoreEnv = process.env): "shared" | "memory" {
-  return env.RATE_LIMIT_REDIS_URL?.trim() && env.RATE_LIMIT_REDIS_TOKEN?.trim() ? "shared" : "memory";
+  return redisCreds(env) ? "shared" : "memory";
 }
 
 function prefixOf(env: RateStoreEnv): string {

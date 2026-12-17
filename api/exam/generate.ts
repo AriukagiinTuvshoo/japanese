@@ -3,7 +3,9 @@
  * ------------------------------------------------------------------
  * · API key зөвхөн серверт (GEMINI_API_KEY).
  * · Хүсэлтийн хэмжээ, тоо, төрөл хатуу хязгаарлагдсан.
- * · IP тус бүрээр rate limit — хэтрэхэд 429.
+ * · IP тус бүрээр богино хугацааны rate limit — хэтрэхэд 429.
+ * · Өдрийн квот: хэрэглэгч бүр (`X-Client-Id`, байхгүй бол IP) болон
+ *   бүх хэрэглэгч нийтэд асуултын тоогоор хязгаарлагдана (УБ цагаар).
  * · Алдааны мессежээр key/дотоод стек задруулахгүй.
  * · IP нь зөвхөн найдвартай proxy-оос ирсэн header-ээс уншина
  *   (`TRUSTED_PROXY_HOPS`, анхдагч 0 = XFF-д итгэхгүй).
@@ -16,6 +18,13 @@ import { AI_LIMITS, normalizeAiRequest } from "../../src/lib/aiExam.ts";
 import { generateAiExam } from "../../server/generate.ts";
 import { clientIp } from "../../server/clientIp.ts";
 import { createRateStore } from "../../server/rateLimitStore.ts";
+import {
+  clientQuotaId,
+  createQuotaStore,
+  dayKey,
+  readQuotaConfig,
+  secondsUntilNextDay,
+} from "../../server/quota.ts";
 import { sameOrigin } from "../../server/origin.ts";
 
 /** Vercel/Node-ийн хамгийн бага хэрэгтэй интерфейс. */
@@ -35,6 +44,7 @@ const RULE = { limit: 8, windowMs: 10 * 60 * 1000 } as const;
 
 /* Олон instance-тэй үед shared store, эс бөгөөс instance-local memory. */
 const store = createRateStore();
+const quotaStore = createQuotaStore();
 
 function header(req: ApiReq, name: string): string {
   const v = req.headers[name] ?? req.headers[name.toLowerCase()];
@@ -67,7 +77,8 @@ export default async function handler(req: ApiReq, res: ApiRes) {
     return send(res, 403, { error: "Өөр эх сурвалжаас хийсэн хүсэлт хориотой." });
   }
 
-  const verdict = await store.hit(requestIp(req), Date.now(), RULE);
+  const ip = requestIp(req);
+  const verdict = await store.hit(ip, Date.now(), RULE);
   if (!verdict.allowed) {
     return send(
       res,
@@ -97,6 +108,43 @@ export default async function handler(req: ApiReq, res: ApiRes) {
     return send(res, 400, { error: "Түвшин, хэсэг эсвэл асуултын тоо буруу байна." });
   }
 
+  /* Өдрийн квот — Gemini дуудахаас ӨМНӨ тухайн хүсэлтийн асуултын тоогоор. */
+  const now = Date.now();
+  const limits = readQuotaConfig();
+  const day = dayKey(now);
+  const ttl = secondsUntilNextDay(now);
+  const who = clientQuotaId(header(req, "x-client-id"), ip);
+
+  const userVerdict = await quotaStore.consume(`user:${day}:${who}`, input.count, { limit: limits.userDaily, windowSec: ttl }, now);
+  if (!userVerdict.allowed) {
+    return send(
+      res,
+      429,
+      {
+        error: `Өнөөдрийн AI асуултын хязгаар (${limits.userDaily} асуулт) дууссан. Маргааш дахин оролдоно уу.`,
+        code: "user_quota",
+        limit: limits.userDaily,
+        remaining: 0,
+      },
+      { "Retry-After": String(ttl) },
+    );
+  }
+
+  const dailyVerdict = await quotaStore.consume(`daily:${day}`, input.count, { limit: limits.daily, windowSec: ttl }, now);
+  if (!dailyVerdict.allowed) {
+    return send(
+      res,
+      429,
+      {
+        error: "Өнөөдрийн AI асуултын нийт хязгаар дууссан. Маргааш дахин оролдоно уу.",
+        code: "daily_quota",
+        limit: limits.daily,
+        remaining: 0,
+      },
+      { "Retry-After": String(ttl) },
+    );
+  }
+
   try {
     const out = await generateAiExam(input);
     if (!out.ok) return send(res, out.status, { error: out.message, code: out.code });
@@ -107,6 +155,9 @@ export default async function handler(req: ApiReq, res: ApiRes) {
       rejected: out.rejected,
       attempts: out.attempts,
       note: "AI үүсгэсэн асуулт — албан ёсны JLPT асуулт биш.",
+    }, {
+      "X-AI-Quota-User-Remaining": String(userVerdict.remaining),
+      "X-AI-Quota-Daily-Remaining": String(dailyVerdict.remaining),
     });
   } catch {
     /* Дотоод деталь, URL, key хэзээ ч клиент рүү гарахгүй. */

@@ -41,6 +41,35 @@ export type AiExamOutcome = AiExamSuccess | AiExamFailure;
  */
 export const AI_CLIENT_TIMEOUT_MS = 135_000;
 
+/** Хөтөч дээр хадгалах тогтвортой хэрэглэгчийн ID — өдрийн квотын түлхүүр. */
+const CLIENT_ID_KEY = "nd-ai-client-id";
+const CLIENT_ID_RE = /^[A-Za-z0-9_-]{8,64}$/;
+let fallbackClientId: string | null = null;
+
+function randomClientId(): string {
+  const c = globalThis.crypto;
+  if (c && typeof c.randomUUID === "function") return c.randomUUID().replace(/-/g, "");
+  return `c${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`.slice(0, 32);
+}
+
+/** Серверт `X-Client-Id` болгон илгээх ID. Локал хадгалалт хаалттай бол санах ойд үлдэнэ. */
+export function aiClientId(): string {
+  try {
+    const store = globalThis.localStorage;
+    if (store) {
+      const cur = store.getItem(CLIENT_ID_KEY);
+      if (cur && CLIENT_ID_RE.test(cur)) return cur;
+      const fresh = randomClientId();
+      store.setItem(CLIENT_ID_KEY, fresh);
+      return fresh;
+    }
+  } catch {
+    /* localStorage хоригтой/дүүрсэн — доорх fallback. */
+  }
+  fallbackClientId ??= randomClientId();
+  return fallbackClientId;
+}
+
 /** Серверийн `code` → UI-ийн ангилал. */
 const CODE_KIND: Record<string, AiErrorKind> = {
   no_key: "no_key",
@@ -54,6 +83,8 @@ const CODE_KIND: Record<string, AiErrorKind> = {
   invalid_output: "invalid_response",
   invalid_request: "invalid_request",
   rate_limited: "rate_limited",
+  user_quota: "user_quota",
+  daily_quota: "daily_quota",
   internal: "server",
   upstream: "server",
 };
@@ -88,7 +119,7 @@ export async function requestAiExam(req: AiRequest, signal?: AbortSignal): Promi
   try {
     const res = await fetch("/api/exam/generate", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "X-Client-Id": aiClientId() },
       body: JSON.stringify(req),
       signal: ctrl.signal,
     });

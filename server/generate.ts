@@ -38,6 +38,8 @@ export interface GenerateDeps {
   attempts?: number;
   /** Upstream timeout-ыг тестэд богиносгох. */
   timeoutMs?: number;
+  /** Түр ачааллын дараа дахин оролдохын өмнөх хүлээлт (мс). */
+  retryDelayMs?: number;
 }
 
 export interface GenerateOk {
@@ -224,6 +226,18 @@ export function classifyUpstream(err: unknown): { code: UpstreamCode; status: nu
   };
 }
 
+/** Серверийн логт бичих аюулгүй, богино тайлбар — key/токеныг нууцална. */
+export function sanitizeUpstreamLog(err: unknown): string {
+  const raw = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
+  return raw
+    .replace(/([?&](?:key|token)=)[^&\s]+/gi, "$1[redacted]")
+    .replace(/\b(?:key|token)\s*[=:]\s*[^\s&"']+/gi, (m) => `${m.slice(0, m.search(/[=:]/) + 1)}[redacted]`)
+    .replace(/\bAIza[0-9A-Za-z_-]{10,}\b/g, "[redacted]")
+    .replace(/\b[A-Za-z0-9_-]{30,}\b/g, "[redacted]")
+    .replace(/\s+/g, " ")
+    .slice(0, 240);
+}
+
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<T>((_, rej) => {
@@ -252,7 +266,7 @@ function sdkGenerator(apiKey: string): RawGenerator {
  * Хүсэлтийг гүйцэтгэнэ: Gemini → JSON → валидаци → цэвэр асуултууд.
  * Хангалттай цэвэр асуулт гараагүй бол нэг удаа дахин оролдоно.
  */
-export async function generateAiExam(req: AiRequest, deps: GenerateDeps = {}): Promise<GenerateOutcome> {
+async function generateOnce(req: AiRequest, deps: GenerateDeps = {}): Promise<GenerateOutcome> {
   const model = deps.model || process.env.GEMINI_MODEL || DEFAULT_MODEL;
   const apiKey = deps.apiKey ?? process.env.GEMINI_API_KEY;
   const attemptsAllowed = Math.max(1, Math.min(MAX_ATTEMPTS, deps.attempts ?? MAX_ATTEMPTS));
@@ -291,8 +305,17 @@ export async function generateAiExam(req: AiRequest, deps: GenerateDeps = {}): P
           message: "AI хариу өгөх хугацаа хэтэрлээ. Дараа дахин оролдоно уу.",
         };
       }
-      /* Түүхий провайдерын текстийг хэрэглэгчид харуулахгүй — зөвхөн ангилал. */
-      return { ok: false, ...classifyUpstream(err) };
+      /* Түүхий провайдерын текстийг хэрэглэгчид харуулахгүй — зөвхөн ангилал.
+         Түр ачаалал (503 high demand) бол нэг удаа богино хүлээгээд дахин оролдоно. */
+      const classified = classifyUpstream(err);
+      if (classified.code === "unavailable" && attempts < attemptsAllowed) {
+        const delay = deps.retryDelayMs ?? 800;
+        if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
+        continue;
+      }
+      const detail = sanitizeUpstreamLog(err);
+      console.error(`[ai] upstream error after ${attempts} attempt(s): ${detail}`);
+      return { ok: false, ...classified };
     }
 
     const parsed = extractJson(text);
@@ -333,6 +356,92 @@ export async function generateAiExam(req: AiRequest, deps: GenerateDeps = {}): P
     attempts,
     model,
   };
+}
+
+/**
+ * Нэг Gemini дуудлагад хүсэх дээд асуулт. Зарим модель/орчинд том гаралт
+ * (10–20 асуулт) 503 high demand буцаадаг тул түүнээс дээш хүсэлтийг
+ * тусдаа жижиг хэсгүүдэд хувааж үүсгэнэ.
+ */
+export const MAX_QUESTIONS_PER_CALL = 5;
+/** Нэг хэсэг унасан үед үлдсэнийг хамгийн ихдээ хэдэн удаа дахин оролдох. */
+export const MAX_CHUNK_ROUNDS = 3;
+/** Хэсэгчилсэн үүсгэлтийн нийт хугацааны дээд хэмжээ (клиент 135с хүлээдэг). */
+export const CHUNK_TIME_BUDGET_MS = 100_000;
+
+async function generateChunked(req: AiRequest, deps: GenerateDeps): Promise<GenerateOutcome> {
+  const accepted: AiQuestion[] = [];
+  const seen = new Set<string>();
+  let rejected = 0;
+  let attempts = 0;
+  let model = deps.model || process.env.GEMINI_MODEL || DEFAULT_MODEL;
+  const startedAt = Date.now();
+  let lastError: GenerateOutcome | null = null;
+
+  while (accepted.length < req.count) {
+    const before = accepted.length;
+    const count = Math.min(MAX_QUESTIONS_PER_CALL, req.count - before);
+    /* Өмнө үүссэн асуултуудыг дахин хүсэхгүй. */
+    const avoid = [...accepted.map((q) => q.question), ...(req.avoid ?? [])].slice(0, 20);
+    let progress = false;
+
+    for (let round = 0; round < MAX_CHUNK_ROUNDS; round += 1) {
+      const remainingMs = CHUNK_TIME_BUDGET_MS - (Date.now() - startedAt);
+      if (remainingMs <= 1000) break;
+      const out = await generateOnce(
+        { ...req, count, avoid },
+        { ...deps, timeoutMs: Math.min(deps.timeoutMs ?? UPSTREAM_TIMEOUT_MS, remainingMs) },
+      );
+      if (!out.ok) {
+        lastError = out;
+        continue;
+      }
+      model = out.model;
+      rejected += out.rejected;
+      attempts += out.attempts;
+      for (const q of out.questions) {
+        const key = normText(q.question).toLowerCase();
+        if (seen.has(key)) {
+          rejected += 1;
+          continue;
+        }
+        seen.add(key);
+        accepted.push(q);
+        progress = true;
+        if (accepted.length >= req.count) break;
+      }
+      break;
+    }
+    /* Явцгүй бол (эсвэл хугацаа дууссан) давталтыг зогсооно. */
+    if (!progress) break;
+  }
+
+  if (!accepted.length) {
+    if (lastError && !lastError.ok) return lastError;
+    return {
+      ok: false,
+      status: 502,
+      code: "quality_failed",
+      message: "AI-аас шалгалтад тэнцсэн асуулт үүсээгүй. Дахин оролдоно уу.",
+    };
+  }
+  return {
+    ok: true,
+    questions: accepted.slice(0, req.count),
+    requested: req.count,
+    rejected,
+    attempts,
+    model,
+  };
+}
+
+/**
+ * Хүсэлтийг гүйцэтгэнэ: 5-аас олон асуултыг хэсгүүдэд хувааж,
+ * эс бөгөөс нэг дуудлагаар үүсгэнэ.
+ */
+export async function generateAiExam(req: AiRequest, deps: GenerateDeps = {}): Promise<GenerateOutcome> {
+  if (req.count <= MAX_QUESTIONS_PER_CALL) return generateOnce(req, deps);
+  return generateChunked(req, deps);
 }
 
 export { AI_SECTIONS };

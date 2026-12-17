@@ -14,6 +14,8 @@ export type AiErrorKind =
   | "bad_key"
   | "model_unavailable"
   | "rate_limited"
+  | "user_quota"
+  | "daily_quota"
   | "quota"
   | "unavailable"
   | "timeout"
@@ -30,6 +32,8 @@ export const AI_ERROR_KINDS: readonly AiErrorKind[] = [
   "bad_key",
   "model_unavailable",
   "rate_limited",
+  "user_quota",
+  "daily_quota",
   "quota",
   "unavailable",
   "timeout",
@@ -60,6 +64,14 @@ export const AI_ERROR_TEXT: Record<AiErrorKind, Record<Lang, string>> = {
   rate_limited: {
     mn: "Хэт олон хүсэлт илгээлээ. Хэсэг хүлээгээд дахин оролдоно уу.",
     en: "Too many requests. Wait a little and try again.",
+  },
+  user_quota: {
+    mn: "Өнөөдрийн AI асуултын хязгаар дууссан. Маргааш дахин оролдоно уу.",
+    en: "You reached today's AI question limit. Try again tomorrow.",
+  },
+  daily_quota: {
+    mn: "Өнөөдрийн AI асуултын нийт хязгаар дууссан. Маргааш дахин оролдоно уу.",
+    en: "The daily AI question limit is reached. Try again tomorrow.",
   },
   quota: {
     mn: "AI үйлчилгээний хязгаар дүүрлээ. Хэсэг хүлээгээд дахин оролдоно уу.",
@@ -121,6 +133,8 @@ const RETRYABLE: Record<AiErrorKind, boolean> = {
   model_unavailable: false,
   invalid_request: false,
   rate_limited: true,
+  user_quota: true,
+  daily_quota: true,
   quota: true,
   unavailable: true,
   timeout: true,

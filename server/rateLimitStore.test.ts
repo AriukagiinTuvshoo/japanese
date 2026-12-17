@@ -210,5 +210,7 @@ describe("createRateStore", () => {
       "shared",
     );
     expect(createRateStore({})).toBeInstanceOf(MemoryRateStore);
+    expect(rateStoreKind({ KV_REST_API_URL: "https://kv.example", KV_REST_API_TOKEN: FAKE_TOKEN })).toBe("shared");
+    expect(rateStoreKind({ UPSTASH_REDIS_REST_URL: "https://up.example", UPSTASH_REDIS_REST_TOKEN: FAKE_TOKEN })).toBe("shared");
   });
 });
