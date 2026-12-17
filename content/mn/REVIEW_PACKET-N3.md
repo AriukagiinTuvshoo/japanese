@@ -11,184 +11,258 @@ node scripts/review-mn.mjs set <id> --status rejected
 
 | # | үг | уншлага | англи | одоогийн MN | id |
 |---|---|---|---|---|---|
-| 1 | キャンプ | キャンプ | camp | кэмп, лагерь | `1d840b2954` |
-| 2 | くじ引き | くじびき | lottery; drawn lot | сугалаа | `j1570370` |
-| 3 | ぐっすり | ぐっすり | sound asleep; fast asleep | гүн унтаж буй | `e67cf76c90` |
-| 4 | クラシック | クラシック | classic(s) | сонгодог | `42d188d98e` |
-| 5 | グラス | グラス | glass; grass | аяга | `23556d634a` |
-| 6 | グランド | グランド | gland; grand; (electrical) ground | талбай | `53f7d1e6a9` |
-| 7 | クリーム | クリーム | cream | крем | `ad08892426` |
-| 8 | クリスマス | クリスマス | Christmas | зул сарын баяр | `cd86540645` |
-| 9 | グループ | グループ | group | бүлэг, групп | `1d4ec7c2db` |
-| 10 | ケース | ケース | case | тохиолдол | `970f95c9c4` |
-| 11 | ゲーム | ゲーム | game | тоглоом | `b3310e5721` |
-| 12 | けち | けち | stinginess; miser; miserliness | сараалж, ханги | `3480dbdcdb` |
-| 13 | コーチ | コーチ | coach | дасгалжуулагч | `c1f6a386a7` |
-| 14 | コード | コード | code; cord; chord | код, утас | `9c3ddb98b7` |
-| 15 | ゴール | ゴール | goal | гоол, зорилго | `4f77e1d360` |
-| 16 | この種 | このしゅ | this kind of | ийм төрлийн | `j1620850` |
-| 17 | この程 | このほど | the other day; recently; this time | нөгөө өдөр; саяхан; энэ удаа | `j1725350` |
-| 18 | コピー | コピー | a (photo)copy; blurb on a book jacket | хуулбар | `4aef785a50` |
-| 19 | これら | これら | these | эдгээр | `e731b88993` |
-| 20 | こんなに | こんなに | so; like this; in this way | ийм их | `ced987ab59` |
-| 21 | コンピューター | コンピューター | computer | компьютер | `5044be2999` |
-| 22 | ご苦労 | ごくろう | trouble (I have put you through); thank you for your hard work; I appreciate your efforts | асуудал (би чамайг даван туулсан); таны шаргуу хөдөлмөрт баярлалаа; Таны хичээл зүтгэлийг би үнэлж байна | `j1270300` |
-| 23 | ご苦労様 | ごくろうさま | thank you for your hard work; I appreciate your efforts | таны шаргуу хөдөлмөрт баярлалаа; Таны хичээл зүтгэлийг би үнэлж байна | `j1005030` |
-| 24 | サービス | サービス | service; support system; goods or services without charge | үйлчилгээ | `6a8da0f21f` |
-| 25 | サイン | サイン | autograph; sign; sine | гарын үсэг, тэмдэг | `2a04aa688d` |
-| 26 | ざっと | ざっと | roughly; in round numbers | ерөнхийдөө | `a7495ca386` |
-| 27 | さっぱり | さっぱり | feeling refreshed; feeling relieved; neat | сэтгэл сэргэх, цэвэрлэх | `e4e0df7a25` |
-| 28 | さて | さて | well; now; then | за, тэгээд | `94c462cd78` |
-| 29 | ジーンズ | ジーンズ | jeans | жинс | `7108cb5a35` |
-| 30 | ジェット機 | ジェットき | jet aeroplane | сэлмэн онгоц | `7da22b4d75` |
+| 1 | しかも | しかも | moreover; furthermore; nevertheless | бас, түүгээр ч | `55b369ffb6` |
+| 2 | しきりに | しきりに | frequently; repeatedly; incessantly | байнга, давтан | `a39cf53f66` |
+| 3 | したがって | したがって | therefore; consequently; in accordance with | тиймээс | `7d18731cba` |
+| 4 | じっと | じっと | fixedly; firmly; patiently | чимээгүй, тогтвортой | `622adb5718` |
+| 5 | しばしば | しばしば | often; again and again; frequently | олон удаа | `f687c4a424` |
+| 6 | しまい | しまい | sisters | эгч нар | `5e5a5dfee9` |
+| 7 | しまう | しまう | to finish; to close; to do something completely | хаах, эвдэх | `e0d7c68759` |
+| 8 | しまった | しまった | Damn it! | өө, муу юм! | `3963aabbaa` |
+| 9 | じゃあ | じゃあ | well; well then | за тэгвэл | `823b048f98` |
+| 10 | しゃべる | しゃべる | to talk; to chat; to chatter | ярих, хөөрөх | `6b76d0e68b` |
+| 11 | ジュース | ジュース | juice; soft drink; deuce | жүүс | `5d154c188d` |
+| 12 | し合う | しあう | to do together | хамтдаа хийх | `j1157230` |
+| 13 | スイッチ | スイッチ | switch | унтраалга | `9a2b28ced4` |
+| 14 | スープ | スープ | (Western) soup | шөл | `22544f816e` |
+| 15 | スキー | スキー | skiing | цанын спорт | `0b36d0c00b` |
+| 16 | スケート | スケート | skate(s); skating | мөсөн гулгуур | `69257fa105` |
+| 17 | スター | スター | star | од | `7b89bdd9ec` |
+| 18 | スタイル | スタイル | style | хэв маяг | `d6b975f68f` |
+| 19 | スタンド | スタンド | stand | зогсоол, тавцан | `76b200a366` |
+| 20 | ずっと | ずっと | consecutively; throughout; a lot | үргэлж, ерөнхийдөө | `2125719689` |
+| 21 | すてき | すてき | lovely; dreamy; beautiful | гоё, сайхан | `87de9628a1` |
+| 22 | すなわち | すなわち | that is; namely (i.e.) | өөрөөр хэлбэл | `4c256eea03` |
+| 23 | スピーチ | スピーチ | speech | илтгэл, яриа | `92387d38a4` |
+| 24 | せい | せい | cause; reason; fault | шалтгаан | `42d77d4da9` |
+| 25 | セット | セット | set | багц, иж бүрдэл | `65dfe9149d` |
+| 26 | センター | センター | a center | төв | `fee426e7d0` |
+| 27 | そこで | そこで | so (conj); accordingly; now | тэгээд, тиймээс | `f0070e59ed` |
+| 28 | そして | そして | and | ба, тэгээд | `1655402893` |
+| 29 | そっくり | そっくり | all; altogether; entirely | яг л адил | `1bc27bd981` |
+| 30 | そっと | そっと | softly; gently; quietly | зөөлнөөр | `5cf06f835b` |
 
 ## Жишээ өгүүлбэр
 
-**キャンプ** (`1d840b2954`)
-- 私は家族と一緒にキャンプに行った。
-  - MN: Би гэр бүлийнхэнтэйгээ зусланд явсан.
-  - EN: I went camping with my family.
-- 私たちは休日にそこでキャンプした。
-  - MN: Бид амралтаараа тэнд буудалласан.
-  - EN: We camped there over the holiday.
+**しかも** (`55b369ffb6`)
+- 彼は音もなくしかもすばやく動ける。
+  - MN: Тэр чимээгүй, хурдан хөдөлж чаддаг.
+  - EN: He can move quietly and quickly.
+- それは品質がよく、しかも安い。
+  - MN: Энэ нь сайн бөгөөд хямдхан юм.
+  - EN: It is both good and cheap.
 
-**ぐっすり** (`e67cf76c90`)
-- 昨夜はぐっすり眠れなかった。
-  - MN: Өнгөрсөн шөнө би сайн унтаж чадсангүй.
-  - EN: I couldn't sleep well last night.
-- 疲れた少年はぐっすり眠っている。
-  - MN: Ядарсан хүү нойрсож байна.
-  - EN: The tired boy is fast asleep.
+**しきりに** (`a39cf53f66`)
+- トムはしきりに新車を買いたがっている。
+  - MN: Том шинэ машин худалдаж авах хүсэлтэй байна.
+  - EN: Tom is eager to buy a new car.
+- 彼女はしきりに帰りたがっていた。
+  - MN: Тэр гэртээ харихыг хүсч байв.
+  - EN: She was eager to go home.
 
-**クラシック** (`42d188d98e`)
-- クラシックはありません。
-  - MN: Надад сонгодог хөгжим байхгүй.
-  - EN: I don't have any classical music.
-- 私はクラシックが好きではない。
-  - MN: Би сонгодог хөгжимд дургүй.
-  - EN: I don't like classical music.
+**したがって** (`7d18731cba`)
+- 君は能力にしたがって上達する。
+  - MN: Чадварынхаа хэрээр ахих болно.
+  - EN: You will progress in proportion to your abilities.
+- 新しいルールにしたがって試合をした。
+  - MN: Бид шинэ дүрмийн дагуу тоглоомоо тоглосон.
+  - EN: We played the game in accordance with the new rules.
 
-**グラス** (`23556d634a`)
-- グラスは粉々に割れてしまった。
-  - MN: Шил хэсэг хэсгээрээ хагарлаа.
-  - EN: The glass shattered into pieces.
+**じっと** (`622adb5718`)
+- 小さいおうちはお金で売れなかったのでじーとそこにとどまったままながめつづけていました。
+  - MN: Түүнийг алт мөнгөөр зарж чадахгүй байсан тул тэндээ үлдэж, харж байсан.
+  - EN: She couldn't be sold for gold or silver, so she just stayed there and watched.
 
-**グランド** (`53f7d1e6a9`)
-- イングランドはその試合に勝つだろう。
-  - MN: Тоглолтод Англи ялах болно.
-  - EN: England is going to win the match.
-- グランドオープンはいつなの？
-  - MN: Их нээлт хэзээ болох вэ?
-  - EN: When is the grand opening?
+**しばしば** (`f687c4a424`)
+- 貧困はしばしば犯罪の原因となる。
+  - MN: Ядуурал нь ихэвчлэн гэмт хэрэг үүсгэдэг.
+  - EN: Poverty often engenders crime.
+- 彼はしばしば夜更けまで読書する。
+  - MN: Тэр ихэвчлэн шөнө болтол уншдаг.
+  - EN: He often reads far into the night.
 
-**クリーム** (`ad08892426`)
-- 彼女はデザート用にクリームを泡立てた。
-  - MN: Тэр амттангаар цөцгий цохив.
-  - EN: She beat the cream for dessert.
-- コーヒーにクリームはいかがですか。
-  - MN: Та кофендоо цөцгий авмаар байна уу?
-  - EN: Would you like some cream in your coffee?
+**しまい** (`5e5a5dfee9`)
+- 彼の姉妹は二人とも美人です。
+  - MN: Түүний эгч хоёр хоёулаа үзэсгэлэнтэй.
+  - EN: Both his sisters are beautiful.
+- 姉妹はやっきになって言い争った。
+  - MN: Эгч дүүс бие биетэйгээ аман хүзүүдсэн.
+  - EN: The sisters dueled with each other verbally.
 
-**クリスマス** (`cd86540645`)
-- いいクリスマスを過ごしましたか。
-  - MN: Зул сарын баяраа сайхан өнгөрүүлсэн үү?
-  - EN: Did you have a nice Christmas?
-- 彼女はクリスマスの日に出発した。
-  - MN: Тэр Христийн Мэндэлсний Баярын өдөр явсан.
-  - EN: She left on Christmas Day.
+**しまう** (`e0d7c68759`)
+- 本とノートをしまいなさい。
+  - MN: Ном, дэвтэрээ хая.
+  - EN: Put away your books and notebooks.
+- やってしまったことは元に戻らない。
+  - MN: Хийсэн зүйлийг буцаах боломжгүй.
+  - EN: What is done cannot be undone.
 
-**グループ** (`1d4ec7c2db`)
-- 先生は私たちを二つのグループに分けた。
-  - MN: Багш маань биднийг хоёр бүлэгт хуваасан.
-  - EN: Our teacher separated us into two groups.
-- 私はそのグループとは関係なかった。
-  - MN: Би бүлэгтэй ямар ч холбоогүй байсан.
-  - EN: I had nothing to do with the group.
+**しまった** (`3963aabbaa`)
+- しまった！ウッカリして、携帯電話をお店に忘れてきちゃった。
+  - MN: Өө үгүй! Би анхаарлаа хандуулалгүй гар утсаа ресторанд орхисон!
+  - EN: Oh no! I wasn't paying attention and left my cell phone in the restaurant!
 
-**ゲーム** (`b3310e5721`)
-- 私達はいろいろなゲームをした。
-  - MN: Бид олон төрлийн тоглоом тоглосон.
-  - EN: We played many kinds of games.
-- 私にそのゲームをさせてください。
-  - MN: Надад тоглоомыг туршиж үзэхийг зөвшөөрнө үү.
-  - EN: Please let me try the game.
+**じゃあ** (`823b048f98`)
+- 「安いですね。じゃあ10ヤードください」小娘が答えた。
+  - MN: "Хямдхан байна. Би арван ярд авна" гэж охин хариулав.
+  - EN: "That's cheap. I'll take ten yards," the girl answered.
+- じゃあパーティーで会いましょう。
+  - MN: Үдэшлэг дээр уулзацгаая.
+  - EN: See you at the party.
 
-**コーチ** (`c1f6a386a7`)
-- コーチが助言をしてくれた。
-  - MN: Дасгалжуулагч надад хэдэн зөвлөгөө өгсөн.
-  - EN: The coach gave me some advice.
-- そのコーチは彼によい助言をした。
-  - MN: Дасгалжуулагч түүнд сайн зөвлөгөө өгсөн.
-  - EN: The coach gave him some good advice.
+**しゃべる** (`6b76d0e68b`)
+- つい彼が病気だということをしゃべってしまった。
+  - MN: Би зүгээр л түүнийг өвчтэй гэж мэдэгдлээ.
+  - EN: I've just let slip that he is sick.
+- 彼らは英語をしゃべっていますか。
+  - MN: Тэд англиар ярьдаг уу?
+  - EN: Are they speaking English?
 
-**コピー** (`4aef785a50`)
-- このページをコピーして下さい。
-  - MN: Энэ хуудсыг хуулж авна уу.
-  - EN: Please copy this page.
-- これをコピーしてくれますか。
-  - MN: Та үүнийг надад хуулж өгч чадах уу?
-  - EN: Can you copy this for me?
+**ジュース** (`5d154c188d`)
+- 私はニワトコジュースが好きだ。
+  - MN: Би булцууны шүүсэнд дуртай.
+  - EN: I love elderberry juice.
+- このジュースは少しすっぱい。
+  - MN: Энэ шүүс нь исгэлэн амттай байдаг.
+  - EN: This juice tastes sour.
 
-**これら** (`e731b88993`)
-- これらのクッキーは星の形をしている。
-  - MN: Эдгээр жигнэмэг нь од хэлбэртэй байдаг.
-  - EN: These cookies are star-shaped.
-- これらは子供によくある病気です。
-  - MN: Эдгээр нь хүүхдийн нийтлэг өвчин юм.
-  - EN: These are common diseases of children.
+**スイッチ** (`9a2b28ced4`)
+- この仕掛けはスイッチで動く。
+  - MN: Энэ төхөөрөмжийг шилжүүлэгчээр ажиллуулдаг.
+  - EN: This device is actuated by a switch.
+- スイッチは時間通りに働かなかった。
+  - MN: Шилжүүлэгч нь цагтаа ажиллаагүй.
+  - EN: The switch didn't work on time.
 
-**こんなに** (`ced987ab59`)
-- どうして帰りがこんなに遅くなったの。
-  - MN: Чи яагаад гэртээ ийм оройтсон юм бэ?
-  - EN: Why did you come home so late?
-- 彼女がこんなに早く来るはずない。
-  - MN: Тэр энд ийм эрт байж болохгүй.
-  - EN: She cannot be here so early.
+**スープ** (`22544f816e`)
+- このスープは、しょっぱ過ぎて飲めないよ。
+  - MN: Энэ шөл идэхэд хэтэрхий давстай байдаг.
+  - EN: This soup is too salty to eat.
+- 彼はスープのにおいをかいでいる。
+  - MN: Тэр шөл үнэртэж байна.
+  - EN: He is smelling the soup.
 
-**コンピューター** (`5044be2999`)
-- そのコンピューターは新しいです。
-  - MN: Компьютер нь шинэ.
-  - EN: The computer is new.
-- コンピューター業界は景気がいい。
-  - MN: Компьютерийн салбар эрчимтэй хөгжиж байна.
-  - EN: The computer industry is enjoying a boom.
+**スキー** (`0b36d0c00b`)
+- あなたは毎年何回スキーに行きますか。
+  - MN: Та жилд хэдэн удаа цанаар гулгадаг вэ?
+  - EN: How many times a year do you go skiing?
+- 彼女はスキーの仕方を知りません。
+  - MN: Тэр цанаар гулгахаа мэдэхгүй байна.
+  - EN: She does not know how to ski.
 
-**サービス** (`6a8da0f21f`)
-- あの店はサービスが良い。
-  - MN: Тэр дэлгүүр сайн үйлчилгээ үзүүлдэг.
-  - EN: That store gives good service.
-- あのレストランはサービスがよい。
-  - MN: Тэр ресторанд сайн үйлчилгээ үзүүлдэг.
-  - EN: They give good service at that restaurant.
+**スケート** (`69257fa105`)
+- とても寒いからスケートが出来るよ。
+  - MN: Тэшүүрээр гулгахад хангалттай хүйтэн байна.
+  - EN: It's cold enough to skate.
+- スケートはとてもおもしろかった。
+  - MN: Бид уран гулгалтын үеэр маш их хөгжилтэй байсан.
+  - EN: We had a lot of fun skating.
 
-**ざっと** (`a7495ca386`)
-- 私はパンフレットにざっと目をとおした。
-  - MN: Би товхимолыг гүйлгэн харлаа.
-  - EN: I glanced through the brochure.
-- 女性が本にざっと目を通している。
-  - MN: Нэгэн эмэгтэй номыг нэг удаа хурдан өгч байна.
-  - EN: A woman is giving a book a quick once-over.
+**スター** (`7b89bdd9ec`)
+- スターの野球選手はよくサインを求められる。
+  - MN: Оддын бейсболын тоглогчдоос ихэвчлэн гарын үсэг авдаг.
+  - EN: Star baseball players are often asked for autographs.
+- 彼女は最後に映画のスターになった。
+  - MN: Тэр киноны од болсон.
+  - EN: She ended up a movie star.
 
-**さっぱり** (`e4e0df7a25`)
-- 私はこの手のことにはさっぱりだ。
-  - MN: Би ийм төрлийн зүйлд огт танихгүй хүн.
-  - EN: I'm a total stranger to things of this kind.
-- あなたをさっぱり理解できない。
-  - MN: Би чамайг хэзээ ч гаргаж чадахгүй.
-  - EN: I can never make you out.
+**スタイル** (`d6b975f68f`)
+- ダンスはスタイルをよくするのにいい。
+  - MN: Бүжиглэх нь дүрсэнд сайн.
+  - EN: Dancing is good for the figure.
+- スタイルに関してはこの車が一番だ。
+  - MN: Загварын хувьд энэ машин хамгийн тохиромжтой.
+  - EN: With regard to the style this car is best.
 
-**ジーンズ** (`7108cb5a35`)
-- 私は日曜日はたいていジーンズをはいている。
-  - MN: Ням гарагт би ихэвчлэн жинсэн өмд өмсдөг.
-  - EN: I usually wear jeans on Sunday.
-- ジーンズはどんな物にも合う。
-  - MN: Жинсэн өмд бүх зүйлд нийцдэг.
-  - EN: Jeans go with everything.
+**スタンド** (`76b200a366`)
+- 次のスタンドまでどのくらいありますか。
+  - MN: Дараагийн шатахуун түгээх станц хэр хол вэ?
+  - EN: How far is the next gas station?
+- 私は大きな電気スタンドは嫌いだ。
+  - MN: Би том ширээний чийдэнд дургүй.
+  - EN: I don't like big desk lamps.
 
-**ジェット機** (`7da22b4d75`)
-- ジェット機は東京に着陸した。
-  - MN: Тийрэлтэт онгоц Токиод газарджээ.
-  - EN: The jet landed at Tokyo.
-- ジェット機が建物の上を飛ぶと窓ガラスがびりびりした。
-  - MN: Тийрэлтэт онгоц барилгын дээгүүр нисэх үед цонхны шил шажигнаж байв.
-  - EN: When the jet flew over the building the windowpanes rattled.
+**ずっと** (`2125719689`)
+- この時計はあれよりもずっと高価だ。
+  - MN: Энэ цаг үүнээс хамаагүй үнэтэй.
+  - EN: This clock is far more expensive than that.
+- 彼女はずっと質問ばかりしていた。
+  - MN: Тэр надаас байнга асуулт асууж байсан.
+  - EN: She kept on asking me questions the whole time.
+
+**すてき** (`87de9628a1`)
+- 彼らはすてきな家を持っている。
+  - MN: Тэд сайхан байшинтай.
+  - EN: They have a nice house.
+- その町の中心にすてきな公園がある。
+  - MN: Хотын төвд сайхан цэцэрлэгт хүрээлэн бий.
+  - EN: There is a nice park in the center of the town.
+
+**すなわち** (`4c256eea03`)
+- すなわち彼はそれをしたくないのだ。
+  - MN: Өөрөөр хэлбэл, тэр үүнийг хийхийг хүсэхгүй байна.
+  - EN: In other words, he doesn't want to do it.
+- 彼は非常に知識のある人、すなわち生き字引である。
+  - MN: Тэр бол их мэдлэгтэй, өөрөөр хэлбэл явган толь бичигтэй хүн.
+  - EN: He is a man of great knowledge, that is to say, a walking dictionary.
+
+**スピーチ** (`92387d38a4`)
+- 私たちは彼にスピーチを頼んだ。
+  - MN: Бид түүнийг үг хэлэхийг урьсан.
+  - EN: We called on him for a speech.
+- 彼はスピーチの最中に気を失った。
+  - MN: Тэр ярианы дундуур ухаан алдаж унасан.
+  - EN: He fainted in the midst of his speech.
+
+**せい** (`42d77d4da9`)
+- あなたの頭痛は過労のせいだ。
+  - MN: Таны толгой өвдөх нь хэт их ажлын улмаас үүсдэг.
+  - EN: Your headache comes from overwork.
+- 彼は失敗を弟のせいだと非難した。
+  - MN: Тэр бүтэлгүйтлийн бурууг ах руугаа чихэв.
+  - EN: He blamed the failure on his brother.
+
+**セット** (`65dfe9149d`)
+- 目覚ましを７時にセットしよう。
+  - MN: Би сэрүүлгээ долоон цагт тавья.
+  - EN: I'll set the alarm for seven o'clock.
+- 洗髪とセットの予約をしたいのですが。
+  - MN: Би шампунь, иж бүрдэл авах цаг авмаар байна.
+  - EN: I'd like to make an appointment for a shampoo and a set.
+
+**センター** (`fee426e7d0`)
+- 学生センターは話をするのに良いところだ。
+  - MN: Оюутны төв бол яриа өрнүүлэхэд тохиромжтой газар юм.
+  - EN: The student center is a good place to strike up conversations.
+- その強打者に備えてセンターは守備位置を変えた。
+  - MN: Төвийн тоглогч лаггерийн байрлалыг өөрчилсөн.
+  - EN: The center fielder shifted his position for the slugger.
+
+**そこで** (`f0070e59ed`)
+- そこで他人との相互作用が大切になる。
+  - MN: Дараа нь бусадтай харилцах нь чухал болно.
+  - EN: Then interaction with others becomes important.
+- そして、そこでその男は入ってきました。
+  - MN: Тэгээд тэр хүн орж ирэв.
+  - EN: And so the man came in.
+
+**そして** (`1655402893`)
+- そして世はこの方によって造られた。
+  - MN: Мөн дэлхий түүгээр дамжин бүтээгдсэн.
+  - EN: And the world was made through him.
+
+**そっくり** (`1bc27bd981`)
+- あなたはお母さんにそっくりね。
+  - MN: Чи яг л ээжтэйгээ адилхан харагдаж байна.
+  - EN: You look just like your mother.
+- 計画はそっくり承認された。
+  - MN: Төлөвлөгөөг бүхэлд нь баталлаа.
+  - EN: The plan was approved in its entirety.
+
+**そっと** (`5cf06f835b`)
+- 彼女は子供をそっと寝かせた。
+  - MN: Тэр хүүхдийг зөөлөн хэвтүүлэв.
+  - EN: She laid the child down gently.
+- 彼女はそっと部屋から抜け出した。
+  - MN: Тэр зөөлөн хулгайгаар өрөөнөөс гарав.
+  - EN: She softly stole out of the room.

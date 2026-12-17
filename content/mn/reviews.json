@@ -1,6 +1,20 @@
 {
   "version": 1,
   "records": {
+    "1655402893": {
+      "status": "reviewed",
+      "word": "そして",
+      "reading": "そして",
+      "english": [
+        "and"
+      ],
+      "candidateGloss": "ба, тэгээд",
+      "candidateHash": "d6bccf799fe0a3f8c626ad472287376b85d40dd9298ad646815d9a0d5a499ad3",
+      "reviewedGloss": "ба, тэгээд",
+      "reviewedHash": "d6bccf799fe0a3f8c626ad472287376b85d40dd9298ad646815d9a0d5a499ad3",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:29.731Z"
+    },
     "2007947770": {
       "status": "reviewed",
       "word": "お母さん",
@@ -14,6 +28,37 @@
       "reviewedHash": "a221e31e644fbc0c2915b8cf638a415cc47dd5a1875c000e1520d610dd388097",
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:31.369Z"
+    },
+    "2125719689": {
+      "status": "reviewed",
+      "word": "ずっと",
+      "reading": "ずっと",
+      "english": [
+        "consecutively",
+        "throughout",
+        "a lot"
+      ],
+      "candidateGloss": "үргэлж, ерөнхийдөө",
+      "candidateHash": "f60c701db96228b913f20ba670b18a0c50024e589e13bde6838930b12d9cde9e",
+      "reviewedGloss": "үргэлж, бүхэлдээ; нэлээд",
+      "reviewedHash": "d5270378ba14d97bd94b967c558375f6118989734422f6d1bb47cc48f9c75e21",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:26.277Z"
+    },
+    "0039e17a55": {
+      "status": "reviewed",
+      "word": "そろそろ",
+      "reading": "そろそろ",
+      "english": [
+        "gradually",
+        "soon"
+      ],
+      "candidateGloss": "удахгүй",
+      "candidateHash": "df03c4257b6415cf52429f0cbcb5496390efe1950c0080595c8ca3a9d46d105f",
+      "reviewedGloss": "удахгүй",
+      "reviewedHash": "df03c4257b6415cf52429f0cbcb5496390efe1950c0080595c8ca3a9d46d105f",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:12.906Z"
     },
     "026ae57b50": {
       "status": "reviewed",
@@ -115,6 +160,20 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:35.329Z"
     },
+    "0627e3997c": {
+      "status": "reviewed",
+      "word": "すばらしい",
+      "reading": "すばらしい",
+      "english": [
+        "wonderful"
+      ],
+      "candidateGloss": "гайхамшигтай",
+      "candidateHash": "c2a9e209106c620749fcd3fcb328feed35b48bc8d1e5de5a805095fbd0aa90c6",
+      "reviewedGloss": "гайхамшигтай",
+      "reviewedHash": "c2a9e209106c620749fcd3fcb328feed35b48bc8d1e5de5a805095fbd0aa90c6",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:06.723Z"
+    },
     "063c94089d": {
       "status": "reviewed",
       "word": "けんかする",
@@ -128,6 +187,91 @@
       "reviewedHash": "c2529e34cd6f2e4481b0ea936d6f765f933d0fc00a00f02e3a0aa69bce2f015e",
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:57.659Z"
+    },
+    "074e70b529": {
+      "status": "reviewed",
+      "word": "それに",
+      "reading": "それに",
+      "english": [
+        "moreover"
+      ],
+      "candidateGloss": "түүнээс гадна",
+      "candidateHash": "4d621e1afebbfdb6bacf1541374b0ca22ac888e68bdf4e7d0f92bf513a9aa3f0",
+      "reviewedGloss": "түүнээс гадна",
+      "reviewedHash": "4d621e1afebbfdb6bacf1541374b0ca22ac888e68bdf4e7d0f92bf513a9aa3f0",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:11.592Z"
+    },
+    "091c8c0e07": {
+      "status": "reviewed",
+      "word": "じゃ",
+      "reading": "じゃ",
+      "english": [
+        "well then…"
+      ],
+      "candidateGloss": "за тэгвэл",
+      "candidateHash": "c8c615f5448b4dac76a00d9430c64e13a5d0a3ceb86b2f172e3001bb61669d74",
+      "reviewedGloss": "за тэгвэл",
+      "reviewedHash": "c8c615f5448b4dac76a00d9430c64e13a5d0a3ceb86b2f172e3001bb61669d74",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:59.932Z"
+    },
+    "0a1f511640": {
+      "status": "reviewed",
+      "word": "さようなら",
+      "reading": "さようなら",
+      "english": [
+        "good-bye"
+      ],
+      "candidateGloss": "баяртай",
+      "candidateHash": "58be34a32cd8de7eba811b46645615be28d4997fd710a083efecfda1d04bbf65",
+      "reviewedGloss": "баяртай",
+      "reviewedHash": "58be34a32cd8de7eba811b46645615be28d4997fd710a083efecfda1d04bbf65",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:59.044Z"
+    },
+    "0a33903ccf": {
+      "status": "reviewed",
+      "word": "スポーツ",
+      "reading": "スポーツ",
+      "english": [
+        "sport"
+      ],
+      "candidateGloss": "спорт",
+      "candidateHash": "fbcd420aaade33103ca6fd37520f893839023b368cf1cd880af66d7f00f99130",
+      "reviewedGloss": "спорт",
+      "reviewedHash": "fbcd420aaade33103ca6fd37520f893839023b368cf1cd880af66d7f00f99130",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:03.989Z"
+    },
+    "0a65b39cf7": {
+      "status": "reviewed",
+      "word": "こんにちは",
+      "reading": "こんにちは",
+      "english": [
+        "hello",
+        "good day (daytime greeting, id)"
+      ],
+      "candidateGloss": "сайн уу",
+      "candidateHash": "4ff8108ec59926f25837a059ef6b76efac0561e1a89bbebd5ff736cf8a0e0ae0",
+      "reviewedGloss": "сайн уу",
+      "reviewedHash": "4ff8108ec59926f25837a059ef6b76efac0561e1a89bbebd5ff736cf8a0e0ae0",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:57.303Z"
+    },
+    "0b36d0c00b": {
+      "status": "reviewed",
+      "word": "スキー",
+      "reading": "スキー",
+      "english": [
+        "skiing"
+      ],
+      "candidateGloss": "цанын спорт",
+      "candidateHash": "475ebb40a071afd4cbf9455384eae81c1f39ce08939282a2ce3a8c796d848de7",
+      "reviewedGloss": "цанын спорт",
+      "reviewedHash": "475ebb40a071afd4cbf9455384eae81c1f39ce08939282a2ce3a8c796d848de7",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:23.993Z"
     },
     "0ba966a4cb": {
       "status": "reviewed",
@@ -215,6 +359,20 @@
       "reviewedHash": "83941414433f70b0514daaaf12ff0a5a37abba6eb29f3efa5dd32aa83a0a361e",
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:52.301Z"
+    },
+    "10fe0704ca": {
+      "status": "reviewed",
+      "word": "ズボン",
+      "reading": "ズボン",
+      "english": [
+        "trousers"
+      ],
+      "candidateGloss": "өмд",
+      "candidateHash": "092d755666c8343961a7dde740dee1bf011cd0b8cea9789222b9e8bbcb695288",
+      "reviewedGloss": "өмд",
+      "reviewedHash": "092d755666c8343961a7dde740dee1bf011cd0b8cea9789222b9e8bbcb695288",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:04.437Z"
     },
     "12d9487797": {
       "status": "reviewed",
@@ -331,6 +489,20 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:37.488Z"
     },
+    "18035049f8": {
+      "status": "reviewed",
+      "word": "ちゃん",
+      "reading": "ちゃん",
+      "english": [
+        "suffix for familiar female person"
+      ],
+      "candidateGloss": "-тай, -жан (эмэгтэй хүнд)",
+      "candidateHash": "1e6b409158e950f3837a3cbc6142de1bcc3c953fe845fd483770e50928e3e5ac",
+      "reviewedGloss": "-чан (эмэгтэй нэрэнд)",
+      "reviewedHash": "1edd1b49696ba6ac476f71be87201f27fa4ec8a98626c593e5aeed405c69fc98",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:17.261Z"
+    },
     "1b89f0f993": {
       "status": "reviewed",
       "word": "お祖父さん",
@@ -345,6 +517,22 @@
       "reviewedHash": "5c8916ed85b0294e4a1d00d757008dd19a97ee0a7b85743181b6aaa041fda228",
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:30.456Z"
+    },
+    "1bc27bd981": {
+      "status": "reviewed",
+      "word": "そっくり",
+      "reading": "そっくり",
+      "english": [
+        "all",
+        "altogether",
+        "entirely"
+      ],
+      "candidateGloss": "яг л адил",
+      "candidateHash": "7c7245bafc7c72c0843edf3f57c6c2ce535886398c030a7a4275d3340b99e130",
+      "reviewedGloss": "яг л адил",
+      "reviewedHash": "7c7245bafc7c72c0843edf3f57c6c2ce535886398c030a7a4275d3340b99e130",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:30.157Z"
     },
     "1d4ec7c2db": {
       "status": "reviewed",
@@ -403,6 +591,20 @@
       "reviewedHash": "c793994bb23aa1f54dddceb3791c5d107922c37a83b7b99cf51a15c3c55672c8",
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:19:02.328Z"
+    },
+    "22544f816e": {
+      "status": "reviewed",
+      "word": "スープ",
+      "reading": "スープ",
+      "english": [
+        "(Western) soup"
+      ],
+      "candidateGloss": "шөл",
+      "candidateHash": "d5861c18ff3670934a3ee4cca8d79e9af5c40d09c42f2bf9d7c8231f98a36b75",
+      "reviewedGloss": "шөл",
+      "reviewedHash": "d5861c18ff3670934a3ee4cca8d79e9af5c40d09c42f2bf9d7c8231f98a36b75",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:23.534Z"
     },
     "22f8fe69bf": {
       "status": "reviewed",
@@ -520,6 +722,34 @@
       "reviewedHash": "0ec2916a719edb5d2d203166777dbdca52752f44deaa6e0389150bf588ffb62d",
       "source": "manual-review-batch1",
       "reviewedAt": "2026-12-17T05:15:28.179Z"
+    },
+    "2c41aedcba": {
+      "status": "reviewed",
+      "word": "しかし",
+      "reading": "しかし",
+      "english": [
+        "however"
+      ],
+      "candidateGloss": "гэвч",
+      "candidateHash": "e87f5b41a3e89d84002b428b3c7dd62b5feddf6b3badf0cb064757f0b730b0de",
+      "reviewedGloss": "гэвч",
+      "reviewedHash": "e87f5b41a3e89d84002b428b3c7dd62b5feddf6b3badf0cb064757f0b730b0de",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:59.494Z"
+    },
+    "2da7034c1e": {
+      "status": "reviewed",
+      "word": "コップ",
+      "reading": "コップ",
+      "english": [
+        "a glass"
+      ],
+      "candidateGloss": "гилас",
+      "candidateHash": "85dfe3fc58b55bb7654c9169ca8061f32c34d522b691f2f5889eec639ef518db",
+      "reviewedGloss": "шилэн аяга, аяга",
+      "reviewedHash": "17082691ecfd4459ce9199c4abbe012dfdcab8cbcd09e1a0be2a48ac7d368053",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:52.874Z"
     },
     "2f4c977989": {
       "status": "reviewed",
@@ -664,6 +894,20 @@
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:54.870Z"
     },
+    "3963aabbaa": {
+      "status": "reviewed",
+      "word": "しまった",
+      "reading": "しまった",
+      "english": [
+        "Damn it!"
+      ],
+      "candidateGloss": "өө, муу юм!",
+      "candidateHash": "4044e93b84c13f6f024695edbb9259722ec888f1be1ffbb60896cbb89a11ef99",
+      "reviewedGloss": "өө, муу юм!",
+      "reviewedHash": "4044e93b84c13f6f024695edbb9259722ec888f1be1ffbb60896cbb89a11ef99",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:21.010Z"
+    },
     "3c8f324542": {
       "status": "reviewed",
       "word": "あいにく",
@@ -724,6 +968,20 @@
       "source": "manual-review-batch1",
       "reviewedAt": "2026-12-17T05:15:35.502Z"
     },
+    "416c1b3679": {
+      "status": "reviewed",
+      "word": "すると",
+      "reading": "すると",
+      "english": [
+        "then"
+      ],
+      "candidateGloss": "тэгээд",
+      "candidateHash": "5fcb063cbd503a32383530b97a78f3e6de520c4163b7433d824c02c0398e4656",
+      "reviewedGloss": "тэгээд",
+      "reviewedHash": "5fcb063cbd503a32383530b97a78f3e6de520c4163b7433d824c02c0398e4656",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:07.599Z"
+    },
     "42473b9a9e": {
       "status": "reviewed",
       "word": "いつか",
@@ -740,6 +998,21 @@
       "source": "manual-review-batch1",
       "reviewedAt": "2026-12-17T05:15:36.449Z"
     },
+    "424826c446": {
+      "status": "reviewed",
+      "word": "すっと",
+      "reading": "すっと",
+      "english": [
+        "straight",
+        "all of a sudden"
+      ],
+      "candidateGloss": "гэнэт, шулуун",
+      "candidateHash": "b0be4cdd17b1657809cf34d307f2c373ee08822fd988e19e57466ac516220bef",
+      "reviewedGloss": "гэнэт, шулуун",
+      "reviewedHash": "b0be4cdd17b1657809cf34d307f2c373ee08822fd988e19e57466ac516220bef",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:05.285Z"
+    },
     "42d188d98e": {
       "status": "reviewed",
       "word": "クラシック",
@@ -753,6 +1026,22 @@
       "reviewedHash": "6b94fbad39ac6d9489055305095f92daf338307dd6993e65554f090393ecc028",
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:42.088Z"
+    },
+    "42d77d4da9": {
+      "status": "reviewed",
+      "word": "せい",
+      "reading": "せい",
+      "english": [
+        "cause",
+        "reason",
+        "fault"
+      ],
+      "candidateGloss": "шалтгаан",
+      "candidateHash": "106bf49fa4e4a3190d37b6d2b0ad826e62eaf8595923d903565389042bfb0ee2",
+      "reviewedGloss": "шалтгаан",
+      "reviewedHash": "106bf49fa4e4a3190d37b6d2b0ad826e62eaf8595923d903565389042bfb0ee2",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:28.013Z"
     },
     "43cd9825f0": {
       "status": "reviewed",
@@ -783,6 +1072,20 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:38.932Z"
     },
+    "44f773f94f": {
+      "status": "reviewed",
+      "word": "すっかり",
+      "reading": "すっかり",
+      "english": [
+        "completely"
+      ],
+      "candidateGloss": "бүрэн",
+      "candidateHash": "c64e7a5507ae947d07f52ff393dbfb3efa6a1f706da717aebf0b7a3b520d7de0",
+      "reviewedGloss": "бүрэн",
+      "reviewedHash": "c64e7a5507ae947d07f52ff393dbfb3efa6a1f706da717aebf0b7a3b520d7de0",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:04.869Z"
+    },
     "47cc7185d5": {
       "status": "reviewed",
       "word": "いただく",
@@ -811,6 +1114,21 @@
       "reviewedHash": "8327bbdd7ae574e7f2f1601abd1b321e87e7cb99cf128915e7e8ec223c5865e0",
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:39.746Z"
+    },
+    "4a11eb5fb4": {
+      "status": "reviewed",
+      "word": "ごめんなさい",
+      "reading": "ごめんなさい",
+      "english": [
+        "I beg your pardon",
+        "excuse me"
+      ],
+      "candidateGloss": "уучлаарай",
+      "candidateHash": "f36953df73704a67cb646461ac125aa856e3823df558d4e24074e61bb982a311",
+      "reviewedGloss": "уучлаарай",
+      "reviewedHash": "f36953df73704a67cb646461ac125aa856e3823df558d4e24074e61bb982a311",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:55.951Z"
     },
     "4ab4064451": {
       "status": "reviewed",
@@ -857,6 +1175,21 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:39.117Z"
     },
+    "4c256eea03": {
+      "status": "reviewed",
+      "word": "すなわち",
+      "reading": "すなわち",
+      "english": [
+        "that is",
+        "namely (i.e.)"
+      ],
+      "candidateGloss": "өөрөөр хэлбэл",
+      "candidateHash": "6a16fc12ede6d9aab78cf8286f3e78f90a55b370ff75adc673cc9fb747789a0a",
+      "reviewedGloss": "өөрөөр хэлбэл",
+      "reviewedHash": "6a16fc12ede6d9aab78cf8286f3e78f90a55b370ff75adc673cc9fb747789a0a",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:27.149Z"
+    },
     "4c9297421b": {
       "status": "reviewed",
       "word": "ガラス",
@@ -898,6 +1231,20 @@
       "reviewedHash": "c9e197d09aa64634cf5a7a352903d030ef8083cc866f02e7079237d3b8512aa5",
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:51.654Z"
+    },
+    "4e5dab579c": {
+      "status": "reviewed",
+      "word": "たいてい",
+      "reading": "たいてい",
+      "english": [
+        "usually"
+      ],
+      "candidateGloss": "ихэвчлэн",
+      "candidateHash": "b952436056166eb08701ad90a346d780bfe5c2e1f5934a12a9e146df921b706c",
+      "reviewedGloss": "ихэвчлэн",
+      "reviewedHash": "b952436056166eb08701ad90a346d780bfe5c2e1f5934a12a9e146df921b706c",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:14.201Z"
     },
     "4f77e1d360": {
       "status": "reviewed",
@@ -1042,6 +1389,36 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:34.553Z"
     },
+    "554ab81272": {
+      "status": "reviewed",
+      "word": "そう",
+      "reading": "そう",
+      "english": [
+        "really"
+      ],
+      "candidateGloss": "тийм",
+      "candidateHash": "e8c5ca4d178212204e1a8496a723d7bda5b6caad239bc5b709f936b44a9d0312",
+      "reviewedGloss": "тийм",
+      "reviewedHash": "e8c5ca4d178212204e1a8496a723d7bda5b6caad239bc5b709f936b44a9d0312",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:08.912Z"
+    },
+    "55b369ffb6": {
+      "status": "reviewed",
+      "word": "しかも",
+      "reading": "しかも",
+      "english": [
+        "moreover",
+        "furthermore",
+        "nevertheless"
+      ],
+      "candidateGloss": "бас, түүгээр ч",
+      "candidateHash": "0ea2b13c3e033dc450f658ad23e27410b9dd4b61354023715a798a3e7dc6d3b2",
+      "reviewedGloss": "түүгээр ч зогсохгүй, бас",
+      "reviewedHash": "fa6e700fff318d2ba5848c0c6fc5a8fdd530cea9314d704cd34a7d5471151ab3",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:18.068Z"
+    },
     "57c650defa": {
       "status": "reviewed",
       "word": "あと",
@@ -1115,6 +1492,38 @@
       "source": "manual-review-batch1",
       "reviewedAt": "2026-12-17T05:15:32.427Z"
     },
+    "5cf06f835b": {
+      "status": "reviewed",
+      "word": "そっと",
+      "reading": "そっと",
+      "english": [
+        "softly",
+        "gently",
+        "quietly"
+      ],
+      "candidateGloss": "зөөлнөөр",
+      "candidateHash": "bd0f5e195f54d73367180bdfb70fa37790462516bbe1321c92db26eadf6f4608",
+      "reviewedGloss": "зөөлнөөр",
+      "reviewedHash": "bd0f5e195f54d73367180bdfb70fa37790462516bbe1321c92db26eadf6f4608",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:30.619Z"
+    },
+    "5d154c188d": {
+      "status": "reviewed",
+      "word": "ジュース",
+      "reading": "ジュース",
+      "english": [
+        "juice",
+        "soft drink",
+        "deuce"
+      ],
+      "candidateGloss": "жүүс",
+      "candidateHash": "45d5b762abd5966f12012e38ff49dd52a939c3185c16656edb3250de0fc432b7",
+      "reviewedGloss": "жүүс",
+      "reviewedHash": "45d5b762abd5966f12012e38ff49dd52a939c3185c16656edb3250de0fc432b7",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:22.319Z"
+    },
     "5d347b309a": {
       "status": "reviewed",
       "word": "いたずら",
@@ -1145,6 +1554,20 @@
       "reviewedHash": "cf45e4f55b5cb1c417494e8558145207c53ac697b1f88e03a67c658dcabcc0dd",
       "source": "manual-review-batch1",
       "reviewedAt": "2026-12-17T05:15:40.098Z"
+    },
+    "5e5a5dfee9": {
+      "status": "reviewed",
+      "word": "しまい",
+      "reading": "しまい",
+      "english": [
+        "sisters"
+      ],
+      "candidateGloss": "эгч нар",
+      "candidateHash": "3ff2db2999b018390f0cd9490a2c7938c4933e63c93bc483cc3af69016bd519c",
+      "reviewedGloss": "эгч нар",
+      "reviewedHash": "3ff2db2999b018390f0cd9490a2c7938c4933e63c93bc483cc3af69016bd519c",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:20.191Z"
     },
     "60dd63379e": {
       "status": "reviewed",
@@ -1189,6 +1612,22 @@
       "source": "manual-review-batch1",
       "reviewedAt": "2026-12-17T05:15:34.714Z"
     },
+    "622adb5718": {
+      "status": "reviewed",
+      "word": "じっと",
+      "reading": "じっと",
+      "english": [
+        "fixedly",
+        "firmly",
+        "patiently"
+      ],
+      "candidateGloss": "чимээгүй, тогтвортой",
+      "candidateHash": "722d5060fa69ffcdf3001b270bdd1bb83eaf065732863b068d5e9a4528400559",
+      "reviewedGloss": "хөдөлгөөнгүй, чимээгүй",
+      "reviewedHash": "7c0db426c498c2487b7c06dbffa7aa0f928d18b6b28ad1d3689dc5f48f42fde2",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:19.358Z"
+    },
     "628b6b8e9d": {
       "status": "reviewed",
       "word": "アクセサリー",
@@ -1203,6 +1642,20 @@
       "source": "manual-review-batch1",
       "reviewedAt": "2026-12-17T05:15:28.410Z"
     },
+    "6313cc9cb5": {
+      "status": "reviewed",
+      "word": "これ",
+      "reading": "これ",
+      "english": [
+        "this"
+      ],
+      "candidateGloss": "энэ",
+      "candidateHash": "4723992d3477e6984281df20760d21739a38916405fb438a52080c0108148d46",
+      "reviewedGloss": "энэ",
+      "reviewedHash": "4723992d3477e6984281df20760d21739a38916405fb438a52080c0108148d46",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:56.402Z"
+    },
     "6382448bd3": {
       "status": "reviewed",
       "word": "カレンダー",
@@ -1216,6 +1669,20 @@
       "reviewedHash": "4a35288a97eb8ddc4b64bc30b2406174f9d947c6be848975708957b63a6b8aaa",
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:32.964Z"
+    },
+    "65dfe9149d": {
+      "status": "reviewed",
+      "word": "セット",
+      "reading": "セット",
+      "english": [
+        "set"
+      ],
+      "candidateGloss": "багц, иж бүрдэл",
+      "candidateHash": "c9aa51527480d049851854bc720aef8234f48b75f70506d388cbb9d20826416a",
+      "reviewedGloss": "багц, иж бүрдэл",
+      "reviewedHash": "c9aa51527480d049851854bc720aef8234f48b75f70506d388cbb9d20826416a",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:28.448Z"
     },
     "669019c625": {
       "status": "reviewed",
@@ -1274,6 +1741,20 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:35.116Z"
     },
+    "67c8e8ac31": {
+      "status": "reviewed",
+      "word": "それで",
+      "reading": "それで",
+      "english": [
+        "because of that"
+      ],
+      "candidateGloss": "тийм учраас",
+      "candidateHash": "8d381777f059eab99c54690ee9ba7a016c3699cb889e46bc43f09c6cca4c32c3",
+      "reviewedGloss": "тийм учраас",
+      "reviewedHash": "8d381777f059eab99c54690ee9ba7a016c3699cb889e46bc43f09c6cca4c32c3",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:11.126Z"
+    },
     "687082e55c": {
       "status": "reviewed",
       "word": "かかる",
@@ -1301,6 +1782,21 @@
       "reviewedHash": "cc505582464a3d071a7c84f33c5807f3174ce82b6c0aa28393e426f7278a4036",
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:53.072Z"
+    },
+    "69257fa105": {
+      "status": "reviewed",
+      "word": "スケート",
+      "reading": "スケート",
+      "english": [
+        "skate(s)",
+        "skating"
+      ],
+      "candidateGloss": "мөсөн гулгуур",
+      "candidateHash": "03b56cea0ee49974c7af3ac9a3c76e6a260b1bd78c130e003b6479fc11f5c007",
+      "reviewedGloss": "мөсөн гулгуур",
+      "reviewedHash": "03b56cea0ee49974c7af3ac9a3c76e6a260b1bd78c130e003b6479fc11f5c007",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:24.420Z"
     },
     "694ea10b56": {
       "status": "reviewed",
@@ -1346,6 +1842,50 @@
       "reviewedHash": "8192aa75274c19f32bc0bd1bb0d96cdf1da83e11c5d3796b11543cf9cd6eb919",
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:46.116Z"
+    },
+    "6b76d0e68b": {
+      "status": "reviewed",
+      "word": "しゃべる",
+      "reading": "しゃべる",
+      "english": [
+        "to talk",
+        "to chat",
+        "to chatter"
+      ],
+      "candidateGloss": "ярих, хөөрөх",
+      "candidateHash": "c277a26dac265a733c1effd10cdae4a2cf4f7e4cf8678f193a4f4d9becc718a7",
+      "reviewedGloss": "ярих, хөөрөх",
+      "reviewedHash": "c277a26dac265a733c1effd10cdae4a2cf4f7e4cf8678f193a4f4d9becc718a7",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:21.906Z"
+    },
+    "6c0551dd8a": {
+      "status": "reviewed",
+      "word": "こんばんは",
+      "reading": "こんばんは",
+      "english": [
+        "good evening"
+      ],
+      "candidateGloss": "оройн мэнд",
+      "candidateHash": "c4263963e16f09ddc4104e5aac2f2272e35484214007feab0f84aeeebbe8bab3",
+      "reviewedGloss": "оройн мэнд",
+      "reviewedHash": "c4263963e16f09ddc4104e5aac2f2272e35484214007feab0f84aeeebbe8bab3",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:57.737Z"
+    },
+    "6cf505ee55": {
+      "status": "reviewed",
+      "word": "だめ",
+      "reading": "だめ",
+      "english": [
+        "no good"
+      ],
+      "candidateGloss": "муу, боломжгүй",
+      "candidateHash": "59b9113779824bad30810ae44cbccf6800111db70ecd595535f57c82aad8c4c2",
+      "reviewedGloss": "болохгүй, муу",
+      "reviewedHash": "270e8dc0d4deb4108c29b44614fd1df186fae962418aa4f5d236accb424e5f7b",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:15.979Z"
     },
     "6d3b3fe0a4": {
       "status": "reviewed",
@@ -1418,6 +1958,34 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:34.358Z"
     },
+    "73688428ee": {
+      "status": "reviewed",
+      "word": "そんな",
+      "reading": "そんな",
+      "english": [
+        "that sort of"
+      ],
+      "candidateGloss": "тийм, ийм",
+      "candidateHash": "ba62d0863bbfc51a5e2adf2dc8250147c4c2c5a7d3c0851849bf2c3bd9e3ef88",
+      "reviewedGloss": "тийм, ийм",
+      "reviewedHash": "ba62d0863bbfc51a5e2adf2dc8250147c4c2c5a7d3c0851849bf2c3bd9e3ef88",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:13.329Z"
+    },
+    "745024b527": {
+      "status": "reviewed",
+      "word": "すり",
+      "reading": "すり",
+      "english": [
+        "pickpocket"
+      ],
+      "candidateGloss": "халаасны хулгайч",
+      "candidateHash": "1467f6047f916d72a37470d5984253335e755a1040e4cb69dbd5d696b8bfc2dd",
+      "reviewedGloss": "халаасны хулгайч",
+      "reviewedHash": "1467f6047f916d72a37470d5984253335e755a1040e4cb69dbd5d696b8bfc2dd",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:07.171Z"
+    },
     "753c588c58": {
       "status": "reviewed",
       "word": "インク",
@@ -1462,6 +2030,20 @@
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:19:00.728Z"
     },
+    "76b200a366": {
+      "status": "reviewed",
+      "word": "スタンド",
+      "reading": "スタンド",
+      "english": [
+        "stand"
+      ],
+      "candidateGloss": "зогсоол, тавцан",
+      "candidateHash": "5285100e7303915d83c5122792353a23e3cbb84e5cb9d1cd6de067006d3c3119",
+      "reviewedGloss": "тавцан, лангуу",
+      "reviewedHash": "bef8633a53152eb2220115b8c42161d061d7b6f8ae6cfe9c648156d0a27e7e98",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:25.827Z"
+    },
     "76d4bcd098": {
       "status": "reviewed",
       "word": "うち",
@@ -1503,6 +2085,50 @@
       "reviewedHash": "b6aa58c8213e8632165f3d8c1a71e95182ab1605ddcd42b7049e093935a37893",
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:31.176Z"
+    },
+    "7b89bdd9ec": {
+      "status": "reviewed",
+      "word": "スター",
+      "reading": "スター",
+      "english": [
+        "star"
+      ],
+      "candidateGloss": "од",
+      "candidateHash": "79ac144c5f7457b7dd1e89c2c2c459838f89609b63df6d093ea27489ff445cc2",
+      "reviewedGloss": "од",
+      "reviewedHash": "79ac144c5f7457b7dd1e89c2c2c459838f89609b63df6d093ea27489ff445cc2",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:24.859Z"
+    },
+    "7ba7ba2434": {
+      "status": "reviewed",
+      "word": "さあ",
+      "reading": "さあ",
+      "english": [
+        "well…"
+      ],
+      "candidateGloss": "за, тэгээд",
+      "candidateHash": "8fa438c3e06c378d0f9d52185f1d05c07dc7817bf9c72458a56ac5880b0fa975",
+      "reviewedGloss": "за, заа (эхлэх/урих үг)",
+      "reviewedHash": "8ce0d56f21339512dafa554e70f3bc0c4a32a68a3f1c16c5c21e033c0ee6ceb9",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:58.609Z"
+    },
+    "7d18731cba": {
+      "status": "reviewed",
+      "word": "したがって",
+      "reading": "したがって",
+      "english": [
+        "therefore",
+        "consequently",
+        "in accordance with"
+      ],
+      "candidateGloss": "тиймээс",
+      "candidateHash": "4f2df5b9096cbb5fa91a50f8a56fd50128dc7bdd5cd5d77b9cbbefdf435b4cac",
+      "reviewedGloss": "тиймээс",
+      "reviewedHash": "4f2df5b9096cbb5fa91a50f8a56fd50128dc7bdd5cd5d77b9cbbefdf435b4cac",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:18.917Z"
     },
     "7d2f81c2a3": {
       "status": "reviewed",
@@ -1560,6 +2186,49 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:41.118Z"
     },
+    "8149d77689": {
+      "status": "reviewed",
+      "word": "ストーブ",
+      "reading": "ストーブ",
+      "english": [
+        "heater"
+      ],
+      "candidateGloss": "халаагуур",
+      "candidateHash": "6573871b227c20e2fcc404704e9503b9db5ab0b4d8ac40552ecfa00150f35847",
+      "reviewedGloss": "халаагуур",
+      "reviewedHash": "6573871b227c20e2fcc404704e9503b9db5ab0b4d8ac40552ecfa00150f35847",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:03.138Z"
+    },
+    "823b048f98": {
+      "status": "reviewed",
+      "word": "じゃあ",
+      "reading": "じゃあ",
+      "english": [
+        "well",
+        "well then"
+      ],
+      "candidateGloss": "за тэгвэл",
+      "candidateHash": "c8c615f5448b4dac76a00d9430c64e13a5d0a3ceb86b2f172e3001bb61669d74",
+      "reviewedGloss": "за тэгвэл",
+      "reviewedHash": "c8c615f5448b4dac76a00d9430c64e13a5d0a3ceb86b2f172e3001bb61669d74",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:21.419Z"
+    },
+    "83a456da88": {
+      "status": "reviewed",
+      "word": "チェックする",
+      "reading": "チェックする",
+      "english": [
+        "to check"
+      ],
+      "candidateGloss": "шалгах",
+      "candidateHash": "03eaede03489637d464aecc57bf2007b7128def519c119a9a9bbf1947a5d96a6",
+      "reviewedGloss": "шалгах",
+      "reviewedHash": "03eaede03489637d464aecc57bf2007b7128def519c119a9a9bbf1947a5d96a6",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:16.419Z"
+    },
     "8426193f36": {
       "status": "reviewed",
       "word": "ケーキ",
@@ -1601,6 +2270,22 @@
       "reviewedHash": "f26c6f8e9884c9818001a4c66380350df125f4387f00828aef0ce85562e5bc49",
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:55.799Z"
+    },
+    "87de9628a1": {
+      "status": "reviewed",
+      "word": "すてき",
+      "reading": "すてき",
+      "english": [
+        "lovely",
+        "dreamy",
+        "beautiful"
+      ],
+      "candidateGloss": "гоё, сайхан",
+      "candidateHash": "51dcf1a51a0638039aa844b68e40890f72f8c54bd487ba934266d4730781a9a2",
+      "reviewedGloss": "гоё, сайхан",
+      "reviewedHash": "51dcf1a51a0638039aa844b68e40890f72f8c54bd487ba934266d4730781a9a2",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:26.725Z"
     },
     "88d4196563": {
       "status": "reviewed",
@@ -1703,6 +2388,20 @@
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:57.285Z"
     },
+    "9071f08832": {
+      "status": "reviewed",
+      "word": "ステレオ",
+      "reading": "ステレオ",
+      "english": [
+        "stereo"
+      ],
+      "candidateGloss": "стерео",
+      "candidateHash": "c9e6ea298054c88b80594c430681c6fc34bf3378f97e56e88e839e85eb6a9c74",
+      "reviewedGloss": "стерео",
+      "reviewedHash": "c9e6ea298054c88b80594c430681c6fc34bf3378f97e56e88e839e85eb6a9c74",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:06.244Z"
+    },
     "918e096f88": {
       "status": "reviewed",
       "word": "コンピュータ",
@@ -1748,6 +2447,20 @@
       "source": "manual-review-batch1",
       "reviewedAt": "2026-12-17T05:15:39.680Z"
     },
+    "92387d38a4": {
+      "status": "reviewed",
+      "word": "スピーチ",
+      "reading": "スピーチ",
+      "english": [
+        "speech"
+      ],
+      "candidateGloss": "илтгэл, яриа",
+      "candidateHash": "79978a6d8f2bbf0668e1f318d22b2bf8c54d9a0c9d5fb9c000b7682c38685d3f",
+      "reviewedGloss": "илтгэл, яриа",
+      "reviewedHash": "79978a6d8f2bbf0668e1f318d22b2bf8c54d9a0c9d5fb9c000b7682c38685d3f",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:27.553Z"
+    },
     "93461820fe": {
       "status": "reviewed",
       "word": "ありがとう",
@@ -1761,6 +2474,20 @@
       "reviewedHash": "2f37fd02cbaae859653e7d6ef263aa663970abe35d82572a3d5f076e52146e2f",
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:46.836Z"
+    },
+    "938a169f6c": {
+      "status": "reviewed",
+      "word": "スプーン",
+      "reading": "スプーン",
+      "english": [
+        "spoon"
+      ],
+      "candidateGloss": "халбага",
+      "candidateHash": "ad641669280a55380b8f2a819a19e98077f7037d36829da50760df8e26438524",
+      "reviewedGloss": "халбага",
+      "reviewedHash": "ad641669280a55380b8f2a819a19e98077f7037d36829da50760df8e26438524",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:03.574Z"
     },
     "9438889173": {
       "status": "reviewed",
@@ -1790,6 +2517,20 @@
       "reviewedHash": "4e7972a342e239a316a78cb067bfef815b2e99478d06edbc78780412903acf6c",
       "source": "manual-review-batch1",
       "reviewedAt": "2026-12-17T05:15:33.562Z"
+    },
+    "9476d7966d": {
+      "status": "reviewed",
+      "word": "しょうゆ",
+      "reading": "しょうゆ",
+      "english": [
+        "soy sauce"
+      ],
+      "candidateGloss": "соус (сойсны)",
+      "candidateHash": "e3b46f52cd4a020d3d35b3cba481b9f38810f9ef603baa0f98480bab71d5f656",
+      "reviewedGloss": "соя соус",
+      "reviewedHash": "7d16b06c3441d7919e1ad04e57d201f04fbde4ef2b1679a2671333859b5eb495",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:01.289Z"
     },
     "94c462cd78": {
       "status": "reviewed",
@@ -1892,6 +2633,20 @@
       "source": "manual-review-batch1",
       "reviewedAt": "2026-12-17T05:15:36.837Z"
     },
+    "9a2b28ced4": {
+      "status": "reviewed",
+      "word": "スイッチ",
+      "reading": "スイッチ",
+      "english": [
+        "switch"
+      ],
+      "candidateGloss": "унтраалга",
+      "candidateHash": "71d3d6da0f7eee5972eeca20dd1f4f07aac63a51476bfdd72875fd66aa3f7cef",
+      "reviewedGloss": "унтраалга",
+      "reviewedHash": "71d3d6da0f7eee5972eeca20dd1f4f07aac63a51476bfdd72875fd66aa3f7cef",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:23.129Z"
+    },
     "9ace958be5": {
       "status": "reviewed",
       "word": "かわいそう",
@@ -1952,6 +2707,21 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:32.772Z"
     },
+    "a174ca4443": {
+      "status": "reviewed",
+      "word": "タイプ",
+      "reading": "タイプ",
+      "english": [
+        "type",
+        "style"
+      ],
+      "candidateGloss": "төрөл, хэв маяг",
+      "candidateHash": "db913505f0bbd757cc9c4d6b8d6a526c0cf169f58687536445615330cc47616c",
+      "reviewedGloss": "төрөл, хэв маяг",
+      "reviewedHash": "db913505f0bbd757cc9c4d6b8d6a526c0cf169f58687536445615330cc47616c",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:14.619Z"
+    },
     "a36841ba49": {
       "status": "reviewed",
       "word": "ください",
@@ -1965,6 +2735,22 @@
       "reviewedHash": "732df0eea8ee3e8baccd5e0348e2eb1aae143fb2ecd57875498c796b8c31fbdd",
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:34.137Z"
+    },
+    "a39cf53f66": {
+      "status": "reviewed",
+      "word": "しきりに",
+      "reading": "しきりに",
+      "english": [
+        "frequently",
+        "repeatedly",
+        "incessantly"
+      ],
+      "candidateGloss": "байнга, давтан",
+      "candidateHash": "69d64e83867fea1b297ba1da1ee3299d78c4aa8fb981628093814a231c481bab",
+      "reviewedGloss": "байнга, давтан",
+      "reviewedHash": "69d64e83867fea1b297ba1da1ee3299d78c4aa8fb981628093814a231c481bab",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:18.477Z"
     },
     "a3f296ad9a": {
       "status": "reviewed",
@@ -2052,6 +2838,34 @@
       "reviewedHash": "32f4f30f85afaadfcdaaeba35af2bc1620fe4c2e6686df9db19ac22b272aa35f",
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:19:00.090Z"
+    },
+    "a8722990f1": {
+      "status": "reviewed",
+      "word": "すぐに",
+      "reading": "すぐに",
+      "english": [
+        "instantly"
+      ],
+      "candidateGloss": "тэр даруй",
+      "candidateHash": "5c0211b7d2b802a0eb113bc065ca8725d29e822508b7d255a59d05a9f20d01fe",
+      "reviewedGloss": "тэр даруй",
+      "reviewedHash": "5c0211b7d2b802a0eb113bc065ca8725d29e822508b7d255a59d05a9f20d01fe",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:02.707Z"
+    },
+    "a9191729e3": {
+      "status": "reviewed",
+      "word": "ごちそうさま",
+      "reading": "ごちそうさま",
+      "english": [
+        "feast"
+      ],
+      "candidateGloss": "идсэнд баярлалаа",
+      "candidateHash": "8aca6a8ea9b837d0fab472e6c6075c54757229502454817a55303fd2c8484a2f",
+      "reviewedGloss": "идсэнд баярлалаа",
+      "reviewedHash": "8aca6a8ea9b837d0fab472e6c6075c54757229502454817a55303fd2c8484a2f",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:51.461Z"
     },
     "ab0767b2f7": {
       "status": "reviewed",
@@ -2296,6 +3110,34 @@
       "source": "manual-review-batch1",
       "reviewedAt": "2026-12-17T05:15:39.081Z"
     },
+    "ba20bc66d0": {
+      "status": "reviewed",
+      "word": "ぜんぜん",
+      "reading": "ぜんぜん",
+      "english": [
+        "not entirely (used in a negative sentence)"
+      ],
+      "candidateGloss": "огт биш",
+      "candidateHash": "80bae20f35d5ef12748a4b9a0a10c908ff01ff8825ce3912fb6447daaef322e4",
+      "reviewedGloss": "огт биш",
+      "reviewedHash": "80bae20f35d5ef12748a4b9a0a10c908ff01ff8825ce3912fb6447daaef322e4",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:08.472Z"
+    },
+    "ba74488833": {
+      "status": "reviewed",
+      "word": "つき",
+      "reading": "つき",
+      "english": [
+        "moon"
+      ],
+      "candidateGloss": "сар",
+      "candidateHash": "1b5d194d98f24ac41d94eadb8188a9d4e5d9383ff7c2dca52b07194bd6c57703",
+      "reviewedGloss": "сар",
+      "reviewedHash": "1b5d194d98f24ac41d94eadb8188a9d4e5d9383ff7c2dca52b07194bd6c57703",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:17.657Z"
+    },
     "bad3423a93": {
       "status": "reviewed",
       "word": "かわいい",
@@ -2325,6 +3167,20 @@
       "source": "manual-review-batch1",
       "reviewedAt": "2026-12-17T05:15:30.714Z"
     },
+    "bd3a2ad2ad": {
+      "status": "reviewed",
+      "word": "この",
+      "reading": "この",
+      "english": [
+        "this"
+      ],
+      "candidateGloss": "энэ",
+      "candidateHash": "4723992d3477e6984281df20760d21739a38916405fb438a52080c0108148d46",
+      "reviewedGloss": "энэ",
+      "reviewedHash": "4723992d3477e6984281df20760d21739a38916405fb438a52080c0108148d46",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:53.290Z"
+    },
     "bdab237e0d": {
       "status": "reviewed",
       "word": "ごみ",
@@ -2338,6 +3194,34 @@
       "reviewedHash": "18f9c2ac3fee90446643ae10c74dfa062bf4aa33dc81ba9ecd4f779e95ab0059",
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:37.291Z"
+    },
+    "bdf6b26213": {
+      "status": "reviewed",
+      "word": "ぜひ",
+      "reading": "ぜひ",
+      "english": [
+        "without fail"
+      ],
+      "candidateGloss": "заавал, гарцаагүй",
+      "candidateHash": "eb8f3bf39433c9e0cda3656340d229cc175b2e8b7d485948669b1ba4de285b48",
+      "reviewedGloss": "заавал, гарцаагүй",
+      "reviewedHash": "eb8f3bf39433c9e0cda3656340d229cc175b2e8b7d485948669b1ba4de285b48",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:08.023Z"
+    },
+    "be9b8bcb5e": {
+      "status": "reviewed",
+      "word": "こっち",
+      "reading": "こっち",
+      "english": [
+        "this person or way"
+      ],
+      "candidateGloss": "энд",
+      "candidateHash": "c03b9ade890ddb27396ef952530fb351da3e8a396a68a1baf520201e78d90fb4",
+      "reviewedGloss": "энд, энэ тал",
+      "reviewedHash": "3e4b596173aa9ef8d7d34b070b66f9024d83a8a0c529b5f2af4d7bce6bf6ea47",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:52.417Z"
     },
     "bea34c67cd": {
       "status": "reviewed",
@@ -2585,6 +3469,37 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:40.511Z"
     },
+    "ce75057c4c": {
+      "status": "reviewed",
+      "word": "すぐ",
+      "reading": "すぐ",
+      "english": [
+        "immediately",
+        "soon",
+        "easily"
+      ],
+      "candidateGloss": "удахгүй, шууд",
+      "candidateHash": "d6d3f44b723f26c8021e04c52a810bf1b2028337fc1d765da0b4f0d8f0ba0dc4",
+      "reviewedGloss": "удахгүй, шууд",
+      "reviewedHash": "d6d3f44b723f26c8021e04c52a810bf1b2028337fc1d765da0b4f0d8f0ba0dc4",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:02.278Z"
+    },
+    "ced135c81e": {
+      "status": "reviewed",
+      "word": "だから",
+      "reading": "だから",
+      "english": [
+        "so",
+        "therefore"
+      ],
+      "candidateGloss": "тийм учраас",
+      "candidateHash": "8d381777f059eab99c54690ee9ba7a016c3699cb889e46bc43f09c6cca4c32c3",
+      "reviewedGloss": "тийм учраас",
+      "reviewedHash": "8d381777f059eab99c54690ee9ba7a016c3699cb889e46bc43f09c6cca4c32c3",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:15.058Z"
+    },
     "ced987ab59": {
       "status": "reviewed",
       "word": "こんなに",
@@ -2629,6 +3544,49 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:37.905Z"
     },
+    "d1cca83038": {
+      "status": "reviewed",
+      "word": "そんなに",
+      "reading": "そんなに",
+      "english": [
+        "so much",
+        "like that"
+      ],
+      "candidateGloss": "тийм их",
+      "candidateHash": "1b994c7d10160d7ee61259d7fb4cd7cc95d3fec568619e7b5fff5b623bd07a32",
+      "reviewedGloss": "тийм их",
+      "reviewedHash": "1b994c7d10160d7ee61259d7fb4cd7cc95d3fec568619e7b5fff5b623bd07a32",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:13.758Z"
+    },
+    "d2937b2999": {
+      "status": "reviewed",
+      "word": "ステーキ",
+      "reading": "ステーキ",
+      "english": [
+        "steak"
+      ],
+      "candidateGloss": "стейк",
+      "candidateHash": "d52e53acf2650072d0127e92938017006ec2c808c2d93bd219f29ad8bbcf5740",
+      "reviewedGloss": "стейк",
+      "reviewedHash": "d52e53acf2650072d0127e92938017006ec2c808c2d93bd219f29ad8bbcf5740",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:05.769Z"
+    },
+    "d2ab60015b": {
+      "status": "reviewed",
+      "word": "ソフト",
+      "reading": "ソフト",
+      "english": [
+        "soft"
+      ],
+      "candidateGloss": "зөөлөн",
+      "candidateHash": "67e26e3e5e8335a12766c9fcbb0fe667418efcf645e0ba2bec3f4e3ac8b0f7e2",
+      "reviewedGloss": "зөөлөн",
+      "reviewedHash": "67e26e3e5e8335a12766c9fcbb0fe667418efcf645e0ba2bec3f4e3ac8b0f7e2",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:10.679Z"
+    },
     "d305fa14a8": {
       "status": "reviewed",
       "word": "いす",
@@ -2643,6 +3601,20 @@
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:48.455Z"
     },
+    "d6b975f68f": {
+      "status": "reviewed",
+      "word": "スタイル",
+      "reading": "スタイル",
+      "english": [
+        "style"
+      ],
+      "candidateGloss": "хэв маяг",
+      "candidateHash": "5237e2bfd55959f39d2d688071443a67e8731478549c6563c16ede0d976e4fe1",
+      "reviewedGloss": "хэв маяг",
+      "reviewedHash": "5237e2bfd55959f39d2d688071443a67e8731478549c6563c16ede0d976e4fe1",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:25.243Z"
+    },
     "d727a76b22": {
       "status": "reviewed",
       "word": "あれ",
@@ -2656,6 +3628,20 @@
       "reviewedHash": "2468f4b3fdf2c75b52f2b9324a7c5f85679a121f496f90fbf6121911664c386f",
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:19:01.705Z"
+    },
+    "d9c88143a2": {
+      "status": "reviewed",
+      "word": "シャワー",
+      "reading": "シャワー",
+      "english": [
+        "shower"
+      ],
+      "candidateGloss": "шүршүүр",
+      "candidateHash": "3e998419a41d5eb93bc04c6875a3c79447d72e3a9786c230fce4d0daea4f1986",
+      "reviewedGloss": "шүршүүр",
+      "reviewedHash": "3e998419a41d5eb93bc04c6875a3c79447d72e3a9786c230fce4d0daea4f1986",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:00.827Z"
     },
     "da1a2f9721": {
       "status": "reviewed",
@@ -2713,6 +3699,36 @@
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:57.863Z"
     },
+    "e0d7c68759": {
+      "status": "reviewed",
+      "word": "しまう",
+      "reading": "しまう",
+      "english": [
+        "to finish",
+        "to close",
+        "to do something completely"
+      ],
+      "candidateGloss": "хаах, эвдэх",
+      "candidateHash": "316d5b82ffeafde630b3a92decb2f1dfc9199dcc9d8af604271c2add584c376d",
+      "reviewedGloss": "дуусгах, хийж дуусгах; хаах",
+      "reviewedHash": "dce1c35a36694873cab2fd4f5a70e9598b294e9f9c99f90f071984be3d7742e2",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:20.620Z"
+    },
+    "e1978f90df": {
+      "status": "reviewed",
+      "word": "こんな",
+      "reading": "こんな",
+      "english": [
+        "such"
+      ],
+      "candidateGloss": "ийм",
+      "candidateHash": "cc5e829c3b0bed1a6aa36310acf6b08463acb167135a238f40075a334de90510",
+      "reviewedGloss": "ийм",
+      "reviewedHash": "cc5e829c3b0bed1a6aa36310acf6b08463acb167135a238f40075a334de90510",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:56.854Z"
+    },
     "e2d6576c76": {
       "status": "reviewed",
       "word": "かぎ",
@@ -2726,6 +3742,20 @@
       "reviewedHash": "abfa15017bb8c7d62acf8914cc5f788c2e1fa48a892ffb23d1bb910480d5cfc1",
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:31.761Z"
+    },
+    "e35f288b22": {
+      "status": "reviewed",
+      "word": "それほど",
+      "reading": "それほど",
+      "english": [
+        "to that extent"
+      ],
+      "candidateGloss": "тэр хэмжээгээр",
+      "candidateHash": "cc3e0be63db0e1571242f524d31e4460e18e4ae11ae5bff6f23bc70d4d13561c",
+      "reviewedGloss": "тэр хэмжээгээр",
+      "reviewedHash": "cc3e0be63db0e1571242f524d31e4460e18e4ae11ae5bff6f23bc70d4d13561c",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:12.049Z"
     },
     "e37a087c0f": {
       "status": "reviewed",
@@ -2844,6 +3874,20 @@
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:58.690Z"
     },
+    "e9e492c68a": {
+      "status": "reviewed",
+      "word": "こちら",
+      "reading": "こちら",
+      "english": [
+        "this person or way"
+      ],
+      "candidateGloss": "энд (хүндэтгэлтэй)",
+      "candidateHash": "a32591a683ed740539e4eda33245a31d1ddb5095e11d999654dfcd81e23693d3",
+      "reviewedGloss": "энд (хүндэтгэлтэй); энэ хүн",
+      "reviewedHash": "abec960120e42bfffa2845695943b9f326b53b27f93182afdd1f20f559f51531",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:51.938Z"
+    },
     "eac7a22620": {
       "status": "reviewed",
       "word": "いただきます",
@@ -2915,6 +3959,20 @@
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:52.897Z"
     },
+    "ebaf7ce5e4": {
+      "status": "reviewed",
+      "word": "たまに",
+      "reading": "たまに",
+      "english": [
+        "occasionally"
+      ],
+      "candidateGloss": "заримдаа",
+      "candidateHash": "ba3d1cf9abf598792af142a225c40a24aae71fc91146a428f8a9878ea7398d32",
+      "reviewedGloss": "заримдаа",
+      "reviewedHash": "ba3d1cf9abf598792af142a225c40a24aae71fc91146a428f8a9878ea7398d32",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:15.505Z"
+    },
     "ed0978af53": {
       "status": "reviewed",
       "word": "およそ",
@@ -2945,6 +4003,36 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:30.652Z"
     },
+    "f0070e59ed": {
+      "status": "reviewed",
+      "word": "そこで",
+      "reading": "そこで",
+      "english": [
+        "so (conj)",
+        "accordingly",
+        "now"
+      ],
+      "candidateGloss": "тэгээд, тиймээс",
+      "candidateHash": "ab8d01166cc1272a42e5cf4a7d6040c9e30fce10a03020b8d737a57769d0ec94",
+      "reviewedGloss": "тэгээд, тиймээс",
+      "reviewedHash": "ab8d01166cc1272a42e5cf4a7d6040c9e30fce10a03020b8d737a57769d0ec94",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:29.339Z"
+    },
+    "f0f5f6b29b": {
+      "status": "reviewed",
+      "word": "スカート",
+      "reading": "スカート",
+      "english": [
+        "skirt"
+      ],
+      "candidateGloss": "юбка",
+      "candidateHash": "b0e823d77aba3d361713f231b035449507a891da95c80f1bffebef50928aeb2d",
+      "reviewedGloss": "юбка",
+      "reviewedHash": "b0e823d77aba3d361713f231b035449507a891da95c80f1bffebef50928aeb2d",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:01.758Z"
+    },
     "f2c38f9517": {
       "status": "reviewed",
       "word": "おつり",
@@ -2974,6 +4062,20 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:31.007Z"
     },
+    "f527f52c5c": {
+      "status": "reviewed",
+      "word": "ちっとも",
+      "reading": "ちっとも",
+      "english": [
+        "not at all (used with a negative verb)"
+      ],
+      "candidateGloss": "огт (сөрөг үгтэй)",
+      "candidateHash": "e40896fbb6c0c0cb1cbb044640e961397aa1922f79ab466cf64daa71d7525203",
+      "reviewedGloss": "огт (сөрөг үгтэй)",
+      "reviewedHash": "e40896fbb6c0c0cb1cbb044640e961397aa1922f79ab466cf64daa71d7525203",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:16.859Z"
+    },
     "f586632207": {
       "status": "reviewed",
       "word": "お土産",
@@ -2987,6 +4089,50 @@
       "reviewedHash": "39bcb3ee4a46caf25da038bca5fa5ef85a67d99eb1b9c995a6c9a61ceae427e7",
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:19:02.525Z"
+    },
+    "f586d7d023": {
+      "status": "reviewed",
+      "word": "コピーする",
+      "reading": "コピーする",
+      "english": [
+        "to copy"
+      ],
+      "candidateGloss": "хуулах",
+      "candidateHash": "9da110bf31e7349c6cfe075cca7e1618ff1f3bfeda672e1eb5a74bbb4a7a4b96",
+      "reviewedGloss": "хуулах",
+      "reviewedHash": "9da110bf31e7349c6cfe075cca7e1618ff1f3bfeda672e1eb5a74bbb4a7a4b96",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:55.415Z"
+    },
+    "f687c4a424": {
+      "status": "reviewed",
+      "word": "しばしば",
+      "reading": "しばしば",
+      "english": [
+        "often",
+        "again and again",
+        "frequently"
+      ],
+      "candidateGloss": "олон удаа",
+      "candidateHash": "234c56cf623b63cb4cf4c7cbb4d4f51f8fcd0d26a11dc38efed6ccc9af70879d",
+      "reviewedGloss": "олон удаа",
+      "reviewedHash": "234c56cf623b63cb4cf4c7cbb4d4f51f8fcd0d26a11dc38efed6ccc9af70879d",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:19.780Z"
+    },
+    "f71424e3ff": {
+      "status": "reviewed",
+      "word": "シャツ",
+      "reading": "シャツ",
+      "english": [
+        "shirt"
+      ],
+      "candidateGloss": "цамц",
+      "candidateHash": "500a5e3b4eadf196ee0d77289437db3f995baa12f0b1cd60db77e3731d7e1725",
+      "reviewedGloss": "цамц",
+      "reviewedHash": "500a5e3b4eadf196ee0d77289437db3f995baa12f0b1cd60db77e3731d7e1725",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:00.375Z"
     },
     "f72e4ff411": {
       "status": "reviewed",
@@ -3088,6 +4234,20 @@
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:19:04.517Z"
     },
+    "fee426e7d0": {
+      "status": "reviewed",
+      "word": "センター",
+      "reading": "センター",
+      "english": [
+        "a center"
+      ],
+      "candidateGloss": "төв",
+      "candidateHash": "bbc6220c89f63074b8f26a639d7680017a81a50147ed3af7221834b6dfd4b1dd",
+      "reviewedGloss": "төв",
+      "reviewedHash": "bbc6220c89f63074b8f26a639d7680017a81a50147ed3af7221834b6dfd4b1dd",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:28.916Z"
+    },
     "ff86f2105c": {
       "status": "reviewed",
       "word": "いつまでも",
@@ -3166,6 +4326,22 @@
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:30.249Z"
     },
+    "j1004690": {
+      "status": "reviewed",
+      "word": "この間",
+      "reading": "このあいだ",
+      "english": [
+        "the other day",
+        "lately",
+        "recently"
+      ],
+      "candidateGloss": "саяхан, тэр үед",
+      "candidateHash": "e0f9d3926abb89eb4629f13a5b8d1334b9d95f96185d467ac1bbdb5e1f6912d4",
+      "reviewedGloss": "саяхан, нөгөөдөр",
+      "reviewedHash": "5e16185130e37b153c3ed39b0e1a613f4001d6a9de02b1444ff5bcd0fa4b0fbd",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:53.750Z"
+    },
     "j1005030": {
       "status": "reviewed",
       "word": "ご苦労様",
@@ -3195,6 +4371,20 @@
       "reviewedHash": "feb2a7967dc44a081c471054d404e673d32ad19eba8963fd708ac0368fc76ee1",
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:47.234Z"
+    },
+    "j1157230": {
+      "status": "reviewed",
+      "word": "し合う",
+      "reading": "しあう",
+      "english": [
+        "to do together"
+      ],
+      "candidateGloss": "хамтдаа хийх",
+      "candidateHash": "bbc2766bfbc82f9a7753605026034027b05a51dd9c4ef9576698b31f4f0801a1",
+      "reviewedGloss": "хамтдаа хийх",
+      "reviewedHash": "bbc2766bfbc82f9a7753605026034027b05a51dd9c4ef9576698b31f4f0801a1",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:22.733Z"
     },
     "j1162120": {
       "status": "reviewed",
@@ -3286,6 +4476,21 @@
       "reviewedHash": "fa5f749a0ac1591c43748c8a6f53bdf0003537c5b32867a32676f306124a3f33",
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:45.700Z"
+    },
+    "j1270390": {
+      "status": "reviewed",
+      "word": "ご主人",
+      "reading": "ごしゅじん",
+      "english": [
+        "your husband",
+        "her husband"
+      ],
+      "candidateGloss": "таны нөхөр",
+      "candidateHash": "94a67a9ad3896ee3c6d35b55bb650264a45cbd8a3f2992c7ee46c24141a50ec3",
+      "reviewedGloss": "таны нөхөр",
+      "reviewedHash": "94a67a9ad3896ee3c6d35b55bb650264a45cbd8a3f2992c7ee46c24141a50ec3",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:58.172Z"
     },
     "j1300250": {
       "status": "reviewed",
@@ -3605,6 +4810,36 @@
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:19:03.540Z"
     },
+    "j2057830": {
+      "status": "reviewed",
+      "word": "その通り",
+      "reading": "そのとおり",
+      "english": [
+        "just like that",
+        "quite so",
+        "I agree"
+      ],
+      "candidateGloss": "яг тийм, зөв",
+      "candidateHash": "d835524d9ee7fb4a04a492e1b69b85720d197b43ec7b6885a925c8d6892a8708",
+      "reviewedGloss": "яг тийм, зөв",
+      "reviewedHash": "d835524d9ee7fb4a04a492e1b69b85720d197b43ec7b6885a925c8d6892a8708",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:10.246Z"
+    },
+    "j2062720": {
+      "status": "reviewed",
+      "word": "この分",
+      "reading": "このぶん",
+      "english": [
+        "at this rate"
+      ],
+      "candidateGloss": "энэ хэвээрээ бол",
+      "candidateHash": "cb23d65ee30623d42bb95f88d257de4381cb4d9d50b3fd7ce30f64e2b6bfff47",
+      "reviewedGloss": "энэ хэвээрээ бол, энэ хурдаар",
+      "reviewedHash": "3e36ba492f86bb077dc949b9c3be1d6222b6ffaf4dea701d430940ce0ead9ee3",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:54.988Z"
+    },
     "j2070940": {
       "status": "reviewed",
       "word": "お任せ",
@@ -3648,6 +4883,38 @@
       "reviewedHash": "2f81335fe1c632d3d382627dcf44932171b03f0f0d5e26fd412566554639e56d",
       "source": "manual-review-batch1",
       "reviewedAt": "2026-12-17T05:15:35.075Z"
+    },
+    "j2205240": {
+      "status": "reviewed",
+      "word": "その場",
+      "reading": "そのば",
+      "english": [
+        "there",
+        "that situation",
+        "that occasion"
+      ],
+      "candidateGloss": "тэнд, тухайн байдал",
+      "candidateHash": "48db4f99f3698d5a85355d2975ca7f2bda59c74d768b46bfa23400076466f604",
+      "reviewedGloss": "тэнд, тухайн байдал",
+      "reviewedHash": "48db4f99f3698d5a85355d2975ca7f2bda59c74d768b46bfa23400076466f604",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:09.808Z"
+    },
+    "j2216900": {
+      "status": "reviewed",
+      "word": "この前",
+      "reading": "このまえ",
+      "english": [
+        "some time ago",
+        "recently",
+        "lately"
+      ],
+      "candidateGloss": "саяхан, тэгэхэд",
+      "candidateHash": "5dc55d4037495f4472ff8751ebce5ac6ae4c3e98e1667bbfd9baf75273844fcd",
+      "reviewedGloss": "саяхан, нөгөөдөр",
+      "reviewedHash": "5e16185130e37b153c3ed39b0e1a613f4001d6a9de02b1444ff5bcd0fa4b0fbd",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:54.579Z"
     },
     "j2220900": {
       "status": "reviewed",
@@ -3741,6 +5008,22 @@
       "reviewedHash": "286a9ccdbdba610fd4d006c09b7d51a8c7ae09621ddfa6deb36e2b9d89e40bc4",
       "source": "manual-review-batch3",
       "reviewedAt": "2026-12-17T05:33:29.850Z"
+    },
+    "j2454170": {
+      "status": "reviewed",
+      "word": "それ自体",
+      "reading": "それじたい",
+      "english": [
+        "in itself",
+        "the thing itself",
+        "this itself"
+      ],
+      "candidateGloss": "уг нь өөрөө, тэр зүйлээ",
+      "candidateHash": "e8a35d56323c9ba6480c86100a7e7c0ff6469f8970cd8f8fc92080aed4137c7b",
+      "reviewedGloss": "өөрөө, тэр зүйл өөрөө",
+      "reviewedHash": "bfb33944b66718a713b81c25c66460337f1051ebb4a79b28762f02ef3525c88e",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:12.485Z"
     },
     "j2512440": {
       "status": "reviewed",
@@ -3846,6 +5129,36 @@
       "reviewedHash": "8fae1b9e45b5528f3d2019db339a78f22a35d3c0562e2bbb224ccc0c80c5dd2f",
       "source": "manual-review-batch2",
       "reviewedAt": "2026-12-17T05:18:55.087Z"
+    },
+    "j2829760": {
+      "status": "reviewed",
+      "word": "その手",
+      "reading": "そのて",
+      "english": [
+        "that kind of",
+        "that way",
+        "that move"
+      ],
+      "candidateGloss": "тэр арга, тийм арга",
+      "candidateHash": "e07ef0e90fbb09fe591a9f6abbf8230d97bdc60a82034a88c8af5c280e703d50",
+      "reviewedGloss": "тэр арга, тийм маяг",
+      "reviewedHash": "7092727bb189bd26d38de5cefbdc4f5628e015799baa1705fa6b53795523bbd8",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:15:09.352Z"
+    },
+    "j2832955": {
+      "status": "reviewed",
+      "word": "この人",
+      "reading": "このひと",
+      "english": [
+        "this person"
+      ],
+      "candidateGloss": "энэ хүн",
+      "candidateHash": "a3f5f226c30739252517b6c90e9d12395ab7224f5e8f492b8b0842b9872322fc",
+      "reviewedGloss": "энэ хүн",
+      "reviewedHash": "a3f5f226c30739252517b6c90e9d12395ab7224f5e8f492b8b0842b9872322fc",
+      "source": "manual-review-batch4",
+      "reviewedAt": "2026-12-17T06:14:54.182Z"
     },
     "j2835737": {
       "status": "reviewed",

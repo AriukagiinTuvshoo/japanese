@@ -11,221 +11,243 @@ node scripts/review-mn.mjs set <id> --status rejected
 
 | # | үг | уншлага | англи | одоогийн MN | id |
 |---|---|---|---|---|---|
-| 1 | こう | こう | this way | ийм, ингэж | `3cd723d544` |
-| 2 | ごちそう | ごちそう | a feast | баяр, сайхан хоол | `5bd8adf14c` |
-| 3 | こと | こと | thing; matter | зүйл, асуудал | `038f67b635` |
-| 4 | このあいだ | このあいだ | the other day; recently | саяхан, нэг өдөр | `cd7dd383c9` |
-| 5 | このごろ | このごろ | these days; nowadays | сүүлийн үед | `22f8fe69bf` |
-| 6 | この手 | このて | this way (of doing); this method; this sort (of thing) | энэ арга, ийм арга | `j2407970` |
-| 7 | この世 | このよ | this world; world of the living | энэ ертөнц, амьддын ертөнц | `j2002260` |
-| 8 | この通り | このとおり | like this; in this way; as you see | энэ шиг, яг ингэж | `j2233930` |
-| 9 | この方 | このかた | since; this person | эдгээроос хойш; энэ хүн | `j1663210` |
-| 10 | ごみ | ごみ | rubbish | хог | `bdab237e0d` |
-| 11 | ごらんになる | ごらんになる | (respectful) to see | харах (хүндэтгэлтэй) | `17fb3976d2` |
-| 12 | これから | これから | after this | одооноос хойш | `b71d50ee32` |
-| 13 | コンサート | コンサート | concert | концерт | `d11b994212` |
-| 14 | コンピュータ | コンピュータ | computer | компьютер | `918e096f88` |
-| 15 | ご協力 | ごきょうりょく | cooperation; collaboration | хамтын ажиллагаа, тусламж | `j1270290` |
-| 16 | ご存じ | ごぞんじ | knowing; acquaintance | мэддэг, танил | `5bb88bc7a4` |
-| 17 | さっき | さっき | some time ago | саяхан | `97bf3a5f9e` |
-| 18 | サラダ | サラダ | salad | салат | `43f6c947f9` |
-| 19 | サンダル | サンダル | sandal | сандал (сандал, гутал) | `4b94df57e2` |
-| 20 | サンドイッチ | サンドイッチ | sandwich | сэндвич | `f919deef04` |
-| 21 | しかる | しかる | a particular | загнах | `f9a20b5203` |
-| 22 | しっかり | しっかり | firmly; steadily | хатуу, найдвартай | `48fce6928c` |
-| 23 | しばらく | しばらく | little while | хэсэг хугацаа | `03712fac9d` |
-| 24 | じゃま | じゃま | hindrance; intrusion | саад, гөлөх | `694ea10b56` |
-| 25 | ジャム | ジャム | jam | жем | `ddfb670acf` |
-| 26 | ずいぶん | ずいぶん | extremely | маш их | `cdddb30c94` |
-| 27 | スーツ | スーツ | suit | костюм | `eb0f717433` |
-| 28 | スーツケース | スーツケース | suitcase | чемодан | `8a13543a80` |
-| 29 | すく | すく | to become empty | хоослогдох | `8065461ace` |
-| 30 | スクリーン | スクリーン | screen | дэлгэц | `270801de39` |
+| 1 | すっかり | すっかり | completely | бүрэн | `44f773f94f` |
+| 2 | すっと | すっと | straight; all of a sudden | гэнэт, шулуун | `424826c446` |
+| 3 | ステーキ | ステーキ | steak | стейк | `d2937b2999` |
+| 4 | ステレオ | ステレオ | stereo | стерео | `9071f08832` |
+| 5 | すばらしい | すばらしい | wonderful | гайхамшигтай | `0627e3997c` |
+| 6 | すり | すり | pickpocket | халаасны хулгайч | `745024b527` |
+| 7 | すると | すると | then | тэгээд | `416c1b3679` |
+| 8 | ぜひ | ぜひ | without fail | заавал, гарцаагүй | `bdf6b26213` |
+| 9 | ぜんぜん | ぜんぜん | not entirely (used in a negative sentence) | огт биш | `ba20bc66d0` |
+| 10 | そう | そう | really | тийм | `554ab81272` |
+| 11 | その手 | そのて | that kind of; that way; that move | тэр арга, тийм арга | `j2829760` |
+| 12 | その場 | そのば | there; that situation; that occasion | тэнд, тухайн байдал | `j2205240` |
+| 13 | その通り | そのとおり | just like that; quite so; I agree | яг тийм, зөв | `j2057830` |
+| 14 | ソフト | ソフト | soft | зөөлөн | `d2ab60015b` |
+| 15 | それで | それで | because of that | тийм учраас | `67c8e8ac31` |
+| 16 | それに | それに | moreover | түүнээс гадна | `074e70b529` |
+| 17 | それほど | それほど | to that extent | тэр хэмжээгээр | `e35f288b22` |
+| 18 | それ自体 | それじたい | in itself; the thing itself; this itself | уг нь өөрөө, тэр зүйлээ | `j2454170` |
+| 19 | そろそろ | そろそろ | gradually; soon | удахгүй | `0039e17a55` |
+| 20 | そんな | そんな | that sort of | тийм, ийм | `73688428ee` |
+| 21 | そんなに | そんなに | so much; like that | тийм их | `d1cca83038` |
+| 22 | たいてい | たいてい | usually | ихэвчлэн | `4e5dab579c` |
+| 23 | タイプ | タイプ | type; style | төрөл, хэв маяг | `a174ca4443` |
+| 24 | だから | だから | so; therefore | тийм учраас | `ced135c81e` |
+| 25 | たまに | たまに | occasionally | заримдаа | `ebaf7ce5e4` |
+| 26 | だめ | だめ | no good | муу, боломжгүй | `6cf505ee55` |
+| 27 | チェックする | チェックする | to check | шалгах | `83a456da88` |
+| 28 | ちっとも | ちっとも | not at all (used with a negative verb) | огт (сөрөг үгтэй) | `f527f52c5c` |
+| 29 | ちゃん | ちゃん | suffix for familiar female person | -тай, -жан (эмэгтэй хүнд) | `18035049f8` |
+| 30 | つき | つき | moon | сар | `ba74488833` |
 
 ## Жишээ өгүүлбэр
 
-**ごちそう** (`5bd8adf14c`)
-- なんとすばらしいごちそうでしょう。
-  - MN: Ямар сайхан оройн хоол вэ!
-  - EN: What a splendid dinner!
-- 私はカニを大ごちそうだと思っている。
-  - MN: Би хавчийг гайхалтай амттан гэж үздэг.
-  - EN: I regard crab as a great delicacy.
+**すっかり** (`44f773f94f`)
+- 私はすっかり息が切れた。
+  - MN: Би бүрэн амьсгалж байна.
+  - EN: I am completely out of breath.
+- 先生はまたすっかり元気になった。
+  - MN: Багш дахин гайгүй болсон.
+  - EN: The teacher got quite well again.
 
-**こと** (`038f67b635`)
-- 問題はお金がないということです。
-  - MN: Асуудал нь бидэнд мөнгө байхгүй.
-  - EN: The trouble is that we have no money.
-- 同じことが運動場でも見られます。
-  - MN: Тоглоомын талбай дээр та ижил зүйлийг харж болно.
-  - EN: You can see the same thing on the playing field.
+**すっと** (`424826c446`)
+- カタツムリがすっと角を出した。
+  - MN: Эмгэн хорхой эврээ харвав.
+  - EN: The snail shot out its horns.
+- 彼の首筋を血がすっと伝った。
+  - MN: Түүний хүзүүг даган цус урсав.
+  - EN: A trickle of blood ran down his neck.
 
-**このあいだ** (`cd7dd383c9`)
-- この間の台風で、時速２００キロの風が吹きました。
-  - MN: Сүүлийн хар салхи цагт 200 гаруй километр хурдтай салхилав!
-  - EN: In the last typhoon, the wind blew at over 200 kilometers per hour!
-- この間あなたたちの国の人についてのテレビを見ました。
-  - MN: Өнгөрсөн өдөр бид танай хүмүүсийн тухай телевизийн нэвтрүүлэг үзсэн.
-  - EN: We watched a TV program the other day about your people.
+**ステーキ** (`d2937b2999`)
+- ステーキの焼き方はどうなさいますか。
+  - MN: Та стейкээ хэрхэн авахыг хүсч байна вэ?
+  - EN: How would you like your steak?
+- ステーキにポテトをつけてください。
+  - MN: Би шатаасан төмстэй стейк авмаар байна.
+  - EN: I would like a steak with a baked potato.
 
-**このごろ** (`22f8fe69bf`)
-- このごろは読書する時間が少しはある。
-  - MN: Энэ өдрүүдэд надад ном унших зав бага байна.
-  - EN: I have a little time for reading these days.
-- このごろ少しも見ないです。
-  - MN: Би түүнийг сүүлийн үед юу ч хараагүй.
-  - EN: I have seen nothing of him lately.
+**ステレオ** (`9071f08832`)
+- 私はあの店で新しいステレオを買った。
+  - MN: Би тэр дэлгүүрээс шинэ стерео авсан.
+  - EN: I got a new stereo at that store.
+- ステレオにレコードをかけてください。
+  - MN: Стерео дээр бичлэг тавь.
+  - EN: Put a record on the stereo.
 
-**ごみ** (`bdab237e0d`)
-- 毎週月曜日にゴミを集めにきます。
-  - MN: Тэд Даваа гараг бүр бидний хогийг түүдэг.
-  - EN: They collect our garbage every Monday.
-- そのゴミはひどいにおいを出している。
-  - MN: Хогноос аймшигтай үнэр гарч байна.
-  - EN: The garbage is giving off a terrible smell.
+**すばらしい** (`0627e3997c`)
+- その日は実にすばらしい日だった。
+  - MN: Үнэхээр сайхан өдөр байлаа.
+  - EN: It was a really beautiful day.
+- なんてすばらしい家族なんだろう。
+  - MN: Ямар сайхан гэр бүл вэ.
+  - EN: What a wonderful family.
 
-**ごらんになる** (`17fb3976d2`)
-- 私たちの新居をご覧になってはいかがですか。
-  - MN: Та манай шинэ байрны талаар ямар бодолтой байна вэ?
-  - EN: What do you think of our new abode?
-- ローマを訪れたことがおありなら、コロセウムをご覧になったにちがいない。
-  - MN: Хэрэв та Ромд очиж үзсэн бол Колизейг үзсэн байх.
-  - EN: If you have ever visited Rome, you must have seen the Coliseum.
+**すり** (`745024b527`)
+- すりは人ごみの中に消えた。
+  - MN: Халаасны хулгайч олны дунд алга болжээ.
+  - EN: The pickpocket disappeared into the crowd.
+- ここではスリにご注意ください。
+  - MN: Энд халаасны хулгайчдаас болгоомжил.
+  - EN: Beware of pickpockets here.
 
-**これから** (`b71d50ee32`)
-- これからも人生を楽しんでください。
-  - MN: Танд аз жаргалтай ирээдүйг хүсэн ерөөе.
-  - EN: Wishing you an enjoyable future.
-- これからはもっと勉強します。
-  - MN: Цаашдаа улам хичээнгүйлэн суралцах болно.
-  - EN: I'll study harder in the future.
+**すると** (`416c1b3679`)
+- するとあなたは幸せでしょう。
+  - MN: Дараа нь та аз жаргалтай байх болно.
+  - EN: Then you will be happy.
+- すると、たまたま少女のおばあちゃんが通りかかる。
+  - MN: Эмээ нь ирж, ач охиноо харав.
+  - EN: Along comes the grandmother and sees her granddaughter.
 
-**コンサート** (`d11b994212`)
-- コンサートはどうだった？
-  - MN: Тоглолт танд хэр таалагдсан бэ?
-  - EN: How did you enjoy the concert?
-- 今コンサートが始まろうとしている。
-  - MN: Концерт одоо эхэлж байна.
-  - EN: The concert is beginning now.
+**ぜひ** (`bdf6b26213`)
+- ぜひパーティーにおいでください。
+  - MN: Та ямар ч аргаар хамаагүй үдэшлэгт ирэх ёстой.
+  - EN: You must come to the party by all means.
+- ぜひその映画を見てみたいです。
+  - MN: Би киног нь үзмээр байна.
+  - EN: I'd love to see the movie.
 
-**コンピュータ** (`918e096f88`)
-- そのコンピューターは新しいです。
-  - MN: Компьютер нь шинэ.
-  - EN: The computer is new.
-- コンピューターにデータをいれる。
-  - MN: Би өгөгдлийг компьютерт оруулдаг.
-  - EN: I feed data into a computer.
+**ぜんぜん** (`ba20bc66d0`)
+- 私はビールはぜんぜん飲みません。
+  - MN: Би шар айраганд хэзээ ч хүрдэггүй.
+  - EN: I never touch beer.
+- 計画は雨でぜんぜんだめになった。
+  - MN: Борооны улмаас төлөвлөгөө бүхэлдээ сүйрчээ.
+  - EN: The plan was altogether spoiled by the rain.
 
-**ご存じ** (`5bb88bc7a4`)
-- シンガポールについてご存じですか。
-  - MN: Та Сингапурын талаар мэдэх үү?
-  - EN: Do you know about Singapore?
-- ご存知だとは思いますが、クオーターしかつかえませんよ。
-  - MN: Үүнд дөрөвний нэг л хэрэгтэй байна ш дээ.
-  - EN: This only takes quarters, you know.
+**そう** (`554ab81272`)
+- まもなく雨が降りそうだ。
+  - MN: Удахгүй бороо орох гэж байна.
+  - EN: It is going to rain soon.
+- ひとみはとても楽しそうにみえた。
+  - MN: Хитоми маш жаргалтай харагдаж байв.
+  - EN: Hitomi looked very happy.
 
-**さっき** (`97bf3a5f9e`)
-- さっきなぜかマイクが入らなかった。
-  - MN: Яагаад ч юм микрофон өмнө нь ажиллахгүй байсан.
-  - EN: For some reason the microphone didn't work earlier.
-- さっき電話が鳴ってたよね？
-  - MN: Утас дуугарч байсан биз дээ?
-  - EN: The telephone was just ringing, wasn't it?
+**ソフト** (`d2ab60015b`)
+- スミスさんはソフトな語り口の人物です。
+  - MN: Ноён Смит бол эелдэг зөөлөн хүн юм.
+  - EN: Mr Smith is a softly-spoken person.
+- その子はプレイステーションの新しいソフトが欲しいとだだをこねた。
+  - MN: Хүүхэд хамгийн сүүлийн үеийн Плейстейшн тоглоомыг авахыг шаардаж, аашлаад байв.
+  - EN: When the kid wanted the latest PlayStation software, he acted like a spoiled child.
 
-**サラダ** (`43f6c947f9`)
-- もう少しサラダはいかがですか。
-  - MN: Та өөр салат идмээр байна уу?
-  - EN: Would you like some more salad?
-- このサラダはレモンの風味がある。
-  - MN: Энэхүү салат нь нимбэгний амттай.
-  - EN: This salad tastes of lemon.
+**それで** (`67c8e8ac31`)
+- それで、その金はどこから出るんだよ？
+  - MN: Мөнгө хаанаас орж ирж байна вэ?
+  - EN: And where is the money coming from?
+- 試験に通ったよ。それで、特待生になるんだ。
+  - MN: Шалгалтад тэнцэж, гавьяат оюутан болох гэж байна.
+  - EN: I passed the examination, and I'm going to be an honor student.
 
-**サンダル** (`4b94df57e2`)
-- あんな底の厚いサンダル履いてたら、転んで捻挫しちゃうぞ。
-  - MN: Ийм том платформтой сандаал өмсөөд шагайгаа шөрмөсөөр унах гэж байна.
-  - EN: You're going to fall and sprain your ankle wearing sandals with such huge platforms.
+**それに** (`074e70b529`)
+- それに、みんなに仲間もできるしね。
+  - MN: Тэгээд бид бие биенийхээ компанийг ачаалуулдаг.
+  - EN: And, we get each other's company to boot.
+- それにもっと水をたしなさい。
+  - MN: Үүн дээр илүү их ус нэмнэ.
+  - EN: Add more water to it.
 
-**サンドイッチ** (`f919deef04`)
-- サンドイッチだったらどれくらいかかりますか。
-  - MN: Сэндвич хийхэд хэр хугацаа шаардагдах вэ?
-  - EN: How long would a sandwich take?
-- お昼はサンドイッチでいいですか。
-  - MN: Үдийн хоолонд сэндвич тохиромжтой юу?
-  - EN: Are sandwiches OK for lunch?
+**それほど** (`e35f288b22`)
+- いや、それほど混んでなかったよ。
+  - MN: Үгүй ээ, замын хөдөлгөөн тийм ч муу байгаагүй.
+  - EN: No, the traffic wasn't too bad.
+- それほどばかげた意見は聞いた事がない。
+  - MN: Энэ бол миний сонсож байсан хамгийн утгагүй санаа юм.
+  - EN: That's the most absurd idea I've ever heard.
 
-**しかる** (`f9a20b5203`)
-- 親は子供が悪さをするのをしかる。
-  - MN: Эцэг эхчүүд хүүхдээ буруу зан үйлийнх нь төлөө шийтгэдэг.
-  - EN: Parents punish their children for misbehavior.
-- 彼は来れば必ず私たちをしかる。
-  - MN: Тэр ирэх болгондоо биднийг загнадаг.
-  - EN: Whenever he comes, he scolds us.
+**そろそろ** (`0039e17a55`)
+- そろそろ寝る時間だぞ。
+  - MN: Чиний унтах цаг боллоо.
+  - EN: It's time you went to bed.
+- もうそろそろ出発の時間です。
+  - MN: Одоо эхлэх цаг боллоо.
+  - EN: It's about time to start.
 
-**しっかり** (`48fce6928c`)
-- 君にはもっとしっかり仕事をしてもらいたい。
-  - MN: Би чамайг илүү шаргуу ажиллахыг хүсч байна.
-  - EN: I want you to work harder.
-- ラケットをしっかりにぎりなさい。
-  - MN: Ракетыг чанга барь.
-  - EN: Hold the racket tight.
+**そんな** (`73688428ee`)
+- どうしてそんなことが起こったの？
+  - MN: Ийм зүйл яаж бий болсон бэ?
+  - EN: How did such a thing come about?
+- そんな事をするとはうかつだった。
+  - MN: Ийм зүйл хийх нь надад хайхрамжгүй хандсан.
+  - EN: It was careless of me to do something like that.
 
-**しばらく** (`03712fac9d`)
-- ここしばらく彼にまるで会わない。
-  - MN: Би түүний талаар юу ч хараагүй удаж байна.
-  - EN: I haven't seen anything of him for some time.
-- どうかしばらく私を一人にさせて。
-  - MN: Хэсэг хугацаанд миний яриаг битгий таслаарай.
-  - EN: Please don't interrupt me for a while.
+**そんなに** (`d1cca83038`)
+- でも、そんなに悪くはなかったよ。
+  - MN: За, бүх зүйл тийм ч муу байсангүй.
+  - EN: Well, it wasn't all that bad.
+- そんなに食べると、病気になるよ。
+  - MN: Хэрэв та ийм их идвэл өвчин тусна.
+  - EN: If you eat so much, you'll get sick.
 
-**じゃま** (`694ea10b56`)
-- その車がじゃまです。動かしてください。
-  - MN: Машин замдаа байна. Үүнийг зөөнө үү.
-  - EN: The car is in the way. Please move it.
-- いすをどかして下さい。じゃまなのです。
-  - MN: Сандлаа холдуулаарай. Энэ замд байна.
-  - EN: Please put the chair away. It is in the way.
+**たいてい** (`4e5dab579c`)
+- 夜はたいていの人が寝る時である。
+  - MN: Шөнө бол ихэнх хүмүүс орондоо ордог.
+  - EN: Night is when most people go to bed.
+- 父は、日曜日はたいてい家にいます。
+  - MN: Аав маань ихэвчлэн бүтэн сайнд гэртээ байдаг.
+  - EN: My father is usually at home on Sundays.
 
-**ジャム** (`ddfb670acf`)
-- イチゴはジャムに作られる。
-  - MN: Гүзээлзгэнэ нь чанамал хэлбэрээр хийгдсэн байдаг.
-  - EN: Strawberries are made into jam.
-- そのジャムをちょっとなめてみた。
-  - MN: Би саатал дээр долоож байсан.
-  - EN: I had a lick at the jam.
+**タイプ** (`a174ca4443`)
+- こういうタイプの人はおもしろくない。
+  - MN: Ийм хүн уйтгартай байдаг.
+  - EN: That type of person is dull.
+- 私は報告書のタイプを終えました。
+  - MN: Би тайлангаа бичиж дууслаа.
+  - EN: I've finished typing the report.
 
-**ずいぶん** (`cdddb30c94`)
-- 私たちはもうずいぶん長くここにいます。
-  - MN: Бид энд хангалттай удаан байна.
-  - EN: We've been here long enough.
-- それはずいぶん気の長い話だ。
-  - MN: Энэ бол маш удаан бизнес юм.
-  - EN: It's a very slow business.
+**だから** (`ced135c81e`)
+- １日中テニスをしていたのだから。
+  - MN: Тэр өдөржин теннис тоглож байсан.
+  - EN: He was playing tennis all day.
+- だから家の中にいたほうがいいよ。
+  - MN: Тиймээс бид гэртээ үлдсэн нь дээр.
+  - EN: So we'd better stay home.
 
-**スーツ** (`eb0f717433`)
-- スーツを着て彼は目立っていた。
-  - MN: Тэр костюмаараа олны анхаарлыг татжээ.
-  - EN: He was conspicuous in his suit.
-- 新しいスーツを仕立ててもらった。
-  - MN: Би шинэ костюм хийсэн.
-  - EN: I had a new suit made.
+**たまに** (`ebaf7ce5e4`)
+- たまには会いに来て下さい。
+  - MN: Хааяа нэг ирж уулзаарай.
+  - EN: Come and see me once in a while.
+- 私にはたまに文通する友人がいる。
+  - MN: Хааяа захидаг найзтай.
+  - EN: I have a friend to correspond with now and then.
 
-**スーツケース** (`8a13543a80`)
-- 私は彼にスーツケースを運ばせた。
-  - MN: Би түүнд чемоданыг авч явлаа.
-  - EN: I made him carry the suitcase.
-- そのスーツケースの一つは空っぽだ。
-  - MN: Чемодануудын нэг нь бүрэн хоосон байна.
-  - EN: One of the suitcases is completely empty.
+**だめ** (`6cf505ee55`)
+- もうだめだ。
+  - MN: Бүх зүйл дууслаа.
+  - EN: It's all over.
+- 計画は雨でぜんぜんだめになった。
+  - MN: Борооны улмаас төлөвлөгөө бүхэлдээ сүйрчээ.
+  - EN: The plan was altogether spoiled by the rain.
 
-**すく** (`8065461ace`)
-- どの車両がすいていますか。
-  - MN: Аль машин бага ачаалалтай вэ?
-  - EN: Which car is less crowded?
-- バスの前の方は空いていた。
-  - MN: Автобусны урд хэсэг хөл хөдөлгөөн ихтэй байсангүй.
-  - EN: The front of the bus was not crowded.
+**チェックする** (`83a456da88`)
+- 私は仕事を一つ終えるごとにリストの上でチェックする。
+  - MN: Би жагсаалтад байгаа ажил бүрийг хийж дуусмагцаа шалгадаг.
+  - EN: I check off each task on my list as soon as I complete it.
+- ヤニーは、Facebookをチェックすることにした。
+  - MN: Янни Фэйсбүүкээ шалгахаар шийджээ.
+  - EN: Yanni decided to check Facebook.
 
-**スクリーン** (`270801de39`)
-- それらの単語は彼のコンピューター・スクリーンに現れたのだった。
-  - MN: Энэ үгс түүний компьютерийн дэлгэцэн дээр гарч ирнэ.
-  - EN: The words would appear on his computer screen.
+**ちっとも** (`f527f52c5c`)
+- 最近エリザベスにちっともあってない。
+  - MN: Би сүүлийн үед Элизабетыг юу ч хараагүй.
+  - EN: I have not seen anything of Elizabeth lately.
+- ちっとも気にしていない。
+  - MN: Би өчүүхэн ч санаа зовохгүй байна.
+  - EN: I am not the least bit worried.
+
+**ちゃん** (`18035049f8`)
+- あら、あなたのところの娘のはるちゃんはとても陽気ですね。
+  - MN: Өө чиний охин Хару их хөгжилтэй юм аа.
+  - EN: Oh, your daughter Haru is very cheerful.
+- 七子ちゃんはほんとうにかわいいですね。
+  - MN: Нанако үнэхээр хөөрхөн юм биш үү?
+  - EN: Nanako is really cute, isn't she?
+
+**つき** (`ba74488833`)
+- まもなく月旅行が出来るだろう。
+  - MN: Удалгүй бид сар руу аялах болно.
+  - EN: It won't be long before we can travel to the moon.
+- ボブは月に一度私に手紙を書く。
+  - MN: Боб надад сард нэг удаа бичдэг.
+  - EN: Bob writes to me once a month.

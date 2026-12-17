@@ -11,232 +11,224 @@ node scripts/review-mn.mjs set <id> --status rejected
 
 | # | үг | уншлага | англи | одоогийн MN | id |
 |---|---|---|---|---|---|
-| 1 | お手洗い | おてあらい | bathroom | ариун цэврийн өрөө | `75a36b034c` |
-| 2 | お手本 | おてほん | example; role model | гуялга, үлгэр жишээ | `j2428340` |
-| 3 | お酒 | おさけ | alcohol; rice wine | архи, дарс, сакэ | `f843b00173` |
-| 4 | お前 | おまえ | you; presence (of a god, nobleman, etc.) | чи | `j1002290` |
-| 5 | お祖父さん | おじいさん | grandfather; male senior citizen | өвөө (хүндэтгэлтэй) | `1b89f0f993` |
-| 6 | お茶 | おちゃ | green tea | цай | `edca336b1f` |
-| 7 | お父さん | おとうさん | (honorable) father | аав (хүндэтгэлтэй) | `89807c7c22` |
-| 8 | お風呂 | おふろ | bath | ванн | `f347485004` |
-| 9 | お弁当 | おべんとう | boxed lunch | хайрцагтай өдрийн хоол | `7a073616e5` |
-| 10 | お母さん | おかあさん | (honorable) mother | ээж (хүндэтгэлтэй) | `2007947770` |
-| 11 | かかる | かかる | to take time or money | зарцуулах (цаг, мөнгө) | `687082e55c` |
-| 12 | かぎ | かぎ | key | түлхүүр | `e2d6576c76` |
-| 13 | かける | かける | to call by phone | залгах (утас) | `0ce2b98d3b` |
-| 14 | カップ | カップ | cup | аяга | `613c41bd1d` |
-| 15 | かばん | かばん | bag; basket | цүнх | `6e6a06687d` |
-| 16 | カメラ | カメラ | camera | камер | `9d648d38ad` |
-| 17 | カレー | カレー | curry | карри | `9decc44f4e` |
-| 18 | カレンダー | カレンダー | calendar | хуанли | `6382448bd3` |
-| 19 | かわいい | かわいい | cute | хөөрхөн | `bad3423a93` |
-| 20 | カ国 | かこく | counter for countries | улсын тоолуур | `j2086750` |
-| 21 | ギター | ギター | guitar | гитар | `4fb1c0d758` |
-| 22 | きれい | きれい | pretty; clean | гоё, цэвэрхэн | `43cd9825f0` |
-| 23 | キロ | キロ | kilometre; kilogram | килограмм, километр | `36016e0c51` |
-| 24 | ください | ください | please | өгөөрэй, гуйя | `a36841ba49` |
-| 25 | クラス | クラス | class | анги, бүлэг | `72c04ce067` |
-| 26 | グラム | グラム | gram | грамм | `5538df2bce` |
-| 27 | けが人 | けがにん | wounded person; injured person | гэмтсэн хүн | `j1200230` |
-| 28 | コート | コート | coat; tennis court | пальто, хүрэм; теннисний талбай | `c552e79d34` |
-| 29 | コーヒー | コーヒー | coffee | кофе | `67126059f1` |
-| 30 | ここ | ここ | here | энд | `05123676c2` |
+| 1 | ごちそうさま | ごちそうさま | feast | идсэнд баярлалаа | `a9191729e3` |
+| 2 | こちら | こちら | this person or way | энд (хүндэтгэлтэй) | `e9e492c68a` |
+| 3 | こっち | こっち | this person or way | энд | `be9b8bcb5e` |
+| 4 | コップ | コップ | a glass | гилас | `2da7034c1e` |
+| 5 | この | この | this | энэ | `bd3a2ad2ad` |
+| 6 | この間 | このあいだ | the other day; lately; recently | саяхан, тэр үед | `j1004690` |
+| 7 | この人 | このひと | this person | энэ хүн | `j2832955` |
+| 8 | この前 | このまえ | some time ago; recently; lately | саяхан, тэгэхэд | `j2216900` |
+| 9 | この分 | このぶん | at this rate | энэ хэвээрээ бол | `j2062720` |
+| 10 | コピーする | コピーする | to copy | хуулах | `f586d7d023` |
+| 11 | ごめんなさい | ごめんなさい | I beg your pardon; excuse me | уучлаарай | `4a11eb5fb4` |
+| 12 | これ | これ | this | энэ | `6313cc9cb5` |
+| 13 | こんな | こんな | such | ийм | `e1978f90df` |
+| 14 | こんにちは | こんにちは | hello; good day (daytime greeting, id) | сайн уу | `0a65b39cf7` |
+| 15 | こんばんは | こんばんは | good evening | оройн мэнд | `6c0551dd8a` |
+| 16 | ご主人 | ごしゅじん | your husband; her husband | таны нөхөр | `j1270390` |
+| 17 | さあ | さあ | well… | за, тэгээд | `7ba7ba2434` |
+| 18 | さようなら | さようなら | good-bye | баяртай | `0a1f511640` |
+| 19 | しかし | しかし | however | гэвч | `2c41aedcba` |
+| 20 | じゃ | じゃ | well then… | за тэгвэл | `091c8c0e07` |
+| 21 | シャツ | シャツ | shirt | цамц | `f71424e3ff` |
+| 22 | シャワー | シャワー | shower | шүршүүр | `d9c88143a2` |
+| 23 | しょうゆ | しょうゆ | soy sauce | соус (сойсны) | `9476d7966d` |
+| 24 | スカート | スカート | skirt | юбка | `f0f5f6b29b` |
+| 25 | すぐ | すぐ | immediately; soon; easily | удахгүй, шууд | `ce75057c4c` |
+| 26 | すぐに | すぐに | instantly | тэр даруй | `a8722990f1` |
+| 27 | ストーブ | ストーブ | heater | халаагуур | `8149d77689` |
+| 28 | スプーン | スプーン | spoon | халбага | `938a169f6c` |
+| 29 | スポーツ | スポーツ | sport | спорт | `0a33903ccf` |
+| 30 | ズボン | ズボン | trousers | өмд | `10fe0704ca` |
 
 ## Жишээ өгүүлбэр
 
-**お手洗い** (`75a36b034c`)
-- お手洗いはどこですか。
-  - MN: Ариун цэврийн өрөө хаана байна?
-  - EN: Where's the restroom?
-- お手洗いはどこか教えて下さいませんか。
-  - MN: Та надад угаалгын өрөө хаана байгааг харуулж чадах уу?
-  - EN: Could you show me where the bathroom is?
+**ごちそうさま** (`a9191729e3`)
+- コーヒー、ごちそうさまでした。
+  - MN: Кофе өгсөнд баярлалаа.
+  - EN: Thank you for the coffee.
+- もうごちそうさましなさい。
+  - MN: Одоо хоолонд баярлалаа гэж хэлээрэй.
+  - EN: Now, say thank you for the meal.
 
-**お酒** (`f843b00173`)
-- マイクはお酒をやめたの？
-  - MN: Майк савнаас гарсан уу?
-  - EN: Is Mike off the bottle?
-- お酒を飲んでもいいですか。
-  - MN: Би архи ууж болох уу?
-  - EN: Can I drink alcohol?
+**こちら** (`e9e492c68a`)
+- 今のところこちらだけになります。
+  - MN: Энд байгаа цорын ганц зүйл бол энэ юм.
+  - EN: The only one we have is this one here.
+- こちらにサインをいただけますか？
+  - MN: Та энд гарын үсэг зурж болох уу?
+  - EN: Could you sign here, please?
 
-**お祖父さん** (`1b89f0f993`)
-- おじいさんはとてもゆっくりと話す。
-  - MN: Өвөө их удаан ярьдаг.
-  - EN: Grandfather speaks very slowly.
-- おじいさんの世話をする。
-  - MN: Би өвөөгөө асардаг.
-  - EN: I take care of my grandfather.
+**こっち** (`be9b8bcb5e`)
+- こっちへ来い、ぐずぐずしないで。
+  - MN: Наашаа очоод хурдан яваарай!
+  - EN: Get over here and be quick about it!
+- こっちへ来てこれを見てごらん。
+  - MN: Энд ирээд үзээрэй.
+  - EN: Come here and have a look at it.
 
-**お茶** (`edca336b1f`)
-- ３時はお茶にしよう。
-  - MN: 3:00 цагт цай ууцгаая.
-  - EN: Let's have tea at 3:00.
-- お茶かコーヒーでもいかがですか。
-  - MN: Та цай эсвэл кофе уумаар байна уу?
-  - EN: Would you like tea or coffee?
+**この** (`bd3a2ad2ad`)
+- このコップをミルクで満たした。
+  - MN: Би энэ шилийг сүүгээр дүүргэсэн.
+  - EN: I filled this glass with milk.
+- この木にしっかりつかまりなさい。
+  - MN: Энэ модыг чанга барь.
+  - EN: Hold fast to this tree.
 
-**お父さん** (`89807c7c22`)
-- お父さんからことづけがあります。
-  - MN: Ааваас чинь чамд хэлэх үг байна.
-  - EN: I have a message for you from your father.
-- お父さんとキャッチボールをしたよ。
-  - MN: Би аавтайгаа цуг тоглож байсан.
-  - EN: I played catch with my father.
+**コピーする** (`f586d7d023`)
+- コピーするページに付箋をつけておいてください。
+  - MN: Хуулбарлахыг хүссэн хуудсууд дээрээ шошго тавь.
+  - EN: Put a tag on the pages you want copied.
+- 著者の許可なしに本をコピーすることは違法です。
+  - MN: Зохиогчийн зөвшөөрөлгүйгээр номноос хуулбарлах нь хууль бус юм.
+  - EN: It is illegal to copy from books without the author's permission.
 
-**お風呂** (`f347485004`)
-- 私はほとんど毎日お風呂に入ります。
-  - MN: Би бараг өдөр бүр усанд ордог.
-  - EN: I take a bath almost every day.
-- お風呂はありませんでした。
-  - MN: Угаалгын өрөө байсангүй.
-  - EN: There was no bathroom.
+**ごめんなさい** (`4a11eb5fb4`)
+- お話し中、ごめんなさい。
+  - MN: Таныг тасалдуулсанд уучлаарай.
+  - EN: Excuse me for interrupting you.
+- ごめんなさい、でもよく聞こえないんです。
+  - MN: Уучлаарай, гэхдээ би чамайг сайн сонсож чадахгүй байна.
+  - EN: I'm sorry, but I can't hear you well.
 
-**お弁当** (`7a073616e5`)
-- 彼は今日、お弁当を持って来た。
-  - MN: Тэр өнөөдөр өдрийн хоолоо авчирсан.
-  - EN: He brought his lunch today.
-- お弁当食べたんでしょう。
-  - MN: Та өдрийн хоол идсэн биз дээ?
-  - EN: You have eaten lunch, haven't you?
+**これ** (`6313cc9cb5`)
+- これは兄です。かっこいいですね。
+  - MN: Энэ бол миний ах. Царайлаг, тийм үү?
+  - EN: This is my brother. Handsome, isn't he?
+- これはいったいどういうことなの。
+  - MN: Энэ бүхэн юу болж байна вэ?
+  - EN: What does all this add up to?
 
-**お母さん** (`2007947770`)
-- お母さんに口答えしてはいけませんよ。
-  - MN: Ээждээ битгий хариул.
-  - EN: Don't answer your mother back.
-- ダンはよくお母さんにしかられる。
-  - MN: Дэнийг ээж нь байнга загнадаг.
-  - EN: Dan is often scolded by his mother.
+**こんな** (`e1978f90df`)
+- こんな本を読んで何になるのか。
+  - MN: Ийм ном уншихын сайн тал нь юу вэ?
+  - EN: What is the good of reading such books?
+- こんな日には外出したくない。
+  - MN: Ийм өдөр гадагшаа гармааргүй байна.
+  - EN: I don't feel like going out on such a day.
 
-**かかる** (`687082e55c`)
-- どうしたらエンジンがかかりますか。
-  - MN: Хөдөлгүүрийг яаж асаах вэ?
-  - EN: How can I start the engine?
-- それはほとんど終わりかかっています。
-  - MN: Бараг дууслаа.
-  - EN: It's almost over.
+**こんにちは** (`0a65b39cf7`)
+- こんにちはジョージ、どう？
+  - MN: Сайн уу, Жорж! Яаж байна даа?
+  - EN: Hi, George! How's it going?
+- こんにちは、ジャッキー・スコットさんですか。
+  - MN: Сайн уу. Та Жеки Скотт мөн үү?
+  - EN: Hello. Are you Jackie Scott?
 
-**かぎ** (`e2d6576c76`)
-- 車のカギをなくしちゃった。
-  - MN: Би машиныхаа түлхүүрийг алдсан.
-  - EN: I've lost my car key.
-- ドアのカギをなくしたので家に入れない。
-  - MN: Би хаалганы түлхүүрээ алдсан тул гэрт орж чадахгүй байна.
-  - EN: I lost the door key, so I can't enter the house.
+**こんばんは** (`6c0551dd8a`)
+- シカゴのみなさん、こんばんは。
+  - MN: Сайн уу, Чикаго!
+  - EN: Hello, Chicago!
+- こんばんは。
+  - MN: Оройн мэнд.
+  - EN: Good evening.
 
-**かける** (`0ce2b98d3b`)
-- １０円で電話がかけられますか。
-  - MN: Би арван иенээр утсаар ярьж болох уу?
-  - EN: Can I make a phone call for ten yen?
-- コックさんは少しもかけていない。
-  - MN: Тогооч дээр нь юу ч тавиагүй.
-  - EN: The cook hasn't put any on it.
+**さあ** (`7ba7ba2434`)
+- さあ、パーティーをおしまいにしよう。
+  - MN: Намаа тараацгаая.
+  - EN: Let's break up the party.
+- みんな。さあ聞きなさい。
+  - MN: Хөвгүүд ээ! Одоо сонс.
+  - EN: Boys! Now listen.
 
-**カップ** (`613c41bd1d`)
-- テーブルの上にカップがある。
-  - MN: Ширээн дээр аяга байна.
-  - EN: There is a cup on the table.
-- このカップは金でできている。
-  - MN: Аяга нь алтаар хийгдсэн.
-  - EN: The cup is made of gold.
+**さようなら** (`0a1f511640`)
+- では今晩またね、さようなら。
+  - MN: Тэгвэл өнөө орой уулзацгаая. Баяртай!
+  - EN: See you tonight, then. Cheers!
+- さようなら。また会いましょう。
+  - MN: Би чамтай уулзана.
+  - EN: I'll be seeing you.
 
-**かばん** (`6e6a06687d`)
-- これはジェーンさんのかばんです。
-  - MN: Энэ бол Жэйний цүнх.
-  - EN: This is Jane's bag.
-- このかばんは６ポンドしました。
-  - MN: Энэ цүнх надад 6 фунтын үнэтэй байсан.
-  - EN: This bag cost me 6 pounds.
+**しかし** (`2c41aedcba`)
+- しかしこの本をしまっておきなさい。
+  - MN: Гэхдээ эхлээд энэ номыг хойш тавь.
+  - EN: However, please put this book away first.
+- しかし、人間はちがっている。
+  - MN: Гэхдээ хүн төрөлхтөн өөр.
+  - EN: But human beings are different.
 
-**カメラ** (`9d648d38ad`)
-- おじさんがぼくにカメラをくれました。
-  - MN: Авга ах надад камер өгсөн.
-  - EN: My uncle gave me a camera.
-- このカメラはドイツでつくられた。
-  - MN: Энэ камерыг Германд үйлдвэрлэсэн.
-  - EN: This camera was made in Germany.
+**じゃ** (`091c8c0e07`)
+- じゃあ、キーをもらえますか。
+  - MN: Би одоо түлхүүрийг авч болох уу?
+  - EN: Can I have the key now, please?
+- じゃまた後から来ます。
+  - MN: Дараа нь би дахиад ирнэ.
+  - EN: Then I'll come again later.
 
-**カレー** (`9decc44f4e`)
-- このレストランのカレーはうまいよ。
-  - MN: Энэ рестораны карри сайн байна.
-  - EN: The curry at this restaurant is good.
-- カレーはまあまあでした。
-  - MN: Карри нь онцгой зүйл биш байв.
-  - EN: The curry was nothing special.
+**シャツ** (`f71424e3ff`)
+- シャツにアイロンをかけてください。
+  - MN: Цамцыг индүүднэ үү.
+  - EN: Please iron the shirt.
+- このシャツはだれのですか。
+  - MN: Энэ хэний цамц вэ?
+  - EN: Whose shirt is this?
 
-**カレンダー** (`6382448bd3`)
-- このカレンダーはどこにかけましょうか。
-  - MN: Би энэ хуанли хаана өлгөх вэ?
-  - EN: Where shall I hang this calendar?
-- 彼はカレンダーをめくった。
-  - MN: Тэр хуанли эргүүлэв.
-  - EN: He turned over a calendar.
+**シャワー** (`d9c88143a2`)
+- シャワーの水が出ません。
+  - MN: Шүршүүрээс ус гарахгүй байна.
+  - EN: There's no water coming out of the shower.
+- シャワーにするわ。
+  - MN: Би шүршүүрт орно.
+  - EN: I'll take a shower.
 
-**かわいい** (`bad3423a93`)
-- ルーシーはかわいい女の子だ。
-  - MN: Люси бол хөөрхөн охин.
-  - EN: Lucy is a pretty little girl.
-- ナンシーさんはとてもかわいいそうです。
-  - MN: Би Нэнсиг их хөөрхөн гэж сонссон.
-  - EN: I hear that Nancy is very pretty.
+**しょうゆ** (`9476d7966d`)
+- 同社は醤油その他の食品を生産する。
+  - MN: Тус компани нь шар буурцагны сүмс болон бусад хүнсний бүтээгдэхүүн үйлдвэрлэдэг.
+  - EN: The company produces soy sauce and other food products.
 
-**ギター** (`4fb1c0d758`)
-- どちらがあなたのギターですか。
-  - MN: Таны гитар аль нь вэ?
-  - EN: Which is your guitar?
-- ギターをひくのはおもしろい。
-  - MN: Гитар тоглох нь хөгжилтэй байдаг.
-  - EN: Playing the guitar is fun.
+**スカート** (`f0f5f6b29b`)
+- スカートを見せていただけませんか。
+  - MN: Тэр банзалыг надад үзүүлээч?
+  - EN: Would you please show me that skirt?
+- このスカートは少しきつすぎます。
+  - MN: Энэ банзал нь арай дэндүү бариу юм.
+  - EN: This skirt is a little too tight.
 
-**きれい** (`43cd9825f0`)
-- それからすっきりきれいにしてくれ。
-  - MN: Тэгээд үнэхээр сайн цэвэрлэ.
-  - EN: Then clean it really well.
-- その川はあまりきれいではなかった。
-  - MN: Гол нь тийм ч цэвэр биш байсан.
-  - EN: The river was not so clean.
+**すぐ** (`ce75057c4c`)
+- すぐわかるところにあるよ。
+  - MN: Энэ нь нүдэнд харагдаж байна.
+  - EN: It's in plain sight.
+- 「雨がすぐあがるでしょうか」「あがらないと思うよ」
+  - MN: "Удахгүй бороо зогсох уу?" "Үгүй гэж айж байна."
+  - EN: "Will it stop raining soon?" "I'm afraid not."
 
-**キロ** (`36016e0c51`)
-- ヘレンはせいぜい４０キロだ。
-  - MN: Хелен 40 кг-аас ихгүй жинтэй.
-  - EN: Helen weighs not more than 40 kilograms.
-- この車は時速６０キロで走っている。
-  - MN: Энэ машин цагт 60 км хурдалдаг.
-  - EN: This car is going 60km an hour.
+**すぐに** (`a8722990f1`)
+- すぐに書かなければなりませんか。
+  - MN: Би одоо бөглөх ёстой юу?
+  - EN: Should I fill it in now?
+- すぐに出かけるほうがよさそうだ。
+  - MN: Би нэг дор эхэлж магадгүй.
+  - EN: I may as well start at once.
 
-**ください** (`a36841ba49`)
-- ニューススタンドで聞いて下さい。
-  - MN: Та сонины мухлагаас асуух хэрэгтэй.
-  - EN: You'll have to ask at the newsstand.
-- 話があったら電話をかけて下さい。
-  - MN: Надтай ярихыг хүсвэл над руу залгана уу.
-  - EN: If you want to speak to me, please call me up.
+**ストーブ** (`8149d77689`)
+- 私は古いストーブに１０ドルの値をつけた。
+  - MN: Би хуучин зууханд арван доллар санал болгож байна.
+  - EN: I bid ten dollars for the old stove.
+- 彼はストーブで体を暖めた。
+  - MN: Тэр зууханд дулаацав.
+  - EN: He warmed himself at the stove.
 
-**クラス** (`72c04ce067`)
-- あいつはクラスでいちばんのまぬけだ。
-  - MN: Тэр бол ангийн хамгийн тэнэг хүүхэд.
-  - EN: He is the dumbest kid in the class.
-- このクラスには何人の男の子がいますか。
-  - MN: Энэ ангид хэдэн эрэгтэй хүүхэд байдаг вэ?
-  - EN: How many boys are there in this class?
+**スプーン** (`938a169f6c`)
+- スプーンをいただけますか。
+  - MN: Бид халбага авч болох уу?
+  - EN: Could we have a spoon?
+- スプーンがありません。
+  - MN: Нэг халбага дутуу байна.
+  - EN: There is a spoon missing.
 
-**グラム** (`5538df2bce`)
-- プログラムをいただけますか。
-  - MN: Би хөтөлбөртэй болох уу?
-  - EN: May I have a program?
-- インスタグラムやってる？
-  - MN: Та Инстаграм ашигладаг уу?
-  - EN: Do you use Instagram?
+**スポーツ** (`0a33903ccf`)
+- ビリーはスポーツがうまいです。
+  - MN: Билли спортод сайн.
+  - EN: Billy is good at sports.
+- どのようなスポーツをなさいますか。
+  - MN: Та ямар спортоор хичээллэдэг вэ?
+  - EN: What sports do you go in for?
 
-**コート** (`c552e79d34`)
-- このコートいいですね。試着してもいいですか。
-  - MN: Энэ цув надад таалагдаж байна. Би үүнийг өмсөж болох уу?
-  - EN: I like this coat. May I try it on?
-
-**コーヒー** (`67126059f1`)
-- そのコーヒーはいいにおいがする。
-  - MN: Тэр кофе сайхан үнэртэй.
-  - EN: That coffee smells good.
-- コーヒーをもういっぱいください。
-  - MN: Надад дахиад нэг аяга кофе өгөөч.
-  - EN: Give me another cup of coffee.
+**ズボン** (`10fe0704ca`)
+- ちょっとこのズボンにつめて。
+  - MN: Жаахан өмдөө аваарай.
+  - EN: Please take the pants in a bit.
+- このズボンはひざが出やすい。
+  - MN: Эдгээр өмд нь өвдөг дээрээ уутлах хандлагатай байдаг.
+  - EN: These pants tend to go baggy at the knees.
